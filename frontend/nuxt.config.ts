@@ -16,4 +16,13 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxt/icon",
   ],
+  app: {
+    head: {
+      title: "Sociair - Your one window for Business Solutions",
+      htmlAttrs: {
+        lang: "en",
+      },
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+    },
+  },
 });

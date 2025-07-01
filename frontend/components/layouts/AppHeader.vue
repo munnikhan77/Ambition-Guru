@@ -13,27 +13,13 @@
 
       <div class="w-full lg:flex lg:items-center lg:w-auto P3-M text-[#154687]">
         <ul class="lg:flex items-center gap-6 mt-4 lg:mt-0">
-          <li>
-            <NuxtLink to="/" class="hover:text-[#2374E1]"> Home </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/about-us" class="hover:text-[#2374E1]">
-              About
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/modules" class="hover:text-[#2374E1]">
-              Modules
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/blogs" class="hover:text-[#2374E1]">
-              Blogs
-            </NuxtLink>
-          </li>
-          <li>
-            <NuxtLink to="/contact-us" class="hover:text-[#2374E1]">
-              Contact
+          <li v-for="item in navItems" :key="item.to">
+            <NuxtLink
+              :to="item.to"
+              class="hover:text-[#2374E1]"
+              :class="route.path === item.to ? 'text-[#2374E1]' : ''"
+            >
+              {{ item.label }}
             </NuxtLink>
           </li>
         </ul>
@@ -55,12 +41,29 @@
   </UContainer>
 </template>
 
-<script setup>
-const modulesMenu = [
-  [
-    { label: "Module 1", to: "/modules/module-1" },
-    { label: "Module 2", to: "/modules/module-2" },
-    { label: "Module 3", to: "/modules/module-3" },
-  ],
+<script setup lang="ts">
+const route = useRoute();
+
+const navItems = [
+  {
+    label: "Home",
+    to: "/",
+  },
+  {
+    label: "About Us",
+    to: "/about-us",
+  },
+  {
+    label: "Modules",
+    to: "/modules",
+  },
+  {
+    label: "Blogs",
+    to: "/blogs",
+  },
+  {
+    label: "Contact Us",
+    to: "/contact-us",
+  },
 ];
 </script>
