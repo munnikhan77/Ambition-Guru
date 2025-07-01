@@ -16,13 +16,11 @@
           <li>
             <NuxtLink to="/" class="hover:text-[#2374E1]"> Home </NuxtLink>
           </li>
-
           <li>
-            <NuxtLink to="/about" class="hover:text-[#2374E1]">
+            <NuxtLink to="/about-us" class="hover:text-[#2374E1]">
               About
             </NuxtLink>
           </li>
-
           <li>
             <NuxtLink to="/modules" class="hover:text-[#2374E1]">
               Modules
@@ -34,7 +32,7 @@
             </NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/contact" class="hover:text-[#2374E1]">
+            <NuxtLink to="/contact-us" class="hover:text-[#2374E1]">
               Contact
             </NuxtLink>
           </li>
