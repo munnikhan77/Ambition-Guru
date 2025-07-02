@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <section>
     <div class="bg-[#FBFCFE] py-10 px-20 rounded-[80px]">
       <div class="flex flex-col items-center gap-6">
         <h3 class="D3">
@@ -15,21 +15,91 @@
         <UButton
           to="/"
           label="Start a Free Trial"
-          class="bg-[#2374E1] px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px]"
+          class="bg-[#2374E1] px-8 py-3 text-[#F0F8FE] rounded-[100px]"
         />
       </div>
 
       <img
-        src="/assets/img//sociair-call-module-page.png"
+        src="/assets/img/sociair-call-module-page.png"
         alt="Sociair Call Page Module"
         class="w-full pt-10"
       />
     </div>
-  </div>
+  </section>
+
+  <section>
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-20">
+      <div class="inline-flex flex-col gap-8">
+        <h4 class="H2 text-[#2E353E]">
+          Manage All Your
+          <em class="not-italic text-[#E77619]"> Socials </em> in One Place
+        </h4>
+
+        <p class="P3 text-[#73849B]">
+          Sociair lets you connect multiple social media profiles like Facebook,
+          Instagram, LinkedIn, and more — so you can publish content, schedule
+          posts, track analytics, and engage with your audience without
+          switching between platforms.
+        </p>
+
+        <UButton
+          to="/"
+          label="Connect Profiles"
+          class="bg-[#2374E1] px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] self-start"
+        />
+      </div>
+
+      <div class="inline-flex items-center justify-center">
+        <img
+          src="/assets/svgs/manage-social-medias.svg"
+          alt="Sociair Call Page Module"
+          class="h-[472px] w-[500px]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="py-20">
+      <h4 class="H2 text-[#2E353E] text-center">
+        Discover the
+        <em class="not-italic text-[#E77619]"> Power </em> of Each Module
+      </h4>
+
+      <div class="grid grid-cols-[60%_40%] items-center gap-[73px] mt-10">
+        <div>
+          <img
+            src="/assets/img/sociair-call-module-page.png"
+            alt="Sociair Call Page Module"
+            class="w-full"
+          />
+        </div>
+        <div>
+          <img
+            src="/assets/svgs/power-of-modules.svg"
+            alt="Sociair Call Page Module"
+            class="h-[402px]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="py-20">
+      <h4 class="H2 text-[#2E353E] text-center">
+        Trusted By
+        <em class="not-italic text-[#E77619]"> Teams </em> That Build Future
+      </h4>
+
+      <ClientsCarousel class="mt-10" />
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import GradientTextWrapper from "~/components/GradientTextWrapper.vue";
+import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
+import ClientsCarousel from "@/components/ClientsCarousel.vue";
 </script>
 
 <style lang="scss" scoped></style>
