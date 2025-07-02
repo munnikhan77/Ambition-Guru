@@ -92,13 +92,14 @@
         <em class="not-italic text-[#E77619]"> Teams </em> That Build Future
       </h4>
 
-      <!-- TODO: Partners Carousel -->
+      <ClientsCarousel class="mt-10" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import GradientTextWrapper from "@/components/GradientTextWrapper";
+import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
+import ClientsCarousel from "@/components/ClientsCarousel.vue";
 </script>
 
 <style lang="scss" scoped></style>
