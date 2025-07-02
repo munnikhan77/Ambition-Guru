@@ -51,7 +51,7 @@ const navItems = [
   },
   {
     label: "About Us",
-    to: "/about-us",
+    to: "/about",
   },
   {
     label: "Modules",
@@ -63,7 +63,7 @@ const navItems = [
   },
   {
     label: "Contact Us",
-    to: "/contact-us",
+    to: "/contact",
   },
 ];
 </script>
