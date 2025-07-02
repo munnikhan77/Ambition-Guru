@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import GradientTextWrapper from "@/components/GradientTextWrapper";
+import GradientTextWrapper from "~/components/GradientTextWrapper.vue";
 </script>
 
 <style lang="scss" scoped></style>
