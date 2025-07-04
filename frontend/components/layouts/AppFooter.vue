@@ -1,6 +1,6 @@
 <template>
-  <UContainer class="px-4 py-20 sm:px-6 lg:px-8 max-w-screen-xl mx-auto">
-    <div class="grid grid-cols-[30%_70%] gap-10 md:gap-30 lg:gap-[149px]">
+  <UContainer class="px-4 py-20 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
       <div class="flex flex-col gap-10">
         <NuxtLink to="/" class="flex items-center space-x-2">
           <img
@@ -32,9 +32,7 @@
           </NuxtLink>
         </div>
       </div>
-      <div
-        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xxl:grid-cols-4 gap-y-10"
-      >
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-10">
         <div v-for="items in footerNavItems" :key="items.title">
           <h3 class="P1-M text-[#F0F8FE]">{{ items.title }}</h3>
 
