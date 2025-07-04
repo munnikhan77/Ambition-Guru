@@ -109,15 +109,12 @@
       </div>
     </div>
   </section>
-
-  <BusinessClockSection />
 </template>
 
 <script setup lang="ts">
 import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
 import ClientsCarousel from "@/components/ClientsCarousel.vue";
 import GetToKnowSection from "@/components/home/GetToKnowSection.vue";
-import BusinessClockSection from "@/components/home/BusinessClockSection.vue";
 import HeroSection from "@/components/home/HeroSection.vue";
 
 import run_business_section from "~/assets/img/run-business-section.png";
