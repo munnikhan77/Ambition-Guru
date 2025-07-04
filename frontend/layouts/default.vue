@@ -1,11 +1,11 @@
 <template>
-  <div class="flex flex-col min-h-screen">
+  <div class="flex flex-col min-h-screen overflow-x-hidden">
     <header class="py-4">
       <AppHeader />
     </header>
 
     <main class="py-6 flex-grow">
-      <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-xl mx-auto">
+      <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
         <slot />
       </UContainer>
     </main>

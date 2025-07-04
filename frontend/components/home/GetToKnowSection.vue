@@ -1,7 +1,9 @@
 <template>
   <section>
     <div class="grid grid-cols-2 items-center gap-[110px] py-[60px]">
-      <div class="relative w-full max-w-3xl mx-auto rounded-lg overflow-hidden">
+      <div
+        class="relative w-full max-w-3xl mx-auto rounded-[18px] overflow-hidden"
+      >
         <video
           ref="videoRef"
           :src="videoSrc"
@@ -51,8 +53,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "~/assets/svgs/play_video.svg";
 

@@ -1,32 +1,5 @@
 <template>
-  <section>
-    <div class="bg-[#FBFCFE] py-10 px-20 rounded-[80px]">
-      <div class="flex flex-col items-center gap-6">
-        <h3 class="D3">
-          <GradientTextWrapper text="Super App" />
-          <span class="text-[#444444]"> For Your Businesses </span>
-        </h3>
-
-        <p class="P3 text-[#73849B] max-w-xl text-center">
-          Sociair gives you all the tools — CRM, communication, support, sales,
-          and e-commerce — fully integrated in a single, modular platform.
-        </p>
-
-        <UButton
-          to="/"
-          label="Start a Free Trial"
-          class="bg-[#2374E1] px-8 py-3 text-[#F0F8FE] rounded-[100px]"
-        />
-      </div>
-
-      <img
-        src="/assets/img/sociair-call-module-page.png"
-        alt="Sociair Call Page Module"
-        class="w-full pt-10"
-      />
-    </div>
-  </section>
-
+  <HeroSection />
   <section>
     <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-20">
       <div class="inline-flex flex-col gap-8">
@@ -136,12 +109,16 @@
       </div>
     </div>
   </section>
+
+  <BusinessClockSection />
 </template>
 
 <script setup lang="ts">
 import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
 import ClientsCarousel from "@/components/ClientsCarousel.vue";
 import GetToKnowSection from "@/components/home/GetToKnowSection.vue";
+import BusinessClockSection from "@/components/home/BusinessClockSection.vue";
+import HeroSection from "@/components/home/HeroSection.vue";
 
 import run_business_section from "~/assets/img/run-business-section.png";
 </script>
