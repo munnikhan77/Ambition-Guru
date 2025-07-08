@@ -27,17 +27,12 @@
   <div class="max-w-[1200px] mx-auto text-[#5C6A7C] text-base leading-relaxed">
     {{ detail[0].detail }}
   </div>
-  <div class="max-w-[1200px] mx-auto px-4 py-12">
-    <img
-      src="/assets/img/blogReady.png"
-      alt="Sociair Illustration"
-      class="w-[1200px] h-[203px] object-cover"
-    />
-  </div>
+  <GetStartedSection />
 </template>
 
 <script setup lang="ts">
 import blog3 from "@/assets/img/blog3.png";
+import GetStartedSection from "~/components/home/GetStartedSection.vue";
 const detail = [
   {
     title: "Say Goodbye to Multiple Tools",

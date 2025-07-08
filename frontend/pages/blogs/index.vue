@@ -65,13 +65,7 @@
       </UBlogPost>
     </div>
   </div>
-  <div class="max-w-[1200px] mx-auto px-4 py-12">
-    <img
-      src="/assets/img/blogReady.png"
-      alt="Sociair Illustration"
-      class="w-[1200px] h-[203px] object-cover"
-    />
-  </div>
+  <GetStartedSection />
 </template>
 <script setup lang="ts">
 import { UButton } from "#components";
@@ -79,6 +73,7 @@ import { UButton } from "#components";
 import blog1 from "@/assets/img/blog1.png";
 import blog2 from "@/assets/img/blog2.png";
 import blog3 from "@/assets/img/blog3.png";
+import GetStartedSection from "~/components/home/GetStartedSection.vue";
 
 const posts = [
   {
