@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-20">
+  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20">
     <!-- LEFT CONTENT -->
     <div class="max-w-[518px] text-center lg:text-left flex flex-col gap-6">
       <h1
@@ -15,10 +15,7 @@
       </p>
 
       <div class="flex justify-center lg:justify-start">
-        <UButton
-          label="Explore Featured Posts"
-          class="bg-[#2374E1] px-[32px] py-[12px] text-white rounded-full w-fit"
-        />
+        <UiButton to="/" label="Explore Featured Posts" />
       </div>
     </div>
 
@@ -74,6 +71,7 @@ import blog1 from "@/assets/img/blog1.png";
 import blog2 from "@/assets/img/blog2.png";
 import blog3 from "@/assets/img/blog3.png";
 import GetStartedSection from "~/components/home/GetStartedSection.vue";
+import UiButton from "~/components/home/UiButton.vue";
 
 const posts = [
   {

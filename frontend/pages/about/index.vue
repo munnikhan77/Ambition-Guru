@@ -1,74 +1,43 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20">
-    <div class="max-w-[518px] text-center lg:text-left flex flex-col gap-6">
-      <h1
-        class="font-semibold text-[48px] sm:text-[40px] lg:text-[48px] leading-[130%] font-sans"
-      >
-        Smarter Works, One
-        <span class="text-[#E77619]">Insight</span>
-        At A Time
-      </h1>
-      <p class="text-[#73849B] text-base leading-relaxed">
-        Sociair brings every interaction, insight, and automation into one
+  <ImageWithContent
+    title="Smarter Works, One"
+    highlight="Insight"
+    titleSuffix="At A Time"
+    size="lg"
+    description="Sociair brings every interaction, insight, and automation into one
         powerful platform — built to scale with your business, driven by
-        simplicity and intelligence.
-      </p>
-
-      <div class="flex justify-center lg:justify-start">
-        <UButton
-          to="/"
-          label="Start Your Journey"
-          class="bg-[#2374E1] px-[32px] py-[12px] text-white rounded-full w-fit"
-        />
-      </div>
-    </div>
-    <img
-      src="/assets/img/aboutUs.png"
-      alt="about us image"
-      class="w-[655px] h-[515px] object-cover"
-    />
-  </div>
+        simplicity and intelligence."
+    type="image"
+    imageClass="w-[651px] h-[514px] object-cover"
+    :imageSrc="aboutUs"
+    imageAlt="about us image"
+    buttonLabel="Start Your Journey"
+    buttonTo="/"
+  />
 
   <!-- WHAT WE ARE -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20 gap-20">
-    <img
-      src="/assets/img/aboutUs2.png"
-      alt="about us image"
-      class="w-[600px] h-[394px] rounded-[20px] object-cover"
-    />
-    <div class="max-w-[490px] text-center lg:text-left flex flex-col gap-6">
-      <h1
-        class="font-semibold text-[36px] sm:text-[36px] lg:text-[36px] leading-[130%] font-sans"
-      >
-        <span class="text-[#E77619]">What</span>
-        We Are
-      </h1>
-      <p class="text-[#73849B] text-base leading-relaxed">
-        Sociair is more than just a CRM — it’s a complete business operating
+  <ImageWithContent
+    layout="reverse"
+    title=""
+    highlight="What"
+    titleSuffix="We Are"
+    description="Sociair is more than just a CRM — it’s a complete business operating
         system. From customer engagement and communication to e-commerce and
         analytics, we bring everything together in one intelligent, intuitive
-        platform.
-        <br />
-        <br />
-        Our mission is simple: to empower growing businesses with the tools they
-        need to work smarter, move faster, and scale seamlessly.
-      </p>
-
-      <div class="flex justify-center lg:justify-start">
-        <UButton
-          to="/"
-          label="Explore Our Platform"
-          class="bg-[#2374E1] px-[32px] py-[12px] text-white rounded-full w-fit"
-        />
-      </div>
-    </div>
-  </div>
+        platform."
+    description2="Our mission is simple: to empower growing businesses with the tools they
+        need to work smarter, move faster, and scale seamlessly."
+    type="image"
+    imageClass="w-[600px] h-[394px] rounded-[20px] object-cover"
+    :imageSrc="whatWeAre"
+    imageAlt="what we are image"
+    buttonLabel="Explore Our Platform"
+    buttonTo="/"
+  />
 
   <!-- OUR VALUES -->
-  <div class="items-center py-20 px-20 gap-20">
-    <h2 class="text-center text-[36px] md:text-3xl font-semibold font-ibm mb-4">
-      Our <span class="text-[#E77619]">Values</span>
-    </h2>
+  <div class="items-center py-10 px-20 gap-20">
+    <CallToActionText title="Our" highlight="Values" layout="center" />
     <div class="grid grid-cols-[40%_60%] lg:grid-cols-2 items-center gap-20">
       <div class="w-[544px] h-[360px] flex flex-col gap-4">
         <div class="flex gap-4">
@@ -137,76 +106,41 @@
   </div>
 
   <!-- WATCH A DEMO -->
-  <div class="max-w-[1400px] mx-auto py-10 px-20">
-    <h2 class="text-center text-[36px] md:text-3xl font-semibold font-ibm">
-      How It <span class="text-[#E77619]">Works</span>, Watch A
-      <span class="text-[#E77619]">Demo</span>
-    </h2>
-    <div
-      class="relative w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-10"
-    >
-      <video
-        ref="videoRef"
-        :src="videoSrc"
-        :controls="hasStarted"
-        class="w-full rounded-[18px]"
-        preload="metadata"
-        type="video/mp4"
-      ></video>
-
-      <div
-        v-if="!hasStarted"
-        class="absolute inset-0 flex items-center justify-center bg-black/10 cursor-pointer"
-        @click="playVideo"
-      >
-        <img :src="play_video" alt="Play" class="h-[48px]" />
-      </div>
-    </div>
-  </div>
+  <VideoWithTitle
+    title="How It"
+    highlight="Works"
+    titleSuffix=", Watch A"
+    highlightSuffix="Demo"
+    layout="center"
+    :videoSrc="videoSrc"
+    :playIcon="play_video"
+  />
 
   <!-- SYSTEM BEHIND SUCCESS -->
-  <div class="grid grid-cols-[60%_40%] items-center py-20 px-20">
-    <div class="max-w-[518px] text-center lg:text-left flex flex-col gap-6">
-      <h1
-        class="font-semibold text-[36px] sm:text-[36px] lg:text-[36px] leading-[130%] font-sans"
-      >
-        The System Behind Your <span class="text-[#E77619]"><br />Success</span>
-      </h1>
-      <p class="text-[#73849B] text-base leading-relaxed">
-        All your business essentials — from customer chats to reports — come
-        together in one connected platform. Sociair makes every tool work
-        smarter, together.
-      </p>
-
-      <div class="flex justify-center lg:justify-start">
-        <UButton
-          to="/"
-          label="Discover The Platform"
-          class="bg-[#2374E1] px-[32px] py-[12px] text-white rounded-full w-fit"
-        />
-      </div>
-    </div>
-    <img
-      src="/assets/img/Group.png"
-      alt="Group image"
-      class="w-[500px] h-[468px] object-cover"
-    />
-  </div>
+  <ImageWithContent
+    title="The System Behind Your"
+    highlight="Success"
+    description="All your business essentials — from customer chats to reports — come together in one connected platform. Sociair makes every tool work smarter, together."
+    type="image"
+    imageClass="w-[500px] h-[468px] object-cover"
+    :imageSrc="SystemBehindSuccess"
+    imageAlt="what we are image"
+    buttonLabel="Discover the Platform"
+    buttonTo="/"
+  />
 
   <!-- GET STARTED -->
   <GetStartedSection />
 </template>
 
 <script setup lang="ts">
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "~/assets/svgs/play_video.svg";
+import CallToActionText from "~/components/home/CallToActionText.vue";
 import GetStartedSection from "~/components/home/GetStartedSection.vue";
-
-const videoRef = ref<HTMLVideoElement | null>(null);
-const hasStarted = ref(false);
-
-const playVideo = () => {
-  hasStarted.value = true;
-  videoRef.value?.play();
-};
+import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
+import videoSrc from "@/assets/videos/testvideo.mp4";
+import play_video from "@/assets/svgs/play_video.svg";
+import ImageWithContent from "~/components/home/ImageWithContent.vue";
+import aboutUs from "/assets/img/aboutUs.png";
+import whatWeAre from "/assets/img/aboutUs2.png";
+import SystemBehindSuccess from "/assets/img/Group.png";
 </script>

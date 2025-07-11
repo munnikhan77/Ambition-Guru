@@ -6,35 +6,28 @@
     <img
       src="/assets/img/GetReadyDecorUp.png"
       alt="Corner Decoration"
-      class="w-[230px] h-[130px] absolute top-0 left-0 rounded-l-[40px]"
+      class="w-[230px] h-[130px] absolute top-0 left-0 rounded-l-[40px] z-0 object-cover"
     />
 
     <!-- Bottom-right image -->
     <img
       src="/assets/img/GetReadyDecorDown.png"
       alt="Corner Decoration"
-      class="w-[250px] mx-auto absolute bottom-0 right-0 rounded-r-[40px] object-cover"
+      class="w-[250px] mx-auto absolute bottom-0 right-0 rounded-r-[40px] object-cover z-0"
     />
-    <div class="w-full text-center lg:text-left flex flex-col gap-2 py-2 px-10">
-      <h1
-        class="font-semibold text-[36px] sm:text-[36px] lg:text-[36px] leading-[130%] font-sans"
-      >
-        Ready To Get <span class="text-[#E77619]">Started?</span>
-      </h1>
-      <p class="text-[#73849B] text-base leading-relaxed">
-        Let’s be your companion along the way. Try our services, its absolutely
-        free.
-      </p>
-    </div>
-    <div class="justify-center lg:justify-start">
-      <UButton
-        to="/"
-        label="Try It For Free"
-        class="bg-[#2374E1] text-[16px] px-[32px] py-[12px] text-white rounded-full w-fit"
-      />
+    <CallToActionText
+      title="Ready To Get"
+      highlight="Started?"
+      description="Let’s be your companion along the way. Try our services, it's absolutely free."
+      wrapper-class="px-5 py-5"
+      description-class="text-base mt-2"
+    />
+    <div class="z-10 justify-center lg:justify-start">
+      <UiButton to="/" label="Try It For Free" />
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { UButton } from "#components";
+import CallToActionText from "./CallToActionText.vue";
+import UiButton from "./UiButton.vue";
 </script>

@@ -12,11 +12,7 @@
           and e-commerce — fully integrated in a single, modular platform.
         </p>
 
-        <UButton
-          to="/"
-          label="Start a Free Trial"
-          class="bg-[#2374E1] px-8 py-3 text-[#F0F8FE] rounded-[100px]"
-        />
+        <UiButton to="/" label="Start a Free Trial" />
       </div>
 
       <div class="relative w-full mx-auto rounded-[18px] overflow-hidden mt-10">
@@ -44,6 +40,7 @@
 <script setup lang="ts">
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "~/assets/svgs/play_video.svg";
+import UiButton from "./UiButton.vue";
 
 const videoRef = ref<HTMLVideoElement | null>(null);
 const hasStarted = ref(false);
