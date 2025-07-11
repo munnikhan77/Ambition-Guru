@@ -86,12 +86,18 @@
   <!-- <GetToKnowSection /> -->
 
   <section>
+    <img
+      src="assets/svgs/pocketBanner.svg"
+      alt="quickBannar"
+      class="absolute mt-25 pl-75"
+    />
     <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20">
       <div class="max-w-[490px] text-center lg:text-left flex flex-col gap-6">
         <CallToActionText
           title="Run Your"
           highlight="Business"
           title-suffix="From Your Pocket"
+          title-class="w-[355px]"
           description=" Manage chats, track leads, close deals, and monitor performance – all
           from the mobile app. Whether you're at your desk or on the move,
           Sociair keeps you connected and in control."
@@ -115,7 +121,11 @@
         </div>
       </div>
       <div class="flex justify-end">
-        <img :src="run_business_section" alt="Run Business" class="h-[574px]" />
+        <img
+          :src="run_business_section"
+          alt="Run Business"
+          class="relative right-0 h-[574px]"
+        />
       </div>
     </div>
   </section>
