@@ -10,10 +10,10 @@
         class="w-full h-48 object-cover rounded-t-[32px]"
       />
       <div class="p-4 flex flex-col flex-grow">
-        <h3 class="text-gray-900 font-semibold mb-2 text-lg">
+        <h3 class="text-[#2E353E] P1-M mb-2">
           {{ title }}
         </h3>
-        <p class="text-gray-600 flex-grow text-sm">
+        <p class="text-[#73849B] flex-grow P3">
           {{ description }}
         </p>
       </div>
@@ -22,7 +22,6 @@
         <UButton
           :to="buttonTo"
           :label="buttonLabel"
-          image=""
           class="text-[#2374E1] text-[16px] pl-2"
         />
         <NuxtLink to="/" class="flex items-center space-x-2">
@@ -33,7 +32,7 @@
 
     <div
       v-if="type === 'icon'"
-      class="w-[384px] h-[282px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col gap-4 px-6 py-6 P1-M"
+      class="w-[384px] h-[282px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col gap-4 px-8 py-6"
     >
       <img
         :src="imageSrc"
@@ -41,10 +40,10 @@
         class="w-[40px] h-[40px] object-cover rounded-[8px]"
       />
       <div class="flex flex-col flex-grow gap-4">
-        <h3 class="text-gray-900 font-semibold text-lg">
+        <h3 class="text-[#2E353E] font-semibold P1-M">
           {{ title }}
         </h3>
-        <p class="text-gray-600 flex-grow P3">
+        <p class="text-[#73849B] flex-grow P3">
           {{ description }}
         </p>
       </div>
@@ -72,6 +71,7 @@ const props = withDefaults(
     title?: string;
     description?: string;
     class?: string;
+    border?: string;
 
     buttonLabel?: string;
     buttonTo?: string;
@@ -95,7 +95,7 @@ const props = withDefaults(
 
 // const type = computed(() =>
 //   props.type === "icon"
-//     ? "w-[307px] h-[128px] rounded-[32px]"
-//     : "w-[384px] h-[216px] bg-red-100 h-[406px] rounded-[32px] border border-[#DEEAFB] shadow-[2px_2px_8px_0px_#00000014] flex flex-col"
+//     ? "w-[384px] h-[282px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col gap-4 px-8 py-6"
+//     : "w-full max-w-full h-[406px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col"
 // );
 </script>

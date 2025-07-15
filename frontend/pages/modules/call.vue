@@ -1,0 +1,158 @@
+<template>
+  <div class="gap-0 mb-20 mt-30">
+    <ImageWithContent
+      title="Where Conversations Become"
+      highlight="Action"
+      description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
+      class="grid grid-cols-[10%_90%] lg:grid-cols-2 gap-0"
+      size="lg"
+      type="image"
+      :imageSrc="moduleHero"
+      imageAlt="Sociair Call Page Module"
+      imageClass="absolute h-[527px]"
+      buttonLabel="Try Sociair Call"
+      buttonTo="/"
+    />
+  </div>
+  <VideoWithTitle
+    title="Turn Conversations Into"
+    highlight="Outcomes"
+    layout="center"
+    :videoSrc="videoSrc"
+    :playIcon="play_video"
+  />
+  <ImageWithContent
+    title="Smart Calling Made"
+    highlight="Seamless"
+    description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
+    class="grid grid-cols-[10%_90%] lg:grid-cols-2"
+    titleClass="pr-100"
+    type="image"
+    :imageSrc="mobile"
+    imageClass="w-[614px] h-[566px]"
+    imageAlt="Sociair Call Page Mobile"
+    buttonLabel="Start A Call Now"
+    buttonTo="/"
+  />
+  <div>
+    <CallToActionText
+      highlight="Everything"
+      titleSuffix="You NeedIn A Call"
+      layout="center"
+    />
+    <NuxtLink
+      to="/"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-20 gap-6"
+    >
+      <Grid
+        v-for="(post, i) in posts"
+        :key="i"
+        :imageSrc="post.imageSrc"
+        :title="post.title"
+        :description="post.description"
+        type="icon"
+        buttonLabel="Try Now"
+        buttonTo="/"
+        class="bg-red-100"
+      />
+    </NuxtLink>
+  </div>
+  <img
+    src="assets/svgs/effortlesslyBanner.svg"
+    alt="quickBannar"
+    class="absolute mt-30 pl-98"
+  />
+  <section>
+    <div class="gap-0 mb-20 mt-40">
+      <ImageWithContent
+        title="Effortless Call"
+        highlight="Logging"
+        titleSuffix=", Built Right In"
+        description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
+        class="grid grid-cols-[10%_90%] lg:grid-cols-2 gap-0"
+        size="sm"
+        type="image"
+        :imageSrc="CallLogging"
+        imageAlt="Sociair Call Page Module"
+        imageClass="absolute w-[756px] h-[527px] pl-20 pr-0"
+        buttonLabel="Try Logging Call"
+        buttonTo="/"
+      />
+    </div>
+  </section>
+
+  <div class="gap-10 py-30">
+    <img
+      src="assets/img/NeverMissCall.png"
+      alt="Never miss Call"
+      class="w-[700px] mx-auto mt-10"
+    />
+    <CallToActionText
+      title="Never Miss A"
+      highlight="Call"
+      titleSuffix=", Even On A"
+      highlightSuffix="Move"
+      layout="center"
+      class="mt-10"
+    />
+    <div class="flex items-center justify-center mt-10 gap-3">
+      <NuxtLink to="/" class="flex items-center space-x-2">
+        <img
+          src="/assets/svgs/google-play.svg"
+          alt="Sociair Logo"
+          class="h-[48px] flex items-center"
+        />
+      </NuxtLink>
+      <NuxtLink to="/" class="flex items-center space-x-2">
+        <img
+          src="/assets/svgs/app-store.svg"
+          alt="Sociair Logo"
+          class="h-[48px]"
+        />
+      </NuxtLink>
+    </div>
+  </div>
+  <div>
+    <GetStartedSection />
+  </div>
+</template>
+
+<script setup lang="ts">
+import CallToActionText from "~/components/home/CallToActionText.vue";
+
+import moduleHero from "/assets/img/moduleHero.png";
+import mobile from "/assets/svgs/mobile.svg";
+import ImageWithContent from "~/components/home/ImageWithContent.vue";
+import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
+import videoSrc from "@/assets/videos/testvideo.mp4";
+import play_video from "@/assets/svgs/play_video.svg";
+import Grid from "~/components/home/Grid.vue";
+
+import callIcon from "/assets/svgs/modulesIcon/bluebgCall.svg";
+import pinktagIcon from "/assets/svgs/modulesIcon/pinkTag.svg";
+import orangetagIcon from "/assets/svgs/modulesIcon/orangeTag.svg";
+
+import CallLogging from "/assets/img/CallLogging.png";
+import GetStartedSection from "~/components/home/GetStartedSection.vue";
+
+const posts = [
+  {
+    imageSrc: callIcon,
+    title: "Log Calls Effortlessly",
+    description:
+      "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+  },
+  {
+    imageSrc: pinktagIcon,
+    title: "Tags Contact In Real Time",
+    description:
+      "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+  },
+  {
+    imageSrc: orangetagIcon,
+    title: "Create Follow-Ups Instantly",
+    description:
+      "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+  },
+];
+</script>
