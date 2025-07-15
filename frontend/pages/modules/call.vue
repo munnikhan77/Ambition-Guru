@@ -4,7 +4,6 @@
       title="Where Conversations Become"
       highlight="Action"
       description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
-      class="grid grid-cols-[10%_90%] lg:grid-cols-2 gap-0"
       size="lg"
       type="image"
       :imageSrc="moduleHero"
@@ -25,7 +24,6 @@
     title="Smart Calling Made"
     highlight="Seamless"
     description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
-    class="grid grid-cols-[10%_90%] lg:grid-cols-2"
     titleClass="pr-100"
     type="image"
     :imageSrc="mobile"
@@ -34,7 +32,7 @@
     buttonLabel="Start A Call Now"
     buttonTo="/"
   />
-  <div>
+  <div class="py-20">
     <CallToActionText
       highlight="Everything"
       titleSuffix="You NeedIn A Call"
@@ -42,7 +40,7 @@
     />
     <NuxtLink
       to="/"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-20 gap-6"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-6"
     >
       <Grid
         v-for="(post, i) in posts"
@@ -51,9 +49,9 @@
         :title="post.title"
         :description="post.description"
         type="icon"
+        button="yes"
         buttonLabel="Try Now"
         buttonTo="/"
-        class="bg-red-100"
       />
     </NuxtLink>
   </div>
@@ -69,7 +67,6 @@
         highlight="Logging"
         titleSuffix=", Built Right In"
         description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
-        class="grid grid-cols-[10%_90%] lg:grid-cols-2 gap-0"
         size="sm"
         type="image"
         :imageSrc="CallLogging"

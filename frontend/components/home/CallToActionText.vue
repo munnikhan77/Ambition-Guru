@@ -94,14 +94,12 @@ const props = withDefaults(
     descriptionColor: "text-[#73849B]",
     descriptionFontWeight: "font-normal",
     fontWeight: "font-semibold",
-    fontFamily: "font-sans-serif",
-    lineHeight: "leading-[130%]",
     descriptionLineHeight: "leading-relaxed",
   }
 );
 
 const sizeClass = computed(() =>
-  props.size === "lg" ? "text-[48px]" : "text-[36px]"
+  props.size === "lg" ? "D3-M" : "H2"
 );
 
 const computedWrapperClass = computed(

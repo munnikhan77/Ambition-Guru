@@ -7,6 +7,7 @@
         :highlight="highlight"
         :titleSuffix="titleSuffix"
         :size="size"
+        :class="class"
         :description="description"
         :description2="description2"
       />
@@ -61,6 +62,7 @@ const props = withDefaults(
     titleSuffix?: string;
     description?: string;
     description2?: string;
+    class?: string;
 
     buttonLabel?: string;
     buttonTo?: string;
@@ -92,7 +94,7 @@ const props = withDefaults(
 
 const layoutClass = computed(() =>
   props.layout === "reverse"
-    ? "order-2 lg:order-1: order-1 lg:order-1 pr-30"
+    ? "order-2 lg:order-1: order-1 lg:order-1 pr-30 pl-30"
     : "max-w-[490px] text-center lg:text-left flex flex-col"
 );
 const hasStarted = ref(false);

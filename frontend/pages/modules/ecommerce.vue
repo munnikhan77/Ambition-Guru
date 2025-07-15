@@ -1,0 +1,136 @@
+<template>
+  <div>
+    <div class="gap-2 py-40">
+      <ImageWithContent
+        title="Build Your"
+        highlight="Dream"
+        titleSuffix="Store In Minutes"
+        description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
+        descriptionClass="w-[512px]"
+        size="lg"
+        type="image"
+        :imageSrc="ecommerceHero"
+        imageAlt="Sociair Call Page Module"
+        imageClass="absolute h-[600px] pl-20"
+        buttonLabel="Explore Featured Posts"
+        buttonTo="/"
+      />
+    </div>
+
+    <div class="py-20">
+      <CallToActionText
+        title="Features That Help You Sell More"
+        highlight="Effortlessly"
+        layout="center"
+      />
+      <NuxtLink
+        to="/"
+        class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-6"
+      >
+        <Grid
+          v-for="(post, i) in posts"
+          :key="i"
+          :imageSrc="post.imageSrc"
+          :title="post.title"
+          type="icon"
+        />
+      </NuxtLink>
+    </div>
+
+    <div class="py-40">
+      <ImageWithContent
+        layout="reverse"
+        title="Ecommerce, No Code, No "
+        highlight="Hassle"
+        description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
+        type="image"
+        imageClass="absolute object-cover pr-20 mb-10"
+        :imageSrc="ecommerceHazzle"
+        imageAlt="ecommerce hazzle"
+        buttonLabel="Create Your Website"
+        buttonTo="/"
+      />
+    </div>
+
+    <VideoWithTitle
+      title="See How Easy "
+      highlight="Easy"
+      titleSuffix="It Is to Launch a Store in"
+      highlightSuffix="Sociair"
+      layout="center"
+      :videoSrc="videoSrc"
+      :playIcon="play_video"
+    />
+
+    <div class="py-20">
+      <ImageWithContent
+        title="Built for Business"
+        highlight="Owners"
+        titleSuffix=", Designed for Growth"
+        description="Discover powerful features that help you build, manage, and grow your business — all from one smart dashboard. Everything you need, nothing you don’t."
+        type="image"
+        :imageSrc="builtBusiness"
+        imageClass="w-[624px] h-[618px]"
+        imageAlt="Sociair Call Page Mobile"
+        buttonLabel="Start Selling Now"
+        buttonTo="/"
+      />
+    </div>
+
+    <div>
+      <GetStartedSection />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import CallToActionText from "~/components/home/CallToActionText.vue";
+
+import ecommerceHero from "/assets/img/ecommerceHero.png";
+import mobile from "/assets/svgs/mobile.svg";
+import ImageWithContent from "~/components/home/ImageWithContent.vue";
+import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
+import videoSrc from "@/assets/videos/testvideo.mp4";
+import play_video from "@/assets/svgs/play_video.svg";
+import Grid from "~/components/home/Grid.vue";
+
+import inventory from "/assets/svgs/modulesIcon/inventory.svg";
+import checkout from "/assets/svgs/modulesIcon/checkout.svg";
+import channel from "/assets/svgs/modulesIcon/channel.svg";
+import orderTrack from "/assets/svgs/modulesIcon/orderTrack.svg";
+import analytics from "/assets/svgs/modulesIcon/analytics.svg";
+import mobileIcon from "/assets/svgs/modulesIcon/mobile.svg";
+
+import CallLogging from "/assets/img/CallLogging.png";
+import ecommerceHazzle from "assets/img/ecommerceHazzle.png";
+import builtBusiness from "assets/img/builtBusiness.png";
+
+import GetStartedSection from "~/components/home/GetStartedSection.vue";
+
+const posts = [
+  {
+    imageSrc: inventory,
+    title: "Inventory Made Easy",
+  },
+  {
+    imageSrc: checkout,
+    title: "Smooth Checkout",
+  },
+  {
+    imageSrc: channel,
+    title: "Multi-Channel Ready",
+  },
+  {
+    imageSrc: orderTrack,
+    title: "Order Tracking",
+  },
+  {
+    imageSrc: analytics,
+    title: "Analytics Dashboard",
+  },
+  {
+    imageSrc: mobileIcon,
+    title: "Mobile Selling",
+  },
+];
+</script>
