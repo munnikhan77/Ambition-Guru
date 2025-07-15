@@ -144,5 +144,3 @@ import ImageWithContent from "~/components/home/ImageWithContent.vue";
 import socialMedia from "/assets/svgs/manage-social-medias.svg";
 import GetToKnow from "/assets/videos/testvideo.mp4";
 </script>
-
-<style lang="scss" scoped></style>

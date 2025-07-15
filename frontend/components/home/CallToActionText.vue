@@ -58,7 +58,7 @@ import { computed } from "vue";
 const props = withDefaults(
   defineProps<{
     tag?: string;
-    title: string;
+    title?: string;
     highlight?: string;
     titleSuffix?: string;
     highlightSuffix?: string;
@@ -94,7 +94,7 @@ const props = withDefaults(
     descriptionColor: "text-[#73849B]",
     descriptionFontWeight: "font-normal",
     fontWeight: "font-semibold",
-    fontFamily: "font-sans",
+    fontFamily: "font-sans-serif",
     lineHeight: "leading-[130%]",
     descriptionLineHeight: "leading-relaxed",
   }

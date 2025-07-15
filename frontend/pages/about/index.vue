@@ -8,7 +8,7 @@
         powerful platform — built to scale with your business, driven by
         simplicity and intelligence."
     type="image"
-    imageClass="w-[651px] h-[514px] object-cover"
+    imageClass="w-[651px] h-[514px]"
     :imageSrc="aboutUs"
     imageAlt="about us image"
     buttonLabel="Start Your Journey"
@@ -59,6 +59,7 @@
               in every touchpoint.
             </div>
           </div>
+
           <div
             class="w-[260px] h-[192px] rounded-[32px] border border-[#DEEAFB] px-5 py-5"
           >
@@ -140,7 +141,7 @@ import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
 import ImageWithContent from "~/components/home/ImageWithContent.vue";
-import aboutUs from "/assets/img/aboutUs.png";
+import aboutUs from "assets/svgs/aboutUs.svg";
 import whatWeAre from "/assets/img/aboutUs2.png";
 import SystemBehindSuccess from "/assets/img/Group.png";
 </script>
