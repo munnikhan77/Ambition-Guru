@@ -11,7 +11,7 @@
         type="image"
         :imageSrc="ecommerceHero"
         imageAlt="Sociair Call Page Module"
-        imageClass="absolute h-[600px] pl-20"
+        imageClass="absolute h-[600px] pl-20 mb-20"
         buttonLabel="Explore Featured Posts"
         buttonTo="/"
       />
@@ -44,7 +44,7 @@
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="absolute object-cover pr-20 mb-10"
+        imageClass="absolute object-cover pr-20 mb-20"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -55,8 +55,10 @@
     <VideoWithTitle
       title="See How Easy "
       highlight="Easy"
-      titleSuffix="It Is to Launch a Store in"
+      titleSuffix="It Is to
+    Launch a Store in"
       highlightSuffix="Sociair"
+      class="py-20 w-full"
       layout="center"
       :videoSrc="videoSrc"
       :playIcon="play_video"
