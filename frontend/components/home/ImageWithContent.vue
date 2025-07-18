@@ -6,6 +6,7 @@
         :title="title"
         :highlight="highlight"
         :titleSuffix="titleSuffix"
+        :highlightSuffix="highlightSuffix"
         :size="size"
         :class="class"
         :description="description"
@@ -60,6 +61,7 @@ const props = withDefaults(
     title: string;
     highlight?: string;
     titleSuffix?: string;
+    highlightSuffix?: string;
     description?: string;
     description2?: string;
     class?: string;

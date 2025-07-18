@@ -40,7 +40,7 @@
     />
     <NuxtLink
       to="/"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-6"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
     >
       <Grid
         v-for="(post, i) in posts"
@@ -48,6 +48,9 @@
         :imageSrc="post.imageSrc"
         :title="post.title"
         :description="post.description"
+        :borderColor="post.borderColor"
+        :iconshadowClass="post.iconshadowClass"
+        class="w-[320px]"
         type="icon"
         button="yes"
         buttonLabel="Try Now"
@@ -138,18 +141,24 @@ const posts = [
     title: "Log Calls Effortlessly",
     description:
       "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+    borderColor: "#DEEAFB",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
   {
     imageSrc: pinktagIcon,
     title: "Tags Contact In Real Time",
     description:
       "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+    borderColor: "#FDE6F9",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#FBA6EB14]",
   },
   {
     imageSrc: orangetagIcon,
     title: "Create Follow-Ups Instantly",
     description:
       "Automatically capture every call with key details like contact, time, and duration. No more manual entry — just pure productivity.",
+    borderColor: "#FBEADD",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
 ];
 </script>

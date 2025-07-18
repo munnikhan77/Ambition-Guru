@@ -1,6 +1,8 @@
 <template>
   <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
-    <nav class="flex items-center justify-between flex-wrap">
+    <nav
+      class="flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 z-50 backdrop-blur-[60px] px-4 py-3"
+    >
       <div>
         <NuxtLink to="/" class="flex items-center space-x-2">
           <img
@@ -11,8 +13,10 @@
         </NuxtLink>
       </div>
 
-      <div class="w-full lg:flex lg:items-center lg:w-auto P3-M text-[#154687]">
-        <ul class="lg:flex items-center gap-6 mt-4 lg:mt-0 relative">
+      <div
+        class="w-full lg:flex lg:items-center lg:w-auto font-semibold text-[#154687]"
+      >
+        <ul class="lg:flex items-center gap-6 mt-4 lg:mt-0 relative gap-10">
           <li v-for="item in navItems" :key="item.to">
             <div
               v-if="item.label === 'Modules'"
@@ -24,7 +28,7 @@
               <img
                 :src="arrowDownIcon"
                 alt="Dropdown Icon"
-                class="w-8 h-6 pl-0 transition-transform"
+                class="w-8 h-6 transition-transform"
                 :class="{ 'rotate-180': showDropdown }"
               />
             </div>
@@ -32,15 +36,15 @@
             <NuxtLink
               v-else
               :to="item.to"
-              class="hover:text-[#2374E1]"
-              :class="route.path === item.to ? 'text-[#2374E1]' : ''"
+              class="hover:text-[#2374E1] .P3-M"
+              :class="route.path === item.to ? 'text-[#2374E1] ' : ''"
             >
               {{ item.label }}
             </NuxtLink>
 
             <div
               v-if="item.label === 'Modules' && showDropdown"
-              class="absolute left-65 transform -translate-x-1/2 w-[1120px] h-[590px] backdrop-blur-[60px] bg-[#FFFFFF66] border-white border-solid border border-t-0 rounded-b-[24px] shadow-xl mt-6 p-8 z-10"
+              class="absolute left-65 transform -translate-x-1/2 w-[1120px] h-[590px] backdrop-blur-[60px] bg-[#FFFFFF66] border-white border-solid border border-t-0 rounded-b-[24px] shadow-xl mt-7 p-8 z-50"
             >
               <h3 class="text-[28px] font-semibold text-[#154687] mb-6">
                 Modules
@@ -65,7 +69,7 @@
                       {{ mod.label }}
                     </span>
                   </div>
-                  <p class="text-sm text-gray-500">
+                  <p class="text-[#73849B] P4">
                     {{ mod.description }}
                   </p>
                 </NuxtLink>
@@ -117,13 +121,14 @@ const navItems = [
     to: "/",
   },
   {
-    label: "About Us",
-    to: "/about",
-  },
-  {
     label: "Modules",
     to: "/modules",
   },
+  {
+    label: "About Us",
+    to: "/about",
+  },
+
   {
     label: "Blogs",
     to: "/blogs",

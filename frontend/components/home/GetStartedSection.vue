@@ -22,7 +22,7 @@
       wrapper-class="px-5 py-5"
       description-class="text-base mt-2"
     />
-    <div class="z-10 justify-center lg:justify-start">
+    <div class="z-10 mb-6">
       <UiButton to="/" label="Try It For Free" />
     </div>
   </div>

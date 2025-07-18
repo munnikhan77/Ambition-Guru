@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 flex items-center py-5">
+  <div class="grid grid-cols-1 flex items-center py-20 px-20">
     <div class="max-w-[788px] mx-auto w-full flex flex-col gap-6 rounded-md">
       <h2 class="text-center text-2xl md:text-3xl font-semibold font-ibm">
         Say Goodbye to
@@ -16,23 +16,23 @@
         <span>{{ detail[0].time }}</span>
       </div>
     </div>
-    <div class="max-w-[1200px] mx-auto overflow-hidden mt-6">
+    <div class="max-w-[1200px] mx-auto overflow-hidden mt-6 mb-20">
       <img
         :src="detail[0].image"
         alt="Blog visual"
-        class="w-[1200px] h-[528px] rounded-[32px] object-cover"
+        class="w-[840px] h-[528px] rounded-[32px] object-cover"
       />
     </div>
+    <div
+      class="max-w-[1200px] mx-auto text-[#5C6A7C] text-base leading-relaxed"
+    >
+      {{ detail[0].detail }}
+    </div>
   </div>
-  <div class="max-w-[1200px] mx-auto text-[#5C6A7C] text-base leading-relaxed">
-    {{ detail[0].detail }}
-  </div>
-  <GetStartedSection />
 </template>
 
 <script setup lang="ts">
 import blog3 from "@/assets/img/blog3.png";
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
 const detail = [
   {
     title: "Say Goodbye to Multiple Tools",

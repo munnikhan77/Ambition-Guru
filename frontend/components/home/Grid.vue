@@ -1,9 +1,6 @@
 <template>
   <div>
-    <div
-      v-if="type === 'image'"
-      class="w-full max-w-full h-[406px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col px-8 py-6"
-    >
+    <div v-if="type === 'image'" :class="[shadowClass, imageClass]">
       <img
         :src="imageSrc"
         :alt="imageAlt"
@@ -32,7 +29,8 @@
 
     <div
       v-if="type === 'icon'"
-      class="w-[384px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col px-8 py-6"
+      :class="[iconshadowClass, iconClass]"
+      :style="borderColor ? { border: `1.5px solid ${borderColor}` } : {}"
     >
       <img
         :src="imageSrc"
@@ -40,10 +38,10 @@
         class="w-[40px] h-[40px] object-cover rounded-[8px]"
       />
       <div class="flex flex-col flex-grow">
-        <h3 class="text-[#2E353E] font-semibold P1-M mt-4">
+        <h3 class="text-[#2E353E] font-semibold mt-4">
           {{ title }}
         </h3>
-        <p v-if="description" class="text-[#73849B] flex-grow P3 mt-4">
+        <p v-if="description" class="text-[#73849B] flex-grow mt-4">
           {{ description }}
         </p>
       </div>
@@ -70,7 +68,12 @@ const props = withDefaults(
     title?: string;
     description?: string;
     class?: string;
+
+    iconClass?: string;
+    iconshadowClass?: string;
+
     border?: string;
+    shadow?: "yes" | "no";
 
     buttonLabel?: string;
     buttonTo?: string;
@@ -80,6 +83,7 @@ const props = withDefaults(
 
     type?: "icon" | "image";
     button?: string;
+    borderColor?: string;
 
     content?: string;
   }>(),
@@ -89,10 +93,22 @@ const props = withDefaults(
     buttonLabel: "",
     buttonTo: "/",
     type: "icon",
-    imageClass: "",
-    class: "",
+    imageClass:
+      "w-full max-w-full h-[406px] rounded-[32px]  flex flex-col px-8 py-6",
+    iconClass: "rounded-[32px] flex flex-col px-8 py-6",
+    borderColor: "",
+    iconshadowClass: "",
   }
 );
+
+const shadowClass = computed(() =>
+  props.shadow === "yes" ? "shadow-[2px_2px_10px_0px_#00000014]" : ""
+);
+
+// box-shadow: 2px 2px 10px 0px #F9CBA81A;
+// box-shadow: 2px 2px 10px 0px #FBA6EB14;
+// box-shadow: 2px 2px 10px 0px #B7D4FD1F;
+// box-shadow: 2px 2px 8px 0px #00000014;
 
 // const type = computed(() =>
 //   props.type === "icon"

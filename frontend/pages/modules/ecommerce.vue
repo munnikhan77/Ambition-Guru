@@ -25,13 +25,15 @@
       />
       <NuxtLink
         to="/"
-        class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-6"
+        class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
       >
         <Grid
           v-for="(post, i) in posts"
           :key="i"
           :imageSrc="post.imageSrc"
           :title="post.title"
+          :borderColor="post.borderColor"
+          :iconshadowClass="post.iconshadowClass"
           type="icon"
         />
       </NuxtLink>
@@ -113,26 +115,38 @@ const posts = [
   {
     imageSrc: inventory,
     title: "Inventory Made Easy",
+    borderColor: "#FBEADD",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
   {
     imageSrc: checkout,
     title: "Smooth Checkout",
+    borderColor: "#DEEAFB",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
   {
     imageSrc: channel,
     title: "Multi-Channel Ready",
+    borderColor: "#FDE6F9",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#FBA6EB14]",
   },
   {
     imageSrc: orderTrack,
     title: "Order Tracking",
+    borderColor: "#FDE6F9",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#FBA6EB14]",
   },
   {
     imageSrc: analytics,
     title: "Analytics Dashboard",
+    borderColor: "#FBEADD",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
   {
     imageSrc: mobileIcon,
     title: "Mobile Selling",
+    borderColor: "#DEEAFB",
+    iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
 ];
 </script>
