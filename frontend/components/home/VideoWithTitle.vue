@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-[1400px] mx-auto py-10 px-20">
+  <div class="max-w-[1400px] mx-auto py-20">
     <!-- Title Section -->
     <CallToActionText
       :title="title"

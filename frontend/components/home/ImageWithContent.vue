@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20 gap-20">
+  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 gap-20">
     <!-- Text Content -->
     <div :class="[layoutClass]">
       <CallToActionText
@@ -11,6 +11,7 @@
         :class="class"
         :description="description"
         :description2="description2"
+        titleClass="titleClass"
       />
       <UiButton :to="buttonTo" :label="buttonLabel" />
     </div>
@@ -66,6 +67,8 @@ const props = withDefaults(
     description2?: string;
     class?: string;
 
+    titleClass?: string;
+
     buttonLabel?: string;
     buttonTo?: string;
 
@@ -91,6 +94,7 @@ const props = withDefaults(
     layout: "normal",
     type: "image",
     imageClass: "",
+    titleClass: "",
   }
 );
 

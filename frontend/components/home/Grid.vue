@@ -1,19 +1,24 @@
 <template>
   <div>
     <div v-if="type === 'image'" :class="[shadowClass, imageClass]">
-      <img
-        :src="imageSrc"
-        :alt="imageAlt"
-        class="w-full h-48 object-cover rounded-t-[32px]"
-      />
-      <div class="p-4 flex flex-col flex-grow">
-        <h3 class="text-[#2E353E] font-semibold P1-M mt-4">
-          {{ title }}
-        </h3>
-        <p v-if="description" class="text-[#73849B] flex-grow P3 mt-4">
-          {{ description }}
-        </p>
-      </div>
+      <NuxtLink
+        to="/"
+        class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 items-center w-[967px] h-[432px]"
+      >
+        <img
+          :src="imageSrc"
+          :alt="imageAlt"
+          class="w-full h-48 object-cover rounded-t-[32px]"
+        />
+        <div>
+          <h3 :class="[titleClass]">
+            {{ title }}
+          </h3>
+          <p v-if="description" class="text-[#73849B] flex-grow P3 mt-4">
+            {{ description }}
+          </p>
+        </div>
+      </NuxtLink>
 
       <div v-if="button" class="flex justify-end p-4">
         <UButton
@@ -38,10 +43,8 @@
         class="w-[40px] h-[40px] object-cover rounded-[8px]"
       />
       <div class="flex flex-col flex-grow">
-        <h3 class="text-[#2E353E] font-semibold mt-4">
-          {{ title }}
-        </h3>
-        <p v-if="description" class="text-[#73849B] flex-grow mt-4">
+        <div :class="[titleClass]">{{ title }}</div>
+        <p v-if="description" :class="[descriptionClass]">
           {{ description }}
         </p>
       </div>
@@ -69,6 +72,9 @@ const props = withDefaults(
     description?: string;
     class?: string;
 
+    titleClass?: string;
+    descriptionClass?: string;
+
     iconClass?: string;
     iconshadowClass?: string;
 
@@ -93,9 +99,11 @@ const props = withDefaults(
     buttonLabel: "",
     buttonTo: "/",
     type: "icon",
+    titleClass: "text-[#2E353E]  P3-M !font-semibold mt-4",
+    descriptionClass: "text-[#73849B] flex-grow P3  mt-4",
     imageClass:
-      "w-full max-w-full h-[406px] rounded-[32px]  flex flex-col px-8 py-6",
-    iconClass: "rounded-[32px] flex flex-col px-8 py-6",
+      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col px-8 py-6",
+    iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-6",
     borderColor: "",
     iconshadowClass: "",
   }

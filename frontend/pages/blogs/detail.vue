@@ -1,6 +1,6 @@
 <template>
   <div class="grid grid-cols-1 flex items-center py-20 px-20">
-    <div class="max-w-[788px] mx-auto w-full flex flex-col gap-6 rounded-md">
+    <div class="max-w-[740px] mx-auto w-full flex flex-col gap-6 rounded-md">
       <h2 class="text-center text-2xl md:text-3xl font-semibold font-ibm">
         Say Goodbye to
         <span class="text-[#E77619]">Multiple</span> Tools- <br />
@@ -16,16 +16,14 @@
         <span>{{ detail[0].time }}</span>
       </div>
     </div>
-    <div class="max-w-[1200px] mx-auto overflow-hidden mt-6 mb-20">
+    <div class="max-w-[740px] mx-auto overflow-hidden mt-6 mb-20">
       <img
         :src="detail[0].image"
         alt="Blog visual"
         class="w-[840px] h-[528px] rounded-[32px] object-cover"
       />
     </div>
-    <div
-      class="max-w-[1200px] mx-auto text-[#5C6A7C] text-base leading-relaxed"
-    >
+    <div class="max-w-[740px] mx-auto text-[#5C6A7C] text-base leading-relaxed">
       {{ detail[0].detail }}
     </div>
   </div>
