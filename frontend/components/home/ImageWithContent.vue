@@ -72,7 +72,7 @@ const props = withDefaults(
     buttonLabel?: string;
     buttonTo?: string;
 
-    size?: "sm" | "lg";
+    size?: "sm" | "m" | "lg";
     layout?: "normal" | "reverse";
     type?: "image" | "video";
 

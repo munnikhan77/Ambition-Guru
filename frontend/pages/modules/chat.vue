@@ -53,7 +53,7 @@
               :title="post.title"
               :borderColor="post.borderColor"
               :iconshadowClass="post.iconshadowClass"
-              iconClass="w-[306px] h-[128px] rounded-[32px] flex flex-col px-8 py-6"
+              iconClass="w-[306px] h-[128px] rounded-[32px] flex flex-col px-8 py-6 gap-4"
               type="icon"
             />
           </NuxtLink>
@@ -78,7 +78,7 @@
               title="Your Favorite Replies, On"
               highlight="Standby"
               description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
-              size="sm"
+              size="m"
               type="image"
               titleClass="w-[418px]"
               :imageSrc="chatStandby"

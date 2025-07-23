@@ -16,6 +16,9 @@
           </h3>
           <p v-if="description" class="text-[#73849B] flex-grow P3 mt-4">
             {{ description }}
+            <br />
+            <br v-if="description2" />
+            {{ description2 }}
           </p>
         </div>
       </NuxtLink>
@@ -37,17 +40,17 @@
       :class="[iconshadowClass, iconClass]"
       :style="borderColor ? { border: `1.5px solid ${borderColor}` } : {}"
     >
-      <img
-        :src="imageSrc"
-        alt="Post Image"
-        class="w-[40px] h-[40px] object-cover rounded-[8px]"
-      />
+      <img :src="imageSrc" :alt="imageAlt" :class="[picClass]" />
       <div class="flex flex-col flex-grow">
         <div :class="[titleClass]">{{ title }}</div>
         <p v-if="description" :class="[descriptionClass]">
           {{ description }}
         </p>
+        <p v-if="description2" :class="[description2Class]">
+          {{ description2 }}
+        </p>
       </div>
+
       <div v-if="button" class="flex justify-end mt-4">
         <UButton
           :to="buttonTo"
@@ -70,22 +73,26 @@ const props = withDefaults(
     imageSrc?: string;
     title?: string;
     description?: string;
+    description2?: string;
     class?: string;
 
     titleClass?: string;
     descriptionClass?: string;
+    description2Class?: string;
 
     iconClass?: string;
     iconshadowClass?: string;
+
+    imageAlt?: string;
+    imageClass?: string;
+
+    picClass?: string;
 
     border?: string;
     shadow?: "yes" | "no";
 
     buttonLabel?: string;
     buttonTo?: string;
-
-    imageAlt?: string;
-    imageClass?: string;
 
     type?: "icon" | "image";
     button?: string;
@@ -94,16 +101,18 @@ const props = withDefaults(
     content?: string;
   }>(),
   {
-    title: "",
+    class: "",
     description: "",
     buttonLabel: "",
     buttonTo: "/",
     type: "icon",
-    titleClass: "text-[#2E353E]  P3-M !font-semibold mt-4",
-    descriptionClass: "text-[#73849B] flex-grow P3  mt-4",
+    titleClass: "text-[#2E353E]  P3-M !font-semibold |",
+    descriptionClass: "text-[#73849B] flex-grow P3  mt-4 |",
+    description2Class: "text-[#2374E1] flex-grow P3-M |",
     imageClass:
-      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col px-8 py-6",
-    iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-6",
+      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col px-8 py-6 |",
+    iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-4 |",
+    picClass: "w-[40px] h-[40px] object-cover rounded-[8px] |",
     borderColor: "",
     iconshadowClass: "",
   }

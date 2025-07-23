@@ -30,9 +30,9 @@ const props = withDefaults(
   }>(),
   {
     Class:
-      "p-4 mt-2 flex w-[200px] h-[62px] items-center border border-[#DEEAFB] rounded-[24px] bg-white .P1-M  text-[#154687] font-semibold",
+      "p-4 mt-2 flex w-[200px] h-[62px] items-center border border-[#DEEAFB] rounded-[24px] bg-white .P1-M  text-[#154687] font-semibold | ",
     title: "",
-    titleClass: "text-[#154687] P1-M !font-semibold",
+    titleClass: "text-[#154687] P1-M !font-semibold | ",
     buttonLabel: "",
     buttonTo: "",
     imageClass: "object-cover  mr-4",

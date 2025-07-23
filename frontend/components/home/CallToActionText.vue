@@ -27,8 +27,8 @@
         ]"
       >
         {{ " " + titleSuffix }}
-    </component>
-    <span v-if="highlightSuffix" :class="[highlightClass]">
+      </component>
+      <span v-if="highlightSuffix" :class="[highlightClass]">
         {{ " " + highlightSuffix }}
       </span>
     </component>
@@ -43,11 +43,10 @@
         fontFamily,
       ]"
     >
-      {{ description }}           
-      <p class="pt-4">
+      {{ description }}
+      <br />
+      <br v-if="description2" />
       {{ description2 }}
-      <p class="pt-4"></p>
-      </p>
     </p>
   </div>
 </template>
@@ -65,7 +64,7 @@ const props = withDefaults(
     description?: string;
     description2?: string;
 
-    size?: "sm" | "lg";
+    size?: "sm" | "m" | "lg";
     layout?: "center" | "left";
 
     wrapperClass?: string;
@@ -90,8 +89,8 @@ const props = withDefaults(
     titleClass: "",
     titleColor: "text-[#2E353E]",
     highlightClass: "text-[#E77619]",
-    descriptionClass: "text-base",
-    descriptionColor: "text-[#73849B]",
+    descriptionClass: "text-base mb-4",
+    descriptionColor: "text-[#73849B] |",
     descriptionFontWeight: "font-normal",
     fontWeight: "font-semibold",
     descriptionLineHeight: "leading-relaxed",
@@ -99,14 +98,14 @@ const props = withDefaults(
 );
 
 const sizeClass = computed(() =>
-  props.size === "lg" ? "D3-M" : "H2"
+  props.size === "lg" ? "D3-M" : props.size === "m" ? "H2" : "H3"
 );
 
 const computedWrapperClass = computed(
   () =>
     props.wrapperClass ||
     (props.layout === "center"
-      ? "H2 w-full text-center flex flex-col gap-6"
-      : "H2 w-full text-center lg:text-left flex flex-col gap-6")
+      ? "H2 w-full text-center flex flex-col gap-6 | "
+      : "H2 w-full text-center lg:text-left flex flex-col gap-6 | ")
 );
 </script>

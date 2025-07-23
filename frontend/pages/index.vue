@@ -28,7 +28,7 @@
         title="Discover the"
         highlight="Power"
         titleSuffix=" of Each Module"
-        size="sm"
+        size="m"
         layout="center"
       />
 
@@ -57,7 +57,7 @@
         title="Trusted By"
         highlight="1000+"
         titleSuffix="Business And Counting"
-        size="sm"
+        size="m"
         layout="center"
       />
 

@@ -70,7 +70,7 @@
         highlight="Logging"
         titleSuffix=", Built Right In"
         description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
-        size="sm"
+        size="m"
         type="image"
         :imageSrc="CallLogging"
         imageAlt="Sociair Call Page Module"
