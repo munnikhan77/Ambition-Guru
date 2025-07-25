@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 gap-20">
+  <div :class="Class">
     <!-- Text Content -->
     <div :class="[layoutClass]">
       <CallToActionText
@@ -66,7 +66,7 @@ const props = withDefaults(
     description?: string;
     description2?: string;
     class?: string;
-
+    Class?: string;
     titleClass?: string;
 
     buttonLabel?: string;
@@ -88,6 +88,8 @@ const props = withDefaults(
     playClass?: string;
   }>(),
   {
+    Class:
+      "grid grid-cols-1 lg:grid-cols-2 items-center py-10 pl-30 relative | ",
     buttonLabel: "Get Started",
     buttonTo: "/",
     imageAlt: "Illustration",

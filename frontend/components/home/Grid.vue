@@ -1,27 +1,24 @@
 <template>
   <div>
-    <div v-if="type === 'image'" :class="[shadowClass, imageClass]">
-      <NuxtLink
-        to="/"
-        class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 items-center w-[967px] h-[432px]"
-      >
-        <img
-          :src="imageSrc"
-          :alt="imageAlt"
-          class="w-full h-48 object-cover rounded-t-[32px]"
-        />
-        <div>
-          <h3 :class="[titleClass]">
-            {{ title }}
-          </h3>
-          <p v-if="description" class="text-[#73849B] flex-grow P3 mt-4">
-            {{ description }}
-            <br />
-            <br v-if="description2" />
-            {{ description2 }}
-          </p>
-        </div>
-      </NuxtLink>
+    <div
+      v-if="type === 'image'"
+      :class="[shadowClass, imageClass, borderColor]"
+      :style="borderColor ? { border: `1.5px solid #DEEAFB)` } : {}"
+    >
+      <img
+        :src="imageSrc"
+        :alt="imageAlt"
+        class="w-full h-48 object-cover rounded-t-[32px]"
+      />
+      <div class="flex flex-col flex-grow p-4">
+        <div :class="[titleClass]">{{ title }}</div>
+        <p v-if="description" :class="[descriptionClass]">
+          {{ description }}
+        </p>
+        <p v-if="description2" :class="[description2Class]">
+          {{ description2 }}
+        </p>
+      </div>
 
       <div v-if="button" class="flex justify-end p-4">
         <UButton
@@ -110,7 +107,7 @@ const props = withDefaults(
     descriptionClass: "text-[#73849B] flex-grow P3  mt-4 |",
     description2Class: "text-[#2374E1] flex-grow P3-M |",
     imageClass:
-      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col px-8 py-6 |",
+      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col border border-[#DEEAFB] border- 1px |",
     iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-4 |",
     picClass: "w-[40px] h-[40px] object-cover rounded-[8px] |",
     borderColor: "",

@@ -1,93 +1,68 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20">
-    <!-- LEFT CONTENT -->
-    <div class="max-w-[518px] text-center lg:text-left flex flex-col gap-6">
-      <h1
-        class="font-semibold text-[48px] sm:text-[40px] lg:text-[48px] leading-[130%] font-sans"
-      >
-        Insights That <span class="text-[#E77619]">Drive</span><br />
-        Business <span class="text-[#E77619]">Clarity</span>
-      </h1>
-      <p class="text-[#73849B] text-base leading-relaxed">
-        Sociair Discover expert tips, success stories, product updates, and
-        real-world strategies — all designed to help you streamline business and
-        scale smarter.
-      </p>
-
-      <div class="flex justify-center lg:justify-start">
-        <UiButton to="/" label="Explore Featured Posts" />
-      </div>
-    </div>
-
-    <!-- RIGHT IMAGE -->
-    <img
-      src="/assets/svgs/Sociair-blog.svg"
-      alt="Sociair Illustration"
-      class="w-[756px] h-[576px] object-cover"
+  <div class="gap-0 mb-40 mt-55 relative">
+    <ImageWithContent
+      title="Insights That"
+      highlight="Drive"
+      titleSuffix="Business "
+      highlightSuffix="Clarity"
+      description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
+      size="lg"
+      type="image"
+      :imageSrc="SociairIllustration"
+      imageAlt="Sociair Illustration"
+      imageClass="w-[756px] mx-auto object-cover absolute right-0 pt-20 pb-20"
+      buttonLabel="Explore Featured Posts"
+      buttonTo="/"
     />
   </div>
 
-  <div class="max-w-[1200px] mx-auto px-4 py-12">
-    <h2 class="text-center text-2xl md:text-3xl font-semibold font-ibm mb-10">
-      Sociair <span class="text-[#E77619]">Says</span>
-    </h2>
-
-    <!-- Responsive Grid of Blogs -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <UBlogPost
+  <div class="py-20">
+    <CallToActionText title="Sociair" highlight="Says" layout="center" />
+    <NuxtLink
+      to="/"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+    >
+      <Grid
         v-for="(post, i) in posts"
         :key="i"
-        class="w-full max-w-full h-[406px] rounded-[32px] border border-[#DEEAFB] shadow-[2px_2px_8px_0px_#00000014] flex flex-col"
-      >
-        <img
-          :src="post.image"
-          alt="Post Image"
-          class="w-full h-48 object-cover rounded-t-[32px]"
-        />
-        <div class="p-4 flex flex-col flex-grow">
-          <h3 class="text-gray-900 font-semibold mb-2 text-lg">
-            {{ post.title }}
-          </h3>
-          <p class="text-gray-600 flex-grow text-sm">
-            {{ post.description }}
-          </p>
-        </div>
-        <div class="flex justify-end p-4">
-          <UButton
-            to="blogs/detail"
-            label="Read More  >"
-            class="text-[#2374E1] text-[16px]"
-          />
-        </div>
-      </UBlogPost>
-    </div>
+        :imageSrc="post.imageSrc"
+        :title="post.title"
+        :description="post.description"
+        shadow="yes"
+        class="w-[384px] h-[406px] gap-4"
+        type="image"
+        button="yes"
+        buttonLabel="Read More"
+        buttonTo="blogs/detail"
+      />
+    </NuxtLink>
   </div>
-  <GetStartedSection />
 </template>
 <script setup lang="ts">
-import { UButton } from "#components";
-
 import blog1 from "@/assets/img/blog1.png";
 import blog2 from "@/assets/img/blog2.png";
 import blog3 from "@/assets/img/blog3.png";
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
-import UiButton from "~/components/home/UiButton.vue";
+import ImageWithContent from "~/components/home/ImageWithContent.vue";
+
+import SociairIllustration from "/assets/img/Sociair-blog.png";
+import Grid from "~/components/home/Grid.vue";
+import CallToActionText from "~/components/home/CallToActionText.vue";
 
 const posts = [
   {
-    image: blog1,
+    imageSrc: blog1,
     title: "How Sociair Handles Social Media So You Don't Have To",
     description:
       "Struggling to manage Instagram, Facebook, and LinkedIn separately? Sociair lets you plan...",
   },
   {
-    image: blog2,
+    imageSrc: blog2,
     title: "How Sociair Makes Customer Support Delightfully Easy",
     description:
       "Answer tickets, chats, and emails from one unified inbox. Discover how your support ...",
   },
   {
-    image: blog3,
+    imageSrc: blog3,
     title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
     description:
       "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all ...",

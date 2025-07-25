@@ -82,7 +82,7 @@ const props = withDefaults(
   }>(),
   {
     tag: "h1",
-    size: "sm",
+    size: "m",
     layout: "left",
     wrapperClass: "",
 
