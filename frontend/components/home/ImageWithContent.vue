@@ -96,7 +96,6 @@ const props = withDefaults(
     layout: "normal",
     type: "image",
     imageClass: "",
-    titleClass: "",
   }
 );
 

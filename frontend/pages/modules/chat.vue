@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-30 relative">
+  <div class="relative">
     <div class="gap-2 py-40">
       <ImageWithContent
         title="Conversations That"
@@ -12,13 +12,13 @@
         type="image"
         :imageSrc="chatHero"
         imageAlt="Sociair Chat Page Module"
-        imageClass="absolute h-[520px] top-40 mb-20"
+        imageClass="absolute h-[520px] mt-20 mb-20"
         buttonLabel="Try Sociair Chat"
         buttonTo="/"
       />
     </div>
 
-    <div class="grid relative grid-cols-12 py-20">
+    <div class="grid relative grid-cols-12 ml-20">
       <div class="col-span-2 z-10 bg-white pr-50 w-[200px] mb-20">
         <div
           class="pt-80"
@@ -33,7 +33,7 @@
         </div>
       </div>
 
-      <div class="col-span-10 pl-5">
+      <div class="col-span-10">
         <div class="py-20">
           <CallToActionText
             title="Just The Way"
@@ -65,25 +65,25 @@
           layout="center"
           :videoSrc="videoSrc"
           :playIcon="play_video"
-          class="w-full h-[550px] py-20 mb-60"
+          class="w-full h-[550px] py-20"
         />
-        <div class="">
+        <div class="mt-80 mb-60 relative">
           <img
             src="assets/svgs/instantlyBanner.svg"
             alt="quickBannar"
             class="absolute mt-30 pl-88"
           />
-          <div class="py-40 w-[1140px] mx-auto">
+          <div class="pt-50">
             <ImageWithContent
               title="Your Favorite Replies, On"
               highlight="Standby"
               description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
               size="m"
               type="image"
-              titleClass="w-[418px]"
+              Class="pl-0"
               :imageSrc="chatStandby"
               imageAlt="Sociair Call Page Module"
-              imageClass="absolute left-165 w-[700px] h-[600px]"
+              imageClass="absolute right-0 w-[700px] h-[600px] top-0 "
               buttonLabel="Try it Call"
               buttonTo="/"
             />
