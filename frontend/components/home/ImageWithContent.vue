@@ -89,7 +89,7 @@ const props = withDefaults(
   }>(),
   {
     Class:
-      "grid grid-cols-1 lg:grid-cols-2 items-center py-10 pl-30 relative | ",
+      "grid grid-cols-1 lg:grid-cols-2 items-center py-20 pl-30 relative | ",
     buttonLabel: "Get Started",
     buttonTo: "/",
     imageAlt: "Illustration",

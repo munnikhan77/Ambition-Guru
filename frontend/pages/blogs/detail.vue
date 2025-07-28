@@ -1,15 +1,15 @@
 <template>
   <div class="grid grid-cols-1 flex items-center py-20 px-20">
     <div class="max-w-[740px] mx-auto w-full flex flex-col gap-6 rounded-md">
-      <h2 class="text-center text-2xl md:text-3xl font-semibold font-ibm">
-        Say Goodbye to
-        <span class="text-[#E77619]">Multiple</span> Tools- <br />
-        Sociair Brings It
-        <span class="text-[#E77619]">All</span>
-      </h2>
-      <p class="text-[#73849B] text-center text-base leading-relaxed">
-        {{ detail[0].description }}
-      </p>
+      <CallToActionText
+        title="Say Goodbye to"
+        highlight="Multiple"
+        title-suffix="Tools-Sociair Brings It"
+        highlight-suffix="All"
+        description="Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all with a seamless, all-in-one experience."
+        title-class="w-[576px] mx-auto"
+        layout="center"
+      />
       <div class="flex justify-center gap-4 text-sm text-gray-500">
         <span>{{ detail[0].date }}</span>
         <span>•</span>
@@ -23,7 +23,7 @@
         class="w-[840px] h-[528px] rounded-[32px] object-cover"
       />
     </div>
-    <div class="max-w-[740px] mx-auto text-[#5C6A7C] text-base leading-relaxed">
+    <div class="max-w-[740px] mx-auto text-[#5C6A7C] P5-S">
       {{ detail[0].detail }}
     </div>
   </div>
@@ -31,6 +31,7 @@
 
 <script setup lang="ts">
 import blog3 from "@/assets/img/blog3.png";
+import CallToActionText from "~/components/home/CallToActionText.vue";
 const detail = [
   {
     title: "Say Goodbye to Multiple Tools",

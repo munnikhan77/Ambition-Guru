@@ -1,119 +1,122 @@
 <template>
-  <div class="gap-0 mb-20 mt-30">
+  <div class="bg-[#FBFCFE]">
+    <div class="gap-0 relative">
+      <ImageWithContent
+        title="Where Conversations Become"
+        highlight="Action"
+        description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
+        size="lg"
+        type="image"
+        :imageSrc="moduleHero"
+        imageAlt="Sociair Call Page Module"
+        imageClass=" h-[527px] right-0"
+        buttonLabel="Try Sociair Call"
+        buttonTo="/"
+      />
+    </div>
+    <VideoWithTitle
+      title="Turn Conversations Into"
+      highlight="Outcomes"
+      layout="center"
+      :videoSrc="videoSrc"
+      :playIcon="play_video"
+    />
     <ImageWithContent
-      title="Where Conversations Become"
-      highlight="Action"
-      description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
-      size="lg"
+      title="Smart Calling Made"
+      highlight="Seamless"
+      description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
+      titleClass="pr-100"
       type="image"
-      :imageSrc="moduleHero"
-      imageAlt="Sociair Call Page Module"
-      imageClass="absolute h-[527px]"
-      buttonLabel="Try Sociair Call"
+      :imageSrc="mobile"
+      imageClass="w-[614px] h-[566px]"
+      imageAlt="Sociair Call Page Mobile"
+      buttonLabel="Start A Call Now"
       buttonTo="/"
     />
-  </div>
-  <VideoWithTitle
-    title="Turn Conversations Into"
-    highlight="Outcomes"
-    layout="center"
-    :videoSrc="videoSrc"
-    :playIcon="play_video"
-  />
-  <ImageWithContent
-    title="Smart Calling Made"
-    highlight="Seamless"
-    description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
-    titleClass="pr-100"
-    type="image"
-    :imageSrc="mobile"
-    imageClass="w-[614px] h-[566px]"
-    imageAlt="Sociair Call Page Mobile"
-    buttonLabel="Start A Call Now"
-    buttonTo="/"
-  />
-  <div class="py-20">
-    <CallToActionText
-      highlight="Everything"
-      titleSuffix="You NeedIn A Call"
-      layout="center"
-    />
-    <NuxtLink
-      to="/"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
-    >
-      <Grid
-        v-for="(post, i) in posts"
-        :key="i"
-        :imageSrc="post.imageSrc"
-        :title="post.title"
-        :description="post.description"
-        :borderColor="post.borderColor"
-        :iconshadowClass="post.iconshadowClass"
-        class="w-[320px]"
-        type="icon"
-        button="yes"
-        buttonLabel="Try Now"
-        buttonTo="/"
+    <div class="py-20">
+      <CallToActionText
+        highlight="Everything"
+        titleSuffix="You Need In A Call"
+        layout="center"
       />
-    </NuxtLink>
-  </div>
-  <img
-    src="assets/svgs/effortlesslyBanner.svg"
-    alt="quickBannar"
-    class="absolute mt-30 pl-98"
-  />
-  <section>
-    <div class="gap-0 mb-20 mt-40">
-      <ImageWithContent
-        title="Effortless Call"
-        highlight="Logging"
-        titleSuffix=", Built Right In"
-        description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
-        size="m"
-        type="image"
-        :imageSrc="CallLogging"
-        imageAlt="Sociair Call Page Module"
-        imageClass="absolute w-[756px] h-[527px] pl-20 pr-0"
-        buttonLabel="Try Logging Call"
-        buttonTo="/"
-      />
+      <NuxtLink
+        to="/"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+      >
+        <Grid
+          v-for="(post, i) in posts"
+          :key="i"
+          :imageSrc="post.imageSrc"
+          :title="post.title"
+          :description="post.description"
+          :borderColor="post.borderColor"
+          :iconshadowClass="post.iconshadowClass"
+          class="w-[320px]"
+          type="icon"
+          button="yes"
+          buttonLabel="Try Now"
+          buttonTo="/"
+        />
+      </NuxtLink>
     </div>
-  </section>
 
-  <div class="gap-10 py-30">
     <img
-      src="assets/img/NeverMissCall.png"
-      alt="Never miss Call"
-      class="w-[700px] mx-auto mt-10"
+      src="assets/svgs/effortlesslyBanner.svg"
+      alt="quickBannar"
+      class="absolute mt-45 pl-98 z-10"
     />
-    <CallToActionText
-      title="Never Miss A"
-      highlight="Call"
-      titleSuffix=", Even On A"
-      highlightSuffix="Move"
-      layout="center"
-      class="mt-10"
-    />
-    <div class="flex items-center justify-center mt-10 gap-3">
-      <NuxtLink to="/" class="flex items-center space-x-2">
-        <img
-          src="/assets/svgs/google-play.svg"
-          alt="Sociair Logo"
-          class="h-[48px] flex items-center"
+    <section>
+      <div class="gap-0 relative">
+        <ImageWithContent
+          title="Effortless Call"
+          highlight="Logging"
+          titleSuffix=", Built Right In"
+          description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
+          size="m"
+          type="image"
+          :imageSrc="CallLogging"
+          imageAlt="Sociair Call Page Module"
+          imageClass=" w-[756px] h-[576px] right-0"
+          buttonLabel="Try Logging Call"
+          buttonTo="/"
         />
-      </NuxtLink>
-      <NuxtLink to="/" class="flex items-center space-x-2">
-        <img
-          src="/assets/svgs/app-store.svg"
-          alt="Sociair Logo"
-          class="h-[48px]"
-        />
-      </NuxtLink>
+      </div>
+    </section>
+
+    <div class="gap-10 px-30 py-20">
+      <img
+        src="assets/img/NeverMissCall.png"
+        alt="Never miss Call"
+        class="w-[700px] mx-auto mt-10"
+      />
+      <CallToActionText
+        title="Never Miss A"
+        highlight="Call"
+        titleSuffix=", Even On A"
+        highlightSuffix="Move"
+        layout="center"
+        class="mt-10"
+      />
+      <div class="flex items-center justify-center mt-10 gap-3">
+        <NuxtLink to="/" class="flex items-center space-x-2">
+          <img
+            src="/assets/svgs/google-play.svg"
+            alt="Sociair Logo"
+            class="h-[48px] flex items-center"
+          />
+        </NuxtLink>
+        <NuxtLink to="/" class="flex items-center space-x-2">
+          <img
+            src="/assets/svgs/app-store.svg"
+            alt="Sociair Logo"
+            class="h-[48px]"
+          />
+        </NuxtLink>
+      </div>
     </div>
-  </div>
-  <div>
-    <GetStartedSection />
+    <div>
+      <GetStartedSection />
+    </div>
   </div>
 </template>
 

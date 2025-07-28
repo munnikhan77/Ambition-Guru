@@ -19,7 +19,7 @@
   <div class="py-20">
     <CallToActionText title="Sociair" highlight="Says" layout="center" />
     <NuxtLink
-      to="/"
+      to="blogs/detail"
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
     >
       <Grid

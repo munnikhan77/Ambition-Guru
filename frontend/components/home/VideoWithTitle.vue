@@ -54,7 +54,7 @@ const props = withDefaults(
       "relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-6 | ",
     playClass:
       "absolute inset-0 flex items-center justify-center bg-black/10 cursor-pointer | ",
-    class: "max-w-[1400px] mx-auto py-20 | ",
+    class: "py-20 px-30 | ",
   }
 );
 

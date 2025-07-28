@@ -134,7 +134,6 @@
 <script setup lang="ts">
 import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
 import ClientsCarousel from "@/components/ClientsCarousel.vue";
-import GetToKnowSection from "@/components/home/GetToKnowSection.vue";
 import HeroSection from "@/components/home/HeroSection.vue";
 import play_video from "@/assets/svgs/play_video.svg";
 
