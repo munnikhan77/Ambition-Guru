@@ -64,14 +64,14 @@ import instagram from "~/assets/svgs/instagram.svg";
 import twitter from "~/assets/svgs/twitter.svg";
 import linkedin from "~/assets/svgs/linkedin.svg";
 import youtube from "~/assets/svgs/youtube.svg";
-import CallToActionText from "~/components/home/CallToActionText.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 import Form from "~/components/contact/Form.vue";
 
 import orangeCall from "~/assets/svgs/contactUs/orangeCall.svg";
 import orangeMail from "~/assets/svgs/contactUs/orangeMail.svg";
 import orangeLocation from "~/assets/svgs/contactUs/orangeLocation.svg";
 
-import DashboardIcon from "~/components/home/DashboardIcon.vue";
+import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 const socialMediaItems = [
   { icon: facebook, alt: "Facebook", to: "" },

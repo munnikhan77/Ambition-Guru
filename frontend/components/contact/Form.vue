@@ -48,5 +48,5 @@
 </template>
 <script lang="ts" setup>
 import { UButton, UFormField, UInput, UTextarea } from "#components";
-import CallToActionText from "~/components/home/CallToActionText.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 </script>

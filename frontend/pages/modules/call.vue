@@ -121,22 +121,22 @@
 </template>
 
 <script setup lang="ts">
-import CallToActionText from "~/components/home/CallToActionText.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 
 import moduleHero from "/assets/img/moduleHero.png";
 import mobile from "/assets/svgs/mobile.svg";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
-import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
-import Grid from "~/components/home/Grid.vue";
+import Grid from "~/components/Grid.vue";
 
 import callIcon from "/assets/svgs/modulesIcon/bluebgCall.svg";
 import pinktagIcon from "/assets/svgs/modulesIcon/pinkTag.svg";
 import orangetagIcon from "/assets/svgs/modulesIcon/orangeTag.svg";
 
 import CallLogging from "/assets/img/CallLogging.png";
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
 
 const posts = [
   {

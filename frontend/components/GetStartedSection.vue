@@ -31,5 +31,4 @@
 </template>
 <script setup lang="ts">
 import CallToActionText from "./CallToActionText.vue";
-import UiButton from "./UiButton.vue";
 </script>

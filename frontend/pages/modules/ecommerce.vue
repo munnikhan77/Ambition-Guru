@@ -88,15 +88,15 @@
 </template>
 
 <script setup lang="ts">
-import CallToActionText from "~/components/home/CallToActionText.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 
 import ecommerceHero from "/assets/img/ecommerceHero.png";
 import mobile from "/assets/svgs/mobile.svg";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
-import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
-import Grid from "~/components/home/Grid.vue";
+import Grid from "~/components/Grid.vue";
 
 import inventory from "/assets/svgs/modulesIcon/inventory.svg";
 import checkout from "/assets/svgs/modulesIcon/checkout.svg";
@@ -109,7 +109,7 @@ import CallLogging from "/assets/img/CallLogging.png";
 import ecommerceHazzle from "assets/img/ecommerceHazzle.png";
 import builtBusiness from "assets/img/builtBusiness.png";
 
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
 
 const posts = [
   {

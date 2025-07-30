@@ -1,10 +1,23 @@
 <template>
   <HeroSection />
+
+  animation
+  <ClientsCarousel class="mt-10" />
+  ready to simplify
+
+  <VideoWithTitle
+    title="Discover the"
+    highlight="Power"
+    titleSuffix="of Each Module"
+    layout="center"
+    :videoSrc="videoSrc"
+    :playIcon="play_video"
+  />
   <div class="relative w-full">
     <img
       src="assets/svgs/m-baner.svg"
       alt="quickBannar"
-      class="absolute mt-12 pl-106"
+      class="absolute left-30 pt-25 pl-80 z-10"
     />
     <ImageWithContent
       title="Manage All Your"
@@ -22,49 +35,6 @@
     />
   </div>
 
-  <section>
-    <div class="py-20">
-      <CallToActionText
-        title="Discover the"
-        highlight="Power"
-        titleSuffix=" of Each Module"
-        size="m"
-        layout="center"
-      />
-
-      <div class="grid grid-cols-[60%_40%] items-center gap-[73px] py-10 px-20">
-        <div>
-          <img
-            src="/assets/img/sociair-call-module-page.png"
-            alt="Sociair Call Page Module"
-            class="w-full"
-          />
-        </div>
-        <div>
-          <img
-            src="/assets/svgs/power-of-modules.svg"
-            alt="Sociair Call Page Module"
-            class="h-[402px]"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="py-20">
-      <CallToActionText
-        title="Trusted By"
-        highlight="1000+"
-        titleSuffix="Business And Counting"
-        size="m"
-        layout="center"
-      />
-
-      <ClientsCarousel class="mt-10" />
-    </div>
-  </section>
-
   <ImageWithContent
     layout="reverse"
     title="Get To Know"
@@ -76,22 +46,26 @@
     description2=" Our mission is simple: to empower growing businesses with the tools
             they need to work smarter, move faster, and scale seamlessly."
     type="video"
-    imageClass="w-[600px] h-[394px] rounded-[20px] object-cover"
+    imageClass="w-[600px] h-[400px] rounded-[20px] object-cover"
     :videoSrc="GetToKnow"
     :playIcon="play_video"
     imageAlt="what we are image"
     buttonLabel="Learn More"
     buttonTo="/"
   />
-  <!-- <GetToKnowSection /> -->
 
-  <section>
+  stories to inspire you
+
+  <section class="relative w-full">
     <img
       src="assets/svgs/pocketBanner.svg"
       alt="quickBannar"
-      class="absolute mt-25 pl-75"
+      class="absolute pt-35 pl-85 z-10"
     />
-    <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 px-20">
+    <div
+      class="grid grid-cols-1 lg:grid-cols-2 items-center py-20 pl-30 relative"
+      ,
+    >
       <div class="max-w-[490px] text-center lg:text-left flex flex-col gap-6">
         <CallToActionText
           title="Run Your"
@@ -129,17 +103,83 @@
       </div>
     </div>
   </section>
+
+  clock animation
+  <br />
+  what they say says everything
+
+  <div class="py-20">
+    <CallToActionText title="Sociair" highlight="Says" layout="center" />
+    <NuxtLink
+      to="blogs/detail"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+    >
+      <Grid
+        v-for="(post, i) in posts"
+        :key="i"
+        :imageSrc="post.imageSrc"
+        :title="post.title"
+        :description="post.description"
+        shadow="yes"
+        class="w-[384px] h-[406px] gap-4"
+        type="image"
+        button="yes"
+        buttonLabel="Read More"
+        buttonTo="blogs/detail"
+      />
+    </NuxtLink>
+    <UButton
+      to="/blogs"
+      label="See All"
+      class="bg-[#2374E1] px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors"
+    />
+  </div>
+  FAQ
+  <GetStartedSection />
 </template>
 
 <script setup lang="ts">
-import GradientTextWrapper from "@/components/GradientTextWrapper.vue";
-import ClientsCarousel from "@/components/ClientsCarousel.vue";
+import { UButton } from "#components";
+
+import GradientTextWrapper from "~/components/home/GradientTextWrapper.vue";
+
+import Grid from "~/components/Grid.vue";
 import HeroSection from "@/components/home/HeroSection.vue";
+import VideoWithTitle from "~/components/VideoWithTitle.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
+import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
+
+import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
 
 import run_business_section from "~/assets/img/run-business-section.png";
-import CallToActionText from "~/components/home/CallToActionText.vue";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
 import socialMedia from "/assets/svgs/manage-social-medias.svg";
 import GetToKnow from "/assets/videos/testvideo.mp4";
+
+import blog1 from "@/assets/img/blog1.png";
+import blog2 from "@/assets/img/blog2.png";
+import blog3 from "@/assets/img/blog3.png";
+
+const posts = [
+  {
+    imageSrc: blog1,
+    title: "How Sociair Handles Social Media So You Don't Have To",
+    description:
+      "Struggling to manage Instagram, Facebook, and LinkedIn separately? Sociair lets you plan...",
+  },
+  {
+    imageSrc: blog2,
+    title: "How Sociair Makes Customer Support Delightfully Easy",
+    description:
+      "Answer tickets, chats, and emails from one unified inbox. Discover how your support ...",
+  },
+  {
+    imageSrc: blog3,
+    title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
+    description:
+      "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all ...",
+  },
+];
 </script>

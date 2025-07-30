@@ -119,11 +119,6 @@ const shadowClass = computed(() =>
   props.shadow === "yes" ? "shadow-[2px_2px_10px_0px_#00000014]" : ""
 );
 
-// box-shadow: 2px 2px 10px 0px #F9CBA81A;
-// box-shadow: 2px 2px 10px 0px #FBA6EB14;
-// box-shadow: 2px 2px 10px 0px #B7D4FD1F;
-// box-shadow: 2px 2px 8px 0px #00000014;
-
 // const type = computed(() =>
 //   props.type === "icon"
 //     ? "w-[384px] h-[282px] rounded-[32px] shadow-[2px_2px_8px_0px_#00000014] flex flex-col gap-4 px-8 py-6"

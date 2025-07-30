@@ -22,7 +22,6 @@
     <div>
       <ImageWithContent
         layout="reverse"
-        title=""
         highlight="What"
         titleSuffix="We Are"
         description="Sociair is more than just a CRM — it’s a complete business operating
@@ -80,10 +79,10 @@
 </template>
 
 <script setup lang="ts">
-import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
-import CallToActionText from "~/components/home/CallToActionText.vue";
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
+import VideoWithTitle from "~/components/VideoWithTitle.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
 
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";

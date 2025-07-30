@@ -32,8 +32,8 @@
 
 <script setup lang="ts">
 import ContactHero from "../../components/contact/contactHero.vue";
-import CallToActionText from "../../components/home/CallToActionText.vue";
-import Grid from "../../components/home/Grid.vue";
+import CallToActionText from "../../components/CallToActionText.vue";
+import Grid from "../../components/Grid.vue";
 
 import message from "/assets/svgs/contactUs/message.svg";
 import call from "/assets/svgs/contactUs/call.svg";

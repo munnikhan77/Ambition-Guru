@@ -39,14 +39,15 @@
   </div>
 </template>
 <script setup lang="ts">
+import Grid from "~/components/Grid.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
+
 import blog1 from "@/assets/img/blog1.png";
 import blog2 from "@/assets/img/blog2.png";
 import blog3 from "@/assets/img/blog3.png";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
 
 import SociairIllustration from "/assets/img/Sociair-blog.png";
-import Grid from "~/components/home/Grid.vue";
-import CallToActionText from "~/components/home/CallToActionText.vue";
 
 const posts = [
   {

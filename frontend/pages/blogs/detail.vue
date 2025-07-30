@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import blog3 from "@/assets/img/blog3.png";
-import CallToActionText from "~/components/home/CallToActionText.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 const detail = [
   {
     title: "Say Goodbye to Multiple Tools",

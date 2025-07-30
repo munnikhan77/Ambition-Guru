@@ -59,7 +59,7 @@
 import lock from "/assets/svgs/blocked-stroke-rounded 1.svg";
 import star from "/assets/svgs/sparkles-stroke-rounded 1.png";
 import headPhones from "/assets/svgs/customer-support-stroke-rounded 1.png";
-import Grid from "~/components/home/Grid.vue";
+import Grid from "~/components/Grid.vue";
 
 const posts = [
   {

@@ -11,6 +11,7 @@
         :class="class"
         :description="description"
         :description2="description2"
+        :highlightColor="highlightColor"
         titleClass="titleClass"
       />
       <UiButton :to="buttonTo" :label="buttonLabel" />
@@ -34,7 +35,7 @@
         ref="videoRef"
         :src="videoSrc"
         :controls="hasStarted"
-        class="w-full rounded-[18px]"
+        class="w-full mx-auto rounded-[18px]"
         preload="metadata"
         type="video/mp4"
       ></video>
@@ -55,11 +56,10 @@
 import { ref, withDefaults, defineProps } from "vue";
 
 import CallToActionText from "./CallToActionText.vue";
-import UiButton from "./UiButton.vue";
 
 const props = withDefaults(
   defineProps<{
-    title: string;
+    title?: string;
     highlight?: string;
     titleSuffix?: string;
     highlightSuffix?: string;
@@ -72,9 +72,10 @@ const props = withDefaults(
     buttonLabel?: string;
     buttonTo?: string;
 
-    size?: "sm" | "m" | "lg";
+    size?: "sm" | "m" | "lg" | "lg-b";
     layout?: "normal" | "reverse";
     type?: "image" | "video";
+    highlightColor?: "Gradient" | "normal";
 
     imageSrc?: string;
     imageAlt?: string;

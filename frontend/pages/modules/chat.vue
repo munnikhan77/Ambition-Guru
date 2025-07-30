@@ -132,10 +132,10 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
 
-import CallToActionText from "~/components/home/CallToActionText.vue";
-import ImageWithContent from "~/components/home/ImageWithContent.vue";
-import VideoWithTitle from "~/components/home/VideoWithTitle.vue";
-import Grid from "~/components/home/Grid.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import VideoWithTitle from "~/components/VideoWithTitle.vue";
+import Grid from "~/components/Grid.vue";
 
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
@@ -155,8 +155,8 @@ import commentIcon from "/assets/svgs/modulesIcon/commentIcon.svg";
 import chatHero from "/assets/img/chatHero.png";
 import chatStandby from "/assets/img/chatStandby.png";
 
-import GetStartedSection from "~/components/home/GetStartedSection.vue";
-import DashboardIcon from "~/components/home/DashboardIcon.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
+import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 const posts = [
   {

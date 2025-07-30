@@ -1,7 +1,6 @@
 <template>
   <div :class="computedWrapperClass">
     <component
-      :is="tag"
       :class="[
         titleClass,
         sizeClass,
@@ -64,13 +63,13 @@ const props = withDefaults(
     description?: string;
     description2?: string;
 
-    size?: "sm" | "m" | "lg";
+    size?: "sm" | "m" | "lg" | "lg-b";
     layout?: "center" | "left";
+    highlightColor?: "Gradient" | "normal";
 
     wrapperClass?: string;
     titleClass?: string;
     titleColor?: string;
-    highlightClass?: string;
     descriptionClass?: string;
     descriptionColor?: string;
     descriptionFontWeight?: string;
@@ -81,24 +80,31 @@ const props = withDefaults(
     descriptionLineHeight?: string;
   }>(),
   {
-    tag: "h1",
     size: "m",
     layout: "left",
     wrapperClass: "",
-
-    titleClass: "",
+    titleClass: " ",
     titleColor: "text-[#2E353E]",
-    highlightClass: "text-[#E77619]",
-    descriptionClass: "text-base mb-4",
-    descriptionColor: "text-[#73849B] |",
-    descriptionFontWeight: "font-normal",
-    fontWeight: "font-semibold",
+    highlightClass: "normal",
+    descriptionClass: "text-base mb-4 text-[#73849B] P3 | ",
     descriptionLineHeight: "leading-relaxed",
   }
 );
 
 const sizeClass = computed(() =>
-  props.size === "lg" ? "D3-M" : props.size === "m" ? "H2" : "H3"
+  props.size === "lg-b"
+    ? "D3"
+    : props.size === "lg"
+    ? "D3-M "
+    : props.size === "m"
+    ? "H2"
+    : "H3"
+);
+
+const highlightClass = computed(() =>
+  props.highlightColor === "Gradient"
+    ? "bg-gradient-to-r from-[#2374E1] to-[#E234B1] bg-clip-text text-transparent inline-block !font-bold"
+    : "text-[#E77619]"
 );
 
 const computedWrapperClass = computed(
