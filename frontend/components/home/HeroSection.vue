@@ -28,7 +28,9 @@
           />
           <div>
             <div class="text-[#5C6A7C] P5">{{ post.title }}</div>
-            <div clss="text-[#154687] border">{{ post.description }}</div>
+            <p class="text-[#154687] H3">
+              {{ post.description }}
+            </p>
           </div>
         </div>
       </div>
