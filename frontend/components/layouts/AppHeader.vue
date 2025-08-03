@@ -2,7 +2,7 @@
   <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto z-50">
     <div>
       <nav
-        class="flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 px-30 backdrop-blur-[60px] bg-[#FFFFFF1A]"
+        class="flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 px-30 backdrop-blur-[60px] bg-[#FFFFFF66]"
       >
         <div>
           <NuxtLink to="/" class="flex items-center space-x-2">

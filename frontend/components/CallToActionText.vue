@@ -30,6 +30,19 @@
       <span v-if="highlightSuffix" :class="[highlightClass]">
         {{ " " + highlightSuffix }}
       </span>
+      <component
+        v-if="titleSuffix2"
+        :class="[
+          titleClass,
+          sizeClass,
+          fontWeight,
+          fontFamily,
+          lineHeight,
+          titleColor,
+        ]"
+      >
+        {{ " " + titleSuffix2 }}
+      </component>
     </component>
 
     <p
@@ -59,6 +72,7 @@ const props = withDefaults(
     title?: string;
     highlight?: string;
     titleSuffix?: string;
+    titleSuffix2?: string;
     highlightSuffix?: string;
     description?: string;
     description2?: string;
@@ -83,7 +97,6 @@ const props = withDefaults(
     size: "m",
     layout: "left",
     wrapperClass: "",
-    titleClass: " ",
     titleColor: "text-[#2E353E]",
     highlightClass: "normal",
     descriptionClass: "text-base mb-4 text-[#73849B] P3 | ",

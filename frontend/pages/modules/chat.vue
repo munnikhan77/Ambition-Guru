@@ -21,7 +21,7 @@
     <div class="grid relative grid-cols-12 ml-20">
       <div class="col-span-2 z-10 bg-white pr-50 w-[200px] mb-20">
         <div
-          class="pt-80"
+          class="pt-80 divide-y divide-[#DEEAFB]"
           style="position: sticky !important; top: 0px; right: 0px; z-index: 10"
         >
           <DashboardIcon
@@ -62,7 +62,7 @@
         <VideoWithTitle
           title="Turn Conversations Into"
           highlight="Outcomes"
-          layout="center"
+          layout="left"
           :videoSrc="videoSrc"
           :playIcon="play_video"
           class="w-full h-[550px] py-20"

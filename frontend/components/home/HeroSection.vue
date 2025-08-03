@@ -1,6 +1,18 @@
 <template>
   <section>
-    <div class="bg-[#FBFCFE] rounded-[80px]">
+    <div
+      class="bg-[#FBFCFE]"
+      style="
+        background: linear-gradient(
+          8.8deg,
+          #fbfcfe -5.41%,
+          #fbfcfe -0.47%,
+          rgba(253, 242, 251, 0.5) 52.08%,
+          rgba(254, 248, 243, 0.5) 64.74%,
+          rgba(222, 234, 251, 0.5) 93.93%
+        );
+      "
+    >
       <div class="gap-0 relative">
         <ImageWithContent
           highlight="Super App"

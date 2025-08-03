@@ -6,13 +6,14 @@
         :title="title"
         :highlight="highlight"
         :titleSuffix="titleSuffix"
+        :titleSuffix2="titleSuffix2"
         :highlightSuffix="highlightSuffix"
         :size="size"
         :class="class"
         :description="description"
         :description2="description2"
         :highlightColor="highlightColor"
-        titleClass="titleClass"
+        :titleClass="titleClass"
       />
       <UiButton :to="buttonTo" :label="buttonLabel" />
     </div>
@@ -28,7 +29,7 @@
     <!-- Video -->
     <div
       v-if="type === 'video'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-6"
+      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden"
       ,
     >
       <video
@@ -62,6 +63,7 @@ const props = withDefaults(
     title?: string;
     highlight?: string;
     titleSuffix?: string;
+    titleSuffix2?: string;
     highlightSuffix?: string;
     description?: string;
     description2?: string;

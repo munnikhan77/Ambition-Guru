@@ -1,9 +1,9 @@
 <template>
   <HeroSection />
+  <SocialMedia />
+  <ClientsCarousel class="pb-20" />
 
-  animation
-  <ClientsCarousel class="mt-10" />
-  ready to simplify
+  <ReadyToSimplify />
 
   <VideoWithTitle
     title="Discover the"
@@ -54,9 +54,18 @@
     buttonTo="/"
   />
 
-  stories to inspire you
-
-  <section class="relative w-full">
+  <Inspire />
+  <section
+    class="relative w-full"
+    style="
+      background: linear-gradient(
+        110.87deg,
+        rgba(240, 248, 254, 0.02) 23.78%,
+        rgba(240, 248, 254, 0.2) 29.51%,
+        rgba(240, 248, 254, 0.3) 33.56%
+      );
+    "
+  >
     <img
       src="assets/svgs/pocketBanner.svg"
       alt="quickBannar"
@@ -104,15 +113,11 @@
     </div>
   </section>
 
-  clock animation
-  <br />
-  what they say says everything
-
+  <WhatTheySay />
   <div class="py-20">
     <CallToActionText title="Sociair" highlight="Says" layout="center" />
-    <NuxtLink
-      to="blogs/detail"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-4 md:px-30 py-10 justify-items-center"
     >
       <Grid
         v-for="(post, i) in posts"
@@ -127,21 +132,24 @@
         buttonLabel="Read More"
         buttonTo="blogs/detail"
       />
-    </NuxtLink>
-    <UButton
-      to="/blogs"
-      label="See All"
-      class="bg-[#2374E1] px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors"
-    />
+      <!-- :buttonTo="`/blogs/detail/${post.id}`" -->
+    </div>
+
+    <div class="w-full flex justify-center">
+      <UButton
+        to="/blogs"
+        label="See All"
+        class="px-6 py-3 text-[#F0F8FE] bg-[#2374E1] rounded-full"
+      />
+    </div>
   </div>
-  FAQ
+
+  <FAQ />
   <GetStartedSection />
 </template>
 
 <script setup lang="ts">
 import { UButton } from "#components";
-
-import GradientTextWrapper from "~/components/home/GradientTextWrapper.vue";
 
 import Grid from "~/components/Grid.vue";
 import HeroSection from "@/components/home/HeroSection.vue";
@@ -161,6 +169,12 @@ import GetToKnow from "/assets/videos/testvideo.mp4";
 import blog1 from "@/assets/img/blog1.png";
 import blog2 from "@/assets/img/blog2.png";
 import blog3 from "@/assets/img/blog3.png";
+import ReadyToSimplify from "~/components/home/ReadyToSimplify.vue";
+import UiButton from "~/components/UiButton.vue";
+import SocialMedia from "~/components/home/animation/socialMedia.vue";
+import FAQ from "~/components/home/FAQ.vue";
+import Inspire from "~/components/home/Inspire.vue";
+import WhatTheySay from "~/components/home/WhatTheySay.vue";
 
 const posts = [
   {
