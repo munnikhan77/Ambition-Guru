@@ -1,0 +1,98 @@
+<template>
+  <div class="relative max-w-[1440px] mx-auto py-10 px-2">
+    <img
+      src="/assets/img/contactHero.png"
+      alt="Sociair Contact Page Module"
+      class="w-full absolute top-0 h-[852px] right-0 left-0 object-cover mb-10 z-0"
+    />
+    <div class="py-10">
+      <div
+        style="box-shadow: 2px 2px 10px 0px #2374e114"
+        class="relative z-10 max-w-[1082px] mx-auto h-[702px] grid grid-cols-[50%_50%] rounded-[32px] bg-[#FFFFFF] p-10"
+      >
+        <Form class="max-w-[486px] flex flex-col gap-6 z-10" />
+        <div class="flex gap-4">
+          <USeparator
+            orientation="vertical"
+            style="border: 1px solid var(--ShadesofPrimary-100, #deeafb)"
+            class="h-[498px] mx-12 my-20 gap-20"
+          />
+
+          <div
+            class="w-[388px] h-[637px] p-8 rounded-[40px] bg-[#FFFFFF] flex flex-col justify-between"
+          >
+            <!-- Info Content -->
+            <div class="flex flex-col gap-4">
+              <CallToActionText
+                title="Contact"
+                highlight="Information"
+                description="Fill up the form and our team will get back to you within 24
+                hours"
+                descriptionClass="text-[16px] text-[#444444] pb-2"
+                size="sm"
+                layout="left"
+                class="z-10"
+              />
+              <DashboardIcon
+                v-for="(contact, i) in contactInfo"
+                :key="i"
+                :imageSrc="contact.imageSrc"
+                :title="contact.title"
+                Class="flex items-start gap-3 P5 text-gray-700 w-full"
+                titleClass="text-gray-700"
+                imageClass="w-[24px] h-[24px]"
+              />
+            </div>
+            <!-- socials -->
+            <div class="flex gap-8 py-14">
+              <div v-for="item in socialMediaItems" :key="item.to" class="">
+                <NuxtLink :to="item.to" class="flex items-center space-x-2">
+                  <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
+                </NuxtLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import facebook from "~/assets/svgs/facebook.svg";
+import instagram from "~/assets/svgs/instagram.svg";
+import twitter from "~/assets/svgs/twitter.svg";
+import linkedin from "~/assets/svgs/linkedin.svg";
+import youtube from "~/assets/svgs/youtube.svg";
+import CallToActionText from "~/components/CallToActionText.vue";
+import Form from "~/components/contact/Form.vue";
+
+import orangeCall from "~/assets/svgs/contactUs/orangeCall.svg";
+import orangeMail from "~/assets/svgs/contactUs/orangeMail.svg";
+import orangeLocation from "~/assets/svgs/contactUs/orangeLocation.svg";
+
+import DashboardIcon from "~/components/modules/DashboardIcon.vue";
+
+const socialMediaItems = [
+  { icon: facebook, alt: "Facebook", to: "" },
+  { icon: instagram, alt: "Instagram", to: "" },
+  { icon: twitter, alt: "X", to: "" },
+  { icon: linkedin, alt: "LinkedIn", to: "" },
+  { icon: youtube, alt: "YouTube", to: "" },
+];
+
+const contactInfo = [
+  {
+    imageSrc: orangeCall,
+    title: "+977 01-2285456",
+  },
+  {
+    imageSrc: orangeMail,
+    title: "info@sociair.com",
+  },
+  {
+    imageSrc: orangeLocation,
+    title: "DurbarMarg, Kathmandu",
+  },
+];
+</script>
