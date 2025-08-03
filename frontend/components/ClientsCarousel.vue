@@ -9,7 +9,6 @@
 <script setup lang="ts">
 import { Carousel, Slide } from "vue3-carousel";
 import "vue3-carousel/carousel.css";
-
 import esewa from "~/assets/svgs/clients/esewa.svg";
 import annapurna_media from "~/assets/svgs/clients/annapurna-media.svg";
 import brij_cement from "~/assets/svgs/clients/brij-cement.svg";

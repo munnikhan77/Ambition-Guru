@@ -7421,6 +7421,11 @@ vue-router@^4.4.0, vue-router@^4.5.0, vue-router@^4.5.1:
     "@vue/server-renderer" "3.5.17"
     "@vue/shared" "3.5.17"
 
+vue3-carousel@^0.16.0:
+  version "0.16.0"
+  resolved "https://registry.npmjs.org/vue3-carousel/-/vue3-carousel-0.16.0.tgz"
+  integrity sha512-IKRKtvHP8gNDRHSzINXwFbJ/Zy2HS+Gv2lXPnAEop6pxsvB17+fz2WQlNZ6ytilLkM5DOu/jXPoDQi/xy17bjg==
+
 web-streams-polyfill@^3.0.3:
   version "3.3.3"
   resolved "https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz"
