@@ -21,7 +21,6 @@
         highlight="Started?"
         description="Let’s be your companion along the way. Try our services, it's absolutely free."
         wrapper-class="px-5 py-5"
-        description-class="text-base mt-2"
       />
       <div class="z-10">
         <UiButton to="/" label="Try It For Free" />

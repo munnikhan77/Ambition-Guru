@@ -1,5 +1,5 @@
 <template>
-  <div class="gap-0 mb-40 mt-55 relative">
+  <div class="bg-[#FBFCFE]">
     <ImageWithContent
       title="Insights That"
       highlight="Drive"
@@ -8,34 +8,45 @@
       description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
       size="lg"
       type="image"
+      Class="items-center py-57 ml-30 bg-[#FBFCFE]"
       :imageSrc="SociairIllustration"
       imageAlt="Sociair Illustration"
-      imageClass="w-[756px] mx-auto object-cover absolute right-0 pt-20 pb-20"
+      imageClass="w-[756px] mx-auto object-cover absolute top-30 right-0"
       buttonLabel="Explore Featured Posts"
       buttonTo="/"
     />
-  </div>
 
-  <div class="py-20">
-    <CallToActionText title="Sociair" highlight="Says" layout="center" />
-    <NuxtLink
-      to="blogs/detail"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+    <div
+      class="py-20"
+      style="
+        background: linear-gradient(
+          110.87deg,
+          rgba(240, 248, 254, 0.02) 23.78%,
+          rgba(240, 248, 254, 0.2) 29.51%,
+          rgba(240, 248, 254, 0.3) 33.56%
+        );
+      "
     >
-      <Grid
-        v-for="(post, i) in posts"
-        :key="i"
-        :imageSrc="post.imageSrc"
-        :title="post.title"
-        :description="post.description"
-        shadow="yes"
-        class="w-[384px] h-[406px] gap-4"
-        type="image"
-        button="yes"
-        buttonLabel="Read More"
-        buttonTo="blogs/detail"
-      />
-    </NuxtLink>
+      <CallToActionText title="Sociair" highlight="Says" layout="center" />
+      <NuxtLink
+        to="blogs/detail"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+      >
+        <Grid
+          v-for="(post, i) in posts"
+          :key="i"
+          :imageSrc="post.imageSrc"
+          :title="post.title"
+          :description="post.description"
+          shadow="yes"
+          class="w-[384px] h-[406px] gap-4 hover:bg-[#F0F8FE]"
+          type="image"
+          button="yes"
+          buttonLabel="Read More"
+          buttonTo="blogs/detail"
+        />
+      </NuxtLink>
+    </div>
   </div>
 </template>
 <script setup lang="ts">

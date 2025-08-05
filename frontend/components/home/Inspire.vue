@@ -7,54 +7,55 @@
       layout="center"
     />
 
-    <div class="relative w-full max-w-[1440px] mx-auto mt-10">
+    <div class="relative w-full max-w-[1440px] mx-auto mt-10 overflow-visible">
       <button
         @click="prevSlide"
-        class="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
+        class="absolute left-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
       >
         <img :src="arrowLeft" alt="Previous" class="w-8 h-8" />
       </button>
 
       <button
         @click="nextSlide"
-        class="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
+        class="absolute right-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
       >
         <img :src="arrowRight" alt="Next" class="w-8 h-8" />
       </button>
 
       <!-- Carousel Container -->
-      <div class="relative w-full h-[390px]">
+      <div class="relative w-full mx-auto">
         <div class="flex items-center justify-center relative w-full h-full">
-          <!-- Previous Card (Left) -->
+          <!-- Previous Card (Left) - Half outside screen -->
           <div
-            class="absolute justify-center opacity-50 scale-90 transition-all duration-300 z-10"
-            style="width: 331px; left: -165px"
+            class="absolute top-1/2 transform -translate-y-1/2 opacity-50 scale-100 transition-all duration-300 z-10"
+            style="
+              width: 394px;
+              height: auto;
+              left: -32px;
+              box-shadow: 2px 2px 10px 0px #2374e114;
+            "
           >
-            <div
-              class="bg-white rounded-[20px] border border-gray-200 shadow-sm overflow-hidden"
-            >
-              <div class="grid grid-cols-2 h-[250px]">
+            <div class="bg-white rounded-[16px] overflow-hidden">
+              <div class="grid grid-cols-[40%_60%] w-[627px] mx-auto">
                 <div class="relative">
                   <img
                     :src="posts[prevIndex].imageSrc"
-                    alt="previous post"
-                    class="w-full h-full object-cover rounded-l-[20px]"
+                    alt="Previous post"
+                    class="w-full h-full object-cover rounded-l-[16px]"
                   />
                 </div>
-                <div class="p-4 flex flex-col justify-center bg-gray-50">
-                  <p
-                    class="text-[#73849B] text-xs leading-relaxed mb-3 line-clamp-3"
-                  >
+                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[67px]">
+                  <p class="text-[#5C6A7C] P3">
                     {{ posts[prevIndex].description }}
                   </p>
                   <div class="space-y-1">
-                    <div class="text-[#E77619] font-semibold text-sm">
+                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
                       {{ posts[prevIndex].name }}
                     </div>
-                    <div class="text-[#5C6A7C] text-xs font-medium">
+                    <div class="text-[#2E353E] P3">
                       {{ posts[prevIndex].company }}
                     </div>
-                    <div class="text-[#5C6A7C] text-xs">
+                    <div class="text-[#73849B] P2">
                       {{ posts[prevIndex].location }}
                     </div>
                   </div>
@@ -64,30 +65,31 @@
           </div>
 
           <!-- Main Card (Center) -->
-          <div class="relative z-20 mx-auto">
+          <div class="relative z-20">
             <div
-              class="bg-white rounded-[24px] border border-gray-200 shadow-lg overflow-hidden"
+              class="bg-white rounded-[16px] overflow-hidden"
+              style="box-shadow: 2px 2px 10px 0px #2374e114; height: auto"
             >
-              <div class="grid grid-cols-[40%_60%] w-[662px] h-[390px]">
+              <div class="grid grid-cols-[40%_60%] w-[662px] mx-auto">
                 <div class="relative">
                   <img
                     :src="posts[currentIndex].imageSrc"
                     alt="current post"
-                    class="w-full h-full object-cover rounded-l-[24px]"
+                    class="w-full h-full object-cover rounded-l-[16px]"
                   />
                 </div>
-                <div class="pt-6 px-10 flex flex-col justify-center bg-gray-50">
-                  <p class="text-[#73849B] text-sm leading-relaxed mb-6">
+                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[140px]">
+                  <p class="text-[#5C6A7C] P3">
                     {{ posts[currentIndex].description }}
                   </p>
                   <div class="space-y-1">
-                    <div class="text-[#E77619] font-semibold text-base">
+                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
                       {{ posts[currentIndex].name }}
                     </div>
-                    <div class="text-[#5C6A7C] text-sm font-medium">
+                    <div class="text-[#2E353E] P3">
                       {{ posts[currentIndex].company }}
                     </div>
-                    <div class="text-[#5C6A7C] text-xs">
+                    <div class="text-[#73849B] P2">
                       {{ posts[currentIndex].location }}
                     </div>
                   </div>
@@ -96,36 +98,37 @@
             </div>
           </div>
 
-          <!-- Next Card (Right) -->
+          <!-- Next Card (Right) - Half outside screen -->
           <div
-            class="absolute justify-center opacity-50 scale-90 transition-all duration-300 z-10"
-            style="width: 331px; right: -165px"
+            class="absolute top-1/2 transform -translate-y-1/2 opacity-50 scale-100 transition-all duration-2 z-10"
+            style="
+              width: 394px;
+              right: -32px;
+              height: auto;
+              box-shadow: 2px 2px 10px 0px #2374e114;
+            "
           >
-            <div
-              class="bg-white rounded-[20px] border border-gray-200 shadow-sm overflow-hidden"
-            >
-              <div class="grid grid-cols-2 h-[250px]">
+            <div class="bg-white rounded-[16px] overflow-hidden">
+              <div class="grid grid-cols-[40%_60%] w-[627px] mx-auto">
                 <div class="relative">
                   <img
                     :src="posts[nextIndex].imageSrc"
                     alt="next post"
-                    class="w-full h-full object-cover rounded-l-[20px]"
+                    class="w-full h-full object-cover rounded-l-[16px]"
                   />
                 </div>
-                <div class="p-4 flex flex-col justify-center bg-gray-50">
-                  <p
-                    class="text-[#73849B] text-xs leading-relaxed mb-3 line-clamp-3"
-                  >
+                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[67px]">
+                  <p class="text-[#5C6A7C] P3">
                     {{ posts[nextIndex].description }}
                   </p>
                   <div class="space-y-1">
-                    <div class="text-[#E77619] font-semibold text-sm">
+                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
                       {{ posts[nextIndex].name }}
                     </div>
-                    <div class="text-[#5C6A7C] text-xs font-medium">
+                    <div class="text-[#2E353E] P3">
                       {{ posts[nextIndex].company }}
                     </div>
-                    <div class="text-[#5C6A7C] text-xs">
+                    <div class="text-[#73849B] P2">
                       {{ posts[nextIndex].location }}
                     </div>
                   </div>
@@ -162,7 +165,7 @@ const posts = [
     imageSrc: Sabin1,
     description:
       "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
+    name: "Elina Ray",
     company: "News Nepal, Founder",
     location: "Texas, USA",
   },
@@ -170,7 +173,7 @@ const posts = [
     imageSrc: Sabin2,
     description:
       "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
+    name: "Kabita Nepali",
     company: "News Nepal, Founder",
     location: "Texas, USA",
   },

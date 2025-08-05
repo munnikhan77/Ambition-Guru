@@ -1,6 +1,19 @@
 <template>
-  <div class="relative">
-    <div class="gap-2 py-40">
+  <div class="bg-[#FBFCFE]">
+    <!-- Hero Section -->
+    <div
+      class="gap-2 py-40"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) 5.55%,
+          rgba(240, 248, 254, 0.35) 32.96%,
+          rgba(253, 242, 251, 0.4) 70.36%,
+          rgba(253, 242, 251, 0.2) 100.34%
+        );
+      "
+    >
       <ImageWithContent
         title="Conversations That"
         highlight="Connect"
@@ -18,10 +31,10 @@
       />
     </div>
 
-    <div class="grid relative grid-cols-12 ml-20">
-      <div class="col-span-2 z-10 bg-white pr-50 w-[200px] mb-20">
+    <div class="grid grid-cols-15 ml-20">
+      <div class="col-span-2 z-10 bg-[#FBFCFE] w-[200px] mb-20">
         <div
-          class="pt-80 divide-y divide-[#DEEAFB]"
+          class="pt-80"
           style="position: sticky !important; top: 0px; right: 0px; z-index: 10"
         >
           <DashboardIcon
@@ -29,11 +42,23 @@
             :key="i"
             :imageSrc="icon.imageSrc"
             :title="icon.title"
+            :bgColor="icon.bgColor"
           />
         </div>
       </div>
 
-      <div class="col-span-10">
+      <!-- <USeparator
+        orientation="vertical"
+        style="border: 1px solid var(--ShadesofPrimary-100, #deeafb)"
+        class="h-full gap-20"
+      /> -->
+
+      <div class="col-span-1 flex justify-center w-10px">
+        <div class="w-px bg-[#DEEAFB] h-full" />
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-span-12 pr-30">
         <div class="py-20">
           <CallToActionText
             title="Just The Way"
@@ -42,6 +67,7 @@
             layout="center"
             class="mb-10 w-[1200px] text-center"
           />
+
           <NuxtLink
             to="/"
             class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 w-[967px] h-[432px] gap-6"
@@ -62,11 +88,12 @@
         <VideoWithTitle
           title="Turn Conversations Into"
           highlight="Outcomes"
-          layout="left"
+          layout="center"
           :videoSrc="videoSrc"
           :playIcon="play_video"
           class="w-full h-[550px] py-20"
         />
+
         <div class="mt-80 mb-60 relative">
           <img
             src="assets/svgs/instantlyBanner.svg"
@@ -83,7 +110,7 @@
               Class="pl-0"
               :imageSrc="chatStandby"
               imageAlt="Sociair Call Page Module"
-              imageClass="absolute right-0 w-[700px] h-[600px] top-0 "
+              imageClass="absolute right-[-120px] w-[520px] h-[574px] top-0 overflow-visible"
               buttonLabel="Try it Call"
               buttonTo="/"
             />
@@ -97,10 +124,10 @@
             class="w-[976px]"
           />
           <CallToActionText
-            title="Never Miss A"
-            highlight="Call"
-            titleSuffix=", Even On A"
-            highlightSuffix="Move"
+            title="Your AI Assistant That Never"
+            highlight="Misses"
+            titleSuffix="A"
+            highlightSuffix="Call"
             layout="center"
             class="mt-10"
           />
@@ -123,6 +150,8 @@
         </div>
       </div>
     </div>
+
+    <!-- Get Started Section -->
     <div>
       <GetStartedSection />
     </div>
@@ -136,6 +165,8 @@ import CallToActionText from "~/components/CallToActionText.vue";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import Grid from "~/components/Grid.vue";
+import GetStartedSection from "~/components/GetStartedSection.vue";
+import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
@@ -149,14 +180,11 @@ import chatInterface from "/assets/svgs/modulesIcon/chatInterface.svg";
 import multiTab from "/assets/svgs/modulesIcon/multiTab.svg";
 import setting from "/assets/svgs/modulesIcon/setting.svg";
 
-import messageIcon from "/assets/svgs/modulesIcon/messageIcon.svg";
+import messageIconBold from "/assets/svgs/messageIconBold.svg";
 import commentIcon from "/assets/svgs/modulesIcon/commentIcon.svg";
 
 import chatHero from "/assets/img/chatHero.png";
 import chatStandby from "/assets/img/chatStandby.png";
-
-import GetStartedSection from "~/components/GetStartedSection.vue";
-import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 const posts = [
   {
@@ -211,25 +239,14 @@ const posts = [
 
 const icons = [
   {
-    imageSrc: messageIcon,
+    imageSrc: messageIconBold,
     title: "Messages",
+    bgColor: "bg-[#F0F8FE]",
   },
   {
     imageSrc: commentIcon,
     title: "Comments",
+    bgColor: "bg-white",
   },
 ];
-
-// const item = ref([
-// {
-// label: "Messages",
-// to: "/modules/messages",
-// icon: messageIcon,
-// },
-// {
-// label: "Comments",
-// to: "/modules/comments",
-// icon: commentIcon,
-// },
-// ]) as Ref<NavigationMenuItem[]>;
 </script>

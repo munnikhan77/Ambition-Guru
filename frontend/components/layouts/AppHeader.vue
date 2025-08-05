@@ -2,7 +2,7 @@
   <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto z-50">
     <div>
       <nav
-        class="flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 px-30 backdrop-blur-[60px] bg-[#FFFFFF66]"
+        class="flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 px-30 backdrop-blur-[60px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.65%,_rgba(255,_255,_255,_0.1)_89.32%)]"
       >
         <div>
           <NuxtLink to="/" class="flex items-center space-x-2">
@@ -73,7 +73,7 @@
         @mouseleave="handleMouseLeave"
       >
         <div
-          class="absolute inset-0 backdrop-blur-[60px] bg-[#FFFFFF66] border border-white border-t-0 rounded-b-[24px]"
+          class="absolute inset-0 backdrop-blur-[60px] bg-[#FFFFFF99] border border-t-0 border-white rounded-b-[24px]"
         ></div>
 
         <!-- Content layer -->
@@ -85,7 +85,7 @@
               :key="mod.label"
               :to="mod.to"
               @click="hideDropdown"
-              class="flex flex-col gap-1 p-4 w-[336px] h-[138px] hover:bg-[#F0F8FE] rounded-xl bg-[#FFFFFF] border border-[#DEEAFB]"
+              class="group flex flex-col gap-1 p-4 w-[336px] h-[138px] bg-[#FFFFFF99] border border-[#DEEAFB] rounded-xl hover:border-[#2374E1] hover:bg-[#F0F8FE] transition-colors duration-300"
             >
               <div class="flex gap-2 max-w-[304px] mb-2">
                 <img
@@ -94,7 +94,7 @@
                   class="h-[24px] w-[24px]"
                 />
                 <span
-                  class="w-max h-[27px] text-[18px] font-medium text-[#154687] hover:text-[#2374E1]"
+                  class="w-max h-[27px] text-[18px] font-medium text-[#154687] group-hover:text-[#2374E1]"
                 >
                   {{ mod.label }}
                 </span>

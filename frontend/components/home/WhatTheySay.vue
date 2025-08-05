@@ -53,7 +53,7 @@
 </template>
 <script setup lang="ts">
 import kabitanepali from "/assets/img/sociairPeople/kabitanepali.png";
-import esewa from "/assets/svgs/clients/esewa.svg";
+import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
 

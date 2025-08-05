@@ -45,7 +45,7 @@
       </component>
     </component>
 
-    <p
+    <div
       v-if="description"
       :class="[
         descriptionClass,
@@ -59,7 +59,7 @@
       <br />
       <br v-if="description2" />
       {{ description2 }}
-    </p>
+    </div>
   </div>
 </template>
 
@@ -99,7 +99,7 @@ const props = withDefaults(
     wrapperClass: "",
     titleColor: "text-[#2E353E]",
     highlightClass: "normal",
-    descriptionClass: "text-base mb-4 text-[#73849B] P3 | ",
+    descriptionClass: "mb-6 text-[#73849B] P3 | ",
     descriptionLineHeight: "leading-relaxed",
   }
 );
@@ -116,7 +116,7 @@ const sizeClass = computed(() =>
 
 const highlightClass = computed(() =>
   props.highlightColor === "Gradient"
-    ? "bg-gradient-to-r from-[#2374E1] to-[#E234B1] bg-clip-text text-transparent inline-block !font-bold"
+    ? "bg-gradient-to-r from-[#2374E1] to-[#E234B1] bg-clip-text text-transparent inline-block D3 | "
     : "text-[#E77619]"
 );
 

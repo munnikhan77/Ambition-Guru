@@ -19,7 +19,7 @@
           titleSuffix="For Your Businesses"
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
-          Class="grid grid-cols-2 lg:grid-cols-2 items-center pt-20 pb-15 px-30 !font-bold"
+          Class="grid grid-cols-2 lg:grid-cols-2 items-center pt-10 pb-15 px-30"
           size="lg-b"
           type="image"
           :imageSrc="homeHero"

@@ -1,6 +1,18 @@
 <template>
-  <div>
-    <div class="gap-2 py-40">
+  <div class="bg-[#FBFCFE]">
+    <div
+      class="gap-2 py-40"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) -4.93%,
+          rgba(240, 248, 254, 0.35) 5.97%,
+          rgba(254, 248, 243, 0.8) 70.36%,
+          rgba(254, 248, 243, 0.6) 100.34%
+        );
+      "
+    >
       <ImageWithContent
         title="Build Your"
         highlight="Dream"
@@ -17,7 +29,16 @@
       />
     </div>
 
-    <div class="py-20">
+    <div
+      class="py-20"
+      style="
+        background: linear-gradient(
+          1.7deg,
+          rgba(254, 248, 243, 0.2) 44.34%,
+          rgba(254, 248, 243, 0.9) 119.44%
+        );
+      "
+    >
       <CallToActionText
         title="Features That Help You Sell More"
         highlight="Effortlessly"
@@ -57,8 +78,7 @@
     <VideoWithTitle
       title="See How Easy "
       highlight="Easy"
-      titleSuffix="It Is to
-    Launch a Store in"
+      titleSuffix="It Is to Launch a Store in"
       highlightSuffix="Sociair"
       class="py-20 w-full"
       layout="center"
@@ -74,6 +94,7 @@
         description="Discover powerful features that help you build, manage, and grow your business — all from one smart dashboard. Everything you need, nothing you don’t."
         type="image"
         :imageSrc="builtBusiness"
+        Class="grid grid-cols-1 lg:grid-cols-2 items-center py-20 px-30 relative "
         imageClass="w-[624px] h-[618px]"
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"

@@ -105,9 +105,9 @@ const props = withDefaults(
     type: "icon",
     titleClass: "text-[#2E353E]  P3-M !font-semibold |",
     descriptionClass: "text-[#73849B] flex-grow P3  mt-4 |",
-    description2Class: "text-[#2374E1] flex-grow P3-M |",
+    description2Class: "text-[#2374E1] hover:underline flex-grow P3-M|",
     imageClass:
-      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col border border-[#DEEAFB] border- 1px |",
+      "w-full max-w-full h-[406px] rounded-[32px] flex flex-col border border-[#DEEAFB] hover:bg-[#F0F8FE] border- 1px |",
     iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-4 |",
     picClass: "w-[40px] h-[40px] object-cover rounded-[8px] |",
     borderColor: "",

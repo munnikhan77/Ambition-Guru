@@ -5,7 +5,7 @@
     </header>
 
     <main class="py-6 flex-grow">
-      <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
+      <UContainer class="">
         <slot />
       </UContainer>
     </main>

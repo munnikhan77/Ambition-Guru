@@ -31,18 +31,16 @@
         />
       </UFormField>
       <UFormField label="How can we help?" class="text-[16px] text-[#5C6A7C]">
-        <UTextarea
-          :rows="5"
+        <UInput
           placeholder="How can we help?"
           class="w-full h-[129px] rounded-[20px] border border-[#DEEAFB] px-5 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
       </UFormField>
     </form>
-    <UButton
+    <UiButton
       to="/"
       label="Submit"
-      type="submit"
-      class="bg-[#2374E1] px-35 py-3 text-[#F0F8FE] rounded-[100px]"
+      class="bg-[#2374E1] text-white rounded-full w-full mx-auto items-center justify-center"
     />
   </div>
 </template>

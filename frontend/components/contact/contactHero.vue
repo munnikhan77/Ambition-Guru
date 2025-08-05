@@ -1,9 +1,31 @@
 <template>
-  <div class="relative max-w-[1440px] mx-auto py-10 px-2">
+  <div
+    class="relative max-w-[1440px] mx-auto py-10 px-2"
+    style="
+      background: linear-gradient(
+        180.42deg,
+        rgba(240, 248, 254, 0.04) -20.35%,
+        rgba(240, 248, 254, 0.25) 5.55%,
+        rgba(240, 248, 254, 0.35) 32.96%,
+        rgba(253, 242, 251, 0.4) 70.36%,
+        rgba(253, 242, 251, 0.2) 100.34%
+      );
+    "
+  >
     <img
       src="/assets/img/contactHero.png"
       alt="Sociair Contact Page Module"
       class="w-full absolute top-0 h-[852px] right-0 left-0 object-cover mb-10 z-0"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) 5.55%,
+          rgba(240, 248, 254, 0.35) 32.96%,
+          rgba(253, 242, 251, 0.4) 70.36%,
+          rgba(253, 242, 251, 0.2) 100.34%
+        );
+      "
     />
     <div class="py-10">
       <div
