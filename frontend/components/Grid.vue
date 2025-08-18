@@ -24,10 +24,10 @@
         <UButton
           :to="buttonTo"
           :label="buttonLabel"
-          class="text-[#2374E1] text-[16px] pl-2"
+          class="text-[#2374E1] text-[16px] pl-2 bg-transparent hover:bg-transparent"
         />
         <NuxtLink to="/" class="flex items-center space-x-2">
-          <img src="/assets/svgs/arrowSide.svg" />
+          <img src="/assets/svgs/arrowSide.svg"/>
         </NuxtLink>
       </div>
     </div>
@@ -52,7 +52,7 @@
         <UButton
           :to="buttonTo"
           :label="buttonLabel"
-          class="text-[#2374E1] text-[16px] pl-2"
+          class="text-[#2374E1] text-[16px] pl-2 bg-transparent hover:bg-transparent"
         />
         <NuxtLink to="/" class="flex items-center space-x-2">
           <img src="/assets/svgs/arrowSide.svg" />

@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 bg-white">
+  <section class="py-20 bg-white overflow-x-hidden">
     <CallToActionText
       title="We Have Stories To"
       highlight="Inspire"
@@ -70,7 +70,7 @@
               class="bg-white rounded-[16px] overflow-hidden"
               style="box-shadow: 2px 2px 10px 0px #2374e114; height: auto"
             >
-              <div class="grid grid-cols-[40%_60%] w-[662px] mx-auto">
+              <div class="grid grid-cols-[40%_60%] max-w-[662px] w-full mx-auto">
                 <div class="relative">
                   <img
                     :src="posts[currentIndex].imageSrc"

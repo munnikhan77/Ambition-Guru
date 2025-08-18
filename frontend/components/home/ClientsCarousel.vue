@@ -1,7 +1,7 @@
 <template>
-  <Carousel v-bind="carouselConfig" :autoplay="1500">
-    <Slide v-for="client in clients" :key="slide">
-      <img :src="client.logo" :alt="client.name" class="h-[48px]" />
+  <Carousel v-bind="carouselConfig" :autoplay="1500" :infinite="true" >
+    <Slide v-for="client in clients" :key="client.name">
+      <img :src="client.logo" :alt="client.name" class="h-[60px]" />
     </Slide>
   </Carousel>
 </template>
@@ -17,8 +17,19 @@ import cg_learning from "~/assets/svgs/clients/cg-learning.svg";
 import news_karkhana from "~/assets/svgs/clients/news-karkhana.svg";
 
 const carouselConfig = {
-  itemsToShow: 5.9,
+  itemsToShow: 3, // Show 1 item on mobile
   wrapAround: true,
+  breakpoints: {
+    640: {
+      itemsToShow: 3, // Show 2 items on small screens
+    },
+    768: {
+      itemsToShow: 3, // Show 3 items on medium screens
+    },
+    1024: {
+      itemsToShow: 6, // Show 5 items on large screens
+    },
+  },
 };
 
 const clients = [
@@ -44,3 +55,4 @@ const clients = [
   },
 ];
 </script>
+

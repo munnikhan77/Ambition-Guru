@@ -9,33 +9,43 @@
     />
 
     <form class="flex flex-col gap-4">
-      <UFormField label="Full Name" class="text-[16px] text-[#5C6A7C]">
-        <UInput
+      <div class="text-[16px] text-[#5C6A7C] bg-transparent">
+        <label for="name">Full Name</label>
+        <input
           type="text"
           placeholder="Enter your full name"
-          class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
+          class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2 bg-transparent"
         />
-      </UFormField>
-      <UFormField label="Phone Number" class="text-[16px] text-[#5C6A7C]">
-        <UInput
+      </div>
+      <div label="Phone Number" class="text-[16px] text-[#5C6A7C]">
+        <label for="phone">Phone Number</label>
+        <input
           type="tel"
           placeholder="Enter your phone number"
           class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
-      </UFormField>
-      <UFormField label="Email Address" class="text-[16px] text-[#5C6A7C]">
-        <UInput
+      </div>
+      <div label="Email Address" class="text-[16px] text-[#5C6A7C]">
+        <label for="email">Email Address</label>
+          <input
           type="email"
           placeholder="Enter your email address"
           class="w-full h-[58px] rounded-full border border-[#DEEAFB] px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
-      </UFormField>
-      <UFormField label="How can we help?" class="text-[16px] text-[#5C6A7C]">
-        <UInput
+      </div>
+      <!-- <div label="How can we help?" class="text-[16px] text-[#5C6A7C]">
+        <textarea
           placeholder="How can we help?"
           class="w-full h-[129px] rounded-[20px] border border-[#DEEAFB] px-5 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
         />
-      </UFormField>
+      </div> -->
+      <div label="How can we help?" class="text-[16px] text-[#5C6A7C]">
+      <label for="message">How can we help?</label>
+      <textarea
+        placeholder="How can we help?"
+        class="text-[16px] text-[#5C6A7C] w-full h-[129px] rounded-[20px] border border-[#DEEAFB] px-5 py-3 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
+      ></textarea>
+      </div>
     </form>
     <UiButton
       to="/"
@@ -45,6 +55,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { UButton, UFormField, UInput, UTextarea } from "#components";
+//import { textarea } from "#build/ui";
+//import { UButton, UFormField, UInput, UTextarea } from "#components";
 import CallToActionText from "~/components/CallToActionText.vue";
 </script>

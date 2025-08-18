@@ -15,7 +15,7 @@
     <img
       src="/assets/img/contactHero.png"
       alt="Sociair Contact Page Module"
-      class="w-full absolute top-0 h-[852px] right-0 left-0 object-cover mb-10 z-0"
+      class="w-full absolute top-0 h-full right-0 left-0 object-cover mb-10 z-0"
       style="
         background: linear-gradient(
           180.42deg,

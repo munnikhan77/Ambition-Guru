@@ -20,6 +20,7 @@
         title="Ready To Get"
         highlight="Started?"
         description="Let’s be your companion along the way. Try our services, it's absolutely free."
+        descriptionClass="mt-2 text-[#73849B]"
         wrapper-class="px-5 py-5"
       />
       <div class="z-10">

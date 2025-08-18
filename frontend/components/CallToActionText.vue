@@ -1,6 +1,7 @@
 <template>
   <div :class="computedWrapperClass">
     <component
+    :is="props.tag || 'span'"
       :class="[
         titleClass,
         sizeClass,
@@ -15,6 +16,7 @@
         {{ " " + highlight }}
       </span>
       <component
+      :is="props.tag || 'span'"
         v-if="titleSuffix"
         :class="[
           titleClass,
@@ -31,6 +33,7 @@
         {{ " " + highlightSuffix }}
       </span>
       <component
+      :is="props.tag || 'span'"
         v-if="titleSuffix2"
         :class="[
           titleClass,

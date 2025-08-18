@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     "@nuxt/scripts",
     "@nuxt/ui",
     "@nuxt/icon",
+    "@nuxt/devtools",
   ],
   app: {
     head: {

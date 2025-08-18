@@ -5,7 +5,7 @@
       highlight="Everything"
       layout="center"
     />
-    <div class="overflow-hidden relative w-full">
+    <div class="overflow-hidden relative">
       <div
         class="flex transition-transform duration-700 ease-in-out"
         :style="{ transform: `translateX(-${currentIndex * 100}%)` }"
@@ -52,7 +52,10 @@
   </div>
 </template>
 <script setup lang="ts">
-import kabitanepali from "/assets/img/sociairPeople/kabitanepali.png";
+import kabitanepali from "/assets/img/sociairPeople/kabitanepali.svg";
+import esewaceo from "/assets/img/sociairPeople/ceo-esewa.svg";
+import kabitanepali2 from "/assets/img/sociairPeople/kabitanepali2.svg";
+
 import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
@@ -67,7 +70,7 @@ const posts = [
     logo: esewa,
   },
   {
-    imageSrc: kabitanepali,
+    imageSrc: esewaceo,
     description:
       "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can’t imagine our workflow without Sociair anymore.",
     title: "orange",
@@ -75,7 +78,7 @@ const posts = [
     logo: esewa,
   },
   {
-    imageSrc: kabitanepali,
+    imageSrc: kabitanepali2,
     description:
       "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can’t imagine our workflow without Sociair anymore.",
     title: "pink",

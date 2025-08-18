@@ -8,7 +8,9 @@
       description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
       size="lg"
       type="image"
-      Class="items-center py-57 ml-30 bg-[#FBFCFE]"
+      Class="flex items-center py-57 bg-[#FBFCFE]"
+      titleClass="leading-[1.3] !font-bold"
+      textWrapperClass="!w-[200px]"
       :imageSrc="SociairIllustration"
       imageAlt="Sociair Illustration"
       imageClass="w-[756px] mx-auto object-cover absolute top-30 right-0"
@@ -78,6 +80,42 @@ const posts = [
     title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
     description:
       "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all ...",
+  },
+  {
+    imageSrc: blog1,
+    title: "How Sociair Handles Social Media So You Don't Have To",
+    description:
+      "Struggling to manage Instagram, Facebook, and LinkedIn separately? Sociair lets you plan",
+  },
+  {
+    imageSrc: blog2,
+    title: "How Sociair Makes Customer Support Delightfully Easy",
+    description:
+      "Answer tickets, chats, and emails from one unified inbox. Discover how your support",
+  },
+  {
+    imageSrc: blog3,
+    title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
+    description:
+      "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all",
+  },
+  {
+    imageSrc: blog1,
+    title: "How Sociair Handles Social Media So You Don't Have To",
+    description:
+      "Struggling to manage Instagram, Facebook, and LinkedIn separately? Sociair lets you plan",
+  },
+  {
+    imageSrc: blog2,
+    title: "How Sociair Makes Customer Support Delightfully Easy",
+    description:
+      "Answer tickets, chats, and emails from one unified inbox. Discover how your support",
+  },
+  {
+    imageSrc: blog3,
+    title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
+    description:
+      "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all",
   },
 ];
 </script>
