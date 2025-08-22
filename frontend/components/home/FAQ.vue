@@ -1,10 +1,10 @@
 <template>
-  <div class="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+  <div class="web-container py-12 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-40">
       <!-- FAQ Content -->
       <div class="order-2 lg:order-1">
         <div class="w-full max-w-full lg:max-w-[589px] p-4 lg:p-6">
-          <div class="divide-y divide-[#DEEAFB]">
+          <div class="divide-y divide-[#DEEAFB] lg:divide-y-0">
             <div
               v-for="(item, index) in faqItems"
               :key="index"
@@ -14,10 +14,10 @@
                 class="flex items-center justify-between w-full px-4 lg:px-6 py-4 lg:py-6 rounded-lg text-left hover:bg-gray-50 transition-colors"
                 @click="toggleItem(index)"
               >
-                <span class="text-[#154687] font-medium text-sm lg:text-base">{{ item.label }}</span>
+                <span class="text-[#154687] font-medium text-sm lg:text-base cursor-pointer">{{ item.label }}</span>
                 <UIcon
                   :name="openItems.includes(index) ? 'i-heroicons-minus' : 'i-heroicons-plus'"
-                  class="w-5 h-5 text-[#154687] flex-shrink-0 ml-4"
+                  class="w-5 h-5 text-[#154687] flex-shrink-0 ml-4 cursor-pointer"
                 />
               </button>
               <div v-show="openItems.includes(index)" class="px-4 lg:px-6 pb-4">

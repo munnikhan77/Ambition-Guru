@@ -1,5 +1,5 @@
-aa<template>
-  <section>  
+<template>
+  <section class="pb-8 sm:pb-0">  
     <div
       class="bg-[#FBFCFE]"
       style="
@@ -20,7 +20,8 @@ aa<template>
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
           highlightClass="font-900"
-          Class="grid grid-col-1 lg:grid-cols-2 items-center pt-20 justify-center"
+          Class="grid grid-col-1 lg:grid-cols-2 items-center pt-20 justify-center lg:h-[60vh]"
+          imageClass="lg:h-[70vh]"
           size="lg-b"
           type="image"  
           :imageSrc="homeHero"
@@ -33,7 +34,7 @@ aa<template>
       </div>
 
       <div
-        class="grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center px-4 sm:px-8 lg:px-[120px] gap-8 relative object-cover"
+        class="web-container lg:h-[40vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
       >
         <div 
           v-for="(post, i) in posts" 

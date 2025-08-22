@@ -1,8 +1,11 @@
 <template>
   <div class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx z-[9999]">
+    <div class="w-96">
+    <img class="blur-md rounded-lg" src="https://images.unsplash.com/photo-1518779576458-ec379116a50e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="A blurred photo of a mountain range">
+</div>
     <div>
       <nav
-        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[60px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.65%,_rgba(255,_255,_255,_0.1)_89.32%)]"
+        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.65%,_rgba(255,_255,_255,_0.1)_89.32%)]"
       >
         <!-- Logo -->
         <div class="flex-shrink-0">
@@ -18,14 +21,14 @@
         <!-- Medium screen: Auth buttons + hamburger -->
         <div class="hidden sm:flex lg:hidden items-center gap-2">
           <UButton
-            to="/login"
-            label="Login"
-            class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors text-sm"
+          label="Login"
+          class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors !font-semibold"
+          @click="openLoginModal"
           />
           <UButton
-            to="/signup"
-            label="Signup"
-            class="bg-[#2374E1] px-4 py-2 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors text-sm"
+          label="Signup"
+          class="bg-[#2374E1] px-4 py-2 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors !font-semibold"
+          @click="openSignupModal"
           />
           <button
             class="inline-flex items-center justify-center p-2 rounded-md text-[#154687] hover:text-[#2374E1] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#2374E1] ml-2"
@@ -137,15 +140,11 @@
                 <!-- Dropdown -->
                 <div
                   v-if="showDropdown && !isMobile"
-                  class="absolute left-1/3 backdrop-blur-[100px] transform -translate-x-1/3 w-[1120px] h-[590px] rounded-b-[24px] mt-4 z-[60] overflow-hidden"
+                  class="absolute left-1/3 transform -translate-x-1/3 w-[1120px] h-[590px] rounded-b-[24px] mt-4 z-[60] overflow-hidden"
                   @mouseenter="cancelMouseLeave"
                   @mouseleave="handleMouseLeave"
                 >
-                  <div
-                    class="absolute inset-0 backdrop-blur-[400px] bg-[#ffffff9a] border border-t-0 border-white rounded-b-[24px]"
-                  ></div>
-
-                  <div class="relative z-10 p-8 h-full">
+                  <div class="relative z-50 p-8 h-full  [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.85%,_rgba(255,_255,_255,_0.1)_89.32%)]">
                     <h3 class="text-[28px] font-semibold text-[#154687] mb-6">
                       Modules
                     </h3>
@@ -192,14 +191,14 @@
         <!-- Desktop Auth Buttons -->
         <div class="hidden lg:flex gap-2 xl:gap-4 py-4">
           <UButton
-            to="/login"
-            label="Login"
-            class="bg-[#F0F8FE] px-4 xl:px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors text-sm xl:text-base"
+          label="Login"
+          class="bg-[#F0F8FE] px-4 xl:px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors font-semibold xl:text-base cursor-pointer"
+          @click="openLoginModal"
           />
           <UButton
-            to="/signup"
-            label="Signup"
-            class="bg-[#2374E1] px-4 xl:px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors text-sm xl:text-base"
+          label="Signup"
+          class="bg-[#2374E1] px-4 xl:px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors font-semibold xl:text-base cursor-pointer"
+          @click="openSignupModal"
           />
         </div>
       </nav>
@@ -254,7 +253,7 @@
               :to="item.to"
               class="block px-3 py-2 text-[#154687] hover:text-[#2374E1] font-semibold"
               :class="route.path === item.to ? 'text-[#2374E1]' : ''"
-              @click="closeMobileMenu"
+              @click="() => { showLoginModal = true; closeMobileMenu(); }"
             >
               {{ item.label }}
             </NuxtLink>
@@ -263,22 +262,209 @@
           <!-- Mobile Auth Buttons -->
           <div class="pt-4 pb-2 space-y-2 sm:hidden">
             <UButton
-              to="/login"
-              label="Login"
-              class="w-full bg-[#F0F8FE] px-4 py-3 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors text-center"
-              @click="closeMobileMenu"
+            label="Login"
+            class="w-full bg-[#F0F8FE] px-4 py-3 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors text-center"
+            @click="() => { showLoginModal = true; closeMobileMenu(); }"
             />
             <UButton
-              to="/signup"
               label="Signup"
               class="w-full bg-[#2374E1] px-4 py-3 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors text-center"
-              @click="closeMobileMenu"
+              @click="() => { showSignupModal = true; closeMobileMenu(); }"
             />
           </div>
         </div>
       </div>
     </div>
   </div>
+<!-- login modal  -->
+  <div>
+    <!-- Modal Overlay with blur -->
+    <div
+      v-if="showLoginModal"
+      class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
+    >
+      <!-- Modal Box -->
+      <div
+        class="bg-white w-[538px] max-w-md rounded-2xl shadow-lg p-6 relative flex flex-col gap-6"
+      >
+        <!-- Close Button -->
+        <button
+          class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
+          aria-label="Close"
+          @click="showLoginModal = false"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
+            <path d="M18 6L6 18M6 6L18 18"
+                  stroke="#154687" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+
+        <!-- Header -->
+        <div class="flex flex-col items-center gap-3">
+          <img
+          src="/assets/svgs/sociair-logo.svg"
+            alt="Logo"
+            class="w-28"
+          />
+          <p class="text-lg font-semibold text-gray-700">
+            <span class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent">
+              Super App
+            </span>
+            For Your Businesses
+          </p>
+        </div>
+
+        <!-- Body -->
+        <div class="flex flex-col gap-4 w-full">
+          <h2 class="text-xl font-semibold text-blue-600">
+            Login to Your Account
+          </h2>
+          <form @submit.prevent="handleLogin" class="flex flex-col gap-4">
+            <!-- Email -->
+            <div class="flex flex-col gap-2">
+              <label for="email" class="text-sm font-medium text-gray-600"
+                >Email Address</label
+              >
+              <input
+                v-model="email"
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                class="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="w-full py-3 bg-blue-600 text-white text-lg rounded-full hover:bg-blue-700"
+            >
+              Login
+            </button>
+          </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center gap-3 w-full">
+          <div class="flex-grow h-px bg-gray-300"></div>
+          <p class="text-sm text-gray-500">
+            Don’t have an account?
+            <a @click="showSignupModal = true; showLoginModal = false" class="text-blue-600 font-medium cursor-pointer">Register Now</a>
+          </p>
+          <div class="flex-grow h-px bg-gray-300"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- new signup modal  -->
+  <div>
+    <!-- Modal Overlay with blur -->
+    <div
+      v-if="showSignupModal"
+      class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
+    >
+      <!-- Modal Box -->
+      <div
+        class="bg-white w-[640px] max-w-lg rounded-2xl shadow-lg p-6 relative flex flex-col gap-6"
+      >
+        <!-- Close Button -->
+        <button
+          class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
+          aria-label="Close"
+          @click="showSignupModal = false"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" >
+            <path 
+                d="M18 6L6 18M6 6L18 18"
+                stroke="#154687" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+
+        <!-- Header -->
+        <div class="flex flex-col items-center gap-3">
+          <img
+          src="/assets/svgs/sociair-logo.svg"
+            alt="Logo"
+            class="w-28"
+          />
+          <p class="text-lg font-semibold text-gray-700">
+            <span class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent">
+              Super App
+            </span>
+            For Your Businesses
+          </p>
+        </div>
+
+        <!-- Body -->
+        <div class="flex flex-col gap-4 w-full">
+          <h2 class="text-xl font-semibold text-blue-600">
+            Register Your Account
+          </h2>
+          <form class="flex flex-col gap-4" @submit.prevent="handleSignup">
+            <div class="flex flex-col md:flex-row gap-4">
+              <div class="flex flex-col gap-2 flex-1">
+                <label for="email" class="text-gray-500 text-sm font-medium pl-4">Email Address</label>
+                <div class="bg-white border border-blue-100 rounded-full px-6 py-4">
+                  <input 
+                  type="email" placeholder="Enter your email address"
+                         class="w-full bg-transparent outline-none text-gray-700 text-sm">
+                </div>
+              </div>
+              <div class="flex flex-col gap-2 flex-1">
+                <label for="mobile" class="text-gray-500 text-sm font-medium pl-4">Mobile Number</label>
+                <div class="bg-white border border-blue-100 rounded-full px-6 py-4">
+                  <input 
+                    type="tel" 
+                    placeholder="Enter your phone number"
+                    class="w-full bg-transparent outline-none text-gray-700 text-sm">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="organization" class="text-gray-500 text-sm font-medium pl-4">Organization Name</label>
+              <div class="bg-white border border-blue-100 rounded-full px-6 py-4">
+                <input 
+                  type="text" 
+                  placeholder="Enter your organization name"
+                  class="w-full bg-transparent outline-none text-gray-700 text-sm">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-gray-100 border border-blue-100 rounded-xl h-14 px-4 w-[231px]">
+              <div class="flex items-center gap-3 text-gray-600">
+                <img src="/assets/svgs/checkbox.svg" alt="Checkbox" class="w-6 h-6">
+                <span>I'm not a robot</span>
+              </div>
+              <img src="/assets/svgs/recaptcha.svg" alt="reCAPTCHA" class="w-10 h-10">
+            </div>
+
+            <button type="submit" class="bg-blue-600 text-white rounded-full py-3 text-lg font-medium w-full mt-2">
+              Register
+            </button>
+          </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center gap-3 w-full">
+          <div class="flex-grow h-px bg-gray-300"></div>
+          <p class="text-sm text-gray-500">
+            Already have an account?
+            <a @click="showLoginModal = true; showSignupModal = false" class="text-blue-600 font-medium cursor-pointer">Login</a>
+          </p>
+          <div class="flex-grow h-px bg-gray-300"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
 </template>
 
 <script setup lang="ts">
@@ -323,20 +509,20 @@ const modules = [
     description:
       "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
   },
-  {
-    label: "Accounting",
-    to: "/modules/accounting",
-    icon: accountingIcon,
-    description:
-      "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
-  },
-  {
-    label: "Social Media",
-    to: "/modules/social-media",
-    icon: socialMediaIcon,
-    description:
-      "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
-  },
+  // {
+  //   label: "Accounting",
+  //   to: "/modules/accounting",
+  //   icon: accountingIcon,
+  //   description:
+  //     "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
+  // },
+  // {
+  //   label: "Social Media",
+  //   to: "/modules/social-media",
+  //   icon: socialMediaIcon,
+  //   description:
+  //     "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
+  // },
   {
     label: "E-Commerce",
     to: "/modules/ecommerce",
@@ -344,20 +530,20 @@ const modules = [
     description:
       "Create a sleek online store, manage orders, track inventory, and link customer activity to your CRM — all in one flow.",
   },
-  {
-    label: "Support Ticket",
-    to: "/modules/ticket",
-    icon: ticketIcon,
-    description:
-      "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
-  },
-  {
-    label: "HRS",
-    to: "/modules/hrs",
-    icon: hrsIcon,
-    description:
-      "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
-  },
+  // {
+  //   label: "Support Ticket",
+  //   to: "/modules/ticket",
+  //   icon: ticketIcon,
+  //   description:
+  //     "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
+  // },
+  // {
+  //   label: "HRS",
+  //   to: "/modules/hrs",
+  //   icon: hrsIcon,
+  //   description:
+  //     "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
+  // },
 ];
 
 const toggleMobileMenu = () => {
@@ -407,4 +593,78 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", handleResize);
   if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
 });
+
+
+const showLoginModal = ref(false);
+
+const openLoginModal = () => {
+  showLoginModal.value = true;
+};
+
+const closeLoginModal = () => {
+  showLoginModal.value = false;
+};
+
+const showSignupModal = ref(false);
+
+const openSignupModal = () => {
+  showSignupModal.value = true;
+};
+
+const closeSignupModal = () => {
+  showSignupModal.value = false;
+};
+
+const email = ref('')
+// const password = ref('')
+// const name = ref('')
+
+// form models
+const loginForm = ref({ email: '', password: '' })
+const signupForm = ref({ name: '', email: '', password: '' })
+
+// handlers
+const handleLogin = () => {
+  console.log('Login:', loginForm.value)
+  closeLoginModal()
+}
+const handleSignup = () => {
+  console.log('Signup:', signupForm.value)
+  closeSignupModal()
+}
+
 </script>
+
+<style scoped>
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+/* .glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(140000px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 60px 30px rgba(255, 255, 255, 3);
+} */
+
+.blur-card {
+  background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent background */
+  backdrop-filter: blur(100); /* Blurs the content behind this element */
+  /* border-radius: 1.8rem; */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07); */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+</style>

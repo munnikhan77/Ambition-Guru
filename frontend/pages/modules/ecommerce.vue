@@ -1,7 +1,7 @@
 <template>
   <div class="bg-[#FBFCFE]">
     <div
-      class="gap-2 py-40"
+      class="gap-2"
       style="
         background: linear-gradient(
           180.42deg,
@@ -14,23 +14,24 @@
       "
     >
       <ImageWithContent
-        title="Build Your"
-        highlight="Dream"
-        titleSuffix="Store In Minutes"
+        title="Sell"
+        highlight="Faster,"
+        titleSuffix="Get Paid"
+        highlightSuffix="Quicker"
         description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
         descriptionClass="w-[512px]"
         size="lg"
         type="image"
         :imageSrc="ecommerceHero"
         imageAlt="Sociair Call Page Module"
-        imageClass="absolute h-[600px] pl-20 mb-20"
+        imageClass="-mr-20 lg:-mr-60 xl:-mr-60"
         buttonLabel="Explore Featured Posts"
         buttonTo="/"
       />
     </div>
 
     <div
-      class="py-20"
+      class="web-container py-20"
       style="
         background: linear-gradient(
           1.7deg,
@@ -44,8 +45,7 @@
         highlight="Effortlessly"
         layout="center"
       />
-      <NuxtLink
-        to="/"
+      <div
         class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
       >
         <Grid
@@ -57,7 +57,7 @@
           :iconshadowClass="post.iconshadowClass"
           type="icon"
         />
-      </NuxtLink>
+      </div>
     </div>
 
     <div class="py-40">
@@ -67,7 +67,7 @@
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="absolute object-cover pr-20 mb-20"
+        imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -111,7 +111,7 @@
 <script setup lang="ts">
 import CallToActionText from "~/components/CallToActionText.vue";
 
-import ecommerceHero from "/assets/img/ecommerceHero.png";
+import ecommerceHero from "/assets/img/ecommerce.png";
 import mobile from "/assets/svgs/mobile.svg";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";

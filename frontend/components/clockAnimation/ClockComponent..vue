@@ -3,9 +3,9 @@
     class="font-ibm-plex text-[#2e353e] bg-gradient-to-b from-gray200/4 to-white/70 overflow-x-hidden"
   >
     <div
-      class="container mx-auto flex flex-col items-center justify-center gap-20 px-5 py-10 md:flex-row md:gap-16 lg:px-24 lg:py-20"
+      class="container mx-auto flex flex-col items-center justify-center gap-20 px-30 py-10 md:flex-row md:gap-16 lg:px-24 lg:py-20"
     >
-      <div class="left-column flex flex-col items-center gap-10 md:w-1/2">
+      <div class="left-column flex flex-col items-center gap-10 w-2/3 md:w-1/2">
         <!-- CLOCK -->
         <div
           class="clock-container relative w-[581px] h-[581px] flex-shrink-0 md:scale-75 lg:scale-100 rounded-full"

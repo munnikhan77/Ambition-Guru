@@ -18,7 +18,7 @@
       buttonLabel="Learn More"
       buttonTo="/"
 
-      textWrapperClass="ml-20"
+      textWrapperClass="ml-20 grid grid-cols-1 lg:grid-cols-2"
     />
   </div>
 </template>

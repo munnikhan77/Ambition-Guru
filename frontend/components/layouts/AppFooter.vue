@@ -1,6 +1,6 @@
 <template>
   <div class="relative py-20">
-    <div class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
+    <div class="web-container">
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
         <div class="flex flex-col gap-10">
           <NuxtLink to="/" class="flex items-center space-x-2">
@@ -70,14 +70,14 @@
           <UButton
             to="/login"
             label="Book a Demo"
-            class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px]"
+            class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hidden lg:block"
           />
         </div>
       </div>
 
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
-      <div class="flex items-center justify-center gap-4 cursor-pointer">
+      <div class="flex items-center justify-center gap-4">
         <div v-for="item in partnerships" :key="item.alt" class="">
           <div>
             <img :src="item.icon" :alt="item.alt" class="h-[40px]" />
@@ -87,45 +87,54 @@
 
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
-
       <div class="flex items-center justify-center gap-10">
-    <div class="flex items-center gap-2">
-      <img src="/assets/svgs/phone.svg" alt="phone" class="h-[24px]">
-      <p>+977 01-2285456</p>
-    </div>
-    <div class="flex items-center gap-2">
-      <img src="/assets/svgs/mail.svg" alt="mail" class="h-[24px]">
-      <p>info@sociair.com</p>
-    </div>
+        <div class="flex items-center gap-2">
+          <img src="/assets/svgs/phone.svg" alt="phone" class="h-[24px]" />
+          <p class="text-[#DEEAFB]">+977 01-2285456</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/assets/svgs/mail.svg" alt="mail" class="h-[24px]" />
+          <p class="text-[#DEEAFB]">info@sociair.com</p>
+        </div>
       </div>
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
-
-      <p class="P3 text-[#DEEAFB] text-center">2025 &copy; All Rights Reserved</p>
+      <p class="P3 text-[#DEEAFB] text-center">
+        2025 &copy; All Rights Reserved
+      </p>
       <!-- Floating Go to Top Button -->
-      <button
-        v-if="showGoToTop"
-        class="w-12 h-12 flex items-center justify-center fixed bottom-8 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
-        aria-label="Go to top"
-        @click="goToTop"
+      <transition
+        enter-active-class="transition duration-500 ease-out"
+        enter-from-class="opacity-0 translate-y-10 scale-75"
+        enter-to-class="opacity-100 translate-y-0 scale-100"
+        leave-active-class="transition duration-300 ease-in"
+        leave-from-class="opacity-100 translate-y-0 scale-100"
+        leave-to-class="opacity-0 translate-y-10 scale-75"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          class="text-white"
+        <button
+          v-if="showGoToTop"
+          class="w-12 h-12 flex items-center justify-center fixed bottom-8 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
+          aria-label="Go to top"
+          @click="goToTop"
         >
-          <path
-            d="M18 15l-6-6-6 6"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            class="text-white"
+          >
+            <path
+              d="M18 15l-6-6-6 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </transition>
     </div>
   </div>
 </template>
@@ -157,12 +166,12 @@ const footerNavItems = [
         to: "modules/call",
       },
       { label: "Ecommerce", to: "modules/ecommerce" },
-      { label: "Deals", to: "modules/deals" },
-      { label: "Accounting", to: "modules/accounting" },
-      { label: "Sales", to: "modules/sales" },
-      { label: "Support", to: "modules/support" },
-      { label: "Socials", to: "modules/socials" },
-      { label: "Tickets", to: "modules/ticket" },
+      { label: "Deals", to: "" },
+      { label: "Accounting", to: "" },
+      { label: "Sales", to: "" },
+      { label: "Support", to: "" },
+      { label: "Socials", to: "" },
+      { label: "Tickets", to: "" },
     ],
   },
   {
@@ -225,7 +234,7 @@ const handleScroll = () => {
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const scrolledPercentage = (scrollTop / docHeight) * 100;
 
-  showGoToTop.value = scrolledPercentage >= 60;
+  showGoToTop.value = scrolledPercentage >= 35;
 };
 
 onMounted(() => {

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative max-w-[1440px] mx-auto py-10 px-2"
+    class="relative max-w-screen py-10 px-2"
     style="
       background: linear-gradient(
         180.42deg,
@@ -15,7 +15,7 @@
     <img
       src="/assets/img/contactHero.png"
       alt="Sociair Contact Page Module"
-      class="w-full absolute top-0 h-full right-0 left-0 object-cover mb-10 z-0"
+      class="z-0 w-full absolute top-0 opacity-50 lg:h-[45rem] right-0 left-0 object-cover mb-10 "
       style="
         background: linear-gradient(
           180.42deg,
@@ -50,7 +50,7 @@
                 highlight="Information"
                 description="Fill up the form and our team will get back to you within 24
                 hours"
-                descriptionClass="text-[16px] text-[#444444] pb-2"
+                descriptionClass="text-[16px] font-normal text-[#444444] pb-2"
                 size="sm"
                 layout="left"
                 class="z-10"

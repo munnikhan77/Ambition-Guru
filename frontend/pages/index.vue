@@ -1,9 +1,19 @@
 <template>
-  <div class="bg-[#FBFCFE]">
-    <HeroSection />
-    <SocialMedia />
-    <!-- <ClientsCarousel/> -->
-      <!-- <ClientsCarousel class="pb-20" /> -->
+  <div class="bg-[#FBFCFE] relative">
+    <!-- Hero section -->
+    <HeroSection class="lg:h-[100vh]"/>
+
+    <!-- SocialMedia + ClientsCarousel grouped -->
+    <div class="relative">
+      <SocialMedia />
+
+      <!-- Carousel sticks only while this parent is visible -->
+      <div class="sticky bottom-0 z-0">
+        <ClientsCarousel class="py-6" />
+      </div>
+    </div>
+
+    <!-- Other sections -->
     <ReadyToSimplify />
     <PowerOfModule />
     <ManageSocials />
@@ -15,15 +25,14 @@
     <SociairSays />
     <FAQ />
     <GetStartedSection />
-
-    <!-- <BusinessClock/> -->
   </div>
 </template>
+
 
 <script setup lang="ts">
   import HeroSection from "@/components/home/HeroSection.vue";
 import SocialMedia from "~/components/home/animation/socialMedia.vue";
-// import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
+import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
 import ReadyToSimplify from "~/components/home/ReadyToSimplify.vue";
 import PowerOfModule from "~/components/home/PowerOfModule.vue";
 import ManageSocials from "~/components/home/ManageSocials.vue";

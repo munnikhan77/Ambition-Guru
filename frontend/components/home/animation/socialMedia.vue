@@ -28,7 +28,6 @@
             :imageSrc="socialMedia"
             imageAlt="Sociair Call Page Module"
           />
-          <ClientsCarousel/>
         </div>
       </li>
 
@@ -47,7 +46,6 @@
             :imageSrc="customer"
             imageAlt="Sociair Call Page Module"
           />
-          <ClientsCarousel/>
         </div>
       </li>
 
@@ -68,7 +66,6 @@
             :imageSrc="payment"
             imageAlt="Sociair Call Page Module"
           />
-          <ClientsCarousel/>
         </div>
       </li>
 
@@ -87,7 +84,6 @@
             :imageSrc="dreamWebsite"
             imageAlt="Sociair Call Page Module"
           />
-          <ClientsCarousel/>
         </div>
       </li>
     </ul>
@@ -99,7 +95,7 @@ import socialMedia from "assets/svgs/socialMedia.svg";
 import customer from "assets/svgs/customer.svg";
 import payment from "assets/svgs/payment.svg";
 import dreamWebsite from "assets/svgs/dreamWebsite.svg";
-import ClientsCarousel from "../ClientsCarousel.vue";
+// import ClientsCarousel from "../ClientsCarousel.vue";
 </script>
 
 <style lang="scss" scoped>
@@ -111,9 +107,9 @@ import ClientsCarousel from "../ClientsCarousel.vue";
   --header-height: 80px; /* Set this to your actual header height */
 }
 
-.stacking-cards-container {
-  padding-bottom: 8vh;
-}
+// .stacking-cards-container {
+//   padding-bottom: 8vh;
+// }
 
 .stacking-cards-list {
   list-style: none;
@@ -154,7 +150,14 @@ import ClientsCarousel from "../ClientsCarousel.vue";
 
 .card-content {
   height: 100%;
-  background: rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+        8.8deg,
+        #fbfcfe -5.41%,
+        #fbfcfe -0.47%,
+        rgba(253, 242, 251, 0.5) 52.08%,
+        rgba(254, 248, 243, 0.5) 64.74%,
+        rgba(222, 234, 251, 0.5) 93.93%
+      );
   backdrop-filter: blur(15px);
   /* border-radius: 1.8rem; */
   overflow: hidden;
@@ -239,6 +242,29 @@ import ClientsCarousel from "../ClientsCarousel.vue";
   }
 
   .card-content {
+    border-radius: 1rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .stacking-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* normal spacing instead of stacking */
+    grid-template-rows: unset; /* remove forced stacking heights */
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .stacking-card {
+    position: static !important; /* remove sticky */
+    padding-top: 0 !important;
+  }
+
+  .card-content {
+    transform: none !important; /* remove scale/translate */
+    animation: none !important;
     border-radius: 1rem;
   }
 }

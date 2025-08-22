@@ -1,7 +1,7 @@
 <template>
   <div class="bg-[#FBFCFE]">
-    <!-- Hero Section -->
-    <div
+          <!-- Hero Section -->
+          <div
       class="gap-2 py-40"
       style="
         background: linear-gradient(
@@ -20,7 +20,7 @@
         titleSuffix="and"
         highlightSuffix="Convert"
         description="Automatically capture every call with key details, notes, and context — no manual input required. Stay organized, every time you connect."
-        class="w-full"
+        class="w-full !p-0 !m-0"
         size="lg"
         type="image"
         :imageSrc="chatHero"
@@ -30,8 +30,8 @@
         buttonTo="/"
       />
     </div>
-
-    <div class="grid grid-cols-15 ml-20">
+<div class="web-container">
+    <div class="grid grid-cols-15">
       <div class="col-span-2 z-10 bg-[#FBFCFE] w-[200px] mb-20">
         <div
           class="pt-80"
@@ -65,12 +65,11 @@
             highlight="Chat"
             titleSuffix="Should Be"
             layout="center"
-            class="mb-10 w-[1200px] text-center"
+            class="mb-10 w-[1400px] text-center"
           />
 
-          <NuxtLink
-            to="/"
-            class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 w-[967px] h-[432px] gap-6"
+          <div
+            class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 w-full h-[432px] gap-6 items-center mx-auto"
           >
             <Grid
               v-for="(post, i) in posts"
@@ -79,10 +78,10 @@
               :title="post.title"
               :borderColor="post.borderColor"
               :iconshadowClass="post.iconshadowClass"
-              iconClass="w-[306px] h-[128px] rounded-[32px] flex flex-col px-8 py-6 gap-4"
+              iconClass="w-[400px] h-[128px] rounded-[32px] flex flex-col px-8 py-6 gap-4"
               type="icon"
             />
-          </NuxtLink>
+          </div>
         </div>
 
         <VideoWithTitle
@@ -98,7 +97,7 @@
           <img
             src="assets/svgs/instantlyBanner.svg"
             alt="quickBannar"
-            class="absolute mt-30 pl-88"
+            class="absolute mt-30 pl-120"
           />
           <div class="pt-50">
             <ImageWithContent
@@ -107,22 +106,25 @@
               description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
               size="m"
               type="image"
-              Class="pl-0"
+              Class="!p-0 !m-0"
               :imageSrc="chatStandby"
               imageAlt="Sociair Call Page Module"
               imageClass="absolute right-[-120px] w-[520px] h-[574px] top-0 overflow-visible"
               buttonLabel="Try it Call"
               buttonTo="/"
+              textWrapperClass="!w-[200px]"
             />
           </div>
         </div>
 
         <div class="gap-10 py-20">
+         <div class="flex justify-center items-center">
           <img
             src="assets/img/ChatAi.png"
             alt="Never miss Call"
             class="w-[976px]"
-          />
+          /> 
+         </div>
           <CallToActionText
             title="Your AI Assistant That Never"
             highlight="Misses"
@@ -155,6 +157,7 @@
     <div>
       <GetStartedSection />
     </div>
+</div>
   </div>
 </template>
 

@@ -1,5 +1,5 @@
 <template>
-  <div :class="Class" class="px-[20px] sm:px-[40px] md:px-[120px] gap-x-20 gap-y-10" >
+  <div :class="Class" class="web-container gap-x-20 gap-y-10" >
     <!-- Text Content -->
     <div :class="textWrapperClass">
       <div>
@@ -104,7 +104,7 @@ const props = withDefaults(
   
   {
     Class:
-      "grid grid-cols-1 lg:grid-cols-2 items-center py-20 pl-30 relative | ",
+      "grid grid-cols-1 lg:grid-cols-2 items-center py-20 relative | ",
     buttonTo: "/",
     imageAlt: "Illustration",
     layout: "normal",

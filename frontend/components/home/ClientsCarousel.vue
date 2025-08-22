@@ -1,7 +1,12 @@
 <template>
-  <Carousel v-bind="carouselConfig" :autoplay="1500" :infinite="true" >
+  <Carousel
+    v-bind="carouselConfig"
+    :autoplay="1500"
+    :infinite="true"
+    class="bg-[#FFFFFF]"
+  >
     <Slide v-for="client in clients" :key="client.name">
-      <img :src="client.logo" :alt="client.name" class="h-[60px]" />
+      <img :src="client.logo" :alt="client.name" class="h-[40px]" />
     </Slide>
   </Carousel>
 </template>
@@ -27,7 +32,7 @@ const carouselConfig = {
       itemsToShow: 3, // Show 3 items on medium screens
     },
     1024: {
-      itemsToShow: 6, // Show 5 items on large screens
+      itemsToShow: 7, // Show 5 items on large screens
     },
   },
 };
@@ -55,4 +60,3 @@ const clients = [
   },
 ];
 </script>
-

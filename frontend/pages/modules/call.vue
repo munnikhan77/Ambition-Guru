@@ -42,19 +42,18 @@
       description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
       type="image"
       :imageSrc="mobile"
-      imageClass="w-[614px] h-[566px]"
+      imageClass="w-full h-full"
       imageAlt="Sociair Call Page Mobile"
       buttonLabel="Start A Call Now"
       buttonTo="/"
     />
-    <div class="py-20">
+    <div class="py-20 web-container">
       <CallToActionText
         highlight="Everything"
         titleSuffix="You Need In A Call"
         layout="center"
       />
-      <NuxtLink
-        to="/"
+      <div
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
       >
         <Grid
@@ -68,7 +67,7 @@
           class="w-[320px]"
           type="icon"
         />
-      </NuxtLink>
+      </div>
     </div>
 
     <img
@@ -135,7 +134,7 @@
 import CallToActionText from "~/components/CallToActionText.vue";
 
 import moduleHero from "/assets/img/moduleHero.png";
-import mobile from "/assets/svgs/mobile.svg";
+import mobile from "/assets/img/mobiles.png";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import videoSrc from "@/assets/videos/testvideo.mp4";

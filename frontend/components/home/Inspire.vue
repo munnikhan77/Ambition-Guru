@@ -1,154 +1,109 @@
 <template>
   <section class="py-20 bg-white overflow-x-hidden">
-    <CallToActionText
-      title="We Have Stories To"
-      highlight="Inspire"
-      titleSuffix="You"
-      layout="center"
-    />
+    <div class="text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#2E353E]">
+        We Have Stories To <span class="text-[#E77619]">Inspire</span> You
+      </h2>
+    </div>
 
-    <div class="relative w-full max-w-[1440px] mx-auto mt-10 overflow-visible">
+    <div class="relative w-full max-w-[1440px] mx-auto mt-10 h-[450px]">
+      <!-- Custom Prev Button -->
       <button
-        @click="prevSlide"
-        class="absolute left-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
+        class="hidden swiper-button-prev-custom absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:flex items-center justify-center transition-all duration-300 cursor-pointer rounded-full"
       >
-        <img :src="arrowLeft" alt="Previous" class="w-8 h-8" />
+        <img :src="arrowLeft" alt="Previous" class="w-10 h-10" />
       </button>
 
+      <!-- Custom Next Button -->
       <button
-        @click="nextSlide"
-        class="absolute right-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center hover:opacity-75 transition-opacity"
+        class="hidden swiper-button-next-custom absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:flex items-center justify-center transition-all duration-300 cursor-pointer rounded-full"
       >
-        <img :src="arrowRight" alt="Next" class="w-8 h-8" />
+        <img :src="arrowRight" alt="Next" class="w-10 h-10" />
       </button>
 
-      <!-- Carousel Container -->
-      <div class="relative w-full mx-auto">
-        <div class="flex items-center justify-center relative w-full h-full">
-          <!-- Previous Card (Left) - Half outside screen -->
-          <div
-            class="absolute top-1/2 transform -translate-y-1/2 opacity-50 scale-100 transition-all duration-300 z-10"
-            style="
-              width: 394px;
-              height: auto;
-              left: -32px;
-              box-shadow: 2px 2px 10px 0px #2374e114;
-            "
-          >
-            <div class="bg-white rounded-[16px] overflow-hidden">
-              <div class="grid grid-cols-[40%_60%] w-[627px] mx-auto">
-                <div class="relative">
+       <!-- Swiper -->
+       <swiper
+        :loop="true"
+        :centeredSlides="true"
+        :watchSlidesProgress="true"
+        :loopedSlides="3"
+        :navigation="{
+          nextEl: '.swiper-button-next-custom',
+          prevEl: '.swiper-button-prev-custom',
+        }"
+        :speed="600"
+        :autoplay="{
+          delay: 5000,
+          disableOnInteraction: false,
+        }"
+        :modules="[Navigation, Autoplay]"
+        @progress="onProgress"
+        @setTransition="onSetTransition"
+        class="testimonial-swiper"
+        :breakpoints="{
+          320: { slidesPerView: 1, spaceBetween: -20 },       // Mobile
+          640: { slidesPerView: 1.2, spaceBetween: -100 },   // Small tablets
+          768: { slidesPerView: 1.5, spaceBetween: -200 },   // Tablets
+          1024: { slidesPerView: 2, spaceBetween: -200 },    // Small desktops
+          1280: { slidesPerView: 2.2, spaceBetween: -200 },  // Large screens
+        }"
+      >
+        <swiper-slide
+          v-for="(post, index) in posts"
+          :key="index"
+          class="flex justify-center items-center px-2 sm:px-4"
+        >
+          <div class="testimonial-card w-full sm:w-[500px] md:w-[600px] lg:w-[700px]">
+            <div class="bg-white rounded-[16px] overflow-hidden shadow-sm h-full">
+              <div class="grid grid-cols-1 sm:grid-cols-[50%_60%] h-full">
+                <div class="relative overflow-hidden h-52 sm:h-full">
                   <img
-                    :src="posts[prevIndex].imageSrc"
-                    alt="Previous post"
-                    class="w-full h-full object-cover rounded-l-[16px]"
+                    :src="post.imageSrc"
+                    :alt="post.name"
+                    class="w-full h-full object-cover"
                   />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-r from-transparent to-black/10"
+                  ></div>
                 </div>
-                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[67px]">
-                  <p class="text-[#5C6A7C] P3">
-                    {{ posts[prevIndex].description }}
-                  </p>
-                  <div class="space-y-1">
-                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
-                      {{ posts[prevIndex].name }}
+                <div class="flex flex-col justify-between bg-white p-6 sm:p-8">
+                  <div>
+                    <p class="text-[#5C6A7C] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                      {{ post.description }}
+                    </p>
+                  </div>
+                  <div class="space-y-1 sm:space-y-2">
+                    <div class="text-[#E77619] font-semibold text-base sm:text-lg">
+                      {{ post.name }}
                     </div>
-                    <div class="text-[#2E353E] P3">
-                      {{ posts[prevIndex].company }}
+                    <div class="text-[#2E353E] font-medium text-sm sm:text-base">
+                      {{ post.company }}
                     </div>
-                    <div class="text-[#73849B] P2">
-                      {{ posts[prevIndex].location }}
+                    <div class="text-[#73849B] text-xs sm:text-sm">
+                      {{ post.location }}
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- Main Card (Center) -->
-          <div class="relative z-20">
-            <div
-              class="bg-white rounded-[16px] overflow-hidden"
-              style="box-shadow: 2px 2px 10px 0px #2374e114; height: auto"
-            >
-              <div class="grid grid-cols-[40%_60%] max-w-[662px] w-full mx-auto">
-                <div class="relative">
-                  <img
-                    :src="posts[currentIndex].imageSrc"
-                    alt="current post"
-                    class="w-full h-full object-cover rounded-l-[16px]"
-                  />
-                </div>
-                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[140px]">
-                  <p class="text-[#5C6A7C] P3">
-                    {{ posts[currentIndex].description }}
-                  </p>
-                  <div class="space-y-1">
-                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
-                      {{ posts[currentIndex].name }}
-                    </div>
-                    <div class="text-[#2E353E] P3">
-                      {{ posts[currentIndex].company }}
-                    </div>
-                    <div class="text-[#73849B] P2">
-                      {{ posts[currentIndex].location }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Next Card (Right) - Half outside screen -->
-          <div
-            class="absolute top-1/2 transform -translate-y-1/2 opacity-50 scale-100 transition-all duration-2 z-10"
-            style="
-              width: 394px;
-              right: -32px;
-              height: auto;
-              box-shadow: 2px 2px 10px 0px #2374e114;
-            "
-          >
-            <div class="bg-white rounded-[16px] overflow-hidden">
-              <div class="grid grid-cols-[40%_60%] w-[627px] mx-auto">
-                <div class="relative">
-                  <img
-                    :src="posts[nextIndex].imageSrc"
-                    alt="next post"
-                    class="w-full h-full object-cover rounded-l-[16px]"
-                  />
-                </div>
-                <div class="py-6 px-10 flex flex-col bg-[#FFFFFF] gap-[67px]">
-                  <p class="text-[#5C6A7C] P3">
-                    {{ posts[nextIndex].description }}
-                  </p>
-                  <div class="space-y-1">
-                    <div class="text-[#E77619] P3-M divide-x divide-[#DEEAFB]">
-                      {{ posts[nextIndex].name }}
-                    </div>
-                    <div class="text-[#2E353E] P3">
-                      {{ posts[nextIndex].company }}
-                    </div>
-                    <div class="text-[#73849B] P2">
-                      {{ posts[nextIndex].location }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+        </swiper-slide>
+      </swiper>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import { Navigation, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/autoplay";
 
+// Import assets
 import Sabin from "/assets/svgs/clients/SociairPeople/Sabin.svg";
 import Sabin1 from "/assets/svgs/clients/SociairPeople/Sabin1.svg";
 import Sabin2 from "/assets/svgs/clients/SociairPeople/Sabin2.svg";
-
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
 
@@ -177,24 +132,142 @@ const posts = [
     company: "News Nepal, Founder",
     location: "Texas, USA",
   },
+  {
+    imageSrc: Sabin,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Sabin Neupane",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin1,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Elina Ray",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin2,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Kabita Nepali",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Sabin Neupane",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin1,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Elina Ray",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin2,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Kabita Nepali",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Sabin Neupane",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin1,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Elina Ray",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
+  {
+    imageSrc: Sabin2,
+    description:
+      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
+    name: "Kabita Nepali",
+    company: "News Nepal, Founder",
+    location: "Texas, USA",
+  },
 ];
 
-const currentIndex = ref(0);
+// scale and fade cards based on progress
+function onProgress(swiper: any) {
+  swiper.slides.forEach((slideEl: HTMLElement) => {
+    const progress = (slideEl as any).progress;
+    const scale = 1 - Math.min(Math.abs(progress * 0.2), 0.3); // shrink as it moves away
+    let opacity = 1 - Math.min(Math.abs(progress * 0.5), 0.6);
 
-const prevIndex = computed(() => {
-  return currentIndex.value === 0 ? posts.length - 1 : currentIndex.value - 1;
-});
+    // Get the index of the active slide. Swiper's progress is -1 for the previous slide and +1 for the next.
+    if (Math.abs(progress) < 1.5) {
+      opacity = 1;
+    }
 
-const nextIndex = computed(() => {
-  return (currentIndex.value + 1) % posts.length;
-});
-
-function nextSlide() {
-  currentIndex.value = (currentIndex.value + 1) % posts.length;
+    slideEl.style.transform = `scale(${scale})`;
+    slideEl.style.opacity = `${opacity}`;
+    slideEl.style.zIndex = `${100 - Math.abs(progress * 10)}`;
+  });
 }
 
-function prevSlide() {
-  currentIndex.value =
-    currentIndex.value === 0 ? posts.length - 1 : currentIndex.value - 1;
+function onSetTransition(swiper: any, transition: number) {
+  swiper.slides.forEach((slideEl: HTMLElement) => {
+    slideEl.style.transition = `${transition}ms`;
+  });
 }
 </script>
+
+<style scoped>
+.testimonial-swiper {
+  width: 100%;
+  height: 100%;
+  /* Apply fade effect to the ends */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 15%,
+    black 25%,
+    black 75%,
+    rgba(0, 0, 0, 0.8) 85%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 15%,
+    black 25%,
+    black 75%,
+    rgba(0, 0, 0, 0.8) 85%,
+    transparent 100%
+  );
+}
+
+.testimonial-swiper .swiper-slide {
+  /* width: 100%; */
+  height: 30rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.testimonial-card {
+  width: 43.75rem;
+  height: 28rem;
+  margin-bottom: 2rem;
+}
+</style>

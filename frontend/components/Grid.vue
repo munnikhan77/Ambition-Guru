@@ -8,11 +8,11 @@
       <img
         :src="imageSrc"
         :alt="imageAlt"
-        class="w-full h-48 object-cover rounded-t-[32px]"
+        class="w-full h-2/4 object-cover rounded-t-[32px]"
       />
       <div class="flex flex-col flex-grow p-4">
         <div :class="[titleClass]">{{ title }}</div>
-        <p v-if="description" :class="[descriptionClass]">
+        <p v-if="description" :class="[descriptionClass]" >
           {{ description }}
         </p>
         <p v-if="description2" :class="[description2Class]">
@@ -104,8 +104,8 @@ const props = withDefaults(
     buttonTo: "/",
     type: "icon",
     titleClass: "text-[#2E353E]  P3-M !font-semibold |",
-    descriptionClass: "text-[#73849B] flex-grow P3  mt-4 |",
-    description2Class: "text-[#2374E1] hover:underline flex-grow P3-M|",
+    descriptionClass: "text-[#73849B] flex-grow P3  mt-4 line-clamp-2 |",
+    description2Class: "text-[#2374E1] hover:underline flex-grow P3-M line-clamp-2 |",
     imageClass:
       "w-full max-w-full h-[406px] rounded-[32px] flex flex-col border border-[#DEEAFB] hover:bg-[#F0F8FE] border- 1px |",
     iconClass: "rounded-[32px] flex flex-col px-8 py-6 font-medium gap-4 |",

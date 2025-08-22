@@ -1,5 +1,6 @@
 <template>
-  <section class="relative w-full overflow-hidden"
+  <section 
+    class="web-container relative w-full overflow-hidden"
     style="
       background: linear-gradient(
         110.87deg,
@@ -15,7 +16,7 @@
         class="hidden sm:block absolute top-28 left-100 w-auto h-[120px] object-cover"
       />
     </div>
-    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
       <div class="grid grid-cols-1 lg:grid-cols-2 items-center py-12 lg:py-20 relative z-20">
         <div class="w-full max-w-full lg:max-w-[490px] text-center lg:text-left flex flex-col gap-6">
           <CallToActionText
@@ -42,11 +43,11 @@
             </NuxtLink>
           </div>
         </div>
-        <div class="mt-12 lg:mt-0 flex justify-center lg:justify-end">
+        <div class="mt-12 lg:mt-0 ml-auto -mr-20 lg:-mr-32 xl:-mr-40">
           <img
             :src="run_business_section"
             alt="Run Business"
-            class="w-full max-w-[500px] lg:max-w-none h-auto lg:h-[574px] object-contain"
+            class="w-full max-w-full lg:max-w-none h-auto lg:h-[574px] object-contain"
           />
         </div>
       </div>

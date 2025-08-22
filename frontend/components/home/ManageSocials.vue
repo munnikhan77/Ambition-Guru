@@ -1,5 +1,5 @@
 <template>
-  <div class="relative">
+  <div>
     <div class="relative">
       <img
         src="assets/svgs/m-baner.svg"
