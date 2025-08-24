@@ -50,7 +50,7 @@
     <img
       src="/assets/img/OurValues.png"
       alt="our values image"
-      class="w-full h-[348px]"
+      class="w-full h-full"
     />
   </div>
 </template>

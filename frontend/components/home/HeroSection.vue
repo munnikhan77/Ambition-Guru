@@ -1,5 +1,5 @@
 <template>
-  <section>
+  <section class="pb-8 sm:pb-0">  
     <div
       class="bg-[#FBFCFE]"
       style="
@@ -13,26 +13,42 @@
         );
       "
     >
-      <div class="gap-0 relative">
+      <div class="gap-0">
         <ImageWithContent
           highlight="Super App"
           titleSuffix="For Your Businesses"
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
-          Class="grid grid-cols-2 lg:grid-cols-2 items-center pt-20 pb-15 px-30 !font-bold"
+          highlightClass="font-900"
+          Class="grid grid-col-1 lg:grid-cols-2 items-center pt-20 justify-center lg:h-[60vh]"
+          imageClass="lg:h-[70vh]"
           size="lg-b"
-          type="image"
+          type="image"  
           :imageSrc="homeHero"
           imageAlt="Sociair Call Page Module"
-          buttonLabel="Get Started Now"
+          buttonLabel="Book a free trial now"
+          titleClass="leading-[1.3] !font-bold"
           buttonTo="/"
+          tag="h2"
         />
       </div>
 
       <div
-        class="grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center pb-20 px-30 gap-8 relative object cover"
+        class="web-container lg:h-[40vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
       >
-        <div v-for="(post, i) in posts" :key="i" :class="post.class">
+        <div 
+          v-for="(post, i) in posts" 
+          :key="i" 
+          class="flex justify-center items-center"
+          :class="[
+            post.class,
+            'border-l border-[#DEEAFB] pl-4',
+            'sm:border-l-0',
+            'md:border-l md:pl-6',
+            'lg:border-l lg:pl-6',
+            i === 0 ? 'md:border-l-0 md:pl-0 lg:border-l-0 lg:pl-0' : ''
+          ]"
+        >
           <img
             :src="post.imageSrc"
             alt="post image"

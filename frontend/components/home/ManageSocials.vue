@@ -1,0 +1,32 @@
+<template>
+  <div>
+    <div class="relative">
+      <img
+        src="assets/svgs/m-baner.svg"
+        alt="quickBannar"
+        class="absolute lg:top-8 lg:left-110 z-10 hidden lg:block w-auto h-[120px] mb-2"
+      />
+    </div>
+    <ImageWithContent
+      title="Manage All Your"
+      highlight="Socials"
+      Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center"
+      titleSuffix=" in One Place"
+      description="Sociair lets you connect multiple social media profiles like Facebook,
+      Instagram, LinkedIn, and more — so you can publish content, schedule
+      posts, track analytics, and engage with your audience without
+      switching between platforms."
+      type="image"
+      :imageSrc="socialMedia"
+      imageAlt="Sociair Call Page Module"
+      buttonLabel="Connect Profiles"
+      buttonTo="/"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import ImageWithContent from "../ImageWithContent.vue";
+import socialMedia from "/assets/svgs/manage-social-medias.svg";
+
+</script>

@@ -1,6 +1,6 @@
 <template>
   <NuxtLink to="/" class="items-center">
-    <div :class="[imageClass, Class, borderColor]">
+    <div :class="[imageClass, Class, borderColor, bgColor]">
       <img :class="[imageClass]" :src="imageSrc" />
       <div :class="[titleClass]">
         {{ title }}
@@ -27,16 +27,17 @@ const props = withDefaults(
 
     button?: string;
     borderColor?: string;
+    bgColor?: string;
   }>(),
   {
     Class:
-      "p-4 mt-2 flex w-[200px] h-[62px] items-center border border-[#DEEAFB] rounded-[24px] bg-white .P1-M  text-[#154687] font-semibold | ",
+      "p-4 mt-2 flex w-[200px] h-[62px] items-center border border-[#DEEAFB] rounded-[24px] .P1-M  text-[#154687] font-semibold | ",
     title: "",
     titleClass: "text-[#154687] P1-M !font-semibold | ",
     buttonLabel: "",
     buttonTo: "",
     imageClass: "object-cover  mr-4",
-    borderColor: "1px solid var(--ShadesofPrimary-100, #DEEAFB);",
+    borderColor: "1px solid var(--ShadesofPrimary-100, #DEEAFB) |",
   }
 );
 </script>

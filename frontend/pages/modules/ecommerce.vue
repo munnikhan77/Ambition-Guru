@@ -1,30 +1,51 @@
 <template>
-  <div>
-    <div class="gap-2 py-40">
+  <div class="bg-[#FBFCFE]">
+    <div
+      class="gap-2"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) -4.93%,
+          rgba(240, 248, 254, 0.35) 5.97%,
+          rgba(254, 248, 243, 0.8) 70.36%,
+          rgba(254, 248, 243, 0.6) 100.34%
+        );
+      "
+    >
       <ImageWithContent
-        title="Build Your"
-        highlight="Dream"
-        titleSuffix="Store In Minutes"
+        title="Sell"
+        highlight="Faster,"
+        titleSuffix="Get Paid"
+        highlightSuffix="Quicker"
         description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
         descriptionClass="w-[512px]"
         size="lg"
         type="image"
         :imageSrc="ecommerceHero"
         imageAlt="Sociair Call Page Module"
-        imageClass="absolute h-[600px] pl-20 mb-20"
+        imageClass="-mr-20 lg:-mr-60 xl:-mr-60"
         buttonLabel="Explore Featured Posts"
         buttonTo="/"
       />
     </div>
 
-    <div class="py-20">
+    <div
+      class="web-container py-20"
+      style="
+        background: linear-gradient(
+          1.7deg,
+          rgba(254, 248, 243, 0.2) 44.34%,
+          rgba(254, 248, 243, 0.9) 119.44%
+        );
+      "
+    >
       <CallToActionText
         title="Features That Help You Sell More"
         highlight="Effortlessly"
         layout="center"
       />
-      <NuxtLink
-        to="/"
+      <div
         class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
       >
         <Grid
@@ -36,7 +57,7 @@
           :iconshadowClass="post.iconshadowClass"
           type="icon"
         />
-      </NuxtLink>
+      </div>
     </div>
 
     <div class="py-40">
@@ -46,7 +67,7 @@
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="absolute object-cover pr-20 mb-20"
+        imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -57,8 +78,7 @@
     <VideoWithTitle
       title="See How Easy "
       highlight="Easy"
-      titleSuffix="It Is to
-    Launch a Store in"
+      titleSuffix="It Is to Launch a Store in"
       highlightSuffix="Sociair"
       class="py-20 w-full"
       layout="center"
@@ -74,6 +94,7 @@
         description="Discover powerful features that help you build, manage, and grow your business — all from one smart dashboard. Everything you need, nothing you don’t."
         type="image"
         :imageSrc="builtBusiness"
+        Class="grid grid-cols-1 lg:grid-cols-2 items-center py-20 px-30 relative "
         imageClass="w-[624px] h-[618px]"
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"
@@ -90,7 +111,7 @@
 <script setup lang="ts">
 import CallToActionText from "~/components/CallToActionText.vue";
 
-import ecommerceHero from "/assets/img/ecommerceHero.png";
+import ecommerceHero from "/assets/img/ecommerce.png";
 import mobile from "/assets/svgs/mobile.svg";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";

@@ -1,93 +1,147 @@
 <template>
-  <UContainer class="px-4 py-20 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
-      <div class="flex flex-col gap-10">
-        <NuxtLink to="/" class="flex items-center space-x-2">
+  <div class="relative py-20">
+    <div class="web-container">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
+        <div class="flex flex-col gap-10">
+          <NuxtLink to="/" class="flex items-center space-x-2">
+            <img
+              src="/assets/svgs/sociair-logo.svg"
+              alt="Sociair Logo"
+              class="h-[50.5px]"
+            />
+          </NuxtLink>
+
+          <p class="P1 text-[#BDD5F6]">
+            Enrich your business with our innovative tools and services. We will
+            make sure you will yield maximum results.
+          </p>
+
+          <div class="flex gap-3">
+            <NuxtLink to="/" class="flex items-center space-x-2">
+              <img
+                src="/assets/svgs/google-play.svg"
+                alt="Sociair Logo"
+                class="h-[48px]"
+              />
+            </NuxtLink>
+            <NuxtLink to="/" class="flex items-center space-x-2">
+              <img
+                src="/assets/svgs/app-store.svg"
+                alt="Sociair Logo"
+                class="h-[48px]"
+              />
+            </NuxtLink>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-10">
+          <div v-for="items in footerNavItems" :key="items.title">
+            <h3 class="P1-M text-[#F0F8FE]">{{ items.title }}</h3>
+
+            <ul class="flex flex-col gap-4 pt-6">
+              <li v-for="item in items.modules" :key="item.label">
+                <NuxtLink
+                  :to="item.to"
+                  class="P3 text-[#BDD5F6] hover:underline"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between mt-6">
+        <div class="flex gap-[32px] cursor-pointer">
+          <div v-for="item in socialMediaItems" :key="item.to" class="">
+            <NuxtLink :to="item.to" class="flex items-center space-x-2">
+              <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
+            </NuxtLink>
+          </div>
+        </div>
+
+        <div class="relative">
           <img
-            src="/assets/svgs/sociair-logo.svg"
-            alt="Sociair Logo"
-            class="h-[50.5px]"
+            src="/assets/svgs//linked-arrow.svg"
+            alt="Demo Arrow"
+            class="h-[60px] absolute -top-[60px] -right-[5px]"
           />
-        </NuxtLink>
 
-        <p class="P1 text-[#BDD5F6]">
-          Enrich your business with our innovative tools and services. We will
-          make sure you will yield maximum results.
-        </p>
+          <UButton
+            to="/login"
+            label="Book a Demo"
+            class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hidden lg:block"
+          />
+        </div>
+      </div>
 
-        <div class="flex gap-3">
-          <NuxtLink to="/" class="flex items-center space-x-2">
-            <img
-              src="/assets/svgs/google-play.svg"
-              alt="Sociair Logo"
-              class="h-[48px]"
+      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
+
+      <div class="flex items-center justify-center gap-4">
+        <div v-for="item in partnerships" :key="item.alt" class="">
+          <div>
+            <img :src="item.icon" :alt="item.alt" class="h-[40px]" />
+          </div>
+        </div>
+      </div>
+
+      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
+
+      <div class="flex items-center justify-center gap-10">
+        <div class="flex items-center gap-2">
+          <img src="/assets/svgs/phone.svg" alt="phone" class="h-[24px]" />
+          <p class="text-[#DEEAFB]">+977 01-2285456</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <img src="/assets/svgs/mail.svg" alt="mail" class="h-[24px]" />
+          <p class="text-[#DEEAFB]">info@sociair.com</p>
+        </div>
+      </div>
+      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
+
+      <p class="P3 text-[#DEEAFB] text-center">
+        2025 &copy; All Rights Reserved
+      </p>
+      <!-- Floating Go to Top Button -->
+      <transition
+        enter-active-class="transition duration-500 ease-out"
+        enter-from-class="opacity-0 translate-y-10 scale-75"
+        enter-to-class="opacity-100 translate-y-0 scale-100"
+        leave-active-class="transition duration-300 ease-in"
+        leave-from-class="opacity-100 translate-y-0 scale-100"
+        leave-to-class="opacity-0 translate-y-10 scale-75"
+      >
+        <button
+          v-if="showGoToTop"
+          class="w-12 h-12 flex items-center justify-center fixed bottom-8 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
+          aria-label="Go to top"
+          @click="goToTop"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            class="text-white"
+          >
+            <path
+              d="M18 15l-6-6-6 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             />
-          </NuxtLink>
-          <NuxtLink to="/" class="flex items-center space-x-2">
-            <img
-              src="/assets/svgs/app-store.svg"
-              alt="Sociair Logo"
-              class="h-[48px]"
-            />
-          </NuxtLink>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-10">
-        <div v-for="items in footerNavItems" :key="items.title">
-          <h3 class="P1-M text-[#F0F8FE]">{{ items.title }}</h3>
-
-          <ul class="flex flex-col gap-4 pt-6">
-            <li v-for="item in items.modules" :key="item.label">
-              <NuxtLink :to="item.to" class="P3 text-[#BDD5F6] hover:underline">
-                {{ item.label }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
-      </div>
+          </svg>
+        </button>
+      </transition>
     </div>
-
-    <div class="flex flex-wrap items-center justify-between mt-6">
-      <div class="flex gap-[32px]">
-        <div v-for="item in socialMediaItems" :key="item.to" class="">
-          <NuxtLink :to="item.to" class="flex items-center space-x-2">
-            <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
-          </NuxtLink>
-        </div>
-      </div>
-
-      <div class="relative">
-        <img
-          src="/assets/svgs//linked-arrow.svg"
-          alt="Demo Arrow"
-          class="h-[60px] absolute -top-[60px] -right-[5px]"
-        />
-
-        <UButton
-          to="/login"
-          label="Book a Demo"
-          class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px]"
-        />
-      </div>
-    </div>
-
-    <div class="h-[1px] bg-[#454F5D] w-full my-6" />
-
-    <div class="flex items-center justify-center gap-4">
-      <div v-for="item in partnerships" :key="item.alt" class="">
-        <div>
-          <img :src="item.icon" :alt="item.alt" class="h-[40px]" />
-        </div>
-      </div>
-    </div>
-
-    <div class="h-[1px] bg-[#454F5D] w-full my-6" />
-
-    <p class="P3 text-[#DEEAFB] text-center">2025 © All Rights Reserved</p>
-  </UContainer>
+  </div>
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from "vue";
+
 import facebook from "~/assets/svgs/facebook.svg";
 import instagram from "~/assets/svgs/instagram.svg";
 import twitter from "~/assets/svgs/twitter.svg";
@@ -95,24 +149,29 @@ import linkedin from "~/assets/svgs/linkedin.svg";
 import youtube from "~/assets/svgs/youtube.svg";
 import linkedin_marketing_partner from "~/assets/svgs/linkedin-marketing-partner.svg";
 import meta_business_partner from "~/assets/svgs/meta-business-partner.svg";
-import tiktok_marketing_partner from "~/assets/svgs/tiktok-marketing-partner.svg";
+import tiktok_marketing_partner from "~/assets/svgs/tiktok.svg";
+import whatsapp_marketing_partner from "~/assets/svgs/whatsapp.svg";
+// import arrowDownIcon from "assets/svgs/arrow-down.svg";
+
+// import { HugeiconsIcon } from "@hugeicons/vue";
+//import ArrowUp01Icon from "@hugeicons-pro/core-stroke-rounded";
 
 const footerNavItems = [
   {
     title: "Modules",
     modules: [
-      { label: "Chat", to: "/chats" },
+      { label: "Chat", to: "modules/chat" },
       {
         label: "Calls",
-        to: "/calls",
+        to: "modules/call",
       },
-      { label: "Ecommerce", to: "/ecommerce" },
-      { label: "Deals", to: "/deals" },
-      { label: "Accounting", to: "/accounting" },
-      { label: "Sales", to: "/sales" },
-      { label: "Support", to: "/support" },
-      { label: "Socials", to: "/socials" },
-      { label: "Tickets", to: "/tickets" },
+      { label: "Ecommerce", to: "modules/ecommerce" },
+      { label: "Deals", to: "" },
+      { label: "Accounting", to: "" },
+      { label: "Sales", to: "" },
+      { label: "Support", to: "" },
+      { label: "Socials", to: "" },
+      { label: "Tickets", to: "" },
     ],
   },
   {
@@ -159,5 +218,30 @@ const partnerships = [
   { icon: meta_business_partner, alt: "Meta Business Partner" },
   { icon: tiktok_marketing_partner, alt: "TikTok Marketing Partner" },
   { icon: linkedin_marketing_partner, alt: "LinkedIn Marketing Partner" },
+  { icon: whatsapp_marketing_partner, alt: "WhatsApp Marketing Partner" },
 ];
+const goToTop = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+};
+
+const showGoToTop = ref(false);
+
+const handleScroll = () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolledPercentage = (scrollTop / docHeight) * 100;
+
+  showGoToTop.value = scrolledPercentage >= 35;
+};
+
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll);
+});
 </script>

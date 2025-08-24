@@ -39,7 +39,7 @@
       />
     </div>
     <!-- OUR VALUES -->
-    <div class="items-center py-20 px-30 gap-20">
+    <div class="web-container items-center py-20 px-30 gap-20">
       <CallToActionText
         title="Our"
         highlight="Values"
@@ -50,7 +50,7 @@
     </div>
 
     <!-- WATCH A DEMO -->
-    <VideoWithTitle
+    <!-- <VideoWithTitle
       title="How It"
       highlight="Works"
       titleSuffix=", Watch A"
@@ -58,7 +58,7 @@
       layout="center"
       :videoSrc="videoSrc"
       :playIcon="play_video"
-    />
+    /> -->
 
     <!-- SYSTEM BEHIND SUCCESS -->
     <ImageWithContent
