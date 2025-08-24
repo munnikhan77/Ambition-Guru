@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@nuxt/icon",
     "@nuxt/devtools",
+    "@pinia/nuxt",
   ],
   app: {
     head: {

@@ -7,20 +7,23 @@
     <div
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 mt-10"
     >
+    <NuxtLink
+      v-for="post in posts"
+      :key="post.id"
+      :to="`/blogs/${post.id}`"
+    >
       <Grid
-        v-for="(post, i) in posts"
-        :key="i"
         :imageSrc="post.imageSrc"
         :title="post.title"
-        :description="post.description"
-        :descriptionClass="'line-clamp-2 text-[#73849B] P3 mt-4'"
+        :description="post.shortDescription"
         shadow="yes"
-        class="w-full max-w-sm sm:max-w-md lg:max-w-[384px] h-auto gap-4"
+        class="w-[384px] h-[406px] gap-4 hover:bg-[#F0F8FE]"
         type="image"
         button="yes"
         buttonLabel="Read More"
-        buttonTo="blogs/detail"
+        :buttonTo="`/blogs/${post.id}`"
       />
+    </NuxtLink>
       <!-- If you need dynamic routes, uncomment below -->
       <!-- :buttonTo="`/blogs/detail/${post.id}`" -->
     </div>
@@ -39,28 +42,8 @@
 <script setup>
 import { UButton } from "#components";
 import Grid from "~/components/Grid.vue";
-import blog1 from "@/assets/img/blog1.png";
-import blog2 from "@/assets/img/blog2.png";
-import blog3 from "@/assets/img/blog3.png";
+import { useBlogsStore } from "@/stores/blogs"
 
-const posts = [
-  {
-    imageSrc: blog1,
-    title: "How Sociair Handles Social Media So You Don't Have To",
-    description:
-      "Struggling to manage Instagram, Facebook, and LinkedIn separately? Sociair lets you plan lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.",
-  },
-  {
-    imageSrc: blog2,
-    title: "How Sociair Makes Customer Support Delightfully Easy",
-    description:
-      "Answer tickets, chats, and emails from one unified inbox. Discover how your support",
-  },
-  {
-    imageSrc: blog3,
-    title: "Say Goodbye to Multiple Tools — Sociair Brings It All Together",
-    description:
-      "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all",
-  },
-];
+const store = useBlogsStore()
+const posts = store.blogs.slice(0, 3)
 </script>
