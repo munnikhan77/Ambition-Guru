@@ -3,12 +3,12 @@
     class="font-ibm-plex text-[#2e353e] bg-gradient-to-b from-gray200/4 to-white/70 overflow-x-hidden"
   >
     <div
-      class="container mx-auto flex flex-col items-center justify-center gap-20 px-30 py-10 md:flex-row md:gap-16 lg:px-24 lg:py-20"
+      class="container mx-auto flex flex-col items-center justify-center gap-20 px-30 md:flex-row md:gap-16 lg:px-24 lg:py-20"
     >
       <div class="left-column flex flex-col items-center gap-10 w-2/3 md:w-1/2">
         <!-- CLOCK -->
         <div
-          class="clock-container relative w-[581px] h-[581px] flex-shrink-0 md:scale-75 lg:scale-100 rounded-full"
+          class="clock-container relative w-[581px] h-[581px] flex-shrink-0 scale-75 md:scale-75 lg:scale-100 rounded-full"
           style="
             background: linear-gradient(
               8.8deg,
@@ -149,23 +149,23 @@
           </div>
         </div>
 
-        <!-- TEXT -->
-        <div class="text-content text-center">
-          <CallToActionText
-            title="Because Business Never"
-            highlight="Stops"
-            size="m"
-            layout="left"
-            class="z-10 items-center"
-          />
-          <p
-            class="font-ibm-plex text-base font-normal leading-normal text-[#73849b] max-w-xl mx-auto mt-4"
-          >
-            Sociair runs like clock work-every module in sync, every second of
-            the day.
-          </p>
-        </div>
       </div>
+    </div>
+    <!-- TEXT -->
+    <div class="text-content text-center pb-20">
+      <CallToActionText
+        title="Because Business Never"
+        highlight="Stops"
+        size="m"
+        layout="left"
+        class="z-10 items-center"
+      />
+      <p
+        class="font-ibm-plex text-base font-normal leading-normal text-[#73849b] max-w-xl mx-auto mt-4"
+      >
+        Sociair runs like clock work-every module in sync, every second of
+        the day.
+      </p>
     </div>
   </section>
 </template>

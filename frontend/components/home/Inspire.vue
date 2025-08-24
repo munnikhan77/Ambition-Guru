@@ -6,7 +6,7 @@
       </h2>
     </div>
 
-    <div class="relative w-full max-w-[1440px] mx-auto mt-10 h-[450px]">
+    <div class="relative w-full max-w-screen-2xl mx-auto mt-10 h-[450px]">
       <!-- Custom Prev Button -->
       <button
         class="hidden swiper-button-prev-custom absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:flex items-center justify-center transition-all duration-300 cursor-pointer rounded-full"
@@ -43,9 +43,9 @@
         :breakpoints="{
           320: { slidesPerView: 1, spaceBetween: -20 },       // Mobile
           640: { slidesPerView: 1.2, spaceBetween: -100 },   // Small tablets
-          768: { slidesPerView: 1.5, spaceBetween: -200 },   // Tablets
-          1024: { slidesPerView: 2, spaceBetween: -200 },    // Small desktops
-          1280: { slidesPerView: 2.2, spaceBetween: -200 },  // Large screens
+          768: { slidesPerView: 1.5, spaceBetween: -100 },   // Tablets
+          1024: { slidesPerView: 2, spaceBetween: -100 },    // Small desktops
+          1280: { slidesPerView: 2.2, spaceBetween: -100 },  // Large screens
         }"
       >
         <swiper-slide
@@ -55,7 +55,7 @@
         >
           <div class="testimonial-card w-full sm:w-[500px] md:w-[600px] lg:w-[700px]">
             <div class="bg-white rounded-[16px] overflow-hidden shadow-sm h-full">
-              <div class="grid grid-cols-1 sm:grid-cols-[50%_60%] h-full">
+              <div class="grid grid-cols-1 sm:grid-cols-[40%_60%] h-full">
                 <div class="relative overflow-hidden h-52 sm:h-full">
                   <img
                     :src="post.imageSrc"
@@ -257,7 +257,7 @@ function onSetTransition(swiper: any, transition: number) {
 }
 
 .testimonial-swiper .swiper-slide {
-  /* width: 100%; */
+  width: 100%;
   height: 30rem;
   display: flex;
   justify-content: center;
