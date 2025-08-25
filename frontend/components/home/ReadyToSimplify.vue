@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 md:px-8 lg:px-30 py-12 md:py-20 relative overflow-hidden">
     <div 
-      class="border border-[#DEEAFB] max-w-[1000px] w-full mx-auto relative min-h-[14rem] lg:min-h-[18rem] flex items-center justify-center bg-cover bg-center bg-no-repeat rounded-[40px]"
+      class="max-w-[1000px] w-full mx-auto relative min-h-[14rem] lg:min-h-[18rem] flex items-center justify-center bg-cover bg-center bg-no-repeat rounded-[40px]"
       :style="{ backgroundImage: `url(${backgroundImage})` }"
     >
       <!-- Overlay for better text readability (optional) -->

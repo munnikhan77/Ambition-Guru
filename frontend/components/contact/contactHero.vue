@@ -15,7 +15,7 @@
     <img
       src="/assets/img/contactHero.png"
       alt="Sociair Contact Page Module"
-      class="z-0 w-full absolute top-0 opacity-50 lg:h-[45rem] right-0 left-0 object-cover mb-10 "
+      class="z-0 w-full absolute top-0 opacity-50 lg:h-[45rem] right-0 left-0 object-cover mb-10"
       style="
         background: linear-gradient(
           180.42deg,
@@ -60,6 +60,7 @@
                 :key="i"
                 :imageSrc="contact.imageSrc"
                 :title="contact.title"
+                :to="contact.to"  
                 Class="flex items-start gap-3 P5 text-gray-700 w-full"
                 titleClass="text-gray-700"
                 imageClass="w-[24px] h-[24px]"
@@ -96,25 +97,36 @@ import orangeLocation from "~/assets/svgs/contactUs/orangeLocation.svg";
 import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 const socialMediaItems = [
-  { icon: facebook, alt: "Facebook", to: "" },
-  { icon: instagram, alt: "Instagram", to: "" },
-  { icon: twitter, alt: "X", to: "" },
-  { icon: linkedin, alt: "LinkedIn", to: "" },
-  { icon: youtube, alt: "YouTube", to: "" },
+  { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
+  {
+    icon: instagram,
+    alt: "Instagram",
+    to: "https://www.instagram.com/sociair_official",
+  },
+  { icon: twitter, alt: "X", to: "https://x.com/sociair" },
+  {
+    icon: linkedin,
+    alt: "LinkedIn",
+    to: "https://www.linkedin.com/company/sociair/",
+  },
+  { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
 ];
 
 const contactInfo = [
   {
     imageSrc: orangeCall,
     title: "+977 01-2285456",
+    to: "tel:+97712285456",
   },
   {
     imageSrc: orangeMail,
     title: "info@sociair.com",
+    to: "mailto:info@sociair.com",
   },
   {
     imageSrc: orangeLocation,
     title: "DurbarMarg, Kathmandu",
+    to: "https://maps.app.goo.gl/6nQkaUbVtr6WXSfK7",
   },
 ];
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <div class="web-container py-12 lg:py-20">
+  <div id="faq" class="web-container py-12 lg:py-20">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-40">
       <!-- FAQ Content -->
       <div class="order-2 lg:order-1">
