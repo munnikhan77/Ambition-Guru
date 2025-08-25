@@ -1,4 +1,5 @@
 <template>
+<div class="md:px-20">
   <div class="web-container">
     <CallToActionText
       title="What They Say, Says"
@@ -23,7 +24,7 @@
             class="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[300px] lg:h-[300px] xl:w-[350px] xl:h-[350px] mx-auto md:mx-0"
           />
           <div class="md:pt-8 lg:pt-16 xl:pt-20 relative text-center md:text-left">
-            <p class="text-[#73849B] text-sm sm:text-base lg:text-lg xl:P3 pb-4 sm:pb-5 md:pb-6">
+            <p class="text-[#73849B] text-sm sm:text-base lg:text-lg xl:P3 pb-4 sm:pb-5 md:pb-6 md:w-[62rem]">
               {{ post.description }}
             </p>
             <img :src="post.logo" alt="logo" class="w-16 sm:w-20 md:w-24 lg:w-[90px] mx-auto md:mx-0" />
@@ -54,6 +55,7 @@
       </div>
     </div>
   </div>
+</div>
 </template>
 
 <script setup lang="ts">

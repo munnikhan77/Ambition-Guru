@@ -25,6 +25,48 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      meta: [
+        {
+          hid: "og:title",
+          property: "og:title",
+          content: "Sociair - Your one window for Business Solutions",
+        },
+        {
+          hid: "og:description",
+          property: "og:description",
+          content: "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+        },
+        {
+          hid: "og:image",
+          property: "og:image",
+          content: "https://uat.sociair.com/thumbnail.png",
+        },
+        {
+          hid: "og:url",
+          property: "og:url",
+          content: "https://uat.sociair.com",
+        },
+        {
+          hid: "twitter:card",
+          name: "twitter:card",
+          content: "summary_large_image",
+        },
+        {
+          hid: "twitter:title",
+          name: "twitter:title",
+          content: "Sociair - Your one window for Business Solutions",
+        },
+        {
+          hid: "twitter:description",
+          name: "twitter:description",
+          content: "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+        },
+        {
+          hid: "twitter:image",
+          name: "twitter:image",
+          content: "https://uat.sociair.com/sociair-thumbnail.jpg",
+        },
+      ],
     },
   },
 });

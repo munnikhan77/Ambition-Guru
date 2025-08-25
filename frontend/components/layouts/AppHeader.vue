@@ -1,8 +1,5 @@
 <template>
   <div class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx z-[9999]">
-    <div class="w-96">
-    <img class="blur-md rounded-lg" src="https://images.unsplash.com/photo-1518779576458-ec379116a50e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="A blurred photo of a mountain range">
-</div>
     <div>
       <nav
         class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.65%,_rgba(255,_255,_255,_0.1)_89.32%)]"
@@ -196,7 +193,7 @@
           @click="openLoginModal"
           />
           <UButton
-          label="Signup"
+          label="Book a Demo"
           class="bg-[#2374E1] px-4 xl:px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors font-semibold xl:text-base cursor-pointer"
           @click="openSignupModal"
           />
@@ -267,7 +264,7 @@
             @click="() => { showLoginModal = true; closeMobileMenu(); }"
             />
             <UButton
-              label="Signup"
+              label="Book a Demo"
               class="w-full bg-[#2374E1] px-4 py-3 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors text-center"
               @click="() => { showSignupModal = true; closeMobileMenu(); }"
             />

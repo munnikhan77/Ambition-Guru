@@ -1,5 +1,5 @@
 <template>
-  <section class="pb-8 sm:pb-0">  
+  <section class="py-8 sm:pb-0">  
     <div
       class="bg-[#FBFCFE]"
       style="
@@ -20,7 +20,7 @@
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
           highlightClass="font-900"
-          Class="grid grid-col-1 lg:grid-cols-2 items-center pt-20 justify-center lg:h-[60vh]"
+          Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh]"
           imageClass="lg:h-[70vh]"
           size="lg-b"
           type="image"  

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
 :root {
   --color-background: #ffffff; /* white background */
   --color-text: #000000; /* black text */
@@ -111,8 +112,8 @@
 .web-container {
   --padding-left-mobile: 20px;
   --padding-right-mobile: 20px;
---padding-top-mobile: 0px;
-  --padding-bottom-mobile: 0px;
+--padding-top-mobile: 16px;
+  --padding-bottom-mobile: 16px;
 
   padding-left: var(--padding-left-mobile);
   padding-right: var(--padding-right-mobile);
@@ -127,8 +128,8 @@
   .web-container {
     --padding-left-tablet: 32px;
     --padding-right-tablet: 32px;
-    --padding-top-tablet: 0px;
-    --padding-bottom-tablet: 0px;
+    --padding-top-tablet: 24px;
+    --padding-bottom-tablet: 24px;
     
 
     padding-left: var(--padding-left-tablet);

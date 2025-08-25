@@ -17,14 +17,14 @@
           </p>
 
           <div class="flex gap-3">
-            <NuxtLink to="/" class="flex items-center space-x-2">
+            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
               <img
                 src="/assets/svgs/google-play.svg"
                 alt="Sociair Logo"
                 class="h-[48px]"
               />
             </NuxtLink>
-            <NuxtLink to="/" class="flex items-center space-x-2">
+            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
               <img
                 src="/assets/svgs/app-store.svg"
                 alt="Sociair Logo"
@@ -90,11 +90,11 @@
       <div class="flex items-center justify-center gap-10">
         <div class="flex items-center gap-2">
           <img src="/assets/svgs/phone.svg" alt="phone" class="h-[24px]" />
-          <p class="text-[#DEEAFB]">+977 01-2285456</p>
+          <NuxtLink to="tel:+977012285456" class="text-[#DEEAFB]">+977 01-2285456</NuxtLink>
         </div>
         <div class="flex items-center gap-2">
           <img src="/assets/svgs/mail.svg" alt="mail" class="h-[24px]" />
-          <p class="text-[#DEEAFB]">info@sociair.com</p>
+          <NuxtLink to="mailto:info@sociair.com" class="text-[#DEEAFB]">info@sociair.com</NuxtLink>
         </div>
       </div>
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
@@ -187,7 +187,7 @@ const footerNavItems = [
   {
     title: "Resources",
     modules: [
-      { label: "FAQ's", to: "/faq" },
+      { label: "FAQ's", to: "/#faq" },
       {
         label: "Help Center",
         to: "/help-center",
@@ -207,11 +207,11 @@ const footerNavItems = [
 ];
 
 const socialMediaItems = [
-  { icon: facebook, alt: "Facebook", to: "" },
-  { icon: instagram, alt: "Instagram", to: "" },
-  { icon: twitter, alt: "X", to: "" },
-  { icon: linkedin, alt: "LinkedIn", to: "" },
-  { icon: youtube, alt: "YouTube", to: "" },
+  { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
+  { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
+  { icon: twitter, alt: "X", to: "https://x.com/sociair" },
+  { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
+  { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
 ];
 
 const partnerships = [

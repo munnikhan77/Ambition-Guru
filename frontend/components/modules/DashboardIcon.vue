@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink to="/" class="items-center">
+  <NuxtLink :to="to || '/'" class="items-center">
     <div :class="[imageClass, Class, borderColor, bgColor]">
       <img :class="[imageClass]" :src="imageSrc" />
       <div :class="[titleClass]">
@@ -28,6 +28,7 @@ const props = withDefaults(
     button?: string;
     borderColor?: string;
     bgColor?: string;
+    to?: string;
   }>(),
   {
     Class:
