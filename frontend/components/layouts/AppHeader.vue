@@ -579,7 +579,7 @@ const modules = [
   },
   {
     label: "Social Media",
-    to: "/modules/social-media",
+    to: "/modules/socialMedia",
     icon: socialMediaIcon,
     description:
       "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
