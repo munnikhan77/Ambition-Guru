@@ -1,15 +1,7 @@
 <template>
   <section
-    class="font-ibm-plex text-[#2e353e] bg-gradient-to-b from-gray200/4 to-white/70 overflow-x-hidden"
-  >
-    <div
-      class="container mx-auto flex flex-col items-center justify-center px-30 md:flex-row md:gap-16 lg:px-24"
-    >
-      <div class="left-column flex flex-col items-center gap-10 w-2/3 md:w-1/2">
-        <!-- CLOCK -->
-        <div
-          class="clock-container relative w-[581px] h-[581px] flex-shrink-0 scale-75 md:scale-75 lg:scale-100 rounded-full"
-          style="
+    class="font-ibm-plex text-[#2e353e] bg-gradient-to-b from-gray200/4 to-white/70 overflow-x-hidden py-4"
+    style="
             background: linear-gradient(
               8.8deg,
               #fbfcfe -5.41%,
@@ -19,6 +11,14 @@
               rgba(222, 234, 251, 0.5) 93.93%
             );
           "
+  >
+    <div
+      class="container mx-auto flex flex-col items-center justify-center px-30 md:flex-row md:gap-16 lg:px-24"
+    >
+      <div class="left-column flex flex-col items-center gap-10 w-2/3 md:w-1/2">
+        <!-- CLOCK -->
+        <div
+          class="clock-container relative w-[581px] h-[581px] flex-shrink-0 scale-75 md:scale-75 lg:scale-100 rounded-full border-4 border-[#ffffff]"
         >
           <!-- Logo inside clock -->
           <img

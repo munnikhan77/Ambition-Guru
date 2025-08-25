@@ -15,23 +15,6 @@
             Enrich your business with our innovative tools and services. We will
             make sure you will yield maximum results.
           </p>
-
-          <div class="flex gap-3">
-            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
-              <img
-                src="/assets/svgs/google-play.svg"
-                alt="Sociair Logo"
-                class="h-[48px]"
-              />
-            </NuxtLink>
-            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
-              <img
-                src="/assets/svgs/app-store.svg"
-                alt="Sociair Logo"
-                class="h-[48px]"
-              />
-            </NuxtLink>
-          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-10">
           <div v-for="items in footerNavItems" :key="items.title">
@@ -51,50 +34,77 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between mt-6">
-        <div class="flex gap-[32px] cursor-pointer">
+      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 sm:gap-6 mt-6">
+        <div class="flex gap-2 sm:gap-3 order-1">
+          <NuxtLink
+            to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
+            class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+          >
+            <img
+              src="/assets/svgs/google-play.svg"
+              alt="Google Play Store"
+              class="h-10 sm:h-12 lg:h-[48px] object-contain"
+            />
+          </NuxtLink>
+          <NuxtLink
+            to=""
+            class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+          >
+            <img
+              src="/assets/svgs/app-store.svg"
+              alt="App Store"
+              class="h-10 sm:h-12 lg:h-[48px] object-contain"
+            />
+          </NuxtLink>
+        </div>
+        <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
           <div v-for="item in socialMediaItems" :key="item.to" class="">
-            <NuxtLink :to="item.to" class="flex items-center space-x-2">
-              <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
+            <NuxtLink :to="item.to" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+              <img :src="item.icon" :alt="item.alt" class="h-6 sm:h-7 lg:h-[32px] object-contain" />
             </NuxtLink>
           </div>
         </div>
 
-        <div class="relative">
-          <img
-            src="/assets/svgs//linked-arrow.svg"
-            alt="Demo Arrow"
-            class="h-[60px] absolute -top-[60px] -right-[5px]"
-          />
-
-          <UButton
-            to="/login"
-            label="Book a Demo"
-            class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hidden lg:block"
-          />
-        </div>
       </div>
+      <!-- <div class="relative">
+        <img
+          src="/assets/svgs//linked-arrow.svg"
+          alt="Demo Arrow"
+          class="h-[60px] absolute -top-[60px] -right-[5px]"
+        />
 
+        <UButton
+          to="/login"
+          label="Book a Demo"
+          class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hidden lg:block"
+        />
+      </div> -->
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
+      <div class="flex flex-col lg:flex-row justify-between gap-6 lg:gap-8">
 
-      <div class="flex items-center justify-center gap-4">
-        <div v-for="item in partnerships" :key="item.alt" class="">
-          <div>
-            <img :src="item.icon" :alt="item.alt" class="h-[40px]" />
+        <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 flex-wrap">
+          <div v-for="item in partnerships" :key="item.alt" class="">
+            <div>
+              <img :src="item.icon" :alt="item.alt" class="h-8 sm:h-10 lg:h-[40px] object-contain" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
+        <div class="lg:hidden h-[1px] bg-[#454F5D] w-full my-4 sm:my-6" />
 
-      <div class="flex items-center justify-center gap-10">
-        <div class="flex items-center gap-2">
-          <img src="/assets/svgs/phone.svg" alt="phone" class="h-[24px]" />
-          <NuxtLink to="tel:+977012285456" class="text-[#DEEAFB]">+977 01-2285456</NuxtLink>
-        </div>
-        <div class="flex items-center gap-2">
-          <img src="/assets/svgs/mail.svg" alt="mail" class="h-[24px]" />
-          <NuxtLink to="mailto:info@sociair.com" class="text-[#DEEAFB]">info@sociair.com</NuxtLink>
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4 sm:gap-6 lg:gap-10">
+          <div class="flex items-center gap-2">
+            <img src="/assets/svgs/phone.svg" alt="phone" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
+            <NuxtLink to="tel:+977012285456" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+              >+977 01-2285456</NuxtLink
+            >
+          </div>
+          <div class="flex items-center gap-2">
+            <img src="/assets/svgs/mail.svg" alt="mail" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
+            <NuxtLink to="mailto:info@sociair.com" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+              >info@sociair.com</NuxtLink
+            >
+          </div>
         </div>
       </div>
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
@@ -160,18 +170,19 @@ const footerNavItems = [
   {
     title: "Modules",
     modules: [
-      { label: "Chat", to: "modules/chat" },
-      {
-        label: "Calls",
-        to: "modules/call",
-      },
-      { label: "Ecommerce", to: "modules/ecommerce" },
-      { label: "Deals", to: "" },
-      { label: "Accounting", to: "" },
-      { label: "Sales", to: "" },
-      { label: "Support", to: "" },
       { label: "Socials", to: "" },
-      { label: "Tickets", to: "" },
+      { label: "Ecommerce", to: "modules/ecommerce" },
+      { label: "Inventory", to: "" },
+      { label: "CRM", to: "" },
+      { label: "Accounting", to: "" },
+
+      // { label: "Chat", to: "modules/chat" },
+      // { label: "Calls", to: "modules/call" },
+      // { label: "Deals", to: "" },
+      // { label: "Accounting", to: "" },
+      // { label: "Sales", to: "" },
+      // { label: "Support", to: "" },
+      // { label: "Tickets", to: "" },
     ],
   },
   {
@@ -182,18 +193,19 @@ const footerNavItems = [
         label: "Contact",
         to: "/contact",
       },
-    ],
-  },
-  {
-    title: "Resources",
-    modules: [
       { label: "FAQ's", to: "/#faq" },
-      {
-        label: "Help Center",
-        to: "/help-center",
-      },
     ],
   },
+  // {
+  //   title: "Resources",
+  //   modules: [
+  //     { label: "FAQ's", to: "/#faq" },
+  //     {
+  //       label: "Help Center",
+  //       to: "/help-center",
+  //     },
+  //   ],
+  // },
   {
     title: "Legal",
     modules: [
@@ -208,9 +220,17 @@ const footerNavItems = [
 
 const socialMediaItems = [
   { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
-  { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
+  {
+    icon: instagram,
+    alt: "Instagram",
+    to: "https://www.instagram.com/sociair_official",
+  },
   { icon: twitter, alt: "X", to: "https://x.com/sociair" },
-  { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
+  {
+    icon: linkedin,
+    alt: "LinkedIn",
+    to: "https://www.linkedin.com/company/sociair/",
+  },
   { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
 ];
 

@@ -1,7 +1,7 @@
 <template>
   <div class="bg-[#FBFCFE]">
     <div
-      class="gap-2"
+      class="gap-2 px-4 lg:px-8"
       style="
         background: linear-gradient(
           180.42deg,
@@ -19,19 +19,19 @@
         titleSuffix="Get Paid"
         highlightSuffix="Quicker"
         description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
-        descriptionClass="w-[512px]"
+        descriptionClass="w-full max-w-lg"
         size="lg"
         type="image"
         :imageSrc="ecommerceHero"
         imageAlt="Sociair Call Page Module"
-        imageClass="-mr-20 lg:-mr-60 xl:-mr-60"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
         buttonLabel="Explore Featured Posts"
         buttonTo="/"
       />
     </div>
 
     <div
-      class="web-container py-20"
+      class="web-container py-20 px-4 lg:px-8"
       style="
         background: linear-gradient(
           1.7deg,
@@ -46,7 +46,7 @@
         layout="center"
       />
       <div
-        class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+        class="grid grid-cols-1 grid-rows-2 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-4 sm:px-8 lg:px-16 xl:px-30 gap-6 lg:gap-8"
       >
         <Grid
           v-for="(post, i) in posts"
@@ -60,14 +60,14 @@
       </div>
     </div>
 
-    <div class="py-40">
+    <div class="py-20 lg:py-40 px-4 lg:px-8">
       <ImageWithContent
         layout="reverse"
         title="Ecommerce, No Code, No "
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -80,22 +80,22 @@
       highlight="Easy"
       titleSuffix="It Is to Launch a Store in"
       highlightSuffix="Sociair"
-      class="py-20 w-full"
+      class="py-20 w-full px-4 lg:px-8"
       layout="center"
       :videoSrc="videoSrc"
       :playIcon="play_video"
     />
 
-    <div class="py-20">
+    <div class="py-20 px-4 lg:px-8">
       <ImageWithContent
         title="Built for Business"
         highlight="Owners"
         titleSuffix=", Designed for Growth"
-        description="Discover powerful features that help you build, manage, and grow your business — all from one smart dashboard. Everything you need, nothing you don’t."
+        description="Discover powerful features that help you build, manage, and grow your business — all from one smart dashboard. Everything you need, nothing you don't."
         type="image"
         :imageSrc="builtBusiness"
-        Class="grid grid-cols-1 lg:grid-cols-2 items-center py-20 px-30 relative "
-        imageClass="w-[624px] h-[618px]"
+        Class="grid grid-cols-1 lg:grid-cols-2 items-center py-10 lg:py-20 gap-8 lg:gap-12"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"
         buttonTo="/"
