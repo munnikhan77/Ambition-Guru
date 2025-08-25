@@ -6,6 +6,7 @@
       :highlight="highlight"
       :titleSuffix="titleSuffix"
       :highlightSuffix="highlightSuffix"
+      :titleSuffix2="titleSuffix2"
       :layout="layout"
     />
 
@@ -28,7 +29,7 @@
 
     <div
       v-if="type === 'video'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden"
+      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
     >
       <video
         ref="videoRef"
@@ -47,7 +48,7 @@
 
     <div
       v-if="type === 'image'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden"
+      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
     >
       <img
         :src="imageSrc"
@@ -70,6 +71,7 @@ const props = withDefaults(
     title: string;
     highlight?: string;
     titleSuffix?: string;
+    titleSuffix2?: string;
     highlightSuffix?: string;
 
     layout?: "left" | "center";

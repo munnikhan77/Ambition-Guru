@@ -3,11 +3,10 @@
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-  </div>/
+  </div>
 </template>
 
 <style>
-
 /* Target the button's active state */
 .custom-button:active {
   background-color: transparent !important; /* Or set to a specific color */

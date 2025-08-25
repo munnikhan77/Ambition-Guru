@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap");
 :root {
   --color-background: #ffffff; /* white background */
   --color-text: #000000; /* black text */
@@ -112,7 +112,7 @@
 .web-container {
   --padding-left-mobile: 20px;
   --padding-right-mobile: 20px;
---padding-top-mobile: 16px;
+  --padding-top-mobile: 16px;
   --padding-bottom-mobile: 16px;
 
   padding-left: var(--padding-left-mobile);
@@ -130,7 +130,6 @@
     --padding-right-tablet: 32px;
     --padding-top-tablet: 24px;
     --padding-bottom-tablet: 24px;
-    
 
     padding-left: var(--padding-left-tablet);
     padding-right: var(--padding-right-tablet);
@@ -144,8 +143,8 @@
   .web-container {
     --padding-left-pc: 120px;
     --padding-right-pc: 120px;
-    --padding-top-pc: 0px;
-    --padding-bottom-pc: 0px;
+    --padding-top-pc: 80px;
+    --padding-bottom-pc: 80px;
 
     padding-left: var(--padding-left-pc);
     padding-right: var(--padding-right-pc);
@@ -156,30 +155,30 @@
 
 @media (max-width: 1280px) {
   .H-2 {
-   font-family:'IBM Plex Sans', sans-serif;
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 46.8px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 46.8px;
   }
 }
 @media (max-width: 1024px) {
   .H-2 {
-   font-family:'IBM Plex Sans', sans-serif;
-  font-size: 36px;
-  font-weight: 100;
-  letter-spacing: -0.02em;
-  line-height: 46.8px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 100;
+    letter-spacing: -0.02em;
+    line-height: 46.8px;
   }
 }
 
 @media (max-width: 640px) {
   .H-2 {
-   font-family:'IBM Plex Sans', sans-serif;
-  font-size: 36px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  line-height: 46.8px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 46.8px;
   }
 }
 
