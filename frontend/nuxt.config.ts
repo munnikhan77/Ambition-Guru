@@ -34,7 +34,8 @@ export default defineNuxtConfig({
         {
           hid: "og:description",
           property: "og:description",
-          content: "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+          content:
+            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
         },
         {
           hid: "og:image",
@@ -59,7 +60,8 @@ export default defineNuxtConfig({
         {
           hid: "twitter:description",
           name: "twitter:description",
-          content: "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+          content:
+            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
         },
         {
           hid: "twitter:image",
@@ -67,6 +69,12 @@ export default defineNuxtConfig({
           content: "https://uat.sociair.com/sociair-thumbnail.jpg",
         },
       ],
+    },
+  },
+  runtimeConfig: {
+    public: {
+      API_URL:
+        process.env.NUXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api",
     },
   },
 });
