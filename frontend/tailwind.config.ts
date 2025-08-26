@@ -1,33 +1,148 @@
-// tailwind.config.js
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-      './components/**/*.{vue,js,ts}',
-      './layouts/**/*.vue',
-      './pages/**/*.vue',
-      './plugins/**/*.{js,ts}',
-      './app.vue',
-    ],
-    theme: {
-      extend: {
-        screens: {
-            'xs': '480px',     // Extra small phones
-            'sm': '640px',     // Small
-            'md': '768px',     // Medium tablets
-            'lg': '1024px',    // Large laptops
-            'xl': '1280px',    // Extra large desktops
-            '2xl': '1536px',   // Big screens
-    
-            // Custom breakpoints in between
-            'sm-md': '700px',   // between sm and md
-            'md-lg': '900px',   // between md and lg
-            'lg-xl': '1150px',  // between lg and xl
-            'custom': '1400px', // custom wide
-            '3xl': '1800px',    // ultra wide screens
-            '4xl': '2200px',    // very big displays
-          },
+  content: [
+    "./components/**/*.{vue,js,ts}",
+    "./layouts/**/*.vue",
+    "./pages/**/*.vue",
+    "./plugins/**/*.{js,ts}",
+    "./app.vue",
+  ],
+  theme: {
+    extend: {
+      screens: {
+        xs: "480px",
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
+        "2xl": "1536px",
+        "sm-md": "700px",
+        "md-lg": "900px",
+        "lg-xl": "1150px",
+        custom: "1400px",
+        "3xl": "1800px",
+        "4xl": "2200px",
+      },
+      colors: {
+        primary: "#2374E1",
+        "primary-50": "#F0F8FE",
+        "primary-100": "#DEEAFB",
+        "primary-200": "#BDD5F6",
+        "primary-300": "#91B9F0",
+        "primary-400": "#659EEA",
+        "primary-500": "#2374E1",
+        "primary-600": "#1C5DB4",
+        "primary-700": "#154687",
+        "primary-800": "#0E2E5A",
+        "primary-900": "#091D38",
+
+        secondary: "#E234B1",
+        "secondary-50": "#FDF2FB",
+        "secondary-100": "#FDE6F9",
+        "secondary-200": "#FCCEF5",
+        "secondary-300": "#FBA6EB",
+        "secondary-400": "#F76FDB",
+        "secondary-500": "#F044C8",
+        "secondary-600": "#E234B1",
+        "secondary-700": "#C2148C",
+        "secondary-800": "#A01472",
+        "secondary-900": "#861561",
+
+        tertiary: "#E77619",
+        "tertiary-50": "#FEF8F3",
+        "tertiary-100": "#FBEADD",
+        "tertiary-200": "#F8D6BA",
+        "tertiary-300": "#F3BA8C",
+        "tertiary-400": "#EE9F5E",
+        "tertiary-500": "#E77619",
+        "tertiary-600": "#B95E14",
+        "tertiary-700": "#8B470F",
+        "tertiary-800": "#5C2F0A",
+        "tertiary-900": "#2E1805",
+
+        background: "#FBFCFE",
+        "background-grey": "#F5F5F5",
+
+        "base-white": "#FFFFFF",
+        "base-black": "#090808",
+
+        bordercolor: "#CCCCCC",
+
+        neutral: "#888888",
+        "neutral-50": "#F6F6F6",
+        "neutral-100": "#E9E9E9",
+        "neutral-200": "#D9D9D9",
+        "neutral-300": "#C9C9C9",
+        "neutral-400": "#A0A0A0",
+        "neutral-500": "#888888",
+        "neutral-600": "#666666",
+        "neutral-700": "#444444",
+        "neutral-800": "#222222",
+        "neutral-900": "#111111",
+
+        gray: "#73849B",
+        "gray-50": "#F8F9FA",
+        "gray-100": "#EAEDF0",
+        "gray-200": "#D5DAE1",
+        "gray-300": "#B9C1CD",
+        "gray-400": "#9DA9B9",
+        "gray-500": "#73849B",
+        "gray-600": "#5C6A7C",
+        "gray-700": "#454F5D",
+        "gray-800": "#2E353E",
+        "gray-900": "#1D2127",
+
+        error: "#D92D20",
+        "error-50": "#FDF4F4",
+        "error-100": "#F9E0DE",
+        "error-200": "#F4C0BC",
+        "error-300": "#EC968F",
+        "error-400": "#E46C63",
+        "error-500": "#D92D20",
+        "error-600": "#AE241A",
+        "error-700": "#821B13",
+        "error-800": "#57120D",
+        "error-900": "#2B0906",
+
+        warning: "#F79009",
+        "warning-50": "#FEF8F3",
+        "warning-100": "#FBEADD",
+        "warning-200": "#F8D6BA",
+        "warning-300": "#F3BA8C",
+        "warning-400": "#EE9F5E",
+        "warning-500": "#F79009",
+        "warning-600": "#B95E14",
+        "warning-700": "#8B470F",
+        "warning-800": "#5C2F0A",
+        "warning-900": "#2E1805",
+
+        success: "#00A12D",
+        "success-50": "#F2FAF4",
+        "success-100": "#D9F1E0",
+        "success-200": "#B2E3C0",
+        "success-300": "#80D096",
+        "success-400": "#4DBD6C",
+        "success-500": "#00A12D",
+        "success-600": "#008124",
+        "success-700": "#00611B",
+        "success-800": "#004012",
+        "success-900": "#002009",
       },
     },
-    plugins: [],
-  }
-  
+  },
+  safelist: [
+    "bg-success-50",
+    "text-success-500",
+    "border-success-500",
+    "bg-error-500",
+    "text-white",
+    "border-error-100",
+    "bg-primary-50",
+    "text-primary-500",
+    "border-primary-100",
+    "bg-tertiary-50",
+    "text-tertiary-500",
+    "border-tertiary-100",
+  ],
+  plugins: [],
+};
