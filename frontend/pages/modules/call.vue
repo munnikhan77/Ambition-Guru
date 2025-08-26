@@ -23,10 +23,11 @@
       "
     />
     <VideoWithTitle
+      type="image"
       title="Turn Conversations Into"
       highlight="Outcomes"
       layout="center"
-      :videoSrc="videoSrc"
+      :imageSrc="titleWithImage"
       :playIcon="play_video"
       style="
         background: linear-gradient(
@@ -47,14 +48,15 @@
       buttonLabel="Start A Call Now"
       buttonTo="/"
     />
-    <div class="py-20 web-container">
+    <div class="py-10 md:py-20 web-container">
       <CallToActionText
         highlight="Everything"
         titleSuffix="You Need In A Call"
         layout="center"
+        class="mb-6 md:mb-8"
       />
       <div
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
       >
         <Grid
           v-for="(post, i) in posts"
@@ -64,9 +66,9 @@
           :description="post.description"
           :borderColor="post.borderColor"
           :iconshadowClass="post.iconshadowClass"
-          class="w-[320px]"
+          class="w-full max-w-[320px] mx-auto md:mx-0"
           type="icon"
-        />
+        />imageSrc
       </div>
     </div>
 
@@ -137,7 +139,8 @@ import moduleHero from "/assets/img/moduleHero.png";
 import mobile from "/assets/img/mobiles.png";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import videoSrc from "@/assets/videos/testvideo.mp4";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+import titleWithImage from "/assets/img/conversation-into-outcome.png";
 import play_video from "@/assets/svgs/play_video.svg";
 import Grid from "~/components/Grid.vue";
 

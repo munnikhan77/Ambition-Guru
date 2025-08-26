@@ -1,5 +1,5 @@
 <template>
-  <section class="py-8 sm:pb-0">  
+  <section class="py-8 sm:pb-0 lg:-mt-20">  
     <div
       class="bg-[#FBFCFE]"
       style="
