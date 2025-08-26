@@ -9,19 +9,19 @@
       description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
       size="lg"
       type="image"
-      Class="flex items-center py-10 bg-[#FBFCFE]"
+      Class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] gap-6 lg:gap-10 px-4 lg:px-8"
       titleClass="leading-[1.3] !font-bold"
-      textWrapperClass="!w-[200px]"
+      textWrapperClass="!w-full max-w-lg"
       :imageSrc="SociairIllustration"
       imageAlt="Sociair Illustration"
-      imageClass="-mr-20 lg:-mr-40 xl:-mr-60 h-[587px] w-[792px] object-cover"
+      imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
       buttonLabel="Explore Featured Posts"
       buttonTo="/"
     />
 
     <!-- Blog Grid -->
     <div
-      class="web-container"
+      class="web-container px-4 lg:px-8"
       style="
         background: linear-gradient(
           110.87deg,
@@ -33,18 +33,19 @@
     >
       <CallToActionText title="Sociair" highlight="Says" layout="center" />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-6 lg:gap-8">
         <NuxtLink
           v-for="post in posts"
           :key="post.id"
           :to="`/blogs/${post.id}`"
+          class="w-full"
         >
           <Grid
             :imageSrc="post.imageSrc"
             :title="post.title"
             :description="post.shortDescription"
             shadow="yes"
-            class="w-[384px] h-[406px] gap-4 hover:bg-[#F0F8FE]"
+            class="w-full max-w-sm mx-auto h-auto min-h-[400px] gap-4 hover:bg-[#F0F8FE] transition-colors duration-200"
             type="image"
             button="yes"
             buttonLabel="Read More"

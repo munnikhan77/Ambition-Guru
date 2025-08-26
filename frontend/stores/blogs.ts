@@ -5,6 +5,9 @@ import { ref } from "vue";
 import blog1 from "@/assets/img/blogs/blog1.jpg";
 import blog2 from "@/assets/img/blogs/blog2.jpg";
 import blog3 from "@/assets/img/blogs/blog3.jpg";
+import blog4 from "@/assets/img/blogs/blog4.jpg";
+import blog5 from "@/assets/img/blogs/blog5.jpg";
+import blog6 from "@/assets/img/blogs/blog6.jpg";
 
 export const useBlogsStore = defineStore("blogs", () => {
   // Helper function to format date and time
@@ -329,7 +332,7 @@ export const useBlogsStore = defineStore("blogs", () => {
       id: 4,
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
-      imageSrc: blog1,
+      imageSrc: blog4,
       title:
         "From Order to Reply, Manage Everything Faster",
       shortDescription:
@@ -382,7 +385,7 @@ export const useBlogsStore = defineStore("blogs", () => {
       id: 5,
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
-      imageSrc: blog2,
+      imageSrc: blog5,
       title:
         "Boost Productivity and Save Time by Automating Manual Work",
       shortDescription:
@@ -431,7 +434,7 @@ export const useBlogsStore = defineStore("blogs", () => {
       id: 6,
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
-      imageSrc: blog3,
+      imageSrc: blog6,
       title:
         "Struggling to Manage Social Media on Multiple Platforms? For Rajesh, Sociair Makes It Easy",
       shortDescription:

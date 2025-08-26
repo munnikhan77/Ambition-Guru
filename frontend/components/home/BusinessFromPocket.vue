@@ -27,14 +27,16 @@
             description="Manage chats, track leads, close deals, and monitor performance – all from the mobile app. Whether you're at your desk or on the move, Sociair keeps you connected and in control."
           />
           <div class="flex flex-wrap justify-center lg:justify-start gap-3">
-            <NuxtLink to="/" class="flex-shrink-0">
+            <NuxtLink 
+            to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
+            class="flex-shrink-0">
               <img
                 src="/assets/svgs/google-play.svg"
                 alt="Get it on Google Play"
                 class="h-12 w-auto"
               />
             </NuxtLink>
-            <NuxtLink to="/" class="flex-shrink-0">
+            <NuxtLink to="" class="flex-shrink-0">
               <img
                 src="/assets/svgs/app-store.svg"
                 alt="Download on the App Store"

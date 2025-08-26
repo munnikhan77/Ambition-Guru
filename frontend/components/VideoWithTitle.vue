@@ -6,12 +6,13 @@
       :highlight="highlight"
       :titleSuffix="titleSuffix"
       :highlightSuffix="highlightSuffix"
+      :titleSuffix2="titleSuffix2"
       :layout="layout"
     />
 
     <!-- Video Section -->
-    <div :class="[videoClass]">
-      <video 
+    <!-- <div :class="[videoClass]">
+      <video
         ref="videoRef"
         :src="videoSrc"
         :controls="hasStarted"
@@ -24,6 +25,36 @@
       <div v-if="!hasStarted" :class="[playClass]" @click="playVideo">
         <img :src="playIcon" alt="Play" class="h-12 sm:h-14 md:h-16" />
       </div>
+    </div> -->
+
+    <div
+      v-if="type === 'video'"
+      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
+    >
+      <video
+        ref="videoRef"
+        :src="videoSrc"
+        :controls="hasStarted"
+        class="w-full rounded-lg sm:rounded-xl md:rounded-2xl"
+        preload="metadata"
+        type="video/mp4"
+        muted
+      ></video>
+
+      <div v-if="!hasStarted" :class="[playClass]" @click="playVideo">
+        <img :src="playIcon" alt="Play" class="h-12 sm:h-14 md:h-16" />
+      </div>
+    </div>
+
+    <div
+      v-if="type === 'image'"
+      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
+    >
+      <img
+        :src="imageSrc"
+        :alt="imageAlt"
+        class="w-full rounded-lg sm:rounded-xl md:rounded-2xl"
+      />
     </div>
   </div>
 </template>
@@ -40,15 +71,24 @@ const props = withDefaults(
     title: string;
     highlight?: string;
     titleSuffix?: string;
+    titleSuffix2?: string;
     highlightSuffix?: string;
 
     layout?: "left" | "center";
-    wrapperClass?: string;
-    videoClass?: string;
-    playClass?: string;
+    type?: "image" | "video";
 
-    videoSrc: string;
+    wrapperClass?: string;
+
+    imageSrc?: string;
+    imageAlt?: string;
+    imageClass?: string;
+
+    videoSrc?: string;
+    videoAlt?: string;
+    videoClass?: string;
+
     playIcon?: string;
+    playClass?: string;
   }>(),
   {
     videoClass:
