@@ -1,5 +1,5 @@
 <template>
-<div class="md:px-20">
+<div class="lg:px-40">
   <div class="web-container">
     <CallToActionText
       title="What They Say, Says"
@@ -39,7 +39,7 @@
       </div>
 
       <!-- Fixed Buttons -->
-      <div class="hidden absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 transform -translate-x-1/2 md:left-20 lg:left-24 xl:left-100 md:transform-none lg:flex gap-3 sm:gap-4 items-center">
+      <div class="hidden absolute bottom-6 sm:bottom-8 md:bottom-10 left-1/2 transform -translate-x-1/2 md:left-20 lg:left-24 xl:left-100 md:transform-none lg:flex gap-3 sm:gap-4 items-center pl-28">
         <img
           :src="arrowLeft"
           alt="Previous"
