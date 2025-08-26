@@ -17,7 +17,7 @@ const createToast = (message: string, options: any = {}) => {
 
   const timer =
     autoClose && autoClose > 0
-      ? Math.max(1, Math.ceil(autoClose / 10000))
+      ? Math.max(1, Math.ceil(autoClose / 1000))
       : null;
 
   const newToast = {
@@ -75,7 +75,7 @@ const startTimer = (id: number) => {
       clearInterval(toast.interval);
       removeToast(id);
     }
-  }, 10000);
+  }, 1000);
 };
 
 const pauseTimer = (index: number) => {
