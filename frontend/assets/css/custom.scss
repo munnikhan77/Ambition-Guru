@@ -75,29 +75,49 @@
   line-height: 150%;
   letter-spacing: 0%;
 }
-
 .D3 {
   font-family: "IBM Plex Sans", sans-serif;
   font-weight: 700;
-  font-size: 48px;
+  font-size: 42px; /* Mobile: 48px -> 36px */
   line-height: 130%;
   letter-spacing: 0%;
+}
+
+/* Desktop font size for D3 */
+@media (min-width: 768px) {
+  .D3 {
+    font-size: 48px;
+  }
 }
 
 .D3-M {
   font-family: "IBM Plex Sans", sans-serif;
   font-weight: 600;
-  font-size: 48px;
+  font-size: 42px; /* Mobile: 48px -> 36px */
   line-height: 130%;
   letter-spacing: 0%;
+}
+
+/* Desktop font size for D3-M */
+@media (min-width: 768px) {
+  .D3-M {
+    font-size: 48px;
+  }
 }
 
 .H2 {
   font-family: "IBM Plex Sans", sans-serif;
   font-weight: 600;
-  font-size: 36px;
+  font-size: 32px; /* Mobile: 36px -> 24px */
   line-height: 130%;
   letter-spacing: 0%;
+}
+
+/* Desktop font size for H2 */
+@media (min-width: 768px) {
+  .H2 {
+    font-size: 36px;
+  }
 }
 
 .H3 {

@@ -31,7 +31,7 @@
         description2="Our mission is simple: to empower growing businesses with the tools they
         need to work smarter, move faster, and scale seamlessly."
         type="image"
-        imageClass="w-[600px] h-[394px] rounded-[20px] object-cover"
+        imageClass="w-full h-[450px] rounded-[20px] object-cover"
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"
@@ -59,6 +59,13 @@
       :videoSrc="videoSrc"
       :playIcon="play_video"
     /> -->
+        <VideoWithTitle
+      type="image"
+      title="Work, Shop, Connect, and Manage All With "
+      highlight="Sociair."
+      layout="center"
+      :imageSrc="workShopConnect"
+    />
 
     <!-- SYSTEM BEHIND SUCCESS -->
     <ImageWithContent
@@ -84,8 +91,9 @@ import ImageWithContent from "~/components/ImageWithContent.vue";
 import CallToActionText from "~/components/CallToActionText.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
 
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "@/assets/svgs/play_video.svg";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+// import play_video from "@/assets/svgs/play_video.svg";
+import workShopConnect from "assets/img/work-shop-connect.png";
 
 import aboutUs from "assets/svgs/aboutUs.svg";
 import whatWeAre from "/assets/img/aboutUs2.png";
