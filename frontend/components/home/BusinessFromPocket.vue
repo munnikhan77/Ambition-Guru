@@ -45,7 +45,7 @@
             </NuxtLink>
           </div>
         </div>
-        <div class="mt-12 lg:mt-0 ml-auto -mr-20 lg:-mr-32 xl:-mr-40">
+        <div class="mt-12 lg:mt-0 w">
           <img
             :src="run_business_section"
             alt="Run Business"
