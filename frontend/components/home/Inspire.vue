@@ -21,8 +21,8 @@
         <img :src="arrowRight" alt="Next" class="w-10 h-10" />
       </button>
 
-       <!-- Swiper -->
-       <swiper
+      <!-- Swiper -->
+      <swiper
         :loop="true"
         :centeredSlides="true"
         :watchSlidesProgress="true"
@@ -41,11 +41,11 @@
         @setTransition="onSetTransition"
         class="testimonial-swiper"
         :breakpoints="{
-          320: { slidesPerView: 1, spaceBetween: -20 },       // Mobile
-          640: { slidesPerView: 1.2, spaceBetween: -100 },   // Small tablets
-          768: { slidesPerView: 1.5, spaceBetween: -100 },   // Tablets
-          1024: { slidesPerView: 2, spaceBetween: -100 },    // Small desktops
-          1280: { slidesPerView: 2.2, spaceBetween: -100 },  // Large screens
+          320: { slidesPerView: 1, spaceBetween: -20 }, // Mobile
+          640: { slidesPerView: 1.2, spaceBetween: -100 }, // Small tablets
+          768: { slidesPerView: 1.5, spaceBetween: -100 }, // Tablets
+          1024: { slidesPerView: 2, spaceBetween: -100 }, // Small desktops
+          1280: { slidesPerView: 2.2, spaceBetween: -100 }, // Large screens
         }"
       >
         <swiper-slide
@@ -53,8 +53,12 @@
           :key="index"
           class="flex justify-center items-center px-2 sm:px-4"
         >
-          <div class="testimonial-card w-full sm:w-[500px] md:w-[600px] lg:w-[700px]">
-            <div class="bg-white rounded-[16px] overflow-hidden shadow-sm h-full">
+          <div
+            class="testimonial-card w-full sm:w-[500px] md:w-[600px] lg:w-[700px]"
+          >
+            <div
+              class="bg-white rounded-[16px] overflow-hidden shadow-sm h-full"
+            >
               <div class="grid grid-cols-1 sm:grid-cols-[40%_60%] h-full">
                 <div class="relative overflow-hidden h-52 sm:h-full">
                   <img
@@ -68,15 +72,21 @@
                 </div>
                 <div class="flex flex-col justify-between bg-white p-6 sm:p-8">
                   <div>
-                    <p class="text-[#5C6A7C] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6">
+                    <p
+                      class="text-[#5C6A7C] text-sm sm:text-base leading-relaxed mb-4 sm:mb-6"
+                    >
                       {{ post.description }}
                     </p>
                   </div>
                   <div class="space-y-1 sm:space-y-2">
-                    <div class="text-[#E77619] font-semibold text-base sm:text-lg">
+                    <div
+                      class="text-[#E77619] font-semibold text-base sm:text-lg"
+                    >
                       {{ post.name }}
                     </div>
-                    <div class="text-[#2E353E] font-medium text-sm sm:text-base">
+                    <div
+                      class="text-[#2E353E] font-medium text-sm sm:text-base"
+                    >
                       {{ post.company }}
                     </div>
                     <div class="text-[#73849B] text-xs sm:text-sm">
