@@ -2,7 +2,7 @@
   <div>
     <ContactHero />
     <div
-      class="container mx-auto px-4 py-8"
+      class="web-container px-4 lg:px-8 py-8"
       style="
         background: linear-gradient(
           1.7deg,
@@ -18,7 +18,7 @@
         size="m"
         layout="center"
       />
-      <div class="grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8 relative">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-4 sm:px-8 lg:px-16 gap-6 lg:gap-8 relative">
         <!-- Email Contact -->
         <NuxtLink to="mailto:info@sociair.com">
           <Grid
@@ -28,10 +28,10 @@
             :description2="posts[0]?.description2"
             :iconshadowClass="posts[0]?.iconshadowClass"
             type="icon"
-            iconClass="w-[384px] h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
+            iconClass="w-full max-w-sm mx-auto h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
             titleClass="text-[#154687] P6 !font-semibold"
             descriptionClass="text-[#454F5D] flex-grow P3 py-2"
-            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-80"
+            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-auto"
             borderColor="#DEEAFB"
           />
         </NuxtLink>
@@ -45,10 +45,10 @@
             :description2="posts[1]?.description2"
             :iconshadowClass="posts[1]?.iconshadowClass"
             type="icon"
-            iconClass="w-[384px] h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
+            iconClass="w-full max-w-sm mx-auto h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
             titleClass="text-[#154687] P6 !font-semibold"
             descriptionClass="text-[#454F5D] flex-grow P3 py-2"
-            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-80"
+            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-auto"
             borderColor="#DEEAFB"
           />
         </NuxtLink>
@@ -62,10 +62,10 @@
             :description2="posts[2]?.description2"
             :iconshadowClass="posts[2]?.iconshadowClass"
             type="icon"
-            iconClass="w-[384px] h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
+            iconClass="w-full max-w-sm mx-auto h-[162px] rounded-[16px] flex flex-col p-4 font-medium relative hover:bg-[#F0F8FE] cursor-pointer"
             titleClass="text-[#154687] P6 !font-semibold"
             descriptionClass="text-[#454F5D] flex-grow P3 py-2"
-            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-80"
+            picClass="w-[32px] h-[32px] object-cover rounded-[8px] ml-auto"
             borderColor="#DEEAFB"
           />
         </NuxtLink>

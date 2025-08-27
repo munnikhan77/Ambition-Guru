@@ -4,7 +4,7 @@
       <img
         src="assets/svgs/m-baner.svg"
         alt="quickBannar"
-        class="absolute lg:top-8 lg:left-110 z-10 hidden lg:block w-auto h-[120px] mb-2"
+        class="absolute lg:top-22 lg:left-110 z-10 hidden lg:block w-auto h-[120px] mb-2"
       />
     </div>
     <ImageWithContent
@@ -28,5 +28,4 @@
 <script setup lang="ts">
 import ImageWithContent from "../ImageWithContent.vue";
 import socialMedia from "/assets/svgs/manage-social-medias.svg";
-
 </script>
