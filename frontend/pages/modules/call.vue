@@ -8,7 +8,7 @@
       type="image"
       :imageSrc="moduleHero"
       imageAlt="Sociair Call Page Module"
-      imageClass=" h-[527px] right-0"
+      imageClass=" h-[527px]"
       buttonLabel="Try Sociair Call"
       buttonTo="/"
       style="
@@ -78,7 +78,7 @@
       class="absolute mt-45 pl-98 z-10"
     />
     <section>
-      <div class="gap-0 relative">
+      <div class="gap-0 relative overflow-hidden">
         <ImageWithContent
           title="Effortless Call"
           highlight="Logging"
@@ -88,7 +88,7 @@
           type="image"
           :imageSrc="CallLogging"
           imageAlt="Sociair Call Page Module"
-          imageClass=" w-[756px] h-[576px] right-0"
+          imageClass=" w-[756px] h-[576px] ml-auto -mr-40"
           buttonLabel="Try Logging Call"
           buttonTo="/"
         />

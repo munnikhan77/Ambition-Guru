@@ -31,9 +31,10 @@
     </div>
 
     <div class="web-container">
-      <div class="grid grid-cols-1 md:grid-cols-15">
-        <div class="col-span-1 md:col-span-2 z-10 bg-[#FBFCFE] w-full md:w-[200px] overflow-hidden">
-          <div class="flex md:hidden border-b border-gray-200 px-4 py-8 mt-20">
+      <div class="grid grid-cols-1 md:grid-cols-15 gap-6">
+        <!-- Sidebar Navigation -->
+        <div class="col-span-1 md:col-span-2 z-10 bg-[#FBFCFE] w-full">
+          <div class="flex md:hidden border-b border-gray-200 p-4 mt-20">
             <button
               v-for="tab in tabs"
               :key="tab.id"
@@ -51,7 +52,7 @@
               </div>
             </button>
           </div>
-          <div class="hidden md:block pt-80" style="position: sticky !important; top: 0px; right: 0px; z-index: 10">
+          <div class="hidden md:block sticky top-0 pt-8 space-y-4">
             <div
               v-for="(icon, i) in icons"
               :key="i"
@@ -128,26 +129,26 @@
             layout="center"
             type="image"
             :imageSrc="outcomeImage"
-            class="w-full h-auto lg:h-[550px] py-10 md:py-20"
+            class="w-full h-auto lg:h-[550px]"
           />
 
-          <div class="mt-10 md:mt-80 mb-10 md:mb-60 relative overflow-hidden">
+          <div class="mt-10 md:mt-48 md:mb-10 relative overflow-hidden">
             <img
               src="assets/svgs/instantlyBanner.svg"
               alt="quickBannar"
-              class="hidden lg:block absolute mt-30 pl-120"
+              class="hidden lg:block absolute pl-120 top-48"
             />
-            <div class="pt-0 md:pt-50">
+            <div class="pt-0">
               <ImageWithContent
                 title="Your Favorite Replies, On"
                 highlight="Standby"
                 description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
                 size="m"
                 type="image"
-                class="px-4 md:px-0"
+                Class="!px-0 !mx-0 !pl-6 grid grid-cols-1 md:grid-cols-2 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
                 :imageSrc="chatStandby"
                 imageAlt="Sociair Call Page Module"
-                imageClass="w-full max-w-full lg:max-w-none h-auto lg:h-[574px] object-contain ml-auto mr-0 lg:-mr-32 xl:-mr-40"
+                imageClass="w-full  h-auto object-cover ml-auto"
                 buttonLabel="Try it Call"
                 buttonTo="/"
                 :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
@@ -155,12 +156,12 @@
             </div>
           </div>
 
-          <div class="gap-10 py-10 md:py-20">
+          <div>
             <div class="flex justify-center items-center">
               <img
                 src="assets/img/ChatAi.png"
                 alt="Never miss Call"
-                class="w-full max-w-[400px] md:w-[976px]"
+                class="w-full h-full "
               />
             </div>
             <CallToActionText

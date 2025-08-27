@@ -37,6 +37,7 @@
         <div class="flex gap-2 sm:gap-3 order-1">
           <NuxtLink
             to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
+            target="_blank"
             class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
           >
             <img
@@ -47,6 +48,7 @@
           </NuxtLink>
           <NuxtLink
             to=""
+            target="_blank"
             class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
           >
             <img
@@ -58,7 +60,7 @@
         </div>
         <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
           <div v-for="item in socialMediaItems" :key="item.to" class="">
-            <NuxtLink :to="item.to" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <NuxtLink :to="item.to" target="_blank" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
               <img :src="item.icon" :alt="item.alt" class="h-6 sm:h-7 lg:h-[32px] object-contain" />
             </NuxtLink>
           </div>

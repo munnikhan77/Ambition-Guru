@@ -1,4 +1,5 @@
 <template>
+
   <div
     class="relative max-w-screen py-10 px-2"
     style="
@@ -30,18 +31,18 @@
     <div class="py-10">
       <div
         style="box-shadow: 2px 2px 10px 0px #2374e114"
-        class="relative z-10 max-w-[1082px] mx-auto h-[702px] grid grid-cols-[50%_50%] rounded-[32px] bg-[#FFFFFF] p-10"
+        class="relative z-10 max-w-[1082px] mx-auto min-h-[400px] lg:h-[702px] flex flex-col sm:grid sm:grid-cols-2 rounded-[32px] bg-[#FFFFFF] p-4 lg:p-10 gap-6 lg:gap-0"
       >
-        <Form class="max-w-[486px] flex flex-col gap-6 z-10" />
-        <div class="flex gap-4">
+        <Form class="w-full max-w-[486px] flex flex-col gap-6 z-10" />
+        <div class="flex flex-col lg:flex-row gap-4">
           <USeparator
             orientation="vertical"
             style="border: 1px solid var(--ShadesofPrimary-100, #deeafb)"
-            class="h-[498px] mx-12 my-20 gap-20"
+            class="hidden lg:block h-[498px] mx-12 my-20 gap-20"
           />
 
           <div
-            class="w-[388px] h-[637px] p-8 rounded-[40px] bg-[#FFFFFF] flex flex-col justify-between"
+            class="w-full lg:w-[388px] h-auto lg:h-[637px] p-6 lg:p-8 rounded-[40px] bg-[#FFFFFF] flex flex-col justify-between"
           >
             <!-- Info Content -->
             <div class="flex flex-col gap-4">
@@ -67,9 +68,9 @@
               />
             </div>
             <!-- socials -->
-            <div class="flex gap-8 py-14">
+            <div class="flex gap-8 py-8 lg:py-14">
               <div v-for="item in socialMediaItems" :key="item.to" class="">
-                <NuxtLink :to="item.to" class="flex items-center space-x-2">
+                <NuxtLink :to="item.to" target="_blank" class="flex items-center space-x-2">
                   <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
                 </NuxtLink>
               </div>
@@ -116,7 +117,7 @@ const contactInfo = [
   {
     imageSrc: orangeCall,
     title: "+977-01-5970467",
-    to: "+977-01-5970467",
+    to: "tel:+977-01-5970467",
   },
   {
     imageSrc: orangeMail,

@@ -67,7 +67,7 @@
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
+        imageClass="object-cover -ml-20 lg:-ml-80"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -82,7 +82,8 @@
       highlightSuffix="Sociair"
       class="py-20 w-full px-4 lg:px-8"
       layout="center"
-      :videoSrc="videoSrc"
+      type="image"
+      :imageSrc="storeSetupImage"
       :playIcon="play_video"
     />
 
@@ -110,12 +111,11 @@
 
 <script setup lang="ts">
 import CallToActionText from "~/components/CallToActionText.vue";
-
 import ecommerceHero from "/assets/img/ecommerce.png";
-import mobile from "/assets/svgs/mobile.svg";
+// import mobile from "/assets/svgs/mobile.svg";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import videoSrc from "@/assets/videos/testvideo.mp4";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
 import play_video from "@/assets/svgs/play_video.svg";
 import Grid from "~/components/Grid.vue";
 
@@ -125,8 +125,9 @@ import channel from "/assets/svgs/modulesIcon/channel.svg";
 import orderTrack from "/assets/svgs/modulesIcon/orderTrack.svg";
 import analytics from "/assets/svgs/modulesIcon/analytics.svg";
 import mobileIcon from "/assets/svgs/modulesIcon/mobile.svg";
+import storeSetupImage from "/assets/img/store-setup-image.png";
 
-import CallLogging from "/assets/img/CallLogging.png";
+// import CallLogging from "/assets/img/CallLogging.png";
 import ecommerceHazzle from "assets/img/ecommerceHazzle.png";
 import builtBusiness from "assets/img/builtBusiness.png";
 
