@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-x-hidden">
     <div
       class="gap-2"
       style="
@@ -32,7 +32,7 @@
 
     <div class="web-container">
       <div class="grid grid-cols-1 md:grid-cols-15">
-        <div class="col-span-1 md:col-span-2 z-10 bg-[#FBFCFE] w-full md:w-[200px]">
+        <div class="col-span-1 md:col-span-2 z-10 bg-[#FBFCFE] w-full md:w-[200px] overflow-hidden">
           <div class="flex md:hidden border-b border-gray-200 px-4 py-8 mt-20">
             <button
               v-for="tab in tabs"
@@ -131,7 +131,7 @@
             class="w-full h-auto lg:h-[550px] py-10 md:py-20"
           />
 
-          <div class="mt-10 md:mt-80 mb-10 md:mb-60 relative">
+          <div class="mt-10 md:mt-80 mb-10 md:mb-60 relative overflow-hidden">
             <img
               src="assets/svgs/instantlyBanner.svg"
               alt="quickBannar"
@@ -147,7 +147,7 @@
                 class="px-4 md:px-0"
                 :imageSrc="chatStandby"
                 imageAlt="Sociair Call Page Module"
-                imageClass="w-full max-w-full lg:max-w-none h-auto lg:h-[574px] object-contain ml-auto -mr-20 lg:-mr-32 xl:-mr-40"
+                imageClass="w-full max-w-full lg:max-w-none h-auto lg:h-[574px] object-contain ml-auto mr-0 lg:-mr-32 xl:-mr-40"
                 buttonLabel="Try it Call"
                 buttonTo="/"
                 :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"

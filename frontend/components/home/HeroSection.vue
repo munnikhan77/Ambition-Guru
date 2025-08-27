@@ -34,7 +34,7 @@
       </div>
 
       <div
-        class="web-container lg:h-[40vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
+        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
       >
         <div 
           v-for="(post, i) in posts" 

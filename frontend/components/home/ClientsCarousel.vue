@@ -3,7 +3,7 @@
     v-bind="carouselConfig"
     :autoplay="1500"
     :infinite="true"
-    class="bg-[#FFFFFF]"
+    style="background: linear-gradient(3.27deg, #FBFCFE -105.87%, #FBFCFE -105.87%, rgba(253, 242, 251, 1) 224%);"
   >
     <Slide v-for="client in clients" :key="client.name">
       <img :src="client.logo" :alt="client.name" class="h-[40px]" />

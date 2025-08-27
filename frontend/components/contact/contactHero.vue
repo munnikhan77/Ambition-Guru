@@ -115,8 +115,8 @@ const socialMediaItems = [
 const contactInfo = [
   {
     imageSrc: orangeCall,
-    title: "+977 01-2285456",
-    to: "tel:+97712285456",
+    title: "+977-01-5970467",
+    to: "+977-01-5970467",
   },
   {
     imageSrc: orangeMail,

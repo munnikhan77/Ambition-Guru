@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 bg-white overflow-x-hidden">
+  <section class="py-20 bg-[#FBFCFE] overflow-x-hidden">
     <div class="text-center">
       <h2 class="text-3xl md:text-4xl font-bold text-[#2E353E]">
         We Have Stories To <span class="text-[#E77619]">Inspire</span> You

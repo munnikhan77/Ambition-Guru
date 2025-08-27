@@ -68,7 +68,7 @@
           :iconshadowClass="post.iconshadowClass"
           class="w-full max-w-[320px] mx-auto md:mx-0"
           type="icon"
-        />imageSrc
+        />
       </div>
     </div>
 

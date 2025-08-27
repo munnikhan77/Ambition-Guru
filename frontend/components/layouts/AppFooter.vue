@@ -1,6 +1,5 @@
 <template>
-  <div class="relative py-20">
-    <div class="web-container">
+    <div class="web-container !pb-8">
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
         <div class="flex flex-col gap-10">
           <NuxtLink to="/" class="flex items-center space-x-2">
@@ -95,13 +94,13 @@
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4 sm:gap-6 lg:gap-10">
           <div class="flex items-center gap-2">
             <img src="/assets/svgs/phone.svg" alt="phone" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink to="tel:+977012285456" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
-              >+977 01-2285456</NuxtLink
+            <NuxtLink to="tel:+977012285456" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+              >+977-01-5970467</NuxtLink
             >
           </div>
           <div class="flex items-center gap-2">
             <img src="/assets/svgs/mail.svg" alt="mail" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink to="mailto:info@sociair.com" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+            <NuxtLink to="mailto:info@sociair.com" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
               >info@sociair.com</NuxtLink
             >
           </div>
@@ -146,7 +145,6 @@
         </button>
       </transition>
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
