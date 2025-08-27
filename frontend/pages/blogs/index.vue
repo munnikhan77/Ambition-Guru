@@ -31,7 +31,7 @@
         );
       "
     >
-      <CallToActionText title="Sociair" highlight="Says" layout="center" />
+      <CallToActionText title="Sociair" highlight="Says" layout="center"  class="mt"/>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-6 lg:gap-8">
         <NuxtLink
@@ -41,6 +41,7 @@
           class="w-full"
         >
           <Grid
+            titleClass="line-clamp-2 !font-semibold"
             :imageSrc="post.imageSrc"
             :title="post.title"
             :description="post.shortDescription"

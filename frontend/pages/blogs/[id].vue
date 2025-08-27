@@ -3,7 +3,6 @@
       <div v-if="blog" class="max-w-[788px] mx-auto">
         <CallToActionText
           :title="blog.title"
-          highlight="Sociair"
           :description="blog.shortDescription"
           layout="center"
         />

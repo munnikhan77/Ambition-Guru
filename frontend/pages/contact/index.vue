@@ -103,7 +103,7 @@ const posts: ContactPost[] = [
     imageSrc: call,
     title: "Call Us",
     description: "Speak to our friendly team.",
-    description2: "9832727271",
+    description2: "+977-01-5970467",
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
   {

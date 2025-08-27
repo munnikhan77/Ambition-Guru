@@ -31,7 +31,7 @@
         description2="Our mission is simple: to empower growing businesses with the tools they
         need to work smarter, move faster, and scale seamlessly."
         type="image"
-        imageClass="w-full h-[450px] rounded-[20px] object-cover"
+        imageClass="w-full h-[390px] rounded-[20px] object-cover"
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"

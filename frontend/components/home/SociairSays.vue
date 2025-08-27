@@ -13,6 +13,7 @@
       :to="`/blogs/${post.id}`"
     >
       <Grid
+        titleClass="line-clamp-2 !font-semibold"
         :imageSrc="post.imageSrc"
         :title="post.title"
         :description="post.shortDescription"

@@ -4,7 +4,7 @@
       <!-- FAQ Content -->
       <div class="order-2 lg:order-1">
         <div class="w-full max-w-full lg:max-w-[589px] p-4 lg:p-6">
-          <div class="divide-y divide-[#DEEAFB] lg:divide-y-0">
+          <div class="divide-y divide-[#DEEAFB]">
             <div
               v-for="(item, index) in faqItems"
               :key="index"
@@ -20,7 +20,7 @@
                   class="w-5 h-5 text-[#154687] flex-shrink-0 ml-4 cursor-pointer"
                 />
               </button>
-              <div v-show="openItems.includes(index)" class="px-4 lg:px-6 pb-4">
+              <div v-show="openItems.includes(index)" class="px-4 lg:px-6">
                 <div class="text-[#5C6A7C] leading-relaxed text-sm">
                   {{ item.content }}
                 </div>

@@ -52,7 +52,7 @@
         layout="center"
       />
       <div
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-4 md:px-30 gap-4 md:gap-8"
       >
         <Grid
           v-for="(post, i) in posts"
@@ -61,7 +61,7 @@
           :title="post.title"
           :borderColor="post.borderColor"
           :iconshadowClass="post.iconshadowClass"
-          class="w-[320px]"
+          class="w-full max-w-[320px] mx-auto"
           type="icon"
         />
       </div>
@@ -108,12 +108,12 @@ import CallToActionText from "~/components/CallToActionText.vue";
 import ticketHero from "/assets/img/ticketHero.png";
 import ticketSmart from "/assets/img/ticketSmart.png";
 import ticketSimplified from "/assets/img/ticketSimplified.png";
-import ticketStart from "/assets/img/ticketStart.png";
+// import ticketStart from "/assets/img/ticketStart.png";
 
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "@/assets/svgs/play_video.svg";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+// import play_video from "@/assets/svgs/play_video.svg";
 import Grid from "~/components/Grid.vue";
 
 import sales from "/assets/svgs/modulesIcon/sales.svg";

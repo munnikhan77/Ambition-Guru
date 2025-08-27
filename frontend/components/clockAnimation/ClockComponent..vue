@@ -2,14 +2,7 @@
   <section
     class="font-ibm-plex text-[#2e353e] bg-gradient-to-b from-gray200/4 to-white/70 overflow-x-hidden py-4"
     style="
-            background: linear-gradient(
-              8.8deg,
-              #fbfcfe -5.41%,
-              #fbfcfe -0.47%,
-              rgba(253, 242, 251, 0.5) 52.08%,
-              rgba(254, 248, 243, 0.5) 64.74%,
-              rgba(222, 234, 251, 0.5) 93.93%
-            );
+        background: linear-gradient(180.42deg, rgba(240, 248, 254, 0.04) -20.35%, rgba(240, 248, 254, 0.25) -4.93%, rgba(240, 248, 254, 0.4) 5.97%, rgba(254, 248, 243, 0.9) 70.36%, rgba(254, 248, 243, 0.7) 100.34%);
           "
   >
     <div
@@ -152,7 +145,7 @@
       </div>
     </div>
     <!-- TEXT -->
-    <div class="text-content text-center pb-20">
+    <div class="text-content text-center pb-20 mt-10">
       <CallToActionText
         title="Because Business Never"
         highlight="Stops"
