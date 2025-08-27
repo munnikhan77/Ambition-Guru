@@ -31,8 +31,13 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog1,
-      title:
-        "Missed Numbers, Missed Sales: The Hidden Cost of Not Tracking Leads Properly",
+      heading:
+        "Missed Numbers, Missed Sales :The Hidden Cost of Not Tracking Leads Properly",
+      title: "Missed",
+      highlight: "Numbers",
+      titleSuffix: "Missed ",
+      highlightSuffix: "Sales",
+      titleSuffix2: ": The Hidden Cost of Not Tracking Leads Properly",
       shortDescription:
         "Spending $100 on a Meta ad campaign for your product and getting 1,000 messages will definitely make you overjoyed. Imagine converting those leads into paying customers and making a solid profit.",
       detail: `
@@ -143,8 +148,13 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog2,
-      title:
+      heading:
         "Why SMEs in Nepal Should Use Sociair for Social Media and Order Handling",
+      title: "Why",
+      highlight: "SMEs",
+      titleSuffix: "in Nepal Should Use ",
+      highlightSuffix: "Sociair",
+      titleSuffix2: "for Social Media and Order Handling?",
       shortDescription:
         "For Nepalese SMEs, social media isn’t just a marketing channel it’s the backbone of daily business operations. From Instagram boutiques to home-based stores, entrepreneurs are discovering that managing sales, customer queries, and social media content simultaneously is often overwhelming.",
       detail: `
@@ -220,8 +230,14 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog3,
-      title:
+      heading:
         "How Sociair Helps Small Businesses in Nepal Manage Social Media, Customer Orders, Engagement, and Order Tracking",
+      title: "How",
+      highlight: "Sociair",
+      titleSuffix: "Helps Small",
+      highlightSuffix: "Businesses",
+      titleSuffix2:
+        "in Nepal Manage Social Media, Customer Orders, Engagement, and Order Tracking",
       shortDescription:
         "Small businesses in Nepal often face challenges when managing different parts of their operations. From handling social media accounts to tracking customer orders and engagement, doing all this manually can take a lot of time and cause mistakes. Sociair simplifies these tasks and helps businesses run smoothly.",
       detail: `  <div class="container mx-auto px-4 py-8">
@@ -333,8 +349,12 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog4,
-      title:
-        "From Order to Reply, Manage Everything Faster",
+      heading: "From Order to Reply, Manage Everything Faster",
+      title: "From",
+      highlight: "Order",
+      titleSuffix: "to",
+      highlightSuffix: "  Reply",
+      titleSuffix2: "Manage Everything Faster",
       shortDescription:
         "Managing customer orders and messages is one of the hardest parts of running a small business. When orders come in through multiple social media platforms, it’s easy to miss a message or forget to confirm an order. Missed messages can lead to unhappy customers, delayed deliveries, and lost sales.",
       detail: `<div class="container mx-auto px-4 py-8">
@@ -386,8 +406,10 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog5,
-      title:
-        "Boost Productivity and Save Time by Automating Manual Work",
+      heading: "Boost Productivity and Save Time by Automating Manual Work",
+      title: "Boost",
+      highlight: "Productivity",
+      titleSuffix: "and Save Time by Automating Manual Work",
       shortDescription:
         "Running a small business often means repeating the same tasks day after day. Updating orders, replying to customer messages, and tracking stock can easily consume most of your time.",
       detail: `<div class="container mx-auto px-4 py-8">
@@ -435,8 +457,13 @@ export const useBlogsStore = defineStore("blogs", () => {
       date: formatDateTime(new Date().toISOString()).date,
       time: formatDateTime(new Date().toISOString()).time,
       imageSrc: blog6,
-      title:
+      heading:
         "Struggling to Manage Social Media on Multiple Platforms? For Rajesh, Sociair Makes It Easy",
+      title:
+        "Struggling to Manage Social Media on Multiple Platforms? For Rajesh, ",
+      highlight: "Sociair",
+      titleSuffix: " Makes It ",
+      highlightSuffix: " Easy",
       shortDescription:
         "Small businesses in Nepal often face challenges when managing different parts of their operations. From handling social media accounts to tracking customer orders and engagement, doing all this manually can take a lot of time and cause mistakes. Sociair simplifies these tasks and helps businesses run smoothly.",
       detail: `  <div class="container mx-auto px-4 py-8">

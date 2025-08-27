@@ -1,27 +1,42 @@
 <template>
   <div class="bg-[#FBFCFE]">
     <!-- Hero Section -->
-    <ImageWithContent
-      title="Insights That"
-      highlight="Drive"
-      titleSuffix="Business "
-      highlightSuffix="Clarity"
-      description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
-      size="lg"
-      type="image"
-      Class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] gap-6 lg:gap-10 px-4 lg:px-8"
-      titleClass="leading-[1.3] !font-bold"
-      textWrapperClass="!w-full max-w-lg"
-      :imageSrc="SociairIllustration"
-      imageAlt="Sociair Illustration"
-      imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
-      buttonLabel="Explore Featured Posts"
-      buttonTo="/"
-    />
-
+    <div>
+      <!-- <ImageWithContent
+        title="Insights That"
+        highlight="Drive"
+        titleSuffix="Business "
+        highlightSuffix="Clarity"
+        description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
+        size="lg"
+        type="image"
+        Class="grid grid-cols-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] gap-10 lg:gap-14 px-4 lg:px-8"
+        titleClass="leading-[1.3] lg-w-130 !font-bold"
+        textWrapperClass="!w-full max-w-lg"
+        :imageSrc="SociairIllustration"
+        imageAlt="Sociair Illustration"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-12 lg:-mr-24 xl:-mr-30 h-auto object-cover mx-auto"
+        buttonLabel="Explore Featured Posts"
+        buttonTo="/"
+      /> -->
+      <ImageWithContent
+        title="Insights That"
+        highlight="Drive"
+        titleSuffix="Business "
+        highlightSuffix="Clarity"
+        description="Sociair Discover expert tips, success stories, product updates, and real-world strategies — all designed to help you streamline business and scale smarter."
+        size="lg"
+        type="image"
+        :imageSrc="SociairIllustration"
+        imageAlt="Sociair Illustration"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
+        buttonLabel="Explore Featured Posts"
+        buttonTo="/"
+      />
+    </div>
     <!-- Blog Grid -->
     <div
-      class="web-container px-4 lg:px-8"
+      class="px-4 md:px-8 lg:px-30 pb-20"
       style="
         background: linear-gradient(
           110.87deg,
@@ -31,9 +46,11 @@
         );
       "
     >
-      <CallToActionText title="Sociair" highlight="Says" layout="center"  class="mt"/>
+      <CallToActionText title="Sociair" highlight="Says" layout="center" />
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-6 lg:gap-8">
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 gap-6 lg:gap-8"
+      >
         <NuxtLink
           v-for="post in posts"
           :key="post.id"
@@ -43,7 +60,7 @@
           <Grid
             titleClass="line-clamp-2 !font-semibold"
             :imageSrc="post.imageSrc"
-            :title="post.title"
+            :title="post.heading"
             :description="post.shortDescription"
             shadow="yes"
             class="w-full max-w-sm mx-auto h-auto min-h-[400px] gap-4 hover:bg-[#F0F8FE] transition-colors duration-200"
@@ -59,13 +76,15 @@
 </template>
 
 <script setup lang="ts">
-import { useBlogsStore } from "@/stores/blogs"
-import Grid from "~/components/Grid.vue"
-import ImageWithContent from "~/components/ImageWithContent.vue"
-import CallToActionText from "~/components/CallToActionText.vue"
+import { storeToRefs } from "pinia";
+import { useBlogsStore } from "@/stores/blogs";
 
-import SociairIllustration from "/assets/img/Sociair-blog.png"
+import Grid from "~/components/Grid.vue";
+import ImageWithContent from "~/components/ImageWithContent.vue";
+import CallToActionText from "~/components/CallToActionText.vue";
 
-const store = useBlogsStore()
-const posts = store.blogs
+import SociairIllustration from "/assets/img/Sociair-blog.png";
+
+const store = useBlogsStore();
+const { blogs: posts } = storeToRefs(store); // reactive
 </script>

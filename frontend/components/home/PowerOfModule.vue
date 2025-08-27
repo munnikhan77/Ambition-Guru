@@ -1,5 +1,7 @@
 <template>
-  <div class="flex flex-col items-center justify-center py-8 md:py-12 lg:py-16">
+  <div
+    class="flex flex-col items-center justify-center py-12 md:py-16 lg:py-20"
+  >
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <CallToActionText
         title="Discover the"
@@ -9,10 +11,10 @@
         layout="left"
         class="z-10 items-center"
       />
-      <div class="pt-6 sm:pt-8 md:pt-10 lg:pt-12">
-        <img 
-          :src="PowerOfModuleImage" 
-          alt="PowerOfModuleImage" 
+      <div class="pt-6 sm:pt-4 md:pt-6 lg:pt-8">
+        <img
+          :src="PowerOfModuleImage"
+          alt="PowerOfModuleImage"
           class="w-full h-auto object-contain px-4 sm:px-8 md:px-16 lg:px-6"
         />
       </div>
@@ -34,6 +36,4 @@
 import PowerOfModuleImage from "/assets/img/power-of-module.png";
 // import videoSrc from "@/assets/videos/testvideo.mp4";
 // import play_video from "@/assets/svgs/play_video.svg";
-
-
 </script>
