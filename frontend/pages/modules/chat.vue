@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE] overflow-x-hidden">
+  <div class="bg-[#FBFCFE]">
     <div
       class="gap-2"
       style="
@@ -24,7 +24,7 @@
         type="image"
         :imageSrc="chatHero"
         imageAlt="Sociair Chat Page Module"
-        imageClass="h-[400px] md:h-[520px]"
+        imageClass="w-full h-full scale-110 sm:scale-100  lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
         buttonLabel="Try Sociair Chat"
         buttonTo="/"
       />
@@ -52,7 +52,7 @@
               </div>
             </button>
           </div>
-          <div class="hidden md:block sticky top-0 pt-8 space-y-4">
+          <div class="hidden md:block sticky top-40 pt-8 space-y-4">
             <div
               v-for="(icon, i) in icons"
               :key="i"
@@ -77,7 +77,7 @@
         </div>
 
         <div class="col-span-1 md:col-span-12 pr-0 md:pr-30 px-4 md:px-0">
-          <div class="py-10 md:py-20">
+          <div class="pb-10 md:pbss-20">
             <CallToActionText
               title="Just The Way"
               highlight="Chat"
@@ -86,10 +86,10 @@
               class="mb-8 md:mb-10 w-full text-center"
             />
 
-            <div class="p-0 md:p-4">
+            <div>
               <div v-if="activeTab === 'messages'" class="space-y-4">
                 <div
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4 md:gap-6 items-center mx-auto"
+                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-4 md:gap-6 items-center mx-auto"
                 >
                   <Grid
                     v-for="(post, i) in posts"
@@ -136,7 +136,7 @@
             <img
               src="assets/svgs/instantlyBanner.svg"
               alt="quickBannar"
-              class="hidden lg:block absolute pl-120 top-48"
+              class="hidden lg:block absolute pl-110 top-48 scale-130"
             />
             <div class="pt-0">
               <ImageWithContent
@@ -148,7 +148,7 @@
                 Class="!px-0 !mx-0 !pl-6 grid grid-cols-1 md:grid-cols-2 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
                 :imageSrc="chatStandby"
                 imageAlt="Sociair Call Page Module"
-                imageClass="w-full  h-auto object-cover ml-auto"
+                imageClass="w-full  h-full object-cover"
                 buttonLabel="Try it Call"
                 buttonTo="/"
                 :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
@@ -192,10 +192,8 @@
         </div>
       </div>
 
-      <div>
-        <GetStartedSection />
-      </div>
     </div>
+    <GetStartedSection />
   </div>
 </template>
 

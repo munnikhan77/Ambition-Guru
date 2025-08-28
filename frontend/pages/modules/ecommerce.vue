@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <div
       class="gap-2 px-4 lg:px-8"
       style="
@@ -24,8 +24,8 @@
         type="image"
         :imageSrc="ecommerceHero"
         imageAlt="Sociair Call Page Module"
-        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
-        buttonLabel="Explore Featured Posts"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto scale-140 -mr-10 md:-mr-20 lg:-mr-30 py-18"
+        buttonLabel="Book a Free Trial"
         buttonTo="/"
       />
     </div>
@@ -60,14 +60,14 @@
       </div>
     </div>
 
-    <div class="py-20 lg:py-40 px-4 lg:px-8">
+    <div>
       <ImageWithContent
         layout="reverse"
         title="Ecommerce, No Code, No "
         highlight="Hassle"
         description="Launch and manage your online store without writing a single line of code. From inventory to checkout, our all-in-one module lets you sell anywhere with everything you need built right in."
         type="image"
-        imageClass="object-cover -ml-20 lg:-ml-80"
+        imageClass="object-cover -ml-20 lg:-ml-80 scale-120 my-18"
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
@@ -87,7 +87,7 @@
       :playIcon="play_video"
     />
 
-    <div class="py-20 px-4 lg:px-8">
+    <div>
       <ImageWithContent
         title="Built for Business"
         highlight="Owners"

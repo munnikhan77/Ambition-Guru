@@ -1,5 +1,5 @@
 <template>
-  <section class="py-8 sm:pb-0 lg:-mt-20">  
+  <section>  
     <div
       class="bg-[#FBFCFE]"
       style="
@@ -28,10 +28,18 @@
           imageAlt="Sociair Call Page Module"
           buttonLabel="Book a free trial now"
           titleClass="leading-[1.3] !font-bold"
-          buttonTo="/"
+          buttonTo=""
+          @button-click="openSignupModal"
           tag="h2"
         />
       </div>
+  <!-- Register Modal -->
+  <RegisterModal
+    v-if="showSignupModal"
+    :show-signup-modal="showSignupModal"
+    @close="closeSignupModal"
+    @show-login="showLoginInstead"
+  />
 
       <div
         class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
@@ -67,11 +75,32 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import homeHero from "/assets/svgs/homeHero.svg";
 
 import salesGrowth from "/assets/svgs/salesGrowth.svg";
 import activeUsers from "/assets/svgs/activeUsers.svg";
 import happyClient from "/assets/svgs/happyClients.svg";
+
+// import LoginModal from "~/components/modals/Login.vue";
+import RegisterModal from "~/components/modals/RegisterModal.vue";
+
+
+const showSignupModal = ref(false);
+const showLoginModal = ref(false);
+
+const openSignupModal = () => {
+  showSignupModal.value = true;
+};
+
+const closeSignupModal = () => {
+  showSignupModal.value = false;
+};
+
+const showLoginInstead = () => {
+  showSignupModal.value = false;
+  showLoginModal.value = true;
+};
 
 const posts = [
   {

@@ -7,7 +7,7 @@
         <AppHeader />
       </header>
 
-      <main class="py-6 flex-grow">
+      <main class="pt-10 flex-grow">
         <slot />
       </main>
 

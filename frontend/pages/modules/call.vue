@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <ImageWithContent
       title="Where Conversations Become"
       highlight="Action"
@@ -8,8 +8,8 @@
       type="image"
       :imageSrc="moduleHero"
       imageAlt="Sociair Call Page Module"
-      imageClass=" h-[527px]"
-      buttonLabel="Try Sociair Call"
+      imageClass="w-full h-full -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto "
+      buttonLabel="Book a free trial"
       buttonTo="/"
       style="
         background: linear-gradient(
@@ -43,12 +43,12 @@
       description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
       type="image"
       :imageSrc="mobile"
-      imageClass="w-full h-full"
+      imageClass="w-full h-full scale-130 sm:scale-100 pr-10 sm:pr-0"
       imageAlt="Sociair Call Page Mobile"
-      buttonLabel="Start A Call Now"
+      buttonLabel="Start a call now"
       buttonTo="/"
     />
-    <div class="py-10 md:py-20 web-container">
+    <div class="py-10 md:py-20 web-container lg:!pt-0">
       <CallToActionText
         highlight="Everything"
         titleSuffix="You Need In A Call"
@@ -75,7 +75,7 @@
     <img
       src="assets/svgs/effortlesslyBanner.svg"
       alt="quickBannar"
-      class="absolute mt-45 pl-98 z-10"
+      class="hidden lg:block absolute mt-45 pl-96 z-10 scale-150"
     />
     <section>
       <div class="gap-0 relative overflow-hidden">
@@ -88,42 +88,45 @@
           type="image"
           :imageSrc="CallLogging"
           imageAlt="Sociair Call Page Module"
-          imageClass=" w-[756px] h-[576px] ml-auto -mr-40"
-          buttonLabel="Try Logging Call"
+          imageClass="w-full lg:w-[756px] lg:h-[576px] h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
+          buttonLabel="Try logging call"
           buttonTo="/"
         />
       </div>
     </section>
 
-    <div class="gap-10 px-30 py-20">
-      <img
-        src="assets/img/NeverMissCall.png"
-        alt="Never miss Call"
-        class="w-[700px] mx-auto mt-10"
-      />
-      <CallToActionText
-        title="Never Miss A"
-        highlight="Call"
-        titleSuffix=", Even On A"
-        highlightSuffix="Move"
-        layout="center"
-        class="mt-10"
-      />
-      <div class="flex items-center justify-center mt-10 gap-3">
-        <NuxtLink to="/" class="flex items-center space-x-2">
-          <img
-            src="/assets/svgs/google-play.svg"
-            alt="Sociair Logo"
-            class="h-[48px] flex items-center"
+    <div class="container mx-auto px-4 py-10 md:py-20">
+      <div class="flex flex-col items-center">
+        <img
+          src="assets/img/NeverMissCall.png"
+          alt="Never miss Call"
+          class="w-full max-w-[700px] mx-auto md:mt-10"
+        />
+        <div class="w-full max-w-3xl text-center mt-8 md:mt-12">
+          <CallToActionText
+            title="Never Miss A"
+            highlight="Call"
+            titleSuffix=", Even On A"
+            highlightSuffix="Move"
+            layout="center"
           />
-        </NuxtLink>
-        <NuxtLink to="/" class="flex items-center space-x-2">
-          <img
-            src="/assets/svgs/app-store.svg"
-            alt="Sociair Logo"
-            class="h-[48px]"
-          />
-        </NuxtLink>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 mt-8 md:mt-12">
+          <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" target="_blank" class="inline-flex">
+            <img
+              src="/assets/svgs/google-play.svg"
+              alt="Get on Google Play"
+              class="h-12 md:h-[60px] w-auto"
+            />
+          </NuxtLink>
+          <NuxtLink to="" target="_blank" class="inline-flex">
+            <img
+              src="/assets/svgs/app-store.svg"
+              alt="Download on the App Store"
+              class="h-12 md:h-[60px] w-auto"
+            />
+          </NuxtLink>
+        </div>
       </div>
     </div>
     <div>

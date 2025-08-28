@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <!-- Hero Section -->
     <div>
       <!-- <ImageWithContent
@@ -29,14 +29,14 @@
         type="image"
         :imageSrc="SociairIllustration"
         imageAlt="Sociair Illustration"
-        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
+        imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto scale-140 sm:pt-18 pt-10 pb-10 sm:pb-0"
         buttonLabel="Explore Featured Posts"
         buttonTo="/"
       />
     </div>
     <!-- Blog Grid -->
     <div
-      class="px-4 md:px-8 lg:px-30 pb-20"
+      class="web-container px-4 md:px-8 lg:px-30 pb-20"
       style="
         background: linear-gradient(
           110.87deg,
