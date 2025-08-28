@@ -11,7 +11,7 @@
               src="/assets/svgs/sociair-logo.svg"
               alt="Sociair Logo"
               class="h-[28px] sm:h-[32px]"
-            />
+            >
           </NuxtLink>
         </div>
 
@@ -132,7 +132,7 @@
                     alt="Dropdown Icon"
                     class="w-8 h-6 transition-transform"
                     :class="{ 'rotate-180': showDropdown }"
-                  />
+                  >
                 </div>
 
                 <!-- Dropdown -->
@@ -161,7 +161,7 @@
                             :src="mod.icon"
                             :alt="mod.label"
                             class="h-[24px] w-[24px]"
-                          />
+                          >
                           <span
                             class="text-[18px] font-medium text-[#154687] group-hover:text-[#2374E1]"
                           >
@@ -222,7 +222,7 @@
                   alt="Dropdown Icon"
                   class="w-6 h-4 transition-transform"
                   :class="{ 'rotate-180': showMobileModules }"
-                />
+                >
               </button>
               <div v-if="showMobileModules" class="pl-4 space-y-2 mt-2">
                 <NuxtLink
@@ -236,7 +236,7 @@
                     :src="mod.icon"
                     :alt="mod.label"
                     class="h-[20px] w-[20px] mt-1 flex-shrink-0"
-                  />
+                  >
                   <div>
                     <span class="block text-[#154687] font-medium text-sm">{{
                       mod.label
@@ -295,7 +295,7 @@
     >
       <!-- Modal Box -->
       <div
-        class="bg-white w-[538px] max-w-md rounded-2xl shadow-lg p-6 relative flex flex-col gap-6"
+        class="bg-white w-[538px] max-w-md rounded-2xl shadow-lg p-6 relative flex flex-col gap-4"
       >
         <!-- Close Button -->
         <button
@@ -313,10 +313,9 @@
             />
           </svg>
         </button>
-
         <!-- Header -->
         <div class="flex flex-col items-center gap-3">
-          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
+          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" >
           <p class="text-lg font-semibold text-gray-700">
             <span
               class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
@@ -327,27 +326,24 @@
           </p>
         </div>
 
-        <!-- Body -->
         <div class="flex flex-col gap-4 w-full">
           <h2 class="text-xl font-semibold text-blue-600">
             Login to Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleLogin">
-            <!-- Email -->
             <div class="flex flex-col gap-2">
               <label for="email" class="text-sm font-medium text-gray-600"
-                >Email Address/Username/Phone Number</label
+                >Enter login credentials</label
               >
               <input
                 id="username"
                 v-model="username"
                 type="text"
-                placeholder="Enter your email address"
+                placeholder="Enter your username, email or number"
                 class="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              >
             </div>
 
-            <!-- Submit -->
             <button
               type="submit"
               class="w-full py-3 bg-blue-600 text-white text-lg rounded-full hover:bg-blue-700"
@@ -357,7 +353,6 @@
           </form>
         </div>
 
-        <!-- Footer -->
         <div class="flex items-center gap-3 w-full">
           <div class="flex-grow h-px bg-gray-300" />
           <p class="text-sm text-gray-500">
@@ -377,9 +372,11 @@
     </div>
   </div>
 
+
   <TenantListModal
     v-if="tenantList.length > 1"
     :tenants="tenantList"
+     :username="username"
     @close="tenantList = []"
   />
 
@@ -413,7 +410,7 @@
 
         <!-- Header -->
         <div class="flex flex-col items-center gap-3">
-          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
+          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" >
           <p class="text-lg font-semibold text-gray-700">
             <span
               class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
@@ -426,11 +423,47 @@
 
         <!-- Body -->
         <div class="flex flex-col gap-4 w-full">
-          <h2 class="text-xl font-semibold text-blue-600">
+          <h2 class="text-xl self-center font-semibold text-blue-600">
             Register Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleSignup">
+            <div class="flex flex-col gap-2">
+              <label
+                for="organization"
+                class="text-gray-500 text-sm font-edium pl-4"
+              >
+                Name <span class="text-red-500 font-bold">*</span>
+              </label>
+              <div
+                class="bg-white border border-blue-100 rounded-full px-6 py-4"
+              >
+                <input
+                  v-model="demoForm.name"
+                  required
+                  type="text"
+                  placeholder="Enter your organization name"
+                  class="w-full bg-transparent outline-none text-gray-700 text-sm"
+                >
+              </div>
+            </div>
             <div class="flex flex-col md:flex-row gap-4">
+              <div class="flex flex-col gap-2 flex-1">
+                <label
+                  for="mobile"
+                  class="text-gray-500 text-sm font-medium pl-4"
+                  >Mobile Number <span class="text-red-500 font-bold">*</span>
+                </label>
+                <div
+                  class="bg-white border border-blue-100 rounded-full px-6 py-4"
+                >
+                  <input
+                    v-model="demoForm.phone"
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    class="w-full bg-transparent outline-none text-gray-700 text-sm"
+                  >
+                </div>
+              </div>
               <div class="flex flex-col gap-2 flex-1">
                 <label
                   for="email"
@@ -445,43 +478,8 @@
                     type="email"
                     placeholder="Enter your email address"
                     class="w-full bg-transparent outline-none text-gray-700 text-sm"
-                  />
+                  >
                 </div>
-              </div>
-              <div class="flex flex-col gap-2 flex-1">
-                <label
-                  for="mobile"
-                  class="text-gray-500 text-sm font-medium pl-4"
-                  >Mobile Number</label
-                >
-                <div
-                  class="bg-white border border-blue-100 rounded-full px-6 py-4"
-                >
-                  <input
-                    v-model="demoForm.phone"
-                    type="tel"
-                    placeholder="Enter your phone number"
-                    class="w-full bg-transparent outline-none text-gray-700 text-sm"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-2">
-              <label
-                for="organization"
-                class="text-gray-500 text-sm font-medium pl-4"
-                >Organization Name</label
-              >
-              <div
-                class="bg-white border border-blue-100 rounded-full px-6 py-4"
-              >
-                <input
-                  v-model="demoForm.name"
-                  type="text"
-                  placeholder="Enter your organization name"
-                  class="w-full bg-transparent outline-none text-gray-700 text-sm"
-                />
               </div>
             </div>
 
@@ -534,245 +532,229 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { useRoute } from "#imports";
+  import { useRoute } from "#imports";
 import { useToast } from "@/composables/useToast";
-import type { LoginDataItem, LoginResponse } from "@/interfaces/loginInterface";
+import type {
+  LoginDataItem,
+  LoginResponse,
+} from "@/interfaces/loginInterface";
 import arrowDownIcon from "assets/svgs/arrow-down.svg";
+import accountingIcon from "assets/svgs/icons/accountingIcon.svg";
 import callIcon from "assets/svgs/icons/callIcon.svg";
 import chatIcon from "assets/svgs/icons/chatIcon.svg";
-import accountingIcon from "assets/svgs/icons/accountingIcon.svg";
-import socialMediaIcon from "assets/svgs/icons/socialMediaIcon.svg";
 import ecommerceIcon from "assets/svgs/icons/ecommerceIcon.svg";
-import ticketIcon from "assets/svgs/icons/ticketIcon.svg";
 import hrsIcon from "assets/svgs/icons/hrsIcon.svg";
+import socialMediaIcon from "assets/svgs/icons/socialMediaIcon.svg";
+import ticketIcon from "assets/svgs/icons/ticketIcon.svg";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import TenantListModal from "~/components/modals/TenantListModal.vue";
 
-const route = useRoute();
-const showDropdown = ref(false);
-const showMobileMenu = ref(false);
-const showMobileModules = ref(false);
-const isMobile = ref(false);
-const formStore = useFormStore();
-const demoForm = ref({ name: "", phone: "", email: "" });
-const username = ref("");
+  const route = useRoute();
+  const showDropdown = ref(false);
+  const showMobileMenu = ref(false);
+  const showMobileModules = ref(false);
+  const isMobile = ref(false);
+  const formStore = useFormStore();
+  const demoForm = ref({ name: "", phone: "", email: "" });
+  const username = ref("");
+  // const logginInAsAdmin = ref(false);
 
-const { Toast } = useToast();
+  const { Toast } = useToast();
 
-const tenantList = ref<LoginDataItem[]>([]);
+  const tenantList = ref<LoginDataItem[]>([]);
 
-const navItems = [
-  { label: "Home", to: "/" },
-  { label: "Modules" },
-  { label: "About Us", to: "/about" },
-  { label: "Blogs", to: "/blogs" },
-  { label: "Contact Us", to: "/contact" },
-];
+  const navItems = [
+    { label: "Home", to: "/" },
+    { label: "Modules" },
+    { label: "About Us", to: "/about" },
+    { label: "Blogs", to: "/blogs" },
+    { label: "Contact Us", to: "/contact" },
+  ];
 
-const modules = [
-  {
-    label: "Calls",
-    to: "/modules/call",
-    icon: callIcon,
-    description:
-      "Make, receive, and log calls seamlessly. Track interactions, add notes, link to contacts or tickets insight.",
-  },
-  {
-    label: "Chats",
-    to: "/modules/chat",
-    icon: chatIcon,
-    description:
-      "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
-  },
-  {
-    label: "Accounting",
-    to: "/modules/accounting",
-    icon: accountingIcon,
-    description:
-      "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
-  },
-  {
-    label: "Social Media",
-    to: "/modules/socialmedia",
-    icon: socialMediaIcon,
-    description:
-      "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
-  },
-  {
-    label: "E-Commerce",
-    to: "/modules/ecommerce",
-    icon: ecommerceIcon,
-    description:
-      "Create a sleek online store, manage orders, track inventory, and link customer activity to your CRM — all in one flow.",
-  },
-  {
-    label: "Support Ticket",
-    to: "/modules/ticket",
-    icon: ticketIcon,
-    description:
-      "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
-  },
-  {
-    label: "HRS",
-    to: "/modules/hrs",
-    icon: hrsIcon,
-    description:
-      "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
-  },
-];
+  const modules = [
+    {
+      label: "Calls",
+      to: "/modules/call",
+      icon: callIcon,
+      description:
+        "Make, receive, and log calls seamlessly. Track interactions, add notes, link to contacts or tickets insight.",
+    },
+    {
+      label: "Chats",
+      to: "/modules/chat",
+      icon: chatIcon,
+      description:
+        "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
+    },
+    {
+      label: "Accounting",
+      to: "/modules/accounting",
+      icon: accountingIcon,
+      description:
+        "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
+    },
+    {
+      label: "Social Media",
+      to: "/modules/socialmedia",
+      icon: socialMediaIcon,
+      description:
+        "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
+    },
+    {
+      label: "E-Commerce",
+      to: "/modules/ecommerce",
+      icon: ecommerceIcon,
+      description:
+        "Create a sleek online store, manage orders, track inventory, and link customer activity to your CRM — all in one flow.",
+    },
+    {
+      label: "Support Ticket",
+      to: "/modules/ticket",
+      icon: ticketIcon,
+      description:
+        "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
+    },
+    {
+      label: "HRS",
+      to: "/modules/hrs",
+      icon: hrsIcon,
+      description:
+        "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
+    },
+  ];
 
-const handleSignup = async () => {
-  try {
-    await formStore.submitRequestDemo(demoForm.value);
-    Toast.success("Registration successful");
-    demoForm.value = { name: "", phone: "", email: "" };
-    closeSignupModal();
-  } catch (err) {
-    console.error(err);
-    Toast.error("Registration Failed");
-  }
-};
+  const handleSignup = async () => {
+    try {
+      await formStore.submitRequestDemo(demoForm.value);
+      Toast.success("Registration successful");
+      demoForm.value = { name: "", phone: "", email: "" };
+      closeSignupModal();
+    } catch (err) {
+      console.error(err);
+      Toast.error("Registration Failed");
+    }
+  };
 
-const toggleMobileMenu = () => {
-  showMobileMenu.value = !showMobileMenu.value;
-  if (showMobileMenu.value) showMobileModules.value = false;
-};
-const toggleMobileModules = () =>
-  (showMobileModules.value = !showMobileModules.value);
-const closeMobileMenu = () => {
-  showMobileMenu.value = false;
-  showMobileModules.value = false;
-};
-
-const checkMobile = () => {
-  isMobile.value = window.innerWidth < 1024;
-};
-
-const handleResize = () => {
-  checkMobile();
-  if (window.innerWidth >= 1024) {
+  const toggleMobileMenu = () => {
+    showMobileMenu.value = !showMobileMenu.value;
+    if (showMobileMenu.value) showMobileModules.value = false;
+  };
+  const toggleMobileModules = () =>
+    (showMobileModules.value = !showMobileModules.value);
+  const closeMobileMenu = () => {
     showMobileMenu.value = false;
     showMobileModules.value = false;
-  } else {
-    showDropdown.value = false;
-  }
-};
+  };
 
-// Hover delay logic
-let mouseLeaveTimeout: NodeJS.Timeout;
-const handleMouseLeave = () => {
-  mouseLeaveTimeout = setTimeout(() => {
-    showDropdown.value = false;
-  }, 200);
-};
-const cancelMouseLeave = () => {
-  if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
-};
-const hideDropdown = () => {
-  showDropdown.value = false;
-};
+  const checkMobile = () => {
+    isMobile.value = window.innerWidth < 1024;
+  };
 
-onMounted(() => {
-  checkMobile();
-  window.addEventListener("resize", handleResize);
-});
-onBeforeUnmount(() => {
-  window.removeEventListener("resize", handleResize);
-  if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
-});
-
-const showLoginModal = ref(false);
-
-const openLoginModal = () => {
-  showLoginModal.value = true;
-};
-
-const closeLoginModal = () => {
-  showLoginModal.value = false;
-};
-
-const showSignupModal = ref(false);
-
-const openSignupModal = () => {
-  showSignupModal.value = true;
-};
-
-const closeSignupModal = () => {
-  showSignupModal.value = false;
-};
-
-// const email = ref("");
-// const password = ref('')
-// const name = ref('')
-
-// form models
-// const loginForm = ref({ email: "", password: "" });
-const handleLogin = async () => {
-  try {
-    const response: LoginResponse | null = await formStore.login({
-      username: username.value,
-    });
-
-    if (!response || !response.data || response.data.length === 0) {
-      Toast.error("User not found");
-      return;
+  const handleResize = () => {
+    checkMobile();
+    if (window.innerWidth >= 1024) {
+      showMobileMenu.value = false;
+      showMobileModules.value = false;
+    } else {
+      showDropdown.value = false;
     }
+  };
 
-    if (response.data.length === 1) {
-      const domain = response.data[0]?.domain;
-      if (domain) {
-        Toast.success("Login successful");
-        window.location.href = `https://${domain}`;
+  // Hover delay logic
+  let mouseLeaveTimeout: NodeJS.Timeout;
+  const handleMouseLeave = () => {
+    mouseLeaveTimeout = setTimeout(() => {
+      showDropdown.value = false;
+    }, 200);
+  };
+  const cancelMouseLeave = () => {
+    if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
+  };
+  const hideDropdown = () => {
+    showDropdown.value = false;
+  };
+
+  onMounted(() => {
+    checkMobile();
+    window.addEventListener("resize", handleResize);
+  });
+  onBeforeUnmount(() => {
+    window.removeEventListener("resize", handleResize);
+    if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
+  });
+
+  const showLoginModal = ref(false);
+
+  const openLoginModal = () => {
+    showLoginModal.value = true;
+  };
+
+  const closeLoginModal = () => {
+    showLoginModal.value = false;
+  };
+
+  const showSignupModal = ref(false);
+
+  const openSignupModal = () => {
+    showSignupModal.value = true;
+  };
+
+  const closeSignupModal = () => {
+    showSignupModal.value = false;
+  };
+
+  const handleLogin = async () => {
+    try {
+      const response: LoginResponse | null = await formStore.login({
+        username: username.value,
+      });
+
+      if (!response || !response.data || response.data.length === 0) {
+        Toast.error("User not found");
+        return;
+      }
+
+      if (response.data.length === 1) {
+        const domain = response.data[0]?.domain;
+        if (domain) {
+          Toast.success("Login successful");
+          window.location.href = `https://${domain}`;
+        } else {
+          Toast.error("No domain available for this tenant");
+        }
+        closeLoginModal();
+      } else if (response.data.length > 1) {
+        tenantList.value = response.data;
+        closeLoginModal();
+      }
+    } catch (err: any) {
+      if (err.response && err.response.data) {
+        const apiMessage = err.response.data.message || "Login failed";
+        Toast.error(apiMessage);
       } else {
-        Toast.error("No domain available for this tenant");
+        Toast.error("Something went wrong. Please try again.");
       }
       closeLoginModal();
-    } else if (response.data.length > 1) {
-      tenantList.value = response.data;
-      closeLoginModal();
     }
-  } catch (err: any) {
-    if (err.response && err.response.data) {
-      const apiMessage = err.response.data.message || "Login failed";
-      Toast.error(apiMessage);
-    } else {
-      Toast.error("Something went wrong. Please try again.");
-    }
-    closeLoginModal();
-  }
-};
+  };
+
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.25s ease;
+  }
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
 
-/* .glass-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(140000px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-      inset 0 0 60px 30px rgba(255, 255, 255, 3);
-  } */
-
-.blur-card {
-  background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent background */
-  backdrop-filter: blur(100); /* Blurs the content behind this element */
-  /* border-radius: 1.8rem; */
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07); */
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  .blur-card {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(100);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 </style>

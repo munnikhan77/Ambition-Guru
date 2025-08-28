@@ -4,6 +4,42 @@ import type { LoginResponse } from "~/interfaces/loginInterface";
 
 export const useFormStore = defineStore("form", () => {
   const loading = ref(false);
+  const isPasswordModalVisible = ref(false);
+
+  const checkAdminAccess = (): boolean => {
+    const access = localStorage.getItem("adminAccess");
+    return access === "true";
+  };
+
+  const requireAdminAccess = (): Promise<boolean> => {
+    return new Promise((resolve, reject) => {
+      if (checkAdminAccess()) {
+        resolve(true);
+        return;
+      }
+
+      isPasswordModalVisible.value = true;
+
+      const handlePasswordSuccess = () => {
+        isPasswordModalVisible.value = false;
+        window.removeEventListener("adminAccessGranted", handlePasswordSuccess);
+        resolve(true);
+      };
+
+      const handlePasswordCancel = () => {
+        isPasswordModalVisible.value = false;
+        window.removeEventListener("adminAccessGranted", handlePasswordSuccess);
+        window.removeEventListener(
+          "adminAccessCancelled",
+          handlePasswordCancel
+        );
+        reject(new Error("Access denied"));
+      };
+
+      window.addEventListener("adminAccessGranted", handlePasswordSuccess);
+      window.addEventListener("adminAccessCancelled", handlePasswordCancel);
+    });
+  };
 
   const submitContactForm = async (formData: {
     name: string;
@@ -18,6 +54,26 @@ export const useFormStore = defineStore("form", () => {
       return response.data;
     } catch (err) {
       console.error("Contact form error:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const getContactForm = async (params?: Record<string, any>) => {
+    // Check admin access before making API call
+    const hasAccess = await requireAdminAccess();
+    if (!hasAccess) return { data: [] };
+
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.get("/central/auth/contact-form", {
+        params,
+      });
+      return response.data;
+    } catch (err) {
+      console.error("Get contact form error:", err);
       throw err;
     } finally {
       loading.value = false;
@@ -42,6 +98,26 @@ export const useFormStore = defineStore("form", () => {
     }
   };
 
+  const getRequestDemo = async (params?: Record<string, any>) => {
+    // Check admin access before making API call
+    const hasAccess = await requireAdminAccess();
+    if (!hasAccess) return { data: [] };
+
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.get("/central/auth/request-demo", {
+        params,
+      });
+      return response.data;
+    } catch (err) {
+      console.error("Get request demo error:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const login = async function login(payload: {
     username: string;
   }): Promise<LoginResponse | null> {
@@ -54,9 +130,9 @@ export const useFormStore = defineStore("form", () => {
       const users = response.data.data || [];
 
       if (users.length > 0) {
-        return { data: users, count: users.length }; 
+        return { data: users, count: users.length };
       } else {
-        return null; 
+        return null;
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -70,6 +146,11 @@ export const useFormStore = defineStore("form", () => {
     loading,
     submitContactForm,
     submitRequestDemo,
+    getRequestDemo,
+    getContactForm,
     login,
+    isPasswordModalVisible,
+    checkAdminAccess,
+    requireAdminAccess,
   };
 });

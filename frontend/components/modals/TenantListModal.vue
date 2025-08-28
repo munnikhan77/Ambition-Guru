@@ -5,7 +5,7 @@
     @click.self="$emit('close')"
   >
     <div
-      class="flex flex-col gap-4 w-full max-w-md bg-white p-6 rounded-2xl shadow-lg relative"
+      class="flex flex-col gap-4 w-full max-w-md bg-white p-6 rounded-xl shadow-lg relative"
     >
       <button
         class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -18,7 +18,7 @@
         Log me in to
       </h2>
 
-      <ul class="flex flex-col gap-3">
+      <ul class="flex flex-col gap-3 max-h-[35vh] overflow-y-auto pr-2">
         <li
           v-for="tenant in tenants"
           :key="tenant.id"
@@ -45,18 +45,27 @@
 
 <script setup lang="ts">
   import type { LoginDataItem } from "@/interfaces/loginInterface";
+  const { Toast } = useToast();
 
-  defineProps<{
+  const props = defineProps<{
     tenants: LoginDataItem[];
+    username?: string; 
   }>();
 
   const selectTenant = (domain?: string | null) => {
     if (!domain) {
-      alert("No domain available for this tenant");
+      Toast.error("No domain available for this tenant");
       return;
     }
 
-    window.location.href = `https://${domain}`;
+    let redirectUrl = `https://${domain}/login`;
+
+    if (props.username) {
+      redirectUrl += `?username=${encodeURIComponent(props.username)}`;
+    }
+
+    console.log("Redirecting to:", redirectUrl);
+    window.location.href = redirectUrl;
   };
 </script>
 
