@@ -14,13 +14,23 @@
                 class="flex items-center justify-between w-full px-4 lg:px-6 py-4 lg:py-6 rounded-lg text-left hover:bg-gray-50 transition-colors"
                 @click="toggleItem(index)"
               >
-                <span class="text-[#154687] font-medium text-sm lg:text-base cursor-pointer">{{ item.label }}</span>
+                <span
+                  class="text-[#154687] font-medium text-sm lg:text-base cursor-pointer"
+                  >{{ item.label }}</span
+                >
                 <UIcon
-                  :name="openItems.includes(index) ? 'i-heroicons-minus' : 'i-heroicons-plus'"
+                  :name="
+                    openItems.includes(index)
+                      ? 'i-heroicons-minus'
+                      : 'i-heroicons-plus'
+                  "
                   class="w-5 h-5 text-[#154687] flex-shrink-0 ml-4 cursor-pointer"
                 />
               </button>
-              <div v-show="openItems.includes(index)" class="px-4 lg:px-6">
+              <div
+                v-show="openItems.includes(index)"
+                class="px-4 lg:px-6 pb-4 lg:pb-6"
+              >
                 <div class="text-[#5C6A7C] leading-relaxed text-sm">
                   {{ item.content }}
                 </div>
@@ -32,7 +42,9 @@
 
       <!-- FAQ Header and Image -->
       <div class="order-1 lg:order-2 flex flex-col items-center lg:items-start">
-        <div class="w-full max-w-[490px] mx-auto lg:mx-0 text-center lg:text-left">
+        <div
+          class="w-full max-w-[490px] mx-auto lg:mx-0 text-center lg:text-left"
+        >
           <CallToActionText
             title="Frequently Asked"
             highlight="Questions"
