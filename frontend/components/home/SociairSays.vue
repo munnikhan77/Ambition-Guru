@@ -1,11 +1,26 @@
 <template>
   <div class="py-12 sm:py-16 lg:py-20 px-4 web-container">
-    <!-- Call To Action -->
-    <CallToActionText title="Sociair" highlight="Says" layout="center" />
+    <div
+      class="flex flex-col md:flex-row md:items-center md:justify-between p-8"
+    >
+      <CallToActionText title="Sociair" highlight="Says" layout="left" />
+
+      <!-- Desktop ViewAll -->
+      <div class="hidden md:flex items-center space-x-2 justify-end">
+        <UButton
+          to="/blogs"
+          label="View All"
+          class="inline-flex whitespace-nowrap text-[#2374E1] text-[16px] bg-transparent hover:bg-transparent"
+        />
+        <NuxtLink to="/blogs" class="flex items-center space-x-2">
+          <img src="/assets/svgs/arrowSide.svg" class="w-5 h-5" />
+        </NuxtLink>
+      </div>
+    </div>
 
     <!-- Responsive Grid -->
     <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 mt-10"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center gap-6 lg:gap-8"
     >
       <NuxtLink v-for="post in posts" :key="post.id" :to="`/blogs/${post.id}`">
         <Grid
@@ -25,13 +40,16 @@
       <!-- :buttonTo="`/blogs/detail/${post.id}`" -->
     </div>
 
-    <!-- See All Button -->
-    <div class="w-full flex justify-center mt-10">
+    <!-- Mobile ViewAll -->
+    <div class="flex md:hidden items-center justify-center mt-6 space-x-2">
       <UButton
         to="/blogs"
-        label="See All"
-        class="px-6 py-3 text-[#F0F8FE] bg-[#2374E1] hover:bg-[#1E63C7] rounded-full"
+        label="View All"
+        class="inline-flex whitespace-nowrap text-[#2374E1] text-[16px] bg-transparent hover:bg-transparent"
       />
+      <NuxtLink to="/blogs" class="flex items-center">
+        <img src="/assets/svgs/arrowSide.svg" class="w-5 h-5" />
+      </NuxtLink>
     </div>
   </div>
 </template>
