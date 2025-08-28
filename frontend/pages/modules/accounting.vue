@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <ImageWithContent
       title="Finance, Finally"
       highlight="Simplified"
@@ -8,7 +8,7 @@
       type="image"
       :imageSrc="accountingHero"
       imageAlt="Sociair Call Page Module"
-      imageClass=" h-[527px] right-0"
+      imageClass="w-full h-full scale-115 -mr-5 lg:-mr-25 xl:-mr-45 sm:py-18"
       buttonLabel="Book a free trial"
       buttonTo="/"
       style="
@@ -74,7 +74,7 @@
           type="image"
           :imageSrc="accountingSimple"
           imageAlt="Sociair Call Page Module"
-          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
+          imageClass="-ml-20 lg:-ml-60 xl:-ml-60 object-cover scale-130 sm:py-20"
           buttonLabel="Try It Now"
           buttonTo="/"
         />

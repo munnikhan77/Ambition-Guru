@@ -10,7 +10,7 @@
       type="image"
       :imageSrc="ticketHero"
       imageAlt="Sociair Call Page Module"
-      imageClass="-mr-20 lg:-mr-60 xl:-mr-60"
+      imageClass="-mr-10 lg:-mr-40 xl:-mr-40 lg:scale-110"
       buttonLabel="Book a free trial"
       buttonTo="/"
       style="
@@ -78,7 +78,7 @@
           type="image"
           :imageSrc="ticketSimplified"
           imageAlt="Sociair Call Page Module"
-          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
+          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 my-20"
           buttonLabel="Try It Now"
           buttonTo="/"
         />

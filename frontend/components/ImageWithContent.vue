@@ -1,30 +1,38 @@
 <template>
-  <div :class="Class" class="web-container gap-x-20 gap-y-10" >
+  <div :class="Class" class="web-container gap-x-20 gap-y-10">
     <!-- Text Content -->
     <div :class="textWrapperClass">
       <div>
         <CallToActionText
-        :title="title"
-        :highlight="highlight"
-        :titleSuffix="titleSuffix"
-        :titleSuffix2="titleSuffix2"
-        :highlightSuffix="highlightSuffix"
-        :size="size"
-        :class="props.class"
-        :description="description"
-        :description2="description2"
-        :highlightColor="highlightColor"
-        :titleClass="titleClass"
-        :tag="tag"
+          :title="title"
+          :highlight="highlight"
+          :titleSuffix="titleSuffix"
+          :titleSuffix2="titleSuffix2"
+          :highlightSuffix="highlightSuffix"
+          :size="size"
+          :class="props.class"
+          :description="description"
+          :description2="description2"
+          :highlightColor="highlightColor"
+          :titleClass="titleClass"
+          :tag="tag"
         />
-        <div v-if="buttonLabel"  class="flex items-center justify-center lg:justify-start">
-          <UiButton :to="buttonTo" :label="buttonLabel" />
+        <div
+          v-if="buttonLabel"
+          class="flex items-center justify-center lg:justify-start"
+        >
+          <UiButton
+            class="cursor-pointer"
+            :to="buttonTo"
+            :label="buttonLabel"
+            @click="$emit('button-click')"
+          />
         </div>
       </div>
     </div>
 
     <!-- Image -->
-    <div 
+    <div
       v-if="type === 'image'"
       :class="mediaWrapperClass"
       class="inline-flex items-center justify-center mt-10 lg:mt-0"
@@ -62,6 +70,7 @@
 import { ref, withDefaults, defineProps } from "vue";
 import CallToActionText from "./CallToActionText.vue";
 
+const emit = defineEmits(["button-click"]);
 
 const props = withDefaults(
   defineProps<{
@@ -75,7 +84,6 @@ const props = withDefaults(
     class?: string;
     Class?: string;
     titleClass?: string;
-
 
     textWrapperClass?: string;
     mediaWrapperClass?: string;
@@ -99,12 +107,10 @@ const props = withDefaults(
 
     playIcon?: string;
     playClass?: string;
-    
   }>(),
-  
+
   {
-    Class:
-      "grid grid-cols-1 lg:grid-cols-2 items-center py-20 relative | ",
+    Class: "grid grid-cols-1 lg:grid-cols-2 items-center py-20 relative | ",
     buttonTo: "/",
     imageAlt: "Illustration",
     layout: "normal",

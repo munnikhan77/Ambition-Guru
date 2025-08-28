@@ -10,7 +10,7 @@
         powerful platform — built to scale with your business, driven by
         simplicity and intelligence."
         type="image"
-        imageClass="w-[651px] h-[514px] object-cover "
+        imageClass="w-full h-full object-cover scale-110"
         :imageSrc="aboutUs"
         imageAlt="about us image"
         buttonLabel="Start Your Journey"
@@ -31,7 +31,7 @@
         description2="Our mission is simple: to empower growing businesses with the tools they
         need to work smarter, move faster, and scale seamlessly."
         type="image"
-        imageClass="w-full h-[390px] rounded-[20px] object-cover"
+        imageClass="w-full h-full rounded-[20px] object-cover"
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"
@@ -73,7 +73,7 @@
       highlight="Success"
       description="All your business essentials — from customer chats to reports — come together in one connected platform. Sociair makes every tool work smarter, together."
       type="image"
-      imageClass="w-[500px] h-[468px] "
+      imageClass="w-full h-full"
       :imageSrc="SystemBehindSuccess"
       imageAlt="what we are image"
       buttonLabel="Discover the Platform"

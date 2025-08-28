@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <ImageWithContent
       title="All Your People, One Simple"
       highlight="System"
@@ -8,7 +8,7 @@
       type="image"
       :imageSrc="hrsHero"
       imageAlt="Sociair Call Page Module"
-      imageClass=" h-[527px] right-0"
+      imageClass="-mr-8 lg:-mr-30 xl:-mr-48 lg:scale-110"
       buttonLabel="Book a free trial"
       buttonTo="/"
       style="
@@ -66,7 +66,7 @@
     <img
       src="assets/svgs/effortlesslyBanner.svg"
       alt="quickBannar"
-      class="absolute mt-30 pl-80 z-10"
+      class="hidden lg:block absolute mt-60 pl-80 z-10"
     />
     <section>
       <div class="gap-0 relative">
@@ -79,7 +79,7 @@
           type="image"
           :imageSrc="worklogs"
           imageAlt="Sociair Call Page Module"
-          imageClass=" w-[756px] h-[576px] right-0"
+          imageClass="w-full h-full -mr-10 md-mr-30 lg:-mr-60 scale-110 lg:my-10"
           buttonLabel="Try It Now"
           buttonTo="/"
         />

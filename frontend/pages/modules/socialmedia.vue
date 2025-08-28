@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-hidden">
     <ImageWithContent
       title="All Your"
       highlight="Social Media"
@@ -9,7 +9,7 @@
       type="image"
       :imageSrc="socialHero"
       imageAlt="Sociair Call Page Module"
-      imageClass=" h-[527px] right-0"
+      imageClass="w-full h-full -mr-10 lg:-mr-30 xl:-mr-60"
       buttonLabel="Book a free trial"
       buttonTo="/"
       style="
@@ -65,7 +65,7 @@
     />
 
     <section>
-      <div class="gap-0 relative">
+      <div>
         <ImageWithContent
           title="No Any"
           highlight="Customer"
@@ -77,7 +77,7 @@
           type="image"
           :imageSrc="socialMessage"
           imageAlt="Sociair Call Page Module"
-          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
+          imageClass="-mr-20 lg:-mr-60 xl:-mr-72 scale-120 py-18"
           buttonLabel="Try It Now"
           buttonTo="/"
         />
@@ -104,7 +104,7 @@
           type="image"
           :imageSrc="socialInstant"
           imageAlt="Sociair Call Page Module"
-          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover"
+          imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 py-18"
           buttonLabel="Try It Now"
           buttonTo="/"
         />
