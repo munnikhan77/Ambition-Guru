@@ -78,7 +78,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       API_URL:
-        process.env.NUXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api",
+        process.env.NUXT_PUBLIC_API_BASE_URL || "https://new-central-api.sociair.com/api",
     },
   },
 });

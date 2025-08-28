@@ -53,7 +53,7 @@
           <img
             :src="run_business_section"
             alt="Run Business"
-            class="w-full max-w-full lg:max-w-none h-auto lg:h-[574px] object-contain"
+            class="w-full max-w-md lg:max-w-lg xl:max-w-xl -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
           />
         </div>
       </div>
