@@ -58,11 +58,9 @@
                 >
                   {{ post.description }}
                 </p>
-                <img
-                  :src="post.logo"
-                  alt="logo"
-                  class="w-16 sm:w-20 md:w-24 lg:w-[90px] mx-auto md:mx-0"
-                />
+                <img :src="post.logo" alt="logo" class="mx-auto md:mx-0" />
+                <!-- class="w-16 sm:w-20 md:w-24 lg:w-[90px] mx-auto md:mx-0" -->
+
                 <div
                   class="flex flex-col sm:flex-row justify-center md:justify-start pt-2 gap-1 sm:gap-0"
                 >
@@ -93,38 +91,41 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-import kabitanepali from "/assets/img/sociairPeople/kabitanepali2.svg";
+import kabitanepali from "/assets/img/sociairPeople/kabitanepali.svg";
 import esewaceo from "/assets/img/sociairPeople/ceo-esewa.svg";
-import kabitanepali2 from "/assets/img/sociairPeople/kabitanepali.svg";
+import kabitanepali2 from "/assets/img/sociairPeople/kabitanepali2.svg";
 
 import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
+import yajtech from "/assets/svgs/clients/SociairPeople/yaj.svg";
+import news from "/assets/svgs/clients/SociairPeople/newskarkhana.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
 
 const posts = [
   {
-    imageSrc: kabitanepali,
+    imageSrc: esewaceo,
     description:
-      "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can't imagine our workflow without Sociair anymore.",
-    title: "Kabita Nepali",
-    titleSuffix: ", CEO Esewa",
+      "Sociair has been a great support, especially to sensitive sector such as Health Service Provider like us. We deliver our services online. Success of our company is greatly dependent on how we manage our leads and how we deal with our clients. This is simplified by Sociair Platform.",
+    title: "Niraj Baidhya",
+    titleSuffix: " , CTO - Ambition Guru",
     logo: esewa,
   },
   {
-    imageSrc: esewaceo,
+    imageSrc: kabitanepali,
     description:
       "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can't imagine our workflow without Sociair anymore.",
-    title: "Orange",
-    titleSuffix: ", CEO Esewa",
-    logo: esewa,
+    title: "Aqhter Ali",
+    titleSuffix: " , CTO - Yaj Tech",
+    logo: yajtech,
   },
+
   {
     imageSrc: kabitanepali2,
     description:
       "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can't imagine our workflow without Sociair anymore.",
-    title: "Pink",
-    titleSuffix: ", CEO Esewa",
-    logo: esewa,
+    title: "Mausam Neupane",
+    titleSuffix: " , Team Lead - News Karkhana",
+    logo: news,
   },
 ];
 

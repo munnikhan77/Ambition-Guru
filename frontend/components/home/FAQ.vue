@@ -3,7 +3,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-x-40">
       <!-- FAQ Content -->
       <div class="order-2 lg:order-1">
-        <div class="w-full max-w-full lg:max-w-[589px] p-4 lg:p-6">
+        <div class="w-full max-w-full lg:max-w-[589px]">
           <div class="divide-y divide-[#DEEAFB]">
             <div
               v-for="(item, index) in faqItems"
@@ -78,27 +78,27 @@ const faqItems: FAQItem[] = [
   {
     label: "What is Sociair?",
     content:
-      "Sociair is more than just a CRM – it's a complete business operating system. From customer engagement and communication to e-commerce and analytics, we bring everything together in one intelligent, intuitive platform.",
+      "Sociair is a social media management tool. With Sociair, you are able to access, monitor, and manage all of your popular social media profiles through a single platform. Sociair integrates well with Facebook, Twitter, Instagram, Linkedin, Youtube, Viber, and Firebase. You can even connect your official email accounts to Sociair and manage them alongside other social media pages. To learn more, you can always visit our official website at: www.sociair.com.",
   },
   {
     label: "Is there a trial version available?",
     content:
-      "Yes, we offer a free trial period so you can explore all of Sociair's features before committing to a subscription. Sign up today to get started with your trial.",
+      "Yes, our 30 days trial version gives you time to adjust to our platform. You can cancel your plan anytime before or after your trial period ends.",
   },
   {
     label: "What can Sociair do?",
     content:
-      "Sociair provides comprehensive business management tools including CRM, customer engagement, e-commerce integration, analytics and reporting, communication tools, and workflow automation – all in one unified platform.",
+      "Sociair is your one-stop-solution to managing social media profiles. Sociair helps you manage your social media content, get customized reports on your brand’s social media performance, and engage with your customers. To learn more about Sociair, visit: www.sociair.com.",
   },
   {
     label: "How can I register for Sociair?",
     content:
-      "Registration is simple! Visit our signup page, provide your basic information, choose your plan, and you'll be up and running in minutes. Our onboarding process will guide you through the setup.",
+      "Visit: https://sociair.com/user/register and fill all the necessary details. It is necessary to have a valid email address for registration. After you have filled out the information, submit the form by clicking on the Register button.",
   },
   {
     label: "How can I reset my password?",
     content:
-      'To reset your password, go to the login page and click "Forgot Password". Enter your email address and we\'ll send you a secure link to create a new password. The link will expire in 24 hours for security.',
+      "You can recover your lost password through the forgot password section of the login page i.e. https://sociair.com/user/forgot-password . An OTP (One Time Password) will be sent to the email you registered with and once you enter the OTP, you’ll be allowed to set a new password.",
   },
 ];
 
