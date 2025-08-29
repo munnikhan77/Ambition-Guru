@@ -1,10 +1,11 @@
 <template>
   <section class="py-20 bg-[#FBFCFE] overflow-x-hidden">
-    <div class="text-center">
-      <h2 class="text-3xl md:text-4xl font-bold text-[#2E353E]">
-        We Have Stories To <span class="text-[#E77619]">Inspire</span> You
-      </h2>
-    </div>
+    <CallToActionText
+      title="We Have Stories To"
+      highlight="Inspire"
+      titleSuffix=" You"
+      layout="center"
+    />
 
     <div class="relative w-full max-w-screen-2xl mx-auto mt-10 h-[450px]">
       <!-- Custom Prev Button -->
@@ -59,7 +60,7 @@
             <div
               class="bg-white rounded-[16px] overflow-hidden shadow-sm h-full"
             >
-              <div class="grid grid-cols-1 sm:grid-cols-[40%_60%] h-full">
+              <!-- <div class="grid grid-cols-1 sm:grid-cols-[40%_60%] h-full">
                 <div class="relative overflow-hidden h-52 sm:h-full">
                   <img
                     :src="post.imageSrc"
@@ -94,6 +95,52 @@
                     </div>
                   </div>
                 </div>
+              </div> -->
+
+              <div
+                class="flex flex-col justify-between bg-white p-4 sm:p-6 lg:p-8 gap-4 sm:gap-10 lg:gap-16"
+              >
+                <div class="relative">
+                  <img
+                    src="assets/svgs/quoteUp.svg"
+                    alt="Corner Decoration"
+                    class="w-3 h-3 sm:w-4 sm:h-4 md:absolute md:top-0 md:left-0"
+                  />
+
+                  <p
+                    class="text-[#5C6A7C] text-xs sm:text-sm lg:text-base leading-relaxed m-3 sm:m-4 lg:m-6 sm:mb-5 lg:mb-7"
+                  >
+                    {{ post.description }}
+                  </p>
+
+                  <img
+                    src="assets/svgs/quoteDown.svg"
+                    alt="Corner Decoration"
+                    class="w-3 h-3 sm:w-4 sm:h-4 md:absolute md:bottom-0 md:right-0"
+                  />
+                </div>
+
+                <div class="space-y-1 sm:space-y-2">
+                  <div class="flex gap-3 sm:gap-4 items-center">
+                    <img
+                      :src="post.imageSrc"
+                      :alt="post.name"
+                      class="w-8 h-8 sm:w-10 sm:h-10 object-cover rounded-full"
+                    />
+                    <div class="flex flex-col">
+                      <div
+                        class="text-[#E77619] font-semibold text-sm sm:text-base lg:text-lg"
+                      >
+                        {{ post.name }}
+                      </div>
+                      <div
+                        class="text-[#73849B] text-[10px] sm:text-xs lg:text-sm"
+                      >
+                        {{ post.location }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -111,108 +158,97 @@ import "swiper/css/navigation";
 import "swiper/css/autoplay";
 
 // Import assets
-import Sabin from "/assets/svgs/clients/SociairPeople/Sabin.svg";
-import Sabin1 from "/assets/svgs/clients/SociairPeople/Sabin1.svg";
-import Sabin2 from "/assets/svgs/clients/SociairPeople/Sabin2.svg";
+import ag from "/assets/svgs/clients/SociairPeople/ag.svg";
+import esewa from "assets/svgs/clients/SociairPeople/eSewa.svg";
+import npl from "/assets/svgs/clients/SociairPeople/npl.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
 
 const posts = [
   {
-    imageSrc: Sabin,
+    imageSrc: ag,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+    name: "Ambition Guru",
+    location: "Durbarmarg, Kathmandu",
   },
   {
-    imageSrc: Sabin1,
+    imageSrc: esewa,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Elina Ray",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+    name: "eSewa",
+    location: "Pulchowk, Lalitpur",
   },
   {
-    imageSrc: Sabin2,
+    imageSrc: npl,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Kabita Nepali",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+    name: "National Path Lab",
+    location: "Laxmi Narayan Temple, Tangal Kathmandu",
   },
   {
-    imageSrc: Sabin,
+    imageSrc: ag,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+    name: "Ambition Guru",
+    location: "Durbarmarg, Kathmandu",
   },
   {
-    imageSrc: Sabin1,
+    imageSrc: esewa,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Elina Ray",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+    name: "eSewa",
+    location: "Pulchowk, Lalitpur",
   },
   {
-    imageSrc: Sabin2,
+    imageSrc: npl,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Kabita Nepali",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+    name: "National Path Lab",
+    location: "Laxmi Narayan Temple, Tangal Kathmandu",
   },
   {
-    imageSrc: Sabin,
+    imageSrc: ag,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+    name: "Ambition Guru",
+    location: "Durbarmarg, Kathmandu",
   },
   {
-    imageSrc: Sabin1,
+    imageSrc: esewa,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Elina Ray",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+    name: "eSewa",
+    location: "Pulchowk, Lalitpur",
   },
   {
-    imageSrc: Sabin2,
+    imageSrc: npl,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Kabita Nepali",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+    name: "National Path Lab",
+    location: "Laxmi Narayan Temple, Tangal Kathmandu",
+  },
+
+  {
+    imageSrc: ag,
+    description:
+      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+    name: "Ambition Guru",
+    location: "Durbarmarg, Kathmandu",
   },
   {
-    imageSrc: Sabin,
+    imageSrc: esewa,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Sabin Neupane",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+    name: "eSewa",
+    location: "Pulchowk, Lalitpur",
   },
   {
-    imageSrc: Sabin1,
+    imageSrc: npl,
     description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Elina Ray",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
-  },
-  {
-    imageSrc: Sabin2,
-    description:
-      "Every great journey begins with a problem worth solving. For us, it was the chaos scattered messages, siloed tools, and disconnected workflows that made running a business harder than it should be.",
-    name: "Kabita Nepali",
-    company: "News Nepal, Founder",
-    location: "Texas, USA",
+      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+    name: "National Path Lab",
+    location: "Laxmi Narayan Temple, Tangal Kathmandu",
   },
 ];
 
@@ -275,9 +311,16 @@ function onSetTransition(swiper: any, transition: number) {
   padding: 2rem;
 }
 
-.testimonial-card {
+/* .testimonial-card {
   width: 43.75rem;
   height: 28rem;
   margin-bottom: 2rem;
+} */
+
+.testimonial-card {
+  width: 43.75rem;
+  height: auto;
+  display: flex;
+  flex-direction: column;
 }
 </style>
