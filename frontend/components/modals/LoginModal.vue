@@ -7,7 +7,7 @@
     >
       <!-- Modal Box -->
       <div
-        class="bg-white w-[538px] max-w-md rounded-2xl shadow-lg p-6 relative flex flex-col gap-6"
+        class="bg-white w-[538px] max-w-md rounded-3xl shadow-lg p-6 relative flex flex-col gap-6"
       >
         <!-- Close Button -->
         <button
@@ -27,7 +27,7 @@
         </button>
 
         <!-- Header -->
-        <div class="flex flex-col items-center gap-3">
+        <div class="flex flex-col gap-3">
           <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
           <p class="text-lg font-semibold text-gray-700">
             <span
@@ -45,24 +45,22 @@
             Login to Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleLogin">
-            <!-- Email -->
             <div class="flex flex-col gap-2">
               <label for="email" class="text-sm font-medium text-gray-600"
-                >Email Address/Username/Phone Number</label
+                >Enter login credentials</label
               >
               <input
                 id="username"
                 v-model="username"
                 type="text"
-                placeholder="Enter your email address"
+                placeholder="Enter your username, email or number"
                 class="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
+              >
             </div>
 
-            <!-- Submit -->
             <button
               type="submit"
-              class="w-full py-3 bg-blue-600 text-white text-lg rounded-full hover:bg-blue-700"
+              class="w-full py-3 bg-blue-600 text-white text-lg rounded-full hover:bg-blue-700 cursor-pointer"
             >
               Login
             </button>

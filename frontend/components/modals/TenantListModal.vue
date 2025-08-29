@@ -1,76 +1,100 @@
 <template>
   <div
     v-if="tenants.length > 0"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm"
+    class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
     @click.self="$emit('close')"
   >
+    <!-- Modal Box -->
     <div
-      class="flex flex-col gap-4 w-full max-w-md bg-white p-6 rounded-xl shadow-lg relative"
+      class="bg-white w-full max-w-md rounded-3xl shadow-lg p-6 relative flex flex-col gap-6"
     >
+      <!-- Close Button -->
       <button
-        class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+        class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
+        aria-label="Close"
         @click="$emit('close')"
       >
-        ✕
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M18 6L6 18M6 6L18 18"
+            stroke="#154687"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
 
-      <h2 class="text-xl font-semibold text-blue-600 text-center">
-        Log me in to
-      </h2>
+      <!-- Header -->
+      <div>
+        <h1 class="text-2xl font-semibold text-[#154687]">
+          Choose Organization
+        </h1>
+      </div>
 
-      <ul class="flex flex-col gap-3 max-h-[35vh] overflow-y-auto pr-2">
-        <li
-          v-for="tenant in tenants"
-          :key="tenant.id"
-          class="flex items-center justify-between border border-blue-600 rounded-md px-4 py-3 cursor-pointer hover:bg-blue-50 transition"
-          @click="selectTenant(tenant.domain)"
-        >
-          <div class="flex items-center gap-3">
+      <!-- Body -->
+      <div class="flex flex-col gap-3 w-full">
+        <p class="text-slate-600 text-lg">Please select your organization</p>
+
+        <ul class="flex flex-col gap-2 max-h-[35vh] overflow-y-auto pr-2">
+          <!-- Tenant Item -->
+          <li
+            v-for="tenant in tenants"
+            :key="tenant.id"
+            @click="selectTenant(tenant.domain)"
+            class="border border-[#deeafb] rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-[#f0f8fe] transition-colors"
+          >
             <div
-              class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-semibold"
+              class="bg-[#154687] text-white rounded-full w-8 h-8 flex items-center justify-center font-semibold"
             >
               {{ tenant.tenant.name.charAt(0) }}
             </div>
-            <span class="text-blue-600 font-medium">
+            <span class="flex-grow text-lg font-medium text-[#154687]">
               {{ tenant.tenant.name }}
             </span>
-          </div>
-
-          <span class="text-blue-500 font-bold text-xl">→</span>
-        </li>
-      </ul>
+            <HugeiconsIcon
+              :icon="CircleArrowRight02Icon"
+              :size="28"
+              color="#154687"
+              :stroke-width="1.5"
+            />
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import type { LoginDataItem } from "@/interfaces/loginInterface";
-  const { Toast } = useToast();
+import { HugeiconsIcon } from "@hugeicons/vue";
+import { CircleArrowRight02Icon } from "@hugeicons-pro/core-stroke-rounded";
+import type { LoginDataItem } from "@/interfaces/loginInterface";
+const { Toast } = useToast();
 
-  const props = defineProps<{
-    tenants: LoginDataItem[];
-    username?: string; 
-  }>();
+const props = defineProps<{
+  tenants: LoginDataItem[];
+  username?: string;
+}>();
 
-  const selectTenant = (domain?: string | null) => {
-    if (!domain) {
-      Toast.error("No domain available for this tenant");
-      return;
-    }
+const selectTenant = (domain?: string | null) => {
+  if (!domain) {
+    Toast.error("No domain available for this tenant");
+    return;
+  }
 
-    let redirectUrl = `https://${domain}/login`;
+  let redirectUrl = `https://${domain}/login`;
 
-    if (props.username) {
-      redirectUrl += `?username=${encodeURIComponent(props.username)}`;
-    }
+  if (props.username) {
+    redirectUrl += `?username=${encodeURIComponent(props.username)}`;
+  }
 
-    console.log("Redirecting to:", redirectUrl);
-    window.location.href = redirectUrl;
-  };
+  console.log("Redirecting to:", redirectUrl);
+  window.location.href = redirectUrl;
+};
 </script>
 
 <style scoped>
-  ul li {
-    transition: background-color 0.2s ease;
-  }
+ul li {
+  transition: background-color 0.2s ease;
+}
 </style>

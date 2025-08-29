@@ -1,7 +1,7 @@
 <template>
   <section>  
     <div
-      class="bg-[#FBFCFE]"
+      class="bg-[#FBFCFE] overflow-hidden"
       style="
         background: linear-gradient(
           8.8deg,
@@ -20,24 +20,24 @@
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
           highlightClass="font-900"
-          Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] gap-10"
+          Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] lg:gap-40"
           imageClass="lg:h-[70vh]"
           size="lg-b"
           type="image"  
           :imageSrc="homeHero"
           imageAlt="Sociair Call Page Module"
-          buttonLabel="Book a free trial now"
+          buttonLabel="Book a free trial"
           titleClass="leading-[1.3] !font-bold"
           buttonTo=""
-          @button-click="openSignupModal"
+          @button-click="openRegisterModal"
           tag="h2"
         />
       </div>
   <!-- Register Modal -->
   <RegisterModal
-    v-if="showSignupModal"
-    :show-signup-modal="showSignupModal"
-    @close="closeSignupModal"
+    v-if="showRegisterModal"
+    :show-register-modal="showRegisterModal"
+    @close="closeRegisterModal"
     @show-login="showLoginInstead"
   />
 
@@ -86,19 +86,19 @@ import happyClient from "/assets/svgs/happyClients.svg";
 import RegisterModal from "~/components/modals/RegisterModal.vue";
 
 
-const showSignupModal = ref(false);
+const showRegisterModal = ref(false);
 const showLoginModal = ref(false);
 
-const openSignupModal = () => {
-  showSignupModal.value = true;
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
 };
 
-const closeSignupModal = () => {
-  showSignupModal.value = false;
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
 };
 
 const showLoginInstead = () => {
-  showSignupModal.value = false;
+  showRegisterModal.value = false;
   showLoginModal.value = true;
 };
 

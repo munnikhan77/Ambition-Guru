@@ -170,7 +170,7 @@ const footerNavItems = [
   {
     title: "Modules",
     modules: [
-      { label: "Socials", to: "" },
+      { label: "Socials", to: "modules/socialmedia" },
       { label: "Ecommerce", to: "modules/ecommerce" },
       { label: "Inventory", to: "" },
       { label: "CRM", to: "" },

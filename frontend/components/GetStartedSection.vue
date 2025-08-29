@@ -3,9 +3,9 @@
     <div
       class="relative grid items-center max-w-[1200px] mx-auto gap-6 rounded-[30px] border border-[#FBEADD] bg-[#FEF8F3] p-6 sm:p-10 md:p-12"
       :class="{
-        'grid-cols-1 text-center': true,          // Mobile (stacked)
+        'grid-cols-1 text-center': true, // Mobile (stacked)
         'sm:grid-cols-[70%_30%] sm:text-left': true, // Tablet
-        'md:grid-cols-[80%_20%]': true,           // Desktop
+        'md:grid-cols-[80%_20%]': true, // Desktop
       }"
     >
       <!-- Top-left image (hide on small, show on medium up) -->
@@ -33,12 +33,36 @@
 
       <!-- Button -->
       <div class="z-10 flex justify-center sm:justify-end">
-        <UiButton to="/" label="Try It For Free" />
+        <UiButton to="/" label="Try It For Free" @click="openRegisterModal" />
       </div>
     </div>
   </div>
+  <!-- Register Modal -->
+  <RegisterModal
+    v-if="showRegisterModal"
+    :show-register-modal="showRegisterModal"
+    @close="closeRegisterModal"
+    @show-login="showLoginInstead"
+  />
 </template>
 
 <script setup lang="ts">
 import CallToActionText from "./CallToActionText.vue";
+import RegisterModal from "~/components/modals/RegisterModal.vue";
+
+const showRegisterModal = ref(false);
+const showLoginModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
+
+const showLoginInstead = () => {
+  showRegisterModal.value = false;
+  showLoginModal.value = true;
+};
 </script>
