@@ -56,7 +56,7 @@
         :loading="loading"
         label="Submit"
         to=""
-        class="bg-[#2374E1] text-white rounded-full w-full mx-auto items-center justify-center"
+        class="bg-[#2374E1] text-white rounded-full w-full mx-auto items-center justify-center cursor-pointer"
       />
     </form>
   </div>
