@@ -11,12 +11,12 @@
       );
     "
   >
-    <div class="items-center py-20 px-20">
-      <div class="max-w-[788px] mx-auto w-full flex flex-col rounded-md">
+    <div class="items-center web-container">
+      <div class="mx-auto w-full flex flex-col rounded-md">
         <CallToActionText
           title="Privacy And"
           highlight="Policy"
-          title-class="w-[576px] mx-auto"
+          title-class="w-full mx-auto"
           descriptionClass=" mb-4 text-[#73849B] P3"
           layout="center"
           class="mb-4"
@@ -309,6 +309,34 @@ const detail = [
       },
       {
         type: "heading",
+        content: "Child Safety Standards",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Our Services are not directed to children under the age of 13, or the age of digital consent in your region. We do not knowingly collect personal information from children. If we become aware that we have inadvertently collected such information, we will take steps to delete it immediately.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "We have a zero tolerance policy for any content or behavior that exploits or endangers children. This includes, but is not limited to, child sexual abuse and exploitation (CSAE).",
+      },
+      {
+        type: "paragraph",
+        content: "To protect users and comply with applicable laws:",
+      },
+      {
+        type: "list",
+        content: [
+          "Children are not permitted to use our Services.",
+          "We strictly prohibit any form of CSAE content, communication, or activity.",
+          "We provide mechanisms to report abuse or suspicious activity within our platform.",
+          "Any reports of CSAE will result in immediate removal of content, suspension of accounts, and reporting to the appropriate authorities.",
+          "We fully cooperate with law enforcement and child protection agencies in investigations related to child safety.",
+        ],
+      },
+      {
+        type: "heading",
         content: "Contact Us",
       },
       {
@@ -320,7 +348,6 @@ const detail = [
         type: "list",
         content: [
           "By email: info@sociair.com",
-          "By visiting this page on our website: https://sociair.io/privacy-policy",
           "By phone number: +977 01-5970467",
         ],
       },

@@ -1,5 +1,5 @@
 <template>
-  <section>  
+  <section>
     <div
       class="bg-[#FBFCFE] overflow-hidden"
       style="
@@ -21,9 +21,9 @@
           highlightColor="Gradient"
           highlightClass="font-900"
           Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] lg:gap-40"
-          imageClass="lg:h-[70vh]"
+          imageClass="w-full h-full scale-110"
           size="lg-b"
-          type="image"  
+          type="image"
           :imageSrc="homeHero"
           imageAlt="Sociair Call Page Module"
           buttonLabel="Book a free trial"
@@ -33,20 +33,20 @@
           tag="h2"
         />
       </div>
-  <!-- Register Modal -->
-  <RegisterModal
-    v-if="showRegisterModal"
-    :show-register-modal="showRegisterModal"
-    @close="closeRegisterModal"
-    @show-login="showLoginInstead"
-  />
+      <!-- Register Modal -->
+      <RegisterModal
+        v-if="showRegisterModal"
+        :show-register-modal="showRegisterModal"
+        @close="closeRegisterModal"
+        @show-login="showLoginInstead"
+      />
 
       <div
-        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center  gap-8 relative object-cover"
+        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center gap-8 relative object-cover"
       >
-        <div 
-          v-for="(post, i) in posts" 
-          :key="i" 
+        <div
+          v-for="(post, i) in posts"
+          :key="i"
           class="flex justify-center items-center"
           :class="[
             post.class,
@@ -54,7 +54,7 @@
             'sm:border-l-0',
             'md:border-l md:pl-6',
             'lg:border-l lg:pl-6',
-            i === 0 ? 'md:border-l-0 md:pl-0 lg:border-l-0 lg:pl-0' : ''
+            i === 0 ? 'md:border-l-0 md:pl-0 lg:border-l-0 lg:pl-0' : '',
           ]"
         >
           <img
@@ -75,8 +75,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import homeHero from "/assets/svgs/homeHero.svg";
+import { ref } from "vue";
+import homeHero from "/assets/img/homeHero.png";
 
 import salesGrowth from "/assets/svgs/salesGrowth.svg";
 import activeUsers from "/assets/svgs/activeUsers.svg";
@@ -84,7 +84,6 @@ import happyClient from "/assets/svgs/happyClients.svg";
 
 // import LoginModal from "~/components/modals/Login.vue";
 import RegisterModal from "~/components/modals/RegisterModal.vue";
-
 
 const showRegisterModal = ref(false);
 const showLoginModal = ref(false);

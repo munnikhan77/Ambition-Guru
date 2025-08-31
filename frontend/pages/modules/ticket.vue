@@ -93,7 +93,7 @@
       titleSuffix2=", Everything Just Flows"
       layout="center"
       type="image"
-      :imageSrc="ticketSmart"
+      :imageSrc="EverythingJustFlowsImage"
     />
 
     <div>
@@ -106,7 +106,9 @@
 import CallToActionText from "~/components/CallToActionText.vue";
 
 import ticketHero from "/assets/img/ticketHero.png";
-import ticketSmart from "/assets/img/ticketSmart.png";
+import ticketSmart from "/assets/img/ticketSmart.png";  
+import EverythingJustFlowsImage from "/assets/img/EverythingJustFlowsImage.png";  
+
 import ticketSimplified from "/assets/img/ticketSimplified.png";
 // import ticketStart from "/assets/img/ticketStart.png";
 

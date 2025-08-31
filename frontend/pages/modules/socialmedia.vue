@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <VideoWithTitle
+    <!-- <VideoWithTitle
       title="More"
       highlight="Social"
       titleSuffix=", Less"
@@ -62,7 +62,7 @@
       layout="center"
       type="image"
       :imageSrc="socialEffort"
-    />
+    /> -->
 
     <section>
       <div>
@@ -120,15 +120,15 @@
 import CallToActionText from "~/components/CallToActionText.vue";
 
 import socialHero from "/assets/img/socialHero.png";
-import socialEffort from "/assets/img/socialEffort.png";
+// import socialEffort from "/assets/img/socialEffort.png";
 import socialMessage from "/assets/img/socialMessage.png";
 import socialDashboard from "/assets/img/socialDashboard.png";
 import socialInstant from "/assets/img/socialInstant.png";
 
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "@/assets/svgs/play_video.svg";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+// import play_video from "@/assets/svgs/play_video.svg";
 import Grid from "~/components/Grid.vue";
 
 import sales from "/assets/svgs/modulesIcon/sales.svg";

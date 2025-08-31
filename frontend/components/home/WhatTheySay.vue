@@ -58,7 +58,7 @@
                 >
                   {{ post.description }}
                 </p>
-                <img :src="post.logo" alt="logo" class="mx-auto md:mx-0" />
+                <img :src="post.logo" alt="logo" class="mx-auto md:mx-0 w-10 h-10" />
                 <!-- class="w-16 sm:w-20 md:w-24 lg:w-[90px] mx-auto md:mx-0" -->
 
                 <div
@@ -91,9 +91,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 
-import kabitanepali from "/assets/img/sociairPeople/kabitanepali.svg";
-import esewaceo from "/assets/img/sociairPeople/ceo-esewa.svg";
-import kabitanepali2 from "/assets/img/sociairPeople/kabitanepali2.svg";
+import img1 from "/assets/img/sociairPeople/niraj-baidhya.png";
+import img2 from "/assets/img/sociairPeople/aqhter-ali.png";
+import img3 from "/assets/img/sociairPeople/mausam-neupane.png";
 
 import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
 import yajtech from "/assets/svgs/clients/SociairPeople/yaj.svg";
@@ -103,26 +103,26 @@ import arrowRight from "/assets/svgs/arrowRight.svg";
 
 const posts = [
   {
-    imageSrc: esewaceo,
+    imageSrc: img1,
     description:
-      "Sociair has been a great support, especially to sensitive sector such as Health Service Provider like us. We deliver our services online. Success of our company is greatly dependent on how we manage our leads and how we deal with our clients. This is simplified by Sociair Platform.",
+      "Sociair has transformed the way our teams handle customer interactions. The centralized inbox and automated call routing have reduced response times dramatically, and the AI insights help us refine our service strategy every week. It’s like having a complete customer operations hub in one platform.",
     title: "Niraj Baidhya",
     titleSuffix: " , CTO - Ambition Guru",
     logo: esewa,
   },
   {
-    imageSrc: kabitanepali,
+    imageSrc: img2,
     description:
-      "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can't imagine our workflow without Sociair anymore.",
+      "As a growing tech company, scalability and efficiency are everything. Sociair gave us both, from seamless outbound calls to detailed performance dashboards. What impressed me most is how easily it integrates across social channels, helping us scale without losing visibility or control.",
     title: "Aqhter Ali",
     titleSuffix: " , CTO - Yaj Tech",
     logo: yajtech,
   },
 
   {
-    imageSrc: kabitanepali2,
+    imageSrc: img3,
     description:
-      "Sociair has become the backbone of our entire business process. What used to take hours across different tools now happens seamlessly in one place. From managing customer interactions to handling internal communication, it's all perfectly synced. I genuinely can't imagine our workflow without Sociair anymore.",
+      "At News Karkhana, speed and clarity are non-negotiable. With Sociair, my team tracks every lead, call, and delivery update in real time. The notifications and order tracking features keep us aligned, while the call recording and scoring ensure we never compromise on quality. It has made my job much easier.",
     title: "Mausam Neupane",
     titleSuffix: " , Team Lead - News Karkhana",
     logo: news,
