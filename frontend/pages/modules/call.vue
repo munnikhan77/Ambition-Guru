@@ -88,7 +88,7 @@
           type="image"
           :imageSrc="CallLogging"
           imageAlt="Sociair Call Page Module"
-          imageClass="w-full lg:w-[756px] lg:h-[576px] h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
+          imageClass="w-full h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
           buttonLabel="Try logging call"
           buttonTo="/"
         />

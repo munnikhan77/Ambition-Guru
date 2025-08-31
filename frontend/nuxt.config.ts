@@ -40,12 +40,12 @@ export default defineNuxtConfig({
         {
           hid: "og:image",
           property: "og:image",
-          content: "https://uat.sociair.com/thumbnail.png",
+          content: "https://sociair.com/thumbnail.png",
         },
         {
           hid: "og:url",
           property: "og:url",
-          content: "https://uat.sociair.com",
+          content: "https://sociair.com",
         },
         {
           hid: "twitter:card",
@@ -66,7 +66,7 @@ export default defineNuxtConfig({
         {
           hid: "twitter:image",
           name: "twitter:image",
-          content: "https://uat.sociair.com/sociair-thumbnail.jpg",
+          content: "https://sociair.com/sociair-thumbnail.jpg",
         },
       ],
     },

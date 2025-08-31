@@ -1,5 +1,4 @@
 <template>
-
   <div
     class="relative max-w-screen py-10 px-2"
     style="
@@ -61,18 +60,22 @@
                 :key="i"
                 :imageSrc="contact.imageSrc"
                 :title="contact.title"
-                :to="contact.to"  
-                Class="flex items-start gap-3 P5 text-gray-700 w-full"
+                :to="contact.to"
+                Class="flex items-start gap-3 text-gray-700 w-full"
                 titleClass="text-gray-700"
                 imageClass="w-[24px] h-[24px]"
               />
-            </div>
-            <!-- socials -->
-            <div class="flex gap-8 py-8 lg:py-14">
-              <div v-for="item in socialMediaItems" :key="item.to" class="">
-                <NuxtLink :to="item.to" target="_blank" class="flex items-center space-x-2">
-                  <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
-                </NuxtLink>
+              <!-- socials -->
+              <div class="flex gap-8 py-4">
+                <div v-for="item in socialMediaItems" :key="item.to" class="">
+                  <NuxtLink
+                    :to="item.to"
+                    target="_blank"
+                    class="flex items-center space-x-2"
+                  >
+                    <img :src="item.icon" :alt="item.alt" class="h-[32px]" />
+                  </NuxtLink>
+                </div>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#FBFCFE]">
+  <div class="bg-[#FBFCFE] overflow-clip">
     <div
       class="gap-2"
       style="
@@ -24,187 +24,119 @@
         type="image"
         :imageSrc="chatHero"
         imageAlt="Sociair Chat Page Module"
-        imageClass="w-full h-full scale-110 sm:scale-100  lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
+        imageClass="w-full h-full scale-110 sm:scale-100 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
         buttonLabel="Try Sociair Chat"
         buttonTo="/"
       />
     </div>
 
     <div class="web-container">
-      <div class="grid grid-cols-1 md:grid-cols-15 gap-6">
-        <!-- Sidebar Navigation -->
-        <div class="col-span-1 md:col-span-2 z-10 bg-[#FBFCFE] w-full">
-          <div class="flex md:hidden border-b border-gray-200 p-4 mt-20">
-            <button
-              v-for="tab in tabs"
-              :key="tab.id"
-              @click="activeTab = tab.id"
-              :class="[
-                'flex-1 px-4 py-3 text-sm font-medium text-center transition-colors duration-200',
-                activeTab === tab.id
-                  ? 'text-blue-600 border-b-2 border-blue-600 bg-blue-50'
-                  : 'text-gray-500 hover:text-gray-700'
-              ]"
-            >
-              <div class="flex items-center justify-center gap-2">
-                <img :src="tab.icon" :alt="tab.title" class="w-5 h-5" />
-                {{ tab.title }}
-              </div>
-            </button>
-          </div>
-          <div class="hidden md:block sticky top-40 pt-8 space-y-4">
-            <div
-              v-for="(icon, i) in icons"
-              :key="i"
-              @click="(event) => { event.preventDefault(); activeTab = icon.tabId }"
-              :class="[
-                'cursor-pointer transition-all duration-200',
-                activeTab === icon.tabId ? 'transform scale-105' : 'hover:transform hover:scale-102'
-              ]"
-            >
-              <DashboardIcon
-                :imageSrc="icon.imageSrc"
-                :title="icon.title"
-                :bgColor="activeTab === icon.tabId ? icon.activeBgColor : icon.bgColor"
-                :to="''"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="hidden md:col-span-1 md:flex justify-center w-10px">
-          <div class="w-px bg-[#DEEAFB] h-full" />
-        </div>
-
-        <div class="col-span-1 md:col-span-12 pr-0 md:pr-30 px-4 md:px-0">
-          <div class="pb-10 md:pbss-20">
-            <CallToActionText
-              title="Just The Way"
-              highlight="Chat"
-              titleSuffix="Should Be"
-              layout="center"
-              class="mb-8 md:mb-10 w-full text-center"
-            />
-
-            <div>
-              <div v-if="activeTab === 'messages'" class="space-y-4">
-                <div
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-4 md:gap-6 items-center mx-auto"
-                >
-                  <Grid
-                    v-for="(post, i) in posts"
-                    :key="i"
-                    :imageSrc="post.imageSrc"
-                    :title="post.title"
-                    :borderColor="post.borderColor"
-                    :iconshadowClass="post.iconshadowClass"
-                    :iconClass="'w-full max-w-[400px] h-[100px] sm:h-[128px] rounded-[16px] md:rounded-[32px] flex flex-col px-4 py-3 sm:px-6 md:px-8 sm:py-6 gap-2 sm:gap-4 mx-auto'"
-                    type="icon"
-                  />
-                </div>
-              </div>
-
-              <div v-if="activeTab === 'comments'" class="space-y-4">
-                <div
-                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full gap-4 md:gap-6 items-center mx-auto"
-                >
-                  <Grid
-                    v-for="(post, i) in commentPosts"
-                    :key="i"
-                    :imageSrc="post.imageSrc"
-                    :title="post.title"
-                    :borderColor="post.borderColor"
-                    :iconshadowClass="post.iconshadowClass"
-                    :iconClass="'w-full max-w-[400px] h-[100px] sm:h-[128px] rounded-[16px] md:rounded-[32px] flex flex-col px-4 py-3 sm:px-6 md:px-8 sm:py-6 gap-2 sm:gap-4 mx-auto'"
-                    type="icon"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <VideoWithTitle
-            title="Turn Conversations Into"
-            highlight="Outcomes"
+      <div>
+        <div class="pb-10 md:pbss-20">
+          <CallToActionText
+            title="Just The Way"
+            highlight="Chat"
+            titleSuffix="Should Be"
             layout="center"
-            type="image"
-            :imageSrc="outcomeImage"
-            class="w-full h-auto lg:h-[550px]"
+            class="mb-8 md:mb-10 w-full text-center"
           />
-
-          <div class="mt-10 md:mt-48 md:mb-10 relative overflow-hidden">
-            <img
-              src="assets/svgs/instantlyBanner.svg"
-              alt="quickBannar"
-              class="hidden lg:block absolute pl-110 top-48 scale-130"
-            />
-            <div class="pt-0">
-              <ImageWithContent
-                title="Your Favorite Replies, On"
-                highlight="Standby"
-                description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
-                size="m"
-                type="image"
-                Class="!px-0 !mx-0 !pl-6 grid grid-cols-1 md:grid-cols-2 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
-                :imageSrc="chatStandby"
-                imageAlt="Sociair Call Page Module"
-                imageClass="w-full  h-full object-cover"
-                buttonLabel="Try it Call"
-                buttonTo="/"
-                :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
+          <div class="space-y-4">
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-4 md:gap-6 items-center mx-auto"
+            >
+              <Grid
+                v-for="(post, i) in posts"
+                :key="i"
+                :imageSrc="post.imageSrc"
+                :title="post.title"
+                :borderColor="post.borderColor"
+                :iconshadowClass="post.iconshadowClass"
+                :iconClass="'w-full max-w-[400px] h-[100px] sm:h-[128px] rounded-[16px] md:rounded-[32px] flex flex-col px-4 py-3 sm:px-6 md:px-8 sm:py-6 gap-2 sm:gap-4 mx-auto'"
+                type="icon"
               />
             </div>
           </div>
+        </div>
 
-          <div>
-            <div class="flex justify-center items-center">
-              <img
-                src="assets/img/ChatAi.png"
-                alt="Never miss Call"
-                class="w-full h-full "
-              />
-            </div>
-            <CallToActionText
-              title="Your AI Assistant That Never"
-              highlight="Misses"
-              titleSuffix="A"
-              highlightSuffix="Call"
-              layout="center"
-              class="mt-6 md:mt-10"
+        <VideoWithTitle
+          title="Turn Conversations Into"
+          highlight="Outcomes"
+          layout="center"
+          type="image"
+          :imageSrc="outcomeImage"
+          class="w-full h-auto lg:h-[550px]"
+        />
+
+        <div class="mt-10 md:mt-48 md:mb-10 relative">
+          <img
+            src="assets/svgs/instantlyBanner.svg"
+            alt="quickBannar"
+            class="hidden lg:block absolute pl-110 pt-80 scale-130"
+          />
+          <div class="pt-0">
+            <ImageWithContent
+              title="Your Favorite Replies, On"
+              highlight="Standby"
+              description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
+              size="m"
+              type="image"
+              Class="!px-0 !mx-0 grid grid-cols-1 md:grid-cols-2 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
+              :imageSrc="chatStandby"
+              imageAlt="Sociair Call Page Module"
+              imageClass="w-full  h-full object-cover -mr-10 md:-mr-40 lg:-mr-80 lg:py-18"
+              buttonLabel="Try it Call"
+              buttonTo="/"
+              :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
             />
-            <div class="flex items-center justify-center mt-6 md:mt-10 gap-3">
-              <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
-                <img
-                  src="/assets/svgs/google-play.svg"
-                  alt="Sociair Logo"
-                  class="h-[40px] md:h-[48px] flex items-center"
-                />
-              </NuxtLink>
-              <NuxtLink to="" class="flex items-center space-x-2">
-                <img
-                  src="/assets/svgs/app-store.svg"
-                  alt="Sociair Logo"
-                  class="h-[40px] md:h-[48px]"
-                />
-              </NuxtLink>
-            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-center items-center">
+            <img
+              src="assets/img/ChatAi.png"
+              alt="Never miss Call"
+              class="w-full h-full "
+            />
+          </div>
+          <CallToActionText
+            title="Your AI Assistant That Never"
+            highlight="Misses"
+            titleSuffix="A"
+            highlightSuffix="Call"
+            layout="center"
+            class="mt-6 md:mt-10"
+          />
+          <div class="flex items-center justify-center mt-6 md:mt-10 gap-3">
+            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
+              <img
+                src="/assets/svgs/google-play.svg"
+                alt="Sociair Logo"
+                class="h-[40px] md:h-[48px] flex items-center"
+              />
+            </NuxtLink>
+            <NuxtLink to="" class="flex items-center space-x-2">
+              <img
+                src="/assets/svgs/app-store.svg"
+                alt="Sociair Logo"
+                class="h-[40px] md:h-[48px]"
+              />
+            </NuxtLink>
           </div>
         </div>
       </div>
-
     </div>
+
     <GetStartedSection />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import CallToActionText from "~/components/CallToActionText.vue";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import Grid from "~/components/Grid.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
-import DashboardIcon from "~/components/modules/DashboardIcon.vue";
 
 import link from "/assets/svgs/modulesIcon/link.svg";
 import message from "/assets/svgs/modulesIcon/message.svg";
@@ -215,55 +147,9 @@ import chatInterface from "/assets/svgs/modulesIcon/chatInterface.svg";
 import multiTab from "/assets/svgs/modulesIcon/multiTab.svg";
 import setting from "/assets/svgs/modulesIcon/setting.svg";
 
-import messageIconBold from "/assets/svgs/messageIconBold.svg";
-import commentIcon from "/assets/svgs/modulesIcon/commentIcon.svg";
-
 import chatHero from "/assets/img/chatHero.png";
 import chatStandby from "/assets/img/chatStandby.png";
 import outcomeImage from "/assets/img/conversation-into-outcome.png";
-
-// Reactive data for tab functionality
-const activeTab = ref('messages');
-
-const tabs = [
-  {
-    id: 'messages',
-    title: 'Messages',
-    icon: messageIconBold
-  },
-  {
-    id: 'comments',
-    title: 'Comments',
-    icon: commentIcon
-  }
-];
-
-const commentPosts = [
-  {
-    imageSrc: search,
-    title: "Advanced Comment Search",
-    borderColor: "#FBEADD",
-    iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
-  },
-  {
-    imageSrc: chatInterface,
-    title: "Comment Threading",
-    borderColor: "#FDE6F9",
-    iconshadowClass: "shadow-[2px_2px_10px_0px_#FBA6EB14]",
-  },
-  {
-    imageSrc: multiTab,
-    title: "Comment Notifications",
-    borderColor: "#DEEAFB",
-    iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
-  },
-  {
-    imageSrc: setting,
-    title: "Comment Management",
-    borderColor: "#FBEADD",
-    iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
-  },
-];
 
 const posts = [
   {
@@ -310,26 +196,9 @@ const posts = [
   },
   {
     imageSrc: setting,
-    title: "Unified Chat Interface",
+    title: "Embedded Troubleshooting",
     borderColor: "#FBEADD",
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
-  },
-];
-
-const icons = [
-  {
-    imageSrc: messageIconBold,
-    title: "Messages",
-    tabId: 'messages',
-    bgColor: "bg-[#F0F8FE]",
-    activeBgColor: "bg-blue-50"
-  },
-  {
-    imageSrc: commentIcon,
-    title: "Comments",
-    tabId: 'comments',
-    bgColor: "bg-white",
-    activeBgColor: "bg-blue-50"
   },
 ];
 </script>

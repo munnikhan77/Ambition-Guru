@@ -21,7 +21,15 @@
 
             <ul class="flex flex-col gap-4 pt-6">
               <li v-for="item in items.modules" :key="item.label">
+                <button
+                  v-if="item.label === 'Delete Account'"
+                  class="P3 text-[#BDD5F6] hover:underline text-left cursor-pointer"
+                  @click="showDeleteModal = true"
+                >
+                  {{ item.label }}
+                </button>
                 <NuxtLink
+                  v-else
                   :to="item.to"
                   class="P3 text-[#BDD5F6] hover:underline"
                 >
@@ -147,6 +155,10 @@
         </button>
       </transition>
     </div>
+    <DeleteAccountModal
+      :show-delete-modal="showDeleteModal"
+      @close="showDeleteModal = false"
+    />
 </template>
 
 <script setup lang="ts">
@@ -161,20 +173,23 @@ import linkedin_marketing_partner from "~/assets/svgs/linkedin-marketing-partner
 import meta_business_partner from "~/assets/svgs/meta-business-partner.svg";
 import tiktok_marketing_partner from "~/assets/svgs/tiktok.svg";
 import whatsapp_marketing_partner from "~/assets/svgs/whatsapp.svg";
+import DeleteAccountModal from "../modals/DeleteAccountModal.vue";
 // import arrowDownIcon from "assets/svgs/arrow-down.svg";
 
 // import { HugeiconsIcon } from "@hugeicons/vue";
 //import ArrowUp01Icon from "@hugeicons-pro/core-stroke-rounded";
 
+const showDeleteModal = ref(false);
+
 const footerNavItems = [
   {
     title: "Modules",
     modules: [
-      { label: "Socials", to: "modules/socialmedia" },
+      { label: "Social Media", to: "modules/socialmedia" },
       { label: "Ecommerce", to: "modules/ecommerce" },
-      { label: "Inventory", to: "" },
-      { label: "CRM", to: "" },
-      { label: "Accounting", to: "" },
+      { label: "Tickets", to: "modules/ticket" },
+      { label: "Chats", to: "modules/chat" },
+      { label: "Calls", to: "modules/call" },
 
       // { label: "Chat", to: "modules/chat" },
       // { label: "Calls", to: "modules/call" },
@@ -216,6 +231,14 @@ const footerNavItems = [
       },
     ],
   },
+  {
+    title: "Account",
+    modules: [
+    
+      { label: "Delete Account", to: "" },
+    ],
+  },
+  
 ];
 
 const socialMediaItems = [

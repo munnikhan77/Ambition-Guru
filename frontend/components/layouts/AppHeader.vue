@@ -2,7 +2,8 @@
   <div class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx z-[9999]">
     <div>
       <nav
-        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_0.6)_11.65%,_rgba(255,_255,_255,_0.1)_89.32%)]"
+        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)];
+"
       >
         <!-- Logo -->
         <div class="flex-shrink-0">
@@ -134,45 +135,6 @@
                     :class="{ 'rotate-180': showDropdown }"
                   />
                 </div>
-
-                <!-- Dropdown -->
-                <div
-                  v-if="showDropdown && !isMobile"
-                  class="absolute left-1/3 transform -translate-x-1/3 w-[1120px] h-[590px] rounded-b-[24px] mt-[20px] z-[60] overflow-hidden"
-                  @mouseenter="cancelMouseLeave"
-                  @mouseleave="handleMouseLeave"
-                >
-                  <div
-                    class="relative z-50 p-8 h-auto backdrop-blur-[100px] [background:linear-gradient(163.93deg,_rgba(255,_255,_255,_1)_11.65%,_rgba(255,_255,_255,_1)_89.32%)] border border-[#DEEAFB] rounded-b-[24px] border-t-0"
-                  >
-                    <h3 class="text-[28px] font-semibold text-[#154687] mb-6">
-                      Modules
-                    </h3>
-                    <div class="grid grid-cols-3 gap-6">
-                      <NuxtLink
-                        v-for="mod in modules"
-                        :key="mod.label"
-                        :to="mod.to"
-                        class="group flex flex-col gap-1 p-4 w-[336px] h-[138px] bg-[#FFFFFF] border border-[#DEEAFB] rounded-xl hover:border-[#2374E1] hover:bg-[#F0F8FE] transition-colors duration-300"
-                        @click="hideDropdown"
-                      >
-                        <div class="flex gap-2 max-w-[304px] mb-2">
-                          <img
-                            :src="mod.icon"
-                            :alt="mod.label"
-                            class="h-[24px] w-[24px]"
-                          />
-                          <span
-                            class="text-[18px] font-medium text-[#154687] group-hover:text-[#2374E1]"
-                          >
-                            {{ mod.label }}
-                          </span>
-                        </div>
-                        <p class="text-[#73849B] P4">{{ mod.description }}</p>
-                      </NuxtLink>
-                    </div>
-                  </div>
-                </div>
               </div>
 
               <!-- Other nav items -->
@@ -203,10 +165,49 @@
         </div>
       </nav>
 
+      <!-- Desktop Modules Dropdown -->
+      <div
+        v-if="showDropdown && !isMobile"
+        class="fixed top-[80px] left-1/2 -translate-x-1/2 w-[1120px] h-[590px] rounded-b-[24px] z-[60] overflow-hidden"
+        @mouseenter="cancelMouseLeave"
+        @mouseleave="handleMouseLeave"
+      >
+        <div
+          class="relative z-50 p-8 h-auto backdrop-blur-[100px] bg-[#FFFFFF]/60 rounded-b-3xl"
+        >
+          <h3 class="text-[28px] font-semibold text-[#154687] mb-6">
+            Modules
+          </h3>
+          <div class="grid grid-cols-3 gap-6">
+            <NuxtLink
+              v-for="mod in modules"
+              :key="mod.label"
+              :to="mod.to"
+              class="group flex flex-col gap-1 p-4 w-[336px] h-[138px] bg-[#FFFFFF] border border-[#DEEAFB] rounded-xl hover:border-[#2374E1] hover:bg-[#F0F8FE] transition-colors duration-300"
+              @click="hideDropdown"
+            >
+              <div class="flex gap-2 max-w-[304px] mb-2">
+                <img
+                  :src="mod.icon"
+                  :alt="mod.label"
+                  class="h-[24px] w-[24px]"
+                />
+                <span
+                  class="text-[18px] font-medium text-[#154687] group-hover:text-[#2374E1]"
+                >
+                  {{ mod.label }}
+                </span>
+              </div>
+              <p class="text-[#73849B] P4">{{ mod.description }}</p>
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+
       <!-- Mobile Menu -->
       <div
         v-if="showMobileMenu"
-        class="lg:hidden fixed top-[80px] left-0 right-0 z-40 backdrop-blur-[60px] bg-[#FFFFFF99] border-t border-white"
+        class="lg:hidden fixed top-[80px] left-0 right-0 z-40 backdrop-blur-[60px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)] border-t border-white"
         data-mobile-menu
       >
         <div class="px-4 pt-2 pb-3 space-y-1">
@@ -286,7 +287,6 @@
       </div>
     </div>
   </div>
-
   <!-- Login Modal -->
   <LoginModal
     v-if="showLoginModal"
