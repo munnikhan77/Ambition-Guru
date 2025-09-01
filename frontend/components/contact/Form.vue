@@ -51,6 +51,11 @@
         />
       </div>
 
+      <!-- recaptcha component -->
+      <div class="my-4">
+        <ReCaptcha ref="recaptchaComponent" @verified="onRecaptchaVerified" />
+      </div>
+
       <UiButton
         type="submit"
         :loading="loading"
@@ -63,51 +68,72 @@
 </template>
 
 <script lang="ts" setup>
-  import { useToast } from "@/composables/useToast";
-  import { ref } from "vue";
-  import CallToActionText from "~/components/CallToActionText.vue";
+import { useToast } from "@/composables/useToast";
+import { ref } from "vue";
+import CallToActionText from "~/components/CallToActionText.vue";
+import ReCaptcha from "~/components/ReCaptcha.vue";
 
-  interface ContactForm {
-    name: string;
-    phone: string;
-    email: string;
-    message: string;
-  }
+interface ContactForm {
+  name: string;
+  phone: string;
+  email: string;
+  message: string;
+}
 
-  const { Toast } = useToast();
-  const formStore = useFormStore();
-  const loading = ref<boolean>(false);
+const { Toast } = useToast();
+const formStore = useFormStore();
+const loading = ref<boolean>(false);
+const recaptchaToken = ref<string>("");
+const recaptchaComponent = ref(null);
 
-  const form = ref<ContactForm>({
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-  });
+const form = ref<ContactForm>({
+  name: "",
+  phone: "",
+  email: "",
+  message: "",
+});
 
-  const submitForm = async (): Promise<void> => {
-    loading.value = true;
-    try {
-      await formStore.submitContactForm(form.value);
+// recaptcha event handler
+const onRecaptchaVerified = (token: string) => {
+  recaptchaToken.value = token;
+};
 
-      Toast.success(
-        "Message sent successfully.We will reach out with you soon!!",
-        {
-          position: "top-right",
-          autoClose: 5000,
-        }
-      );
-
-      form.value = { name: "", phone: "", email: "", message: "" };
-    } catch (err) {
-      console.error(err);
-      Toast.error("Failed to send message. Please try again.", {
+const submitForm = async (): Promise<void> => {
+  loading.value = true;
+  try {
+    if (!recaptchaToken.value) {
+      Toast.error("Please verify that you are not a robot.", {
         position: "top-right",
         autoClose: 5000,
-    
       });
-    } finally {
       loading.value = false;
+      return;
     }
-  };
+
+    await formStore.submitContactForm({
+      ...form.value,
+      recaptchaToken: recaptchaToken.value,
+    });
+
+    Toast.success("Message sent successfully. We will reach out with you soon!!", {
+      position: "top-right",
+      autoClose: 5000,
+    });
+
+    // Reset form and reCAPTCHA
+    form.value = { name: "", phone: "", email: "", message: "" };
+    recaptchaToken.value = "";
+    if (recaptchaComponent.value) {
+      recaptchaComponent.value.reset();
+    }
+  } catch (err) {
+    console.error(err);
+    Toast.error("Failed to send message. Please try again.", {
+      position: "top-right",
+      autoClose: 5000,
+    });
+  } finally {
+    loading.value = false;
+  }
+};
 </script>

@@ -32,7 +32,7 @@
       description2=" Our mission is simple: to empower growing businesses with the tools
             they need to work smarter, move faster, and scale seamlessly."
       type="image"
-      imageClass="w-full h-[415px] rounded-[20px] object-cover"
+      imageClass="w-full h-auto rounded-[20px] object-cover"
       :imageSrc="GetToKnowImage"
       imageAlt="what we are image"
       buttonLabel="Learn More"

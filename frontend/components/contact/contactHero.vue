@@ -30,7 +30,7 @@
     <div class="py-10">
       <div
         style="box-shadow: 2px 2px 10px 0px #2374e114"
-        class="relative z-10 max-w-[1082px] mx-auto min-h-[400px] lg:h-[702px] flex flex-col sm:grid sm:grid-cols-2 rounded-[32px] bg-[#FFFFFF] p-4 lg:p-10 gap-6 lg:gap-0"
+        class="relative z-10 max-w-[1082px] mx-auto flex flex-col sm:grid sm:grid-cols-2 rounded-[32px] bg-[#FFFFFF] p-4 lg:p-10 gap-6 lg:gap-0"
       >
         <Form class="w-full max-w-[486px] flex flex-col gap-6 z-10" />
         <div class="flex flex-col lg:flex-row gap-4">
@@ -41,7 +41,7 @@
           />
 
           <div
-            class="w-full lg:w-[388px] h-auto lg:h-[637px] p-6 lg:p-8 rounded-[40px] bg-[#FFFFFF] flex flex-col justify-between"
+            class="w-full lg:w-[388px] h-auto p-6 lg:p-8 rounded-[40px] bg-[#FFFFFF] flex flex-col justify-between"
           >
             <!-- Info Content -->
             <div class="flex flex-col gap-4">

@@ -69,16 +69,29 @@ export default defineNuxtConfig({
           content: "https://sociair.com/sociair-thumbnail.jpg",
         },
       ],
+      script: [
+        {
+          src: "https://rybbit.sociair.xyz/api/script.js",
+          "data-site-id": "3",
+          defer: true,
+        },
+        {
+          src: "https://www.google.com/recaptcha/api.js",
+          async: true,
+          defer: true,
+        },
+      ],
     },
   },
   devServer: {
-    host: '127.0.0.1',
+    host: "127.0.0.1",
     port: 3000,
   },
   runtimeConfig: {
     public: {
       API_URL:
-        process.env.NUXT_PUBLIC_API_BASE_URL || "https://new-central-api.sociair.com/api",
+        process.env.NUXT_PUBLIC_API_BASE_URL ||
+        "https://new-central-api.sociair.com/api",
     },
   },
 });
