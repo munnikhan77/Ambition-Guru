@@ -56,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import blog3 from "@/assets/img/blog3.png";
+import blog3 from "@/assets/img/blogs/blog3.jpg";
 import CallToActionText from "~/components/CallToActionText.vue";
 const detail = [
   {
