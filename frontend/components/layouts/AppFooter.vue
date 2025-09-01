@@ -7,6 +7,7 @@
               src="/assets/svgs/sociair-logo.svg"
               alt="Sociair Logo"
               class="h-[50.5px]"
+              loading="lazy"
             />
           </NuxtLink>
 

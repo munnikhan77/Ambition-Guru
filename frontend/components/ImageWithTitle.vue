@@ -16,6 +16,7 @@
           :src="PowerOfModuleImage"
           alt="PowerOfModuleImage"
           class="w-full h-auto object-contain px-4 sm:px-8 md:px-16 lg:px-6"
+          loading="lazy"
         />
       </div>
     </div>

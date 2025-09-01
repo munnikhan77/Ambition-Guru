@@ -12,6 +12,7 @@
               src="/assets/svgs/sociair-logo.svg"
               alt="Sociair Logo"
               class="h-[28px] sm:h-[32px]"
+              loading="lazy"
             />
           </NuxtLink>
         </div>
@@ -133,6 +134,7 @@
                     alt="Dropdown Icon"
                     class="w-8 h-6 transition-transform"
                     :class="{ 'rotate-180': showDropdown }"
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -191,6 +193,7 @@
                   :src="mod.icon"
                   :alt="mod.label"
                   class="h-[24px] w-[24px]"
+                  loading="lazy"
                 />
                 <span
                   class="text-[18px] font-medium text-[#154687] group-hover:text-[#2374E1]"
@@ -223,6 +226,7 @@
                   alt="Dropdown Icon"
                   class="w-6 h-4 transition-transform"
                   :class="{ 'rotate-180': showMobileModules }"
+                  loading="lazy"
                 />
               </button>
               <div v-if="showMobileModules" class="pl-4 space-y-2 mt-2">
@@ -237,6 +241,7 @@
                     :src="mod.icon"
                     :alt="mod.label"
                     class="h-[20px] w-[20px] mt-1 flex-shrink-0"
+                    loading="lazy"
                   />
                   <div>
                     <span class="block text-[#154687] font-medium text-sm">{{

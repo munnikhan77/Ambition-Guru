@@ -20,9 +20,9 @@
           <!-- Illustration -->
           <div class="flex justify-center items-center w-[500px] h-[320px]">
             <img
-              src="/assets/svgs/error.svg"
+              src="/assets/svgs/ufo.svg"
               alt="404 illustration"
-              class="w-full h-full"
+              class="w-full h-full scale-120"
             />
           </div>
   

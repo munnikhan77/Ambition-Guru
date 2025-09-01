@@ -41,14 +41,14 @@
 
         <!-- Body -->
         <div class="flex flex-col gap-4 w-full">
-          <h2 class="text-xl font-semibold text-blue-600">  
+          <h2 class="text-xl font-semibold text-[#154687]">  
             Register Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleSignup">
             <div class="flex flex-col gap-2">
               <label
                 for="organization"
-                class="text-gray-500 text-sm font-medium pl-4"
+                class="text-gray-500 text-sm font-medium"
               >
                 Name <span class="text-red-500 font-bold">*</span>
               </label>
@@ -68,7 +68,7 @@
               <div class="flex flex-col gap-2 flex-1">
                 <label
                   for="mobile"
-                  class="text-gray-500 text-sm font-medium pl-4"
+                  class="text-gray-500 text-sm font-medium"
                 >
                   Mobile Number <span class="text-red-500 font-bold">*</span>
                 </label>
@@ -86,7 +86,7 @@
               <div class="flex flex-col gap-2 flex-1">
                 <label
                   for="email"
-                  class="text-gray-500 text-sm font-medium pl-4"
+                  class="text-gray-500 text-sm font-medium"
                 >
                   Email Address
                 </label>
@@ -105,7 +105,7 @@
 
             <button
               type="submit"
-              class="bg-blue-600 text-white rounded-full py-3 text-lg font-medium w-full mt-2 cursor-pointer"
+              class="bg-[#2374E1] text-white rounded-full py-3 text-lg font-medium w-full mt-2 cursor-pointer"
               :disabled="isSubmitting"
             >
               {{ isSubmitting ? "Registering..." : "Register" }}
@@ -119,7 +119,7 @@
           <p class="text-sm text-gray-500">
             Already have an account?
             <a
-              class="text-blue-600 font-medium cursor-pointer"
+              class="text-[#2374E1] font-medium cursor-pointer"
               @click="$emit('show-login')"
             >
               Login

@@ -54,6 +54,7 @@
         :src="imageSrc"
         :alt="imageAlt"
         class="w-full rounded-lg sm:rounded-xl md:rounded-2xl"
+        loading="lazy"
       />
     </div>
   </div>
