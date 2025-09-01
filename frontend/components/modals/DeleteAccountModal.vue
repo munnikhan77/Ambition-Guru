@@ -216,7 +216,7 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
       step.value = "tenant";
     } catch (err) {
       console.error(err);
-      Toast.error("Something went wrong, Please try again!!");
+      Toast.error("User not found");
     } finally {
       isDeleting.value = false;
     }
