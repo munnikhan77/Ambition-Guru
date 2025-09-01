@@ -4,11 +4,9 @@
     class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
     @click.self="$emit('close')"
   >
-    <!-- Modal Box -->
     <div
       class="bg-white w-full max-w-md rounded-3xl shadow-lg p-6 relative flex flex-col gap-6"
     >
-      <!-- Close Button -->
       <button
         class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
         aria-label="Close"
@@ -25,14 +23,12 @@
         </svg>
       </button>
 
-      <!-- Header -->
       <div>
         <h1 class="text-2xl font-semibold text-[#154687]">
           Choose Organization
         </h1>
       </div>
 
-      <!-- Body -->
       <div class="flex flex-col gap-3 w-full">
         <p class="text-slate-600 text-lg">Please select your organization</p>
 
@@ -41,8 +37,8 @@
           <li
             v-for="tenant in tenants"
             :key="tenant.id"
-            @click="selectTenant(tenant.domain)"
             class="border border-[#deeafb] rounded-xl p-4 flex items-center gap-3 cursor-pointer hover:bg-[#f0f8fe] transition-colors"
+            @click="selectTenant(tenant.domain)"
           >
             <div
               class="bg-[#154687] text-white rounded-full w-8 h-8 flex items-center justify-center font-semibold"
@@ -66,35 +62,35 @@
 </template>
 
 <script setup lang="ts">
-import { HugeiconsIcon } from "@hugeicons/vue";
-import { CircleArrowRight02Icon } from "@hugeicons-pro/core-stroke-rounded";
-import type { LoginDataItem } from "@/interfaces/loginInterface";
-const { Toast } = useToast();
+  import type { LoginDataItem } from "@/interfaces/loginInterface";
+  import { CircleArrowRight02Icon } from "@hugeicons-pro/core-stroke-rounded";
+  import { HugeiconsIcon } from "@hugeicons/vue";
+  const { Toast } = useToast();
 
-const props = defineProps<{
-  tenants: LoginDataItem[];
-  username?: string;
-}>();
+  const props = defineProps<{
+    tenants: LoginDataItem[];
+    username?: string;
+  }>();
 
-const selectTenant = (domain?: string | null) => {
-  if (!domain) {
-    Toast.error("No domain available for this tenant");
-    return;
-  }
+  const selectTenant = (domain?: string | null) => {
+    if (!domain) {
+      Toast.error("No domain available for this tenant");
+      return;
+    }
 
-  let redirectUrl = `https://${domain}/login`;
+    let redirectUrl = `https://${domain}/login`;
 
-  if (props.username) {
-    redirectUrl += `?username=${encodeURIComponent(props.username)}`;
-  }
+    if (props.username) {
+      redirectUrl += `?username=${encodeURIComponent(props.username)}`;
+    }
 
-  console.log("Redirecting to:", redirectUrl);
-  window.location.href = redirectUrl;
-};
+    console.log("Redirecting to:", redirectUrl);
+    window.location.href = redirectUrl;
+  };
 </script>
 
 <style scoped>
-ul li {
-  transition: background-color 0.2s ease;
-}
+  ul li {
+    transition: background-color 0.2s ease;
+  }
 </style>

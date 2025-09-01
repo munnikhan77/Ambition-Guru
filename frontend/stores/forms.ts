@@ -61,16 +61,13 @@ export const useFormStore = defineStore("form", () => {
   };
 
   const getContactForm = async (params?: Record<string, any>) => {
-    // Check admin access before making API call
     const hasAccess = await requireAdminAccess();
     if (!hasAccess) return { data: [] };
 
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.get("/central/auth/contact-form", {
-        params,
-      });
+      const response = await $api.get("/central/auth/contact-form", { params });
       return response.data;
     } catch (err) {
       console.error("Get contact form error:", err);
@@ -99,16 +96,13 @@ export const useFormStore = defineStore("form", () => {
   };
 
   const getRequestDemo = async (params?: Record<string, any>) => {
-    // Check admin access before making API call
     const hasAccess = await requireAdminAccess();
     if (!hasAccess) return { data: [] };
 
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.get("/central/auth/request-demo", {
-        params,
-      });
+      const response = await $api.get("/central/auth/request-demo", { params });
       return response.data;
     } catch (err) {
       console.error("Get request demo error:", err);
@@ -120,6 +114,7 @@ export const useFormStore = defineStore("form", () => {
 
   const login = async function login(payload: {
     username: string;
+    description?: string;
   }): Promise<LoginResponse | null> {
     const { $api } = useNuxtApp();
     loading.value = true;
@@ -142,6 +137,42 @@ export const useFormStore = defineStore("form", () => {
     }
   };
 
+  const deleteAccount = async (payload: {
+    mobile_number: string;
+    description: string;
+    tenant_id: string;
+  }) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.post("/central/auth/delete-tenant", payload);
+      return response.data;
+    } catch (err) {
+      console.error("Delete account error:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const verifyAndDeleteAccount = async (payload: {
+    mobile_number: string;
+    otp: string;
+    tenant_id: string;
+  }) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.post("/central/auth/verify-delete", payload);
+      return response.data;
+    } catch (err) {
+      console.error("Verify and delete account error:", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
   return {
     loading,
     submitContactForm,
@@ -149,8 +180,10 @@ export const useFormStore = defineStore("form", () => {
     getRequestDemo,
     getContactForm,
     login,
+    deleteAccount,
     isPasswordModalVisible,
     checkAdminAccess,
     requireAdminAccess,
+    verifyAndDeleteAccount,
   };
 });
