@@ -95,7 +95,7 @@ import GetStartedSection from "~/components/GetStartedSection.vue";
 // import play_video from "@/assets/svgs/play_video.svg";
 import workShopConnect from "assets/img/work-shop-connect.png";
 
-import aboutUs from "assets/svgs/aboutUs.svg";
+import aboutUs from "assets/img/aboutUs.png";
 import whatWeAre from "/assets/img/aboutUs2.png";
 import SystemBehindSuccess from "/assets/img/Group.png";
 import GridSection from "./gridSection.vue";

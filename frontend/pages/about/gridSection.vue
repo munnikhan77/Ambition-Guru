@@ -23,7 +23,7 @@
       >
         <div class="flex gap-2 mb-4">
           <img
-            src="/assets/svgs/customer-support-stroke-rounded 1.png"
+            src="/assets/img/customer-support-stroke-rounded.png"
             alt="customer support image"
             class="w-6 h-6 sm:w-8 sm:h-8 object-cover flex-shrink-0"
           />
@@ -46,10 +46,10 @@
 </template>
 
 <script setup lang="ts">
-import lock from "/assets/svgs/blocked-stroke-rounded 1.svg";
-import star from "/assets/svgs/sparkles-stroke-rounded 1.png";
-import headPhones from "/assets/svgs/customer-support-stroke-rounded 1.png";
-import Grid from "~/components/Grid.vue";
+import lock from "/assets/svgs/blocked-stroke-rounded.svg";
+import star from "/assets/img/sparkles-stroke-rounded.png";
+// import headPhones from "/assets/img/customer-support-stroke-rounded.png";
+// import Grid from "~/components/Grid.vue";
 
 const posts = [
   {

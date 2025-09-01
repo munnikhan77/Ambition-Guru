@@ -23,6 +23,7 @@
             src="/assets/svgs/error.svg"
             alt="illustration element"
             class="w-full h-full"
+            loading="lazy"
           />
         </div>
 

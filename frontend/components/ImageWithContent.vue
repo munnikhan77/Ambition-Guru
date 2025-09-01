@@ -37,7 +37,7 @@
       :class="mediaWrapperClass"
       class="inline-flex items-center justify-center mt-10 lg:mt-0"
     >
-      <img :src="imageSrc" :alt="imageAlt" :class="[imageClass]" />
+      <img :src="imageSrc" :alt="imageAlt" :class="[imageClass]" loading="lazy"/>
     </div>
 
     <!-- Video -->

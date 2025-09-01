@@ -41,7 +41,7 @@
 
         <!-- Body -->
         <div class="flex flex-col gap-4 w-full">
-          <h2 class="text-xl font-semibold text-blue-600">
+          <h2 class="text-xl font-semibold text-[#154687]">
             Login to Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleLogin">
@@ -60,7 +60,7 @@
 
             <button
               type="submit"
-              class="w-full py-3 bg-blue-600 text-white text-lg rounded-full hover:bg-blue-700 cursor-pointer"
+              class="w-full py-3 bg-[#2374E1] text-white text-lg rounded-full cursor-pointer"
             >
               Login
             </button>
@@ -73,7 +73,7 @@
           <p class="text-sm text-gray-500">
             Don't have an account?
             <a
-              class="text-blue-600 font-medium cursor-pointer"
+              class="text-[#2374E1] font-medium cursor-pointer"
               @click="$emit('show-register')"
               >Register Now</a
             >

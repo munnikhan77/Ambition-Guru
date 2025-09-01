@@ -9,7 +9,7 @@
       );
     "
   >
-    <div class="web-container">
+    <div class="web-container overflow-clip">
       <CallToActionText
         title="What They Say, Says"
         highlight="Everything"
