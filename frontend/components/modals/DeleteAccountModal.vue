@@ -143,11 +143,11 @@
             >
           </div>
 
-          <div v-if="!expired" class="text-center text-gray-700 text-sm">
+          <!-- <div v-if="!expired" class="text-center text-gray-700 text-sm">
             Resend token in:
             <span class="font-medium">{{ formattedTime }}</span>
-          </div>
-          <div
+          </div> -->
+          <!-- <div
             v-else
             class="text-center flex items-center justify-center gap-2"
           >
@@ -158,13 +158,13 @@
             >
               Resend Token
             </button>
-          </div>
+          </div> -->
         </div>
 
         <!-- Confirm Button -->
         <button
           class="bg-[#154687] text-white rounded-full py-3 text-lg font-medium w-full mt-2"
-          :disabled="!otp || expired"
+          :disabled="!otp"
           @click="confirmDelete"
         >
           Verify & Delete
@@ -177,7 +177,7 @@
 <script setup lang="ts">
   import { useToast } from "@/composables/useToast";
 import { useFormStore } from "@/stores/forms";
-import { computed, onUnmounted, ref, watch } from "vue";
+import {  onUnmounted, ref, watch } from "vue";
 import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
 
   const props = defineProps({
@@ -194,8 +194,8 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
   const tenants = ref<any[]>([]);
   const selectedTenant = ref<string | null>(null);
   const otp = ref("");
-  const expired = ref(false);
-  const timeLeft = ref(120);
+  // const expired = ref(false);
+  // const timeLeft = ref(120);
   let timer: number | undefined;
   const isDeleting = ref(false);
 
@@ -234,18 +234,18 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
       await formStore.deleteAccount(payload);
       Toast.success("OTP sent to your mobile number");
       step.value = "otp";
-      resetTimer();
+      // resetTimer();
     } catch (err) {
       console.error(err);
       Toast.error("Failed to send OTP");
     }
   };
 
-  const formattedTime = computed(() => {
-    const minutes = Math.floor(timeLeft.value / 60);
-    const seconds = timeLeft.value % 60;
-    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
-  });
+  // const formattedTime = computed(() => {
+  //   const minutes = Math.floor(timeLeft.value / 60);
+  //   const seconds = timeLeft.value % 60;
+  //   return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  // });
 
   watch(
     () => props.showDeleteModal,
@@ -256,27 +256,27 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
     }
   );
 
-  function resetTimer() {
-    if (timer) clearInterval(timer);
-    timeLeft.value = 120;
-    expired.value = false;
-    timer = window.setInterval(() => {
-      if (timeLeft.value > 0) {
-        timeLeft.value--;
-      } else {
-        expired.value = true;
-        if (timer) clearInterval(timer);
-      }
-    }, 1000);
-  }
+  // function resetTimer() {
+  //   if (timer) clearInterval(timer);
+  //   timeLeft.value = 120;
+  //   expired.value = false;
+  //   timer = window.setInterval(() => {
+  //     if (timeLeft.value > 0) {
+  //       timeLeft.value--;
+  //     } else {
+  //       expired.value = true;
+  //       if (timer) clearInterval(timer);
+  //     }
+  //   }, 1000);
+  // }
 
-  function resendToken() {
-    console.log("Resending OTP...");
-    resetTimer();
-  }
+  // function resendToken() {
+  //   console.log("Resending OTP...");
+  //   resetTimer();
+  // }
 
   const confirmDelete = async () => {
-    if (!otp.value || expired.value) return;
+    if (!otp.value ) return;
 
     try {
       const response = await formStore.verifyAndDeleteAccount({
