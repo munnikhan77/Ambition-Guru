@@ -41,7 +41,7 @@
 
         <!-- Body -->
         <div class="flex flex-col gap-4 w-full">
-          <h2 class="text-xl font-semibold text-[#154687]">  
+          <h2 class="text-xl font-semibold text-[#154687]">
             Register Your Account
           </h2>
           <form class="flex flex-col gap-4" @submit.prevent="handleSignup">
@@ -66,10 +66,7 @@
             </div>
             <div class="flex flex-col md:flex-row gap-4">
               <div class="flex flex-col gap-2 flex-1">
-                <label
-                  for="mobile"
-                  class="text-gray-500 text-sm font-medium"
-                >
+                <label for="mobile" class="text-gray-500 text-sm font-medium">
                   Mobile Number <span class="text-red-500 font-bold">*</span>
                 </label>
                 <div
@@ -84,10 +81,7 @@
                 </div>
               </div>
               <div class="flex flex-col gap-2 flex-1">
-                <label
-                  for="email"
-                  class="text-gray-500 text-sm font-medium"
-                >
+                <label for="email" class="text-gray-500 text-sm font-medium">
                   Email Address
                 </label>
                 <div
@@ -133,36 +127,46 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import { useToast } from "@/composables/useToast";
-import { useFormStore } from "@/stores/forms";
+  import { useToast } from "@/composables/useToast";
+  import { useFormStore } from "@/stores/forms";
+  import { ref } from "vue";
 
-const props = defineProps({
-  showRegisterModal: {
-    type: Boolean,
-    default: false,
-  },
-});
+  defineProps({
+    showRegisterModal: {
+      type: Boolean,
+      default: false,
+    },
+  });
 
-const emit = defineEmits(["close", "show-login", "show-success"]);
+  const emit = defineEmits(["close", "show-login", "show-success", "show-otp"]);
 
-const formStore = useFormStore();
-const { Toast } = useToast();
-const demoForm = ref({ name: "", phone: "", email: "" });
-const isSubmitting = ref(false);
+  const formStore = useFormStore();
+  const { demoForm } = storeToRefs(formStore);
+  const { Toast } = useToast();
+  const isSubmitting = ref(false);
 
-const handleSignup = async () => {
-  isSubmitting.value = true;
-  try {
-    await formStore.submitRequestDemo(demoForm.value);
-    demoForm.value = { name: "", phone: "", email: "" };
-    emit("show-success");
-    emit("close");
-  } catch (err) {
-    console.error(err);
-    Toast.error("Registration Failed");
-  } finally {
-    isSubmitting.value = false;
-  }
-};
+  const handleSignup = async () => {
+    if (!demoForm.value.phone) {
+      Toast.error("Mobile number is required");
+      return;
+    }
+
+    isSubmitting.value = true;
+    try {
+      await formStore.generateOtp(demoForm.value);
+
+      const phoneNumber = demoForm.value.phone;
+      demoForm.value = { name: "", phone: "", email: "" };
+      Toast.success(`OTP code has been sent to ${phoneNumber}`);
+
+      emit("show-otp", phoneNumber);
+      emit("show-success");
+      emit("close");
+    } catch (err) {
+      console.error(err);
+      Toast.error("Registration Failed");
+    } finally {
+      isSubmitting.value = false;
+    }
+  };
 </script>

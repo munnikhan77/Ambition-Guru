@@ -304,7 +304,7 @@
     :show-register-modal="showRegisterModal"
     @close="closeRegisterModal"
     @show-login="showLoginInstead"
-    @show-success="handleRegisterSuccess"
+    @show-otp="openOtpModal"
   />
 
   <TenantListModal
@@ -319,206 +319,230 @@
     :status-message="'Thank you for registering! Our team will reach out to you shortly. We appreciate your patience.'"
     @close="closeSuccessModal"
   />
+
+  <!-- OTP Modal -->
+  <OtpVerifyModal
+    v-if="showOtpModal"
+    :show-otp-modal="showOtpModal"
+    :phone="otpPhone"
+    @close="showOtpModal = false"
+    @verified="handleOtpVerified"
+  />
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { useRoute } from "#imports";
-// import { useToast } from "@/composables/useToast";
-import type { LoginDataItem } from "@/interfaces/loginInterface";
-import arrowDownIcon from "assets/svgs/arrow-down.svg";
-import callIcon from "assets/svgs/icons/callIcon.svg";
-import chatIcon from "assets/svgs/icons/chatIcon.svg";
-// import accountingIcon from "assets/svgs/icons/accountingIcon.svg";
-import socialMediaIcon from "assets/svgs/icons/socialMediaIcon.svg";
-import ecommerceIcon from "assets/svgs/icons/ecommerceIcon.svg";
-import ticketIcon from "assets/svgs/icons/ticketIcon.svg";
-// import hrsIcon from "assets/svgs/icons/hrsIcon.svg";
-import TenantListModal from "~/components/modals/TenantListModal.vue";
-import LoginModal from "~/components/modals/LoginModal.vue";
-import RegisterModal from "~/components/modals/RegisterModal.vue";
-import SuccessfulModal from "~/components/modals/SuccessfulModal.vue";
+  import { useRoute } from "#imports";
+  import { onBeforeUnmount, onMounted, ref } from "vue";
+  // import { useToast } from "@/composables/useToast";
+  import type { LoginDataItem } from "@/interfaces/loginInterface";
+  import arrowDownIcon from "assets/svgs/arrow-down.svg";
+  import callIcon from "assets/svgs/icons/callIcon.svg";
+  import chatIcon from "assets/svgs/icons/chatIcon.svg";
+  // import accountingIcon from "assets/svgs/icons/accountingIcon.svg";
+  import ecommerceIcon from "assets/svgs/icons/ecommerceIcon.svg";
+  import socialMediaIcon from "assets/svgs/icons/socialMediaIcon.svg";
+  import ticketIcon from "assets/svgs/icons/ticketIcon.svg";
+  // import hrsIcon from "assets/svgs/icons/hrsIcon.svg";
+  import LoginModal from "~/components/modals/LoginModal.vue";
+  import RegisterModal from "~/components/modals/RegisterModal.vue";
+  import SuccessfulModal from "~/components/modals/SuccessfulModal.vue";
+  import TenantListModal from "~/components/modals/TenantListModal.vue";
+  import OtpVerifyModal from "../modals/OtpVerifyModal.vue";
 
-const route = useRoute();
-const showDropdown = ref(false);
-const showMobileMenu = ref(false);
-const showMobileModules = ref(false);
-const isMobile = ref(false);
-const showLoginModal = ref(false);
-const showRegisterModal = ref(false);
-const showSuccessModal = ref(false);
-const tenantList = ref<LoginDataItem[]>([]);
-// const { Toast } = useToast();
+  const route = useRoute();
+  const showDropdown = ref(false);
+  const showMobileMenu = ref(false);
+  const showMobileModules = ref(false);
+  const isMobile = ref(false);
+  const showLoginModal = ref(false);
+  const showRegisterModal = ref(false);
+  const showSuccessModal = ref(false);
+  const showOtpModal = ref(false);
+  const otpPhone = ref("");
 
-const navItems = [
-  { label: "Home", to: "/" },
-  { label: "Modules" },
-  { label: "About Us", to: "/about" },
-  { label: "Blogs", to: "/blogs" },
-  { label: "Contact Us", to: "/contact" },
-];
+  const tenantList = ref<LoginDataItem[]>([]);
+  // const { Toast } = useToast();
 
-const modules = [
-  {
-    label: "Social Media",
-    to: "/modules/socialmedia",
-    icon: socialMediaIcon,
-    description:
-      "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
-  },
-  {
-    label: "E-Commerce",
-    to: "/modules/ecommerce",
-    icon: ecommerceIcon,
-    description:
-      "Create a sleek online store, manage orders, track inventory, and link customer activity to your CRM — all in one flow.",
-  },
-  {
-    label: "Calls",
-    to: "/modules/call",
-    icon: callIcon,
-    description:
-      "Make, receive, and log calls seamlessly. Track interactions, add notes, link to contacts or tickets insight.",
-  },
-  {
-    label: "Chats",
-    to: "/modules/chat",
-    icon: chatIcon,
-    description:
-      "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
-  },
-  {
-    label: "Ticket",
-    to: "/modules/ticket",
-    icon: ticketIcon,
-    description:
-      "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
-  },
-  // {
-  //   label: "Accounting",
-  //   to: "/modules/accounting",
-  //   icon: accountingIcon,
-  //   description:
-  //     "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
-  // },
-  // {
-  //   label: "HRS",
-  //   to: "/modules/hrs",
-  //   icon: hrsIcon,
-  //   description:
-  //     "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
-  // },
-];
+  const navItems = [
+    { label: "Home", to: "/" },
+    { label: "Modules" },
+    { label: "About Us", to: "/about" },
+    { label: "Blogs", to: "/blogs" },
+    { label: "Contact Us", to: "/contact" },
+  ];
 
-const openLoginModal = () => {
-  showLoginModal.value = true;
-};
+  const modules = [
+    {
+      label: "Social Media",
+      to: "/modules/socialmedia",
+      icon: socialMediaIcon,
+      description:
+        "Connect all your social accounts and monitor engagement, schedule content, and view insights — all from one unified panel.",
+    },
+    {
+      label: "E-Commerce",
+      to: "/modules/ecommerce",
+      icon: ecommerceIcon,
+      description:
+        "Create a sleek online store, manage orders, track inventory, and link customer activity to your CRM — all in one flow.",
+    },
+    {
+      label: "Calls",
+      to: "/modules/call",
+      icon: callIcon,
+      description:
+        "Make, receive, and log calls seamlessly. Track interactions, add notes, link to contacts or tickets insight.",
+    },
+    {
+      label: "Chats",
+      to: "/modules/chat",
+      icon: chatIcon,
+      description:
+        "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
+    },
+    {
+      label: "Ticket",
+      to: "/modules/ticket",
+      icon: ticketIcon,
+      description:
+        "Manage customer support tickets from all channels in one place. Assign, prioritize, with automated flows and helpful analytics.",
+    },
+    // {
+    //   label: "Accounting",
+    //   to: "/modules/accounting",
+    //   icon: accountingIcon,
+    //   description:
+    //     "Keep finances organized. Create invoices, track payments, manage expenses, and integrate with your sales for full financial visibility.",
+    // },
+    // {
+    //   label: "HRS",
+    //   to: "/modules/hrs",
+    //   icon: hrsIcon,
+    //   description:
+    //     "An intelligent system that brings contacts, conversations, and tasks together. Build stronger relationships with customers.",
+    // },
+  ];
 
-const closeLoginModal = () => {
-  showLoginModal.value = false;
-};
+  const openLoginModal = () => {
+    showLoginModal.value = true;
+  };
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+  const closeLoginModal = () => {
+    showLoginModal.value = false;
+  };
 
-const closeRegisterModal = () => {
-  showRegisterModal.value = false;
-};
+  const openRegisterModal = () => {
+    showRegisterModal.value = true;
+  };
 
-const showLoginInstead = () => {
-  showRegisterModal.value = false;
-  showLoginModal.value = true;
-};
+  const closeRegisterModal = () => {
+    showRegisterModal.value = false;
+  };
 
-const showRegisterInstead = () => {
-  showLoginModal.value = false;
-  showRegisterModal.value = true;
-};
+  const showLoginInstead = () => {
+    showRegisterModal.value = false;
+    showLoginModal.value = true;
+  };
 
-const handleTenantList = (tenants: LoginDataItem[]) => {
-  tenantList.value = tenants;
-  closeLoginModal();
-};
+  const showRegisterInstead = () => {
+    showLoginModal.value = false;
+    showRegisterModal.value = true;
+  };
 
-const handleRegisterSuccess = () => {
-  showRegisterModal.value = false;
-  showSuccessModal.value = true;
-};
+  const handleTenantList = (tenants: LoginDataItem[]) => {
+    tenantList.value = tenants;
+    closeLoginModal();
+  };
 
-const closeSuccessModal = () => {
-  showSuccessModal.value = false;
-};
+  const handleRegisterSuccess = () => {
+    showRegisterModal.value = false;
+    showSuccessModal.value = true;
+  };
 
-const toggleMobileMenu = () => {
-  showMobileMenu.value = !showMobileMenu.value;
-  if (showMobileMenu.value) showMobileModules.value = false;
-};
+  const closeSuccessModal = () => {
+    showSuccessModal.value = false;
+  };
 
-const toggleMobileModules = () =>
-  (showMobileModules.value = !showMobileModules.value);
+  const toggleMobileMenu = () => {
+    showMobileMenu.value = !showMobileMenu.value;
+    if (showMobileMenu.value) showMobileModules.value = false;
+  };
 
-const closeMobileMenu = () => {
-  showMobileMenu.value = false;
-  showMobileModules.value = false;
-};
+  const toggleMobileModules = () =>
+    (showMobileModules.value = !showMobileModules.value);
 
-const checkMobile = () => {
-  isMobile.value = window.innerWidth < 1024;
-};
-
-const handleResize = () => {
-  checkMobile();
-  if (window.innerWidth >= 1024) {
+  const closeMobileMenu = () => {
     showMobileMenu.value = false;
     showMobileModules.value = false;
-  } else {
+  };
+
+  const checkMobile = () => {
+    isMobile.value = window.innerWidth < 1024;
+  };
+
+  const handleResize = () => {
+    checkMobile();
+    if (window.innerWidth >= 1024) {
+      showMobileMenu.value = false;
+      showMobileModules.value = false;
+    } else {
+      showDropdown.value = false;
+    }
+  };
+
+  // Hover delay logic
+  let mouseLeaveTimeout: NodeJS.Timeout;
+  const handleMouseLeave = () => {
+    mouseLeaveTimeout = setTimeout(() => {
+      showDropdown.value = false;
+    }, 200);
+  };
+
+  const cancelMouseLeave = () => {
+    if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
+  };
+
+  const hideDropdown = () => {
     showDropdown.value = false;
-  }
-};
+  };
 
-// Hover delay logic
-let mouseLeaveTimeout: NodeJS.Timeout;
-const handleMouseLeave = () => {
-  mouseLeaveTimeout = setTimeout(() => {
-    showDropdown.value = false;
-  }, 200);
-};
+  const openOtpModal = (phone: string) => {
+    showRegisterModal.value = false;
+    otpPhone.value = phone;
+    showOtpModal.value = true;
+  };
 
-const cancelMouseLeave = () => {
-  if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
-};
+  const handleOtpVerified = () => {
+    showOtpModal.value = false;
+    // further actions
+  };
 
-const hideDropdown = () => {
-  showDropdown.value = false;
-};
+  onMounted(() => {
+    checkMobile();
+    window.addEventListener("resize", handleResize);
+  });
 
-onMounted(() => {
-  checkMobile();
-  window.addEventListener("resize", handleResize);
-});
-
-onBeforeUnmount(() => {
-  window.removeEventListener("resize", handleResize);
-  if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
-});
+  onBeforeUnmount(() => {
+    window.removeEventListener("resize", handleResize);
+    if (mouseLeaveTimeout) clearTimeout(mouseLeaveTimeout);
+  });
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.25s ease;
+  }
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
 
-.blur-card {
-  background-color: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(100);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
+  .blur-card {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(100);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 </style>

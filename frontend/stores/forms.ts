@@ -4,6 +4,8 @@ import type { LoginResponse } from "~/interfaces/loginInterface";
 
 export const useFormStore = defineStore("form", () => {
   const loading = ref(false);
+  const demoForm = ref({ name: "", phone: "", email: "" });
+
   const isPasswordModalVisible = ref(false);
 
   const checkAdminAccess = (): boolean => {
@@ -79,8 +81,8 @@ export const useFormStore = defineStore("form", () => {
 
   const submitRequestDemo = async (formData: {
     name: string;
-    email: string;
-    company?: string;
+    phone: string;
+    email?: string;
   }) => {
     const { $api } = useNuxtApp();
     loading.value = true;
@@ -173,6 +175,42 @@ export const useFormStore = defineStore("form", () => {
     }
   };
 
+  const generateOtp = async (formData: {
+    name: string;
+    phone: string;
+    email?: string;
+  }) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.post("/central/auth/generate-otp", {
+        mobile_number: formData.phone,
+        name: formData.name,
+        email: formData.email,
+      });
+      return response.data;
+    } catch (err) {
+      console.error("OTP generation failed", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const verifyOtp = async (payload: { mobile_number: string; otp: string }) => {
+    const { $api } = useNuxtApp();
+    loading.value = true;
+    try {
+      const response = await $api.post("/central/auth/verify-otp", payload);
+      return response.data;
+    } catch (err) {
+      console.error("OTP verification failed", err);
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  };
+
   return {
     loading,
     submitContactForm,
@@ -185,5 +223,8 @@ export const useFormStore = defineStore("form", () => {
     checkAdminAccess,
     requireAdminAccess,
     verifyAndDeleteAccount,
+    generateOtp,
+    verifyOtp,
+    demoForm,
   };
 });
