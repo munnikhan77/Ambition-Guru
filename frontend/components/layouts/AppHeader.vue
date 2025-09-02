@@ -2,8 +2,7 @@
   <div class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx z-[9999]">
     <div>
       <nav
-        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)];
-"
+        class="px-[20px] sm:px-[40px] lg:px-[120px] flex items-center justify-between flex-wrap fixed top-0 left-0 right-0 h-[80px] z-50 backdrop-blur-[100px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)];"
       >
         <!-- Logo -->
         <div class="flex-shrink-0">
@@ -177,9 +176,7 @@
         <div
           class="relative z-50 p-8 h-auto backdrop-blur-[100px] bg-[#FFFFFF]/60 rounded-b-3xl"
         >
-          <h3 class="text-[28px] font-semibold text-[#154687] mb-6">
-            Modules
-          </h3>
+          <h3 class="text-[28px] font-semibold text-[#154687] mb-6">Modules</h3>
           <div class="grid grid-cols-3 gap-6">
             <NuxtLink
               v-for="mod in modules"
@@ -362,7 +359,7 @@ const navItems = [
 ];
 
 const modules = [
-{
+  {
     label: "Social Media",
     to: "/modules/socialmedia",
     icon: socialMediaIcon,
@@ -388,7 +385,7 @@ const modules = [
     to: "/modules/chat",
     icon: chatIcon,
     description:
-    "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
+      "Centralize customer and team conversations. Chat across channels,and never miss a message with real-time alerts and conversation history.",
   },
   {
     label: "Ticket",

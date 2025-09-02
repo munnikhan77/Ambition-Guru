@@ -34,6 +34,8 @@
           class="overflow-hidden w-full"
           @mouseenter="stopAutoPlay"
           @mouseleave="startAutoPlay"
+          @touchstart="handleTouchStart"
+          @touchend="handleTouchEnd"
         >
           <!-- Slider track -->
           <div
@@ -58,7 +60,11 @@
                 >
                   {{ post.description }}
                 </p>
-                <img :src="post.logo" alt="logo" class="mx-auto md:mx-0 w-10 h-10" />
+                <img
+                  :src="post.logo"
+                  alt="logo"
+                  class="mx-auto md:mx-0 w-10 h-10"
+                />
                 <!-- class="w-16 sm:w-20 md:w-24 lg:w-[90px] mx-auto md:mx-0" -->
 
                 <div
@@ -95,7 +101,8 @@ import img1 from "/assets/img/sociairPeople/niraj-baidhya.png";
 import img2 from "/assets/img/sociairPeople/aqhter-ali.png";
 import img3 from "/assets/img/sociairPeople/mausam-neupane.png";
 
-import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
+// import esewa from "/assets/svgs/clients/SociairPeople/esewa.svg";
+import AG from "/assets/svgs/clients/SociairPeople/ag.svg";
 import yajtech from "/assets/svgs/clients/SociairPeople/yaj.svg";
 import news from "/assets/svgs/clients/SociairPeople/newskarkhana.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
@@ -108,7 +115,7 @@ const posts = [
       "Sociair has transformed the way our teams handle customer interactions. The centralized inbox and automated call routing have reduced response times dramatically, and the AI insights help us refine our service strategy every week. It’s like having a complete customer operations hub in one platform.",
     title: "Niraj Baidhya",
     titleSuffix: " , CTO - Ambition Guru",
-    logo: esewa,
+    logo: AG,
   },
   {
     imageSrc: img2,
@@ -154,6 +161,28 @@ function stopAutoPlay() {
   if (autoPlayInterval) {
     clearInterval(autoPlayInterval);
     autoPlayInterval = null;
+  }
+}
+const touchStartX = ref(0);
+const touchEndX = ref(0);
+
+function handleTouchStart(event: TouchEvent) {
+  touchStartX.value = event.changedTouches[0].clientX;
+}
+
+function handleTouchEnd(event: TouchEvent) {
+  touchEndX.value = event.changedTouches[0].clientX;
+  handleSwipe();
+}
+
+function handleSwipe() {
+  const swipeDistance = touchStartX.value - touchEndX.value;
+  if (Math.abs(swipeDistance) > 50) {
+    if (swipeDistance > 0) {
+      nextSlide(); // swipe left → next
+    } else {
+      prevSlide(); // swipe right → prev
+    }
   }
 }
 
