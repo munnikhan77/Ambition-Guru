@@ -11,7 +11,7 @@
         layout="center"
       />
 
-      <div class="flex justify-center items-center gap-3 text-sm text-gray-500">
+      <div class="flex justify-center items-center gap-3 text-sm text-[#73849B]">
         <span>{{ blog.date }}</span>
         <div class="w-2 h-2 rounded-full bg-[#DEEAFB]"></div>
         <span>{{ blog.time }}</span>
@@ -26,13 +26,13 @@
       </div>
 
       <div
-        class="text-[#5C6A7C] leading-7 flex flex-col gap-4 justify-evenly"
+        class="text-[#73849B] leading-7 flex flex-col gap-4 justify-evenly"
         v-html="blog.detail"
       ></div>
     </div>
 
     <div v-else class="text-center py-20">
-      <p class="text-gray-500">Blog not found.</p>
+      <p class="text-[#73849B]">Blog not found.</p>
     </div>
   </div>
 </template>
