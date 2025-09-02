@@ -48,8 +48,8 @@
       <div class="flex justify-center mt-4">
         <NuxtLink
           to="/"
+          class="rounded-full text-[20px] bg-[#2374E1] text-white font-medium px-6 py-4 hover:bg-[#1d67c7] transition cursor-pointer w-[392px] h-[54px] flex justify-center items-center"
           @click="closeModal"
-          class="rounded-full text-[20px] bg-[#2374E1] text-white font-bold px-6 py-4 hover:bg-[#1d67c7] transition cursor-pointer w-[392px] h-[54px] flex justify-center items-center"
         >
           Go back to homepage
         </NuxtLink>
