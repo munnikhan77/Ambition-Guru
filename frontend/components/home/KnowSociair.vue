@@ -36,7 +36,7 @@
       :imageSrc="GetToKnowImage"
       imageAlt="what we are image"
       buttonLabel="Learn More"
-      buttonTo="/"
+      buttonTo="/about"
 
       textWrapperClass="ml-20 grid grid-cols-1 lg:grid-cols-2"
     />

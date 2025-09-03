@@ -20,7 +20,7 @@
       :imageSrc="socialMedia"
       imageAlt="Sociair Call Page Module"
       buttonLabel="Connect Profiles"
-      buttonTo="/"
+      buttonTo="modules/socialmedia"
     />
   </div>
 </template>
