@@ -11,7 +11,8 @@
       imageAlt="Sociair Call Page Module"
       imageClass="w-full h-full -mr-10 lg:-mr-30 xl:-mr-60"
       buttonLabel="Book a free trial"
-      buttonTo="/"
+      buttonTo=""
+      @button-click="openFreeTrialModal"
       style="
         background: linear-gradient(
           180.42deg,
@@ -113,6 +114,11 @@
     <div>
       <GetStartedSection />
     </div>
+    <BaseAuthModal
+      :visible="showFreeTrialModal"
+      initial-modal="register"
+      @close="closeFreeTrialModal"
+    />
   </div>
 </template>
 
@@ -139,6 +145,7 @@ import report from "/assets/svgs/modulesIcon/report.svg";
 import tax from "/assets/svgs/modulesIcon/tax.svg";
 
 import GetStartedSection from "~/components/GetStartedSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -178,4 +185,14 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
 ];
+
+const showFreeTrialModal = ref(false);
+
+const openFreeTrialModal = () => {
+  showFreeTrialModal.value = true;
+};
+
+const closeFreeTrialModal = () => {
+  showFreeTrialModal.value = false;
+};
 </script>

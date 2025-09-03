@@ -55,6 +55,7 @@
                 type="text"
                 placeholder="Enter your username, email or number"
                 class="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
               >
             </div>
 
@@ -103,10 +104,45 @@ const formStore = useFormStore();
 const username = ref('');
 const { Toast } = useToast();
 
+const validateInput = (input) => {
+  const trimmed = input.trim();
+  
+  if (!trimmed) {
+    return { isValid: false, message: "Please enter your username, email or phone number" };
+  }
+  
+  // Check if it's an email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailRegex.test(trimmed)) {
+    return { isValid: true, type: 'email' };
+  }
+  
+  // Check if it's a phone number (10+ digits, may contain +, spaces, dashes, parentheses)
+  const phoneRegex = /^[\+]?[\d\s\-\(\)]{10,}$/;
+  if (phoneRegex.test(trimmed)) {
+    return { isValid: true, type: 'phone' };
+  }
+  
+  // Check if it's a valid username (3+ chars, alphanumeric and underscore)
+  const usernameRegex = /^[a-zA-Z0-9_]{3,}$/;
+  if (usernameRegex.test(trimmed)) {
+    return { isValid: true, type: 'username' };
+  }
+  
+  return { isValid: false, message: "Please enter a valid username (3+ characters), email, or phone number" };
+};
+
 const handleLogin = async () => {
+  // Validate input
+  const validation = validateInput(username.value);
+  if (!validation.isValid) {
+    Toast.error(validation.message);
+    return;
+  }
+
   try {
     const response = await formStore.login({
-      username: username.value,
+      username: username.value.trim(),
     });
 
     if (!response || !response.data || response.data.length === 0) {

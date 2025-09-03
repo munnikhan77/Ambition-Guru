@@ -33,7 +33,7 @@
 
       <!-- Button -->
       <div class="z-10 flex justify-center sm:justify-end">
-        <UiButton to="" label="Book a Free Trial" class="cursor-pointer" @click="openRegisterModal" />
+        <UiButton to="" label="Book a free trial" class="cursor-pointer" @click="openRegisterModal" />
       </div>
     </div>
   </div>

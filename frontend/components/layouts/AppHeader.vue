@@ -20,13 +20,13 @@
         <div class="hidden sm:flex lg:hidden items-center gap-2">
           <UButton
             label="Login"
-            class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors !font-semibold"
+            class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors !font-semibold cursor-pointer"
             @click="openLoginModal"
           />
 
           <UButton
             label="Register"
-            class="bg-[#2374E1] px-4 py-2 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors !font-semibold"
+            class="bg-[#2374E1] px-4 py-2 text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors !font-semibold cursor-pointer"
             @click="openRegisterModal"
           />
           <button
@@ -207,7 +207,7 @@
       <!-- Mobile Menu -->
       <div
         v-if="showMobileMenu"
-        class="lg:hidden fixed top-[80px] left-0 right-0 z-40 backdrop-blur-[60px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)] border-t border-white"
+        class="lg:hidden fixed top-19 left-0 right-0 z-40 backdrop-blur-[60px] [background: linear-gradient(163.93deg, rgba(255, 255, 255, 0.4) 11.65%, rgba(255, 255, 255, 0.1) 89.32%)] border-t border-white"
         data-mobile-menu
       >
         <div class="px-4 pt-2 pb-3 space-y-1">

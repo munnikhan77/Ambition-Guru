@@ -26,7 +26,7 @@
           type="image"
           :imageSrc="homeHero"
           imageAlt="Sociair Call Page Module"
-          buttonLabel="Book a Free Trial"
+          buttonLabel="Book a free trial"
           titleClass="leading-[1.3] !font-bold"
           buttonTo=""
           @button-click="openRegisterModal"

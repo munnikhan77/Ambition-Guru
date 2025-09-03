@@ -57,7 +57,6 @@
               >
                 <input
                   v-model="demoForm.name"
-                  required
                   type="text"
                   placeholder="Enter your name"
                   class="w-full bg-transparent outline-none text-gray-700 text-sm"
@@ -145,10 +144,53 @@
   const { Toast } = useToast();
   const isSubmitting = ref(false);
 
-  const handleSignup = async () => {
-    if (!demoForm.value.phone) {
+  const validateForm = () => {
+    // Validate name
+    if (!demoForm.value.name || !demoForm.value.name.trim()) {
+      Toast.error("Name is required");
+      return false;
+    }
+    
+    if (demoForm.value.name.trim().length < 2) {
+      Toast.error("Name must be at least 2 characters long");
+      return false;
+    }
+
+    // Validate phone number
+    if (!demoForm.value.phone || !demoForm.value.phone.trim()) {
       Toast.error("Mobile number is required");
+      return false;
+    }
+    
+    const phoneRegex = /^[\+]?[\d\s\-\(\)]{10,}$/;
+    if (!phoneRegex.test(demoForm.value.phone.trim())) {
+      Toast.error("Please enter a valid mobile number");
+      return false;
+    }
+
+    // Validate email (only if provided)
+    if (demoForm.value.email && demoForm.value.email.trim()) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(demoForm.value.email.trim())) {
+        Toast.error("Please enter a valid email address");
+        return false;
+      }
+    }
+
+    return true;
+  };
+
+  const handleSignup = async () => {
+    // Validate form
+    if (!validateForm()) {
       return;
+    }
+
+    // Trim whitespace from inputs
+    demoForm.value.name = demoForm.value.name.trim();
+    demoForm.value.phone = demoForm.value.phone.trim();
+    if (demoForm.value.email) {
+      demoForm.value.email = demoForm.value.email.trim();
     }
 
     isSubmitting.value = true;
