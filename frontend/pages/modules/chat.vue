@@ -26,7 +26,7 @@
         imageAlt="Sociair Chat Page Module"
         imageClass="w-full h-full scale-110 sm:scale-100 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
         buttonLabel="Try Sociair Chat"
-        buttonTo="/"
+        buttonTo=""
       />
     </div>
 
@@ -85,7 +85,7 @@
               imageAlt="Sociair Call Page Module"
               imageClass="w-full  h-full object-cover -mr-10 md:-mr-40 lg:-mr-80 lg:py-18"
               buttonLabel="Try it Call"
-              buttonTo="/"
+              buttonTo=""
               :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
             />
           </div>

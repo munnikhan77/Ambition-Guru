@@ -1,5 +1,5 @@
 <template>
-  <div class="py-20 px-10">
+  <div class="py-[16px] px-[20px] sm:py-20 sm:px-10">
     <div v-if="blog" class="max-w-[788px] mx-auto">
       <CallToActionText
         :title="blog.title"

@@ -65,7 +65,7 @@
       />
 
       <div
-        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center gap-8 relative object-cover"
+        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center sm:gap-8 relative object-cover"
       >
         <div
           v-for="(post, i) in posts"
@@ -73,7 +73,7 @@
           class="flex justify-center items-center"
           :class="[
             post.class,
-            'border-l border-[#DEEAFB] pl-4',
+            'sm:border-l border-[#DEEAFB] pl-4',
             'sm:border-l-0',
             'md:border-l md:pl-6',
             'lg:border-l lg:pl-6',
@@ -164,14 +164,14 @@ const posts = [
     title: "Active Users",
     description: "1000+",
     class:
-      "flex gap-4 items-center border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
+      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
   },
   {
     imageSrc: happyClient,
     title: "Happy Clients",
     description: "2000+",
     class:
-      "flex gap-4 items-center border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
+      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
   },
 ];
 </script>

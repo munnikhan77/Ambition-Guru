@@ -26,7 +26,7 @@
         imageAlt="Sociair Call Page Module"
         imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto scale-140 -mr-10 md:-mr-20 lg:-mr-30 py-18"
         buttonLabel="Book a Free Trial"
-        buttonTo="/"
+        buttonTo=""
       />
     </div>
 
@@ -71,7 +71,7 @@
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
-        buttonTo="/"
+        buttonTo=""
       />
     </div>
 
@@ -99,7 +99,7 @@
         imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"
-        buttonTo="/"
+        buttonTo=""
       />
     </div>
 
