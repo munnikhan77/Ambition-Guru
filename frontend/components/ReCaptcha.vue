@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-const siteKey = import.meta.env.VITE_RECAPTCHA_SITEKEY;
+const siteKey = import.meta.env.VITE_RECAPTCHA_SITEKEY || "6LftNLsrAAAAANXwYsVeUQ_pnb2wYac9DaFHmgXp";
 
 
 const emit = defineEmits(["verified"]);
