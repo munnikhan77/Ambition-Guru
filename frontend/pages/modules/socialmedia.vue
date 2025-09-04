@@ -80,7 +80,7 @@
           imageAlt="Sociair Call Page Module"
           imageClass="-mr-20 lg:-mr-60 xl:-mr-72 scale-120 py-18"
           buttonLabel="Try It Now"
-          buttonTo="/"
+          buttonTo=""
         />
       </div>
     </section>
@@ -107,7 +107,7 @@
           imageAlt="Sociair Call Page Module"
           imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 py-18"
           buttonLabel="Try It Now"
-          buttonTo="/"
+          buttonTo=""
         />
       </div>
     </section>

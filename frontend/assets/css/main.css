@@ -1,7 +1,7 @@
 @import "tailwindcss";
-/* @import "@nuxt/ui"; */
 @import "./custom.scss";
 
+/* @import "@nuxt/ui"; */
 /* 
 @theme {
             --success: "#00A12D";

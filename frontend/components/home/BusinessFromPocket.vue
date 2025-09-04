@@ -11,7 +11,7 @@
     "
   >
     <div>
-      <div class="">
+      <div>
         <img
           src="assets/svgs/pocketBanner.svg"
           alt="quickBannar"
@@ -40,13 +40,13 @@
                 class="h-12 w-auto"
               />
             </NuxtLink>
-            <NuxtLink to="" class="flex-shrink-0">
+            <!-- <NuxtLink to="" class="flex-shrink-0">
               <img
                 src="/assets/svgs/app-store.svg"
                 alt="Download on the App Store"
                 class="h-12 w-auto"
               />
-            </NuxtLink>
+            </NuxtLink> -->
           </div>
         </div>
         <div class="mt-12 lg:mt-0 w-full">

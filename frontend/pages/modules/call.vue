@@ -72,13 +72,13 @@
       </div>
     </div>
 
-    <img
-      src="assets/svgs/effortlesslyBanner.svg"
-      alt="quickBannar"
-      class="hidden lg:block absolute mt-45 pl-96 z-10 scale-150"
-    />
     <section>
-      <div class="gap-0 relative overflow-hidden">
+      <div class="gap-0 relative overflow-hidden web-container">
+        <img
+          src="assets/svgs/effortlesslyBanner.svg"
+          alt="quickBannar"
+          class="hidden lg:block absolute lg:top-55 lg:left-110  z-10 scale-150"
+        />
         <ImageWithContent
           title="Effortless Call"
           highlight="Logging"
@@ -88,9 +88,10 @@
           type="image"
           :imageSrc="CallLogging"
           imageAlt="Sociair Call Page Module"
+          Class="!m-0 !p-0 grid grid-col-1 lg:grid-cols-2 items-center justify-center relative"
           imageClass="w-full h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
           buttonLabel="Try logging call"
-          buttonTo="/"
+          buttonTo=""
         />
       </div>
     </section>
@@ -112,20 +113,24 @@
           />
         </div>
         <div class="flex flex-wrap justify-center gap-4 mt-8 md:mt-12">
-          <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" target="_blank" class="inline-flex">
+          <NuxtLink
+            to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
+            target="_blank"
+            class="inline-flex"
+          >
             <img
               src="/assets/svgs/google-play.svg"
               alt="Get on Google Play"
               class="h-12 md:h-[60px] w-auto"
             />
           </NuxtLink>
-          <NuxtLink to="" target="_blank" class="inline-flex">
+          <!-- <NuxtLink to="" target="_blank" class="inline-flex">
             <img
               src="/assets/svgs/app-store.svg"
               alt="Download on the App Store"
               class="h-12 md:h-[60px] w-auto"
             />
-          </NuxtLink>
+          </NuxtLink> -->
         </div>
       </div>
     </div>

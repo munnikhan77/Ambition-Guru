@@ -55,7 +55,7 @@
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
           </NuxtLink>
-          <NuxtLink
+          <!-- <NuxtLink
             to=""
             target="_blank"
             class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
@@ -65,7 +65,7 @@
               alt="App Store"
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
-          </NuxtLink>
+          </NuxtLink> -->
         </div>
         <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
           <div v-for="item in socialMediaItems" :key="item.to" class="">
@@ -172,8 +172,8 @@ import linkedin from "~/assets/svgs/linkedin.svg";
 import youtube from "~/assets/svgs/youtube.svg";
 import linkedin_marketing_partner from "~/assets/svgs/linkedin-marketing-partner.svg";
 import meta_business_partner from "~/assets/svgs/meta-business-partner.svg";
-import tiktok_marketing_partner from "~/assets/svgs/tiktok.svg";
-import whatsapp_marketing_partner from "~/assets/svgs/whatsapp.svg";
+import tiktok_tech_partner from "~/assets/svgs/tiktok-tech-partner.svg";
+import whatsapp_tech_provider from "~/assets/svgs/whatsapp-tech-provider.svg";
 import DeleteAccountModal from "../modals/DeleteAccountModal.vue";
 // import arrowDownIcon from "assets/svgs/arrow-down.svg";
 
@@ -260,9 +260,9 @@ const socialMediaItems = [
 
 const partnerships = [
   { icon: meta_business_partner, alt: "Meta Business Partner" },
-  { icon: tiktok_marketing_partner, alt: "TikTok Marketing Partner" },
+  { icon: tiktok_tech_partner, alt: "TikTok Marketing Partner" },
   { icon: linkedin_marketing_partner, alt: "LinkedIn Marketing Partner" },
-  { icon: whatsapp_marketing_partner, alt: "WhatsApp Marketing Partner" },
+  { icon: whatsapp_tech_provider, alt: "WhatsApp Marketing Partner" },
 ];
 const goToTop = () => {
   window.scrollTo({
