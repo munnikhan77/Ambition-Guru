@@ -32,6 +32,21 @@
           class="w-full border border-[#2374E1] rounded-full px-6 py-3 text-center tracking-widest text-lg"
         />
 
+        <div class="text-center">
+          <p v-if="!isExpired" class="text-sm text-gray-500">
+            Resend Token in: {{ formattedTime }}
+          </p>
+          <div v-else class="flex flex-col gap-2">
+            <p class="text-sm text-red-500">Token is expired !!</p>
+            <button
+              class="text-[#2374E1] text-sm underline cursor-pointer hover:opacity-70"
+              @click="handleResendToken"
+            >
+              Resend Token
+            </button>
+          </div>
+        </div>
+
         <button
           :disabled="isSubmitting"
           class="bg-[#2374E1] text-white rounded-full py-3 text-lg font-medium w-full mt-2 cursor-pointer"
@@ -47,13 +62,11 @@
 <script setup lang="ts">
   import { useToast } from "@/composables/useToast";
   import { useFormStore } from "@/stores/forms";
-  import { ref } from "vue";
+  import { computed, onMounted, onUnmounted,ref } from "vue";
 
-  const props = defineProps({
-    showOtpModal: Boolean,
-    phone: String,
-  });
-
+  const timeLeft = ref(120);
+  const timerInterval = ref<NodeJS.Timeout | null>(null);
+  const isExpired = ref(false);
   const emit = defineEmits(["close", "verified"]);
 
   const { Toast } = useToast();
@@ -61,6 +74,32 @@
 
   const otp = ref("");
   const isSubmitting = ref(false);
+
+  const props = defineProps({
+    showOtpModal: Boolean,
+    phone: String,
+    userName: String,
+    userEmail: String,
+  });
+
+  const formattedTime = computed(() => {
+    const minutes = Math.floor(timeLeft.value / 60);
+    const seconds = timeLeft.value % 60;
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  });
+
+  const startTimer = () => {
+    isExpired.value = false;
+    timeLeft.value = 120;
+
+    timerInterval.value = setInterval(() => {
+      timeLeft.value--;
+      if (timeLeft.value <= 0) {
+        clearInterval(timerInterval.value!);
+        isExpired.value = true;
+      }
+    }, 1000);
+  };
 
   const handleVerify = async () => {
     if (!otp.value) {
@@ -79,9 +118,35 @@
       emit("close");
     } catch (err) {
       console.error(err);
-      Toast.error("Invalid OTP entered");
+      Toast.error("Invalid or Expired OTP entered");
     } finally {
       isSubmitting.value = false;
     }
   };
+
+  const handleResendToken = async () => {
+    try {
+      await formStore.generateOtp({
+        name: props.userName!,
+        phone: props.phone!,
+        email: props.userEmail || "",
+      });
+
+      Toast.success(`New OTP sent to ${props.phone}`);
+      startTimer();
+    } catch (err) {
+      console.error(err);
+      Toast.error("Failed to resend OTP");
+    }
+  };
+
+  onMounted(() => {
+    startTimer();
+  });
+
+  onUnmounted(() => {
+    if (timerInterval.value) {
+      clearInterval(timerInterval.value);
+    }
+  });
 </script>

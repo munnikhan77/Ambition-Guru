@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- Delete Account Modal (Step 1: Phone + Remarks) -->
     <div
       v-if="showDeleteModal && step === 'delete'"
       class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
@@ -8,7 +7,6 @@
       <div
         class="bg-white w-[640px] max-w-lg rounded-3xl shadow-lg p-6 relative flex flex-col gap-6"
       >
-        <!-- Close Button -->
         <button
           class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
           aria-label="Close"
@@ -17,9 +15,8 @@
           ✕
         </button>
 
-        <!-- Header -->
         <div class="flex flex-col gap-3 items-center">
-          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" >
+          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
           <h2 class="text-xl font-semibold text-[#154687]">Delete Account</h2>
           <p class="text-gray-500 text-sm text-center">
             Please confirm your mobile number and give a reason for account
@@ -41,7 +38,7 @@
                 type="tel"
                 placeholder="Enter your mobile number..."
                 class="w-full bg-transparent outline-none text-gray-700 text-sm"
-              >
+              />
             </div>
           </div>
 
@@ -128,7 +125,7 @@
             type="text"
             class="bg-gray-100 border rounded-full px-6 py-4 text-[#154687] focus:outline-none"
             placeholder="Enter mobile number"
-          >
+          />
         </div>
 
         <div class="flex flex-col gap-2">
@@ -140,14 +137,14 @@
               type="text"
               placeholder="Enter OTP"
               class="w-full bg-transparent outline-none text-[#154687] text-sm"
-            >
+            />
           </div>
 
-          <!-- <div v-if="!expired" class="text-center text-gray-700 text-sm">
+          <div v-if="!expired" class="text-center text-gray-700 text-sm ">
             Resend token in:
             <span class="font-medium">{{ formattedTime }}</span>
-          </div> -->
-          <!-- <div
+          </div>
+          <div
             v-else
             class="text-center flex items-center justify-center gap-2"
           >
@@ -158,7 +155,7 @@
             >
               Resend Token
             </button>
-          </div> -->
+          </div>
         </div>
 
         <!-- Confirm Button -->
@@ -176,9 +173,9 @@
 
 <script setup lang="ts">
   import { useToast } from "@/composables/useToast";
-import { useFormStore } from "@/stores/forms";
-import {  onUnmounted, ref, watch } from "vue";
-import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
+  import { useFormStore } from "@/stores/forms";
+  import { computed, onUnmounted, ref, watch } from "vue";
+  import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
 
   const props = defineProps({
     showDeleteModal: { type: Boolean, default: false },
@@ -194,8 +191,8 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
   const tenants = ref<any[]>([]);
   const selectedTenant = ref<string | null>(null);
   const otp = ref("");
-  // const expired = ref(false);
-  // const timeLeft = ref(120);
+  const expired = ref(false);
+  const timeLeft = ref(120);
   let timer: number | undefined;
   const isDeleting = ref(false);
 
@@ -234,18 +231,18 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
       await formStore.deleteAccount(payload);
       Toast.success("OTP sent to your mobile number");
       step.value = "otp";
-      // resetTimer();
+      resetTimer();
     } catch (err) {
       console.error(err);
       Toast.error("Failed to send OTP");
     }
   };
 
-  // const formattedTime = computed(() => {
-  //   const minutes = Math.floor(timeLeft.value / 60);
-  //   const seconds = timeLeft.value % 60;
-  //   return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
-  // });
+  const formattedTime = computed(() => {
+    const minutes = Math.floor(timeLeft.value / 60);
+    const seconds = timeLeft.value % 60;
+    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+  });
 
   watch(
     () => props.showDeleteModal,
@@ -256,33 +253,54 @@ import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
     }
   );
 
-  // function resetTimer() {
-  //   if (timer) clearInterval(timer);
-  //   timeLeft.value = 120;
-  //   expired.value = false;
-  //   timer = window.setInterval(() => {
-  //     if (timeLeft.value > 0) {
-  //       timeLeft.value--;
-  //     } else {
-  //       expired.value = true;
-  //       if (timer) clearInterval(timer);
-  //     }
-  //   }, 1000);
-  // }
+  function resetTimer() {
+    if (timer) clearInterval(timer);
+    timeLeft.value = 120;
+    expired.value = false;
+    timer = window.setInterval(() => {
+      if (timeLeft.value > 0) {
+        timeLeft.value--;
+      } else {
+        expired.value = true;
+        if (timer) clearInterval(timer);
+      }
+    }, 1000);
+  }
 
-  // function resendToken() {
-  //   console.log("Resending OTP...");
-  //   resetTimer();
-  // }
+  async function resendToken() {
+    if (!deleteForm.value.phone) {
+      Toast.error("Mobile number is missing");
+      return;
+    }
+
+    if (!selectedTenant.value) {
+      Toast.error("Tenant is missing");
+      return;
+    }
+
+    try {
+      await formStore.deleteAccount({
+        mobile_number: deleteForm.value.phone,
+        description: deleteForm.value.remarks,
+        tenant_id: selectedTenant.value,
+      });
+
+      Toast.success("OTP resent to your mobile number");
+      resetTimer();
+    } catch (err) {
+      console.error(err);
+      Toast.error("Failed to resend OTP");
+    }
+  }
 
   const confirmDelete = async () => {
-    if (!otp.value ) return;
+    if (!otp.value) return;
 
     try {
       const response = await formStore.verifyAndDeleteAccount({
         mobile_number: deleteForm.value.phone,
         otp: otp.value,
-        tenant_id:  selectedTenant.value || "",
+        tenant_id: selectedTenant.value || "",
       });
 
       if (response.success) {

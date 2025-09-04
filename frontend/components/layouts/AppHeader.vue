@@ -325,6 +325,8 @@
     v-if="showOtpModal"
     :show-otp-modal="showOtpModal"
     :phone="otpPhone"
+    :user-name="otpUserName"
+    :user-email="otpUserEmail"
     @close="showOtpModal = false"
     @verified="handleOtpVerified"
   />
@@ -359,6 +361,8 @@
   const showSuccessModal = ref(false);
   const showOtpModal = ref(false);
   const otpPhone = ref("");
+  const otpUserName = ref("");
+  const otpUserEmail = ref("");
 
   const tenantList = ref<LoginDataItem[]>([]);
   // const { Toast } = useToast();
@@ -506,9 +510,11 @@
     showDropdown.value = false;
   };
 
-  const openOtpModal = (phone: string) => {
+  const openOtpModal = (phone: string, name: string, email: string) => {
     showRegisterModal.value = false;
     otpPhone.value = phone;
+    otpUserName.value = name || "";
+    otpUserEmail.value = email || "";
     showOtpModal.value = true;
   };
 

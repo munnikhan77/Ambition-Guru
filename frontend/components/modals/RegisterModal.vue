@@ -129,6 +129,7 @@
   import { useToast } from "@/composables/useToast";
   import { useFormStore } from "@/stores/forms";
   import { ref } from "vue";
+  import { storeToRefs } from 'pinia';
 
   defineProps({
     showRegisterModal: {
@@ -137,8 +138,12 @@
     },
   });
 
-  const emit = defineEmits(["close", "show-login", "show-success", "show-otp"]);
-
+  const emit = defineEmits<{
+    close: [];
+    "show-login": [];
+    "show-success": [];
+    "show-otp": [phone: string, name: string, email: string];
+  }>();
   const formStore = useFormStore();
   const { demoForm } = storeToRefs(formStore);
   const { Toast } = useToast();
@@ -150,7 +155,7 @@
       Toast.error("Name is required");
       return false;
     }
-    
+
     if (demoForm.value.name.trim().length < 2) {
       Toast.error("Name must be at least 2 characters long");
       return false;
@@ -161,7 +166,7 @@
       Toast.error("Mobile number is required");
       return false;
     }
-    
+
     const phoneRegex = /^[\+]?[\d\s\-\(\)]{10,}$/;
     if (!phoneRegex.test(demoForm.value.phone.trim())) {
       Toast.error("Please enter a valid mobile number");
@@ -181,12 +186,10 @@
   };
 
   const handleSignup = async () => {
-    // Validate form
     if (!validateForm()) {
       return;
     }
 
-    // Trim whitespace from inputs
     demoForm.value.name = demoForm.value.name.trim();
     demoForm.value.phone = demoForm.value.phone.trim();
     if (demoForm.value.email) {
@@ -197,12 +200,17 @@
     try {
       await formStore.generateOtp(demoForm.value);
 
-      const phoneNumber = demoForm.value.phone;
-      demoForm.value = { name: "", phone: "", email: "" };
-      Toast.success(`OTP code has been sent to ${phoneNumber}`);
+      const userData = {
+        name: demoForm.value.name,
+        phone: demoForm.value.phone,
+        email: demoForm.value.email,
+      };
 
-      emit("show-otp", phoneNumber);
-      emit("show-success");
+      demoForm.value = { name: "", phone: "", email: "" };
+      Toast.success(`OTP code has been sent to ${userData.phone}`);
+
+      emit("show-otp", userData.phone, userData.name, userData.email);
+      // emit("show-success");
       emit("close");
     } catch (err) {
       console.error(err);
