@@ -14,7 +14,8 @@
         :imageSrc="aboutUs"
         imageAlt="about us image"
         buttonLabel="Start Your Journey"
-        buttonTo="/"
+        buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
@@ -35,7 +36,8 @@
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"
-        buttonTo="/"
+        buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
     <!-- OUR VALUES -->
@@ -77,11 +79,13 @@
       :imageSrc="SystemBehindSuccess"
       imageAlt="what we are image"
       buttonLabel="Discover the Platform"
-      buttonTo="/"
+      buttonTo=""
+      @button-click="openRegisterModal"
     />
 
     <!-- GET STARTED -->
     <GetStartedSection />
+    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
 </template>
 
@@ -99,4 +103,15 @@ import aboutUs from "assets/img/aboutUs.png";
 import whatWeAre from "/assets/img/aboutUs2.png";
 import SystemBehindSuccess from "/assets/img/Group.png";
 import GridSection from "./gridSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
+
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
 </script>

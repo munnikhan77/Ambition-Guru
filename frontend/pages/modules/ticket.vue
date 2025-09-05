@@ -13,6 +13,7 @@
       imageClass="-mr-10 lg:-mr-40 xl:-mr-40 lg:scale-110"
       buttonLabel="Book a free trial"
       buttonTo=""
+      @button-click="openRegisterModal"
       style="
         background: linear-gradient(
           180.42deg,
@@ -81,6 +82,7 @@
           imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 my-20"
           buttonLabel="Try It Now"
           buttonTo=""
+          @button-click="openRegisterModal"
         />
       </div>
     </section>
@@ -99,6 +101,7 @@
     <div>
       <GetStartedSection />
     </div>
+    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
 </template>
 
@@ -126,6 +129,7 @@ import report from "/assets/svgs/modulesIcon/report.svg";
 import tax from "/assets/svgs/modulesIcon/tax.svg";
 
 import GetStartedSection from "~/components/GetStartedSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -165,4 +169,13 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
 ];
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
 </script>

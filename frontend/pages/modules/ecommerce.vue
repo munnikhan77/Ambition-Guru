@@ -27,6 +27,7 @@
         imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto scale-140 -mr-10 md:-mr-20 lg:-mr-30 py-18"
         buttonLabel="Book a Free Trial"
         buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
@@ -72,6 +73,7 @@
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
         buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
@@ -100,12 +102,18 @@
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"
         buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
     <div>
       <GetStartedSection />
     </div>
+    <BaseAuthModal
+      :visible="showRegisterModal"
+      initial-modal="register"
+      @close="closeRegisterModal"
+    />
   </div>
 </template>
 
@@ -131,6 +139,7 @@ import storeSetupImage from "/assets/img/store-setup-image.png";
 import ecommerceHazzle from "assets/img/ecommerceHazzle.png";
 import builtBusiness from "assets/img/builtBusiness.png";
 
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
 
 const posts = [
@@ -171,4 +180,13 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#B7D4FD1F]",
   },
 ];
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
 </script>
