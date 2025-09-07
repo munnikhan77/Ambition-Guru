@@ -12,7 +12,7 @@
       imageClass="w-full h-full -mr-10 lg:-mr-30 xl:-mr-60"
       buttonLabel="Book a free trial"
       buttonTo=""
-      @button-click="openFreeTrialModal"
+      @button-click="openRegisterModal"
       style="
         background: linear-gradient(
           180.42deg,
@@ -81,6 +81,7 @@
           imageClass="-mr-20 lg:-mr-60 xl:-mr-72 scale-120 py-18"
           buttonLabel="Try It Now"
           buttonTo=""
+          @button-click="openRegisterModal"
         />
       </div>
     </section>
@@ -108,6 +109,7 @@
           imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 py-18"
           buttonLabel="Try It Now"
           buttonTo=""
+          @button-click="openRegisterModal"
         />
       </div>
     </section>
@@ -115,9 +117,9 @@
       <GetStartedSection />
     </div>
     <BaseAuthModal
-      :visible="showFreeTrialModal"
+      :visible="showRegisterModal"
       initial-modal="register"
-      @close="closeFreeTrialModal"
+      @close="closeRegisterModal"
     />
   </div>
 </template>
@@ -186,13 +188,13 @@ const posts = [
   },
 ];
 
-const showFreeTrialModal = ref(false);
+const showRegisterModal = ref(false);
 
-const openFreeTrialModal = () => {
-  showFreeTrialModal.value = true;
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
 };
 
-const closeFreeTrialModal = () => {
-  showFreeTrialModal.value = false;
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
 };
 </script>

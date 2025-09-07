@@ -27,6 +27,7 @@
         imageClass="w-full h-full scale-110 sm:scale-100 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
         buttonLabel="Try Sociair Chat"
         buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
@@ -84,9 +85,10 @@
               :imageSrc="chatStandby"
               imageAlt="Sociair Call Page Module"
               imageClass="w-full  h-full object-cover -mr-10 md:-mr-40 lg:-mr-80 lg:py-18"
+              :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
               buttonLabel="Try it Call"
               buttonTo=""
-              :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
+              @button-click="openRegisterModal"
             />
           </div>
         </div>
@@ -115,20 +117,22 @@
                 class="h-[40px] md:h-[48px] flex items-center"
               />
             </NuxtLink>
-            <NuxtLink to="" class="flex items-center space-x-2">
+            <!-- <NuxtLink to="" class="flex items-center space-x-2">
               <img
                 src="/assets/svgs/app-store.svg"
                 alt="Sociair Logo"
                 class="h-[40px] md:h-[48px]"
               />
-            </NuxtLink>
+            </NuxtLink> -->
           </div>
         </div>
       </div>
     </div>
 
     <GetStartedSection />
+    <BaseAuthModal :visible="isRegisterModalOpen" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
+  
 </template>
 
 <script setup lang="ts">
@@ -150,6 +154,7 @@ import setting from "/assets/svgs/modulesIcon/setting.svg";
 import chatHero from "/assets/img/chatHero.png";
 import chatStandby from "/assets/img/chatStandby.png";
 import outcomeImage from "/assets/img/conversation-into-outcome.png";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -201,4 +206,12 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
 ];
+
+const isRegisterModalOpen = ref(false);
+const openRegisterModal = () => {
+  isRegisterModalOpen.value = true;
+};
+const closeRegisterModal = () => {
+  isRegisterModalOpen.value = false;
+};  
 </script>

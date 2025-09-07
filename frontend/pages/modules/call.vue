@@ -10,7 +10,8 @@
       imageAlt="Sociair Call Page Module"
       imageClass="w-full h-full -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto "
       buttonLabel="Book a free trial"
-      buttonTo="/"
+      buttonTo=""
+      @button-click="openRegisterModal"
       style="
         background: linear-gradient(
           180.42deg,
@@ -46,7 +47,8 @@
       imageClass="w-full h-full scale-130 sm:scale-100 pr-10 sm:pr-0"
       imageAlt="Sociair Call Page Mobile"
       buttonLabel="Start a call now"
-      buttonTo="/"
+      buttonTo=""
+      @button-click="openRegisterModal"
     />
     <div class="py-10 md:py-20 web-container lg:!pt-0">
       <CallToActionText
@@ -92,6 +94,7 @@
           imageClass="w-full h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
           buttonLabel="Try logging call"
           buttonTo=""
+          @button-click="openRegisterModal"
         />
       </div>
     </section>
@@ -137,6 +140,7 @@
     <div>
       <GetStartedSection />
     </div>
+    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
 </template>
 
@@ -158,6 +162,7 @@ import orangetagIcon from "/assets/svgs/modulesIcon/orangeTag.svg";
 
 import CallLogging from "/assets/img/CallLogging.png";
 import GetStartedSection from "~/components/GetStartedSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -185,4 +190,15 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
 ];
+
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
+
 </script>

@@ -22,7 +22,7 @@
       <TenantListModal
         v-if="tenantList.length > 1"
         :tenants="tenantList"
-        @close="tenantList = []"
+        @close="closeTenantListModal"
       />
   
       <!-- Success Modal -->
@@ -105,7 +105,7 @@
   
   const handleTenantList = (tenants: LoginDataItem[]) => {
     tenantList.value = tenants;
-    closeLoginModal();
+    showLoginModal.value = false;
   };
   
   const handleRegisterSuccess = () => {
@@ -117,5 +117,9 @@
     showSuccessModal.value = false;
     emit("close");
   };
-  </script>
   
+  const closeTenantListModal = () => {
+    tenantList.value = [];
+    emit("close");
+  };
+  </script>
