@@ -103,16 +103,16 @@
         <div class="lg:hidden h-[1px] bg-[#454F5D] w-full my-4 sm:my-6" />
 
         <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4 sm:gap-6 lg:gap-10">
-          <div class="flex items-center gap-2">
+          <div v-if="contactPhone" class="flex items-center gap-2">
             <img src="/assets/svgs/phone.svg" alt="phone" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink to="tel:+977012285456" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
-              >+977-01-5970467</NuxtLink
+            <NuxtLink :to="`tel:${contactPhone}`" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+              >{{ contactPhone }}</NuxtLink
             >
           </div>
-          <div class="flex items-center gap-2">
+          <div v-if="contactEmail" class="flex items-center gap-2">
             <img src="/assets/svgs/mail.svg" alt="mail" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink to="mailto:info@sociair.com" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
-              >info@sociair.com</NuxtLink
+            <NuxtLink :to="`mailto:${contactEmail}`" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
+              >{{ contactEmail }}</NuxtLink
             >
           </div>
         </div>
@@ -163,7 +163,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, computed } from "vue";
+import { useWebsiteInfoStore } from "~/stores/websiteinfo";
 
 import facebook from "~/assets/svgs/facebook.svg";
 import instagram from "~/assets/svgs/instagram.svg";
@@ -181,6 +182,7 @@ import DeleteAccountModal from "../modals/DeleteAccountModal.vue";
 //import ArrowUp01Icon from "@hugeicons-pro/core-stroke-rounded";
 
 const showDeleteModal = ref(false);
+const websiteInfoStore = useWebsiteInfoStore();
 
 const footerNavItems = [
   {
@@ -242,21 +244,42 @@ const footerNavItems = [
   
 ];
 
-const socialMediaItems = [
-  { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
-  {
-    icon: instagram,
-    alt: "Instagram",
-    to: "https://www.instagram.com/sociair_official",
-  },
-  { icon: twitter, alt: "X", to: "https://x.com/sociair" },
-  {
-    icon: linkedin,
-    alt: "LinkedIn",
-    to: "https://www.linkedin.com/company/sociair/",
-  },
-  { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
-];
+// Icon mapping for social media platforms
+const socialIconMap: Record<string, string> = {
+  facebook: facebook,
+  instagram: instagram,
+  twitter: twitter,
+  x: twitter,
+  linkedin: linkedin,
+  youtube: youtube,
+};
+
+// Mapping social media from API
+const socialMediaItems = computed(() => {
+  const socialData = websiteInfoStore.socialInfo as any;
+  
+  if (!socialData || !Array.isArray(socialData) || socialData.length === 0) {
+    // Fallback to default values
+    return [
+      { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
+      { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
+      { icon: twitter, alt: "X", to: "https://x.com/sociair" },
+      { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
+      { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
+    ];
+  }
+
+  return socialData.map((item: any) => {
+    const platformName = item.platform?.toLowerCase() || item.name?.toLowerCase() || "";
+    const icon = socialIconMap[platformName] || facebook;
+    
+    return {
+      icon,
+      alt: item.platform || item.name || "Social Media",
+      to: item.link || item.url || "#",
+    };
+  });
+});
 
 const partnerships = [
   { icon: meta_business_partner, alt: "Meta Business Partner" },
@@ -281,8 +304,24 @@ const handleScroll = () => {
   showGoToTop.value = scrolledPercentage >= 35;
 };
 
-onMounted(() => {
+// Contact info from API
+const contactPhone = computed(() => {
+  const data = websiteInfoStore.contactInfo as any;
+  if (data?.contact_numbers && data.contact_numbers.length > 0) {
+    return data.contact_numbers[0];
+  }
+  return "+977-01-5970467"; // Fallback
+});
+
+const contactEmail = computed(() => {
+  const data = websiteInfoStore.contactInfo as any;
+  return data?.email || "info@sociair.com"; // Fallback
+});
+
+onMounted(async () => {
   window.addEventListener("scroll", handleScroll);
+  await websiteInfoStore.getContactInfo();
+  await websiteInfoStore.getSocialInfo();
 });
 
 onUnmounted(() => {

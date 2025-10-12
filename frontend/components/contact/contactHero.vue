@@ -99,6 +99,9 @@ import orangeMail from "~/assets/svgs/contactUs/orangeMail.svg";
 import orangeLocation from "~/assets/svgs/contactUs/orangeLocation.svg";
 
 import DashboardIcon from "~/components/modules/DashboardIcon.vue";
+import { useWebsiteInfoStore } from "~/stores/websiteinfo";
+
+const websiteInfoStore = useWebsiteInfoStore();
 
 const socialMediaItems = [
   { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
@@ -116,21 +119,50 @@ const socialMediaItems = [
   { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
 ];
 
-const contactInfo = [
-  {
-    imageSrc: orangeCall,
-    title: "+977-01-5970467",
-    to: "tel:+977-01-5970467",
-  },
-  {
-    imageSrc: orangeMail,
-    title: "info@sociair.com",
-    to: "mailto:info@sociair.com",
-  },
-  {
-    imageSrc: orangeLocation,
-    title: "DurbarMarg, Kathmandu",
-    to: "https://maps.app.goo.gl/6nQkaUbVtr6WXSfK7",
-  },
-];
+// Mapping contact info from API
+const contactInfo = computed(() => {
+  const data = websiteInfoStore.contactInfo as any;
+  
+  if (!data || Object.keys(data).length === 0) {
+    return [];
+  }
+
+  const items = [];
+
+  // contact numbers
+  if (data.contact_numbers && data.contact_numbers.length > 0) {
+    data.contact_numbers.forEach((number: string) => {
+      items.push({
+        imageSrc: orangeCall,
+        title: number,
+        to: `tel:${number}`,
+      });
+    });
+  }
+
+  // email
+  if (data.email) {
+    items.push({
+      imageSrc: orangeMail,
+      title: data.email,
+      to: `mailto:${data.email}`,
+    });
+  }
+
+  // address
+  if (data.address) {
+    items.push({
+      imageSrc: orangeLocation,
+      title: data.address,
+      to: data.map_link || "#",
+    });
+  }
+
+  return items;
+});
+
+onMounted(async () => {
+  await websiteInfoStore.getContactInfo();
+  await websiteInfoStore.getSocialInfo();
+});
 </script>

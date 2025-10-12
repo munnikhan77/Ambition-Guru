@@ -65,7 +65,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
+import { useFaqStore } from "~/stores/faqs";
 
 interface FAQItem {
   label: string;
@@ -73,40 +74,55 @@ interface FAQItem {
 }
 
 const openItems = ref<number[]>([]);
+const faqItems = ref<FAQItem[]>([]);
+const faqStore = useFaqStore();
 
-const faqItems: FAQItem[] = [
-  {
-    label: "What is Sociair?",
-    content:
-      "Sociair is a social media management tool. With Sociair, you are able to access, monitor, and manage all of your popular social media profiles through a single platform. Sociair integrates well with Facebook, Twitter, Instagram, Linkedin, Youtube, Viber, and Firebase. You can even connect your official email accounts to Sociair and manage them alongside other social media pages. To learn more, you can always visit our official website at: www.sociair.com.",
-  },
-  {
-    label: "Is there a trial version available?",
-    content:
-      "Yes, our 30 days trial version gives you time to adjust to our platform. You can cancel your plan anytime before or after your trial period ends.",
-  },
-  {
-    label: "What can Sociair do?",
-    content:
-      "Sociair is your one-stop-solution to managing social media profiles. Sociair helps you manage your social media content, get customized reports on your brand’s social media performance, and engage with your customers. To learn more about Sociair, visit: www.sociair.com.",
-  },
-  {
-    label: "How can I register for Sociair?",
-    content:
-      "Visit: https://sociair.com/user/register and fill all the necessary details. It is necessary to have a valid email address for registration. After you have filled out the information, submit the form by clicking on the Register button.",
-  },
-  {
-    label: "How can I reset my password?",
-    content:
-      "You can recover your lost password through the forgot password section of the login page i.e. https://sociair.com/user/forgot-password . An OTP (One Time Password) will be sent to the email you registered with and once you enter the OTP, you’ll be allowed to set a new password.",
-  },
-];
+onMounted(async () => {
+  try {
+    const data = await faqStore.getFaqs();
+    faqItems.value = data.map((item: any) => ({
+      label: item.question || "",
+      content: item.answer || item.content || "",
+    }));
+  } catch (error) {
+    console.error("Failed to load FAQs:", error);
+  }
+});
 
-const toggleItem = (index: number): void => {
-  if (openItems.value.includes(index)) {
-    openItems.value = [];
+// const faqItems: FAQItem[] = [
+//   {
+//     label: "What is Sociair?",
+//     content:
+//       "Sociair is a social media management tool. With Sociair, you are able to access, monitor, and manage all of your popular social media profiles through a single platform. Sociair integrates well with Facebook, Twitter, Instagram, Linkedin, Youtube, Viber, and Firebase. You can even connect your official email accounts to Sociair and manage them alongside other social media pages. To learn more, you can always visit our official website at: www.sociair.com.",
+//   },
+//   {
+//     label: "Is there a trial version available?",
+//     content:
+//       "Yes, our 30 days trial version gives you time to adjust to our platform. You can cancel your plan anytime before or after your trial period ends.",
+//   },
+//   {
+//     label: "What can Sociair do?",
+//     content:
+//       "Sociair is your one-stop-solution to managing social media profiles. Sociair helps you manage your social media content, get customized reports on your brand’s social media performance, and engage with your customers. To learn more about Sociair, visit: www.sociair.com.",
+//   },
+//   {
+//     label: "How can I register for Sociair?",
+//     content:
+//       "Visit: https://sociair.com/user/register and fill all the necessary details. It is necessary to have a valid email address for registration. After you have filled out the information, submit the form by clicking on the Register button.",
+//   },
+//   {
+//     label: "How can I reset my password?",
+//     content:
+//       "You can recover your lost password through the forgot password section of the login page i.e. https://sociair.com/user/forgot-password . An OTP (One Time Password) will be sent to the email you registered with and once you enter the OTP, you’ll be allowed to set a new password.",
+//   },
+// ];
+
+const toggleItem = (index: number) => {
+  const currentIndex = openItems.value.indexOf(index);
+  if (currentIndex === -1) {
+    openItems.value.push(index);
   } else {
-    openItems.value = [index];
+    openItems.value.splice(currentIndex, 1);
   }
 };
 </script>

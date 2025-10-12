@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { useBlogsStore } from "@/stores/blogs";
 
@@ -87,5 +88,28 @@ import CallToActionText from "~/components/CallToActionText.vue";
 import SociairIllustration from "/assets/img/Sociair-blog.png";
 
 const store = useBlogsStore();
-const { blogs: posts } = storeToRefs(store); // reactive
+const posts = ref<any[]>([]);
+
+async function loadBlogs() {
+  try {
+    const data = await store.getBlogs();
+    posts.value = data.map((item: any) => ({
+      id: item.id,
+      imageSrc: item.image || "/assets/img/default-blog.png",
+      heading: item.title || "",
+      shortDescription: item.short_description || "",
+      date: item.created_at_parsed || "",
+      detail: item.description || "",
+      slug: item.slug || "",
+      readTime: item.read_time || null,
+      tags: item.tags || [],
+    }));
+  } catch (error) {
+    console.error("Failed to load blogs:", error);
+  }
+}
+
+onMounted(() => {
+  loadBlogs();
+});
 </script>
