@@ -72,7 +72,7 @@ import orangeLocation from "~/assets/svgs/contactUs/orangeLocation.svg";
 
 const websiteInfoStore = useWebsiteInfoStore();
 
-// ✅ Define socialInfo first
+// Define socialInfo first
 const socialInfo = computed(() => {
   const data = websiteInfoStore.socialInfo as any;
   if (!data || Object.keys(data).length === 0) return [];
@@ -87,7 +87,7 @@ const socialInfo = computed(() => {
   return items;
 });
 
-// ✅ Use a fallback when API hasn’t loaded yet
+// Use a fallback when API hasn’t loaded yet
 const defaultSocials = [
   { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
   { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
@@ -96,12 +96,12 @@ const defaultSocials = [
   { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
 ];
 
-// ✅ Computed that merges API or fallback
+// Computed that merges API or fallback
 const socialMediaItems = computed(() => {
   return socialInfo.value.length > 0 ? socialInfo.value : defaultSocials;
 });
 
-// ✅ Contact info mapper
+// Contact info mapper
 const contactInfo = computed(() => {
   const data = websiteInfoStore.contactInfo as any;
   if (!data || Object.keys(data).length === 0) return [];
