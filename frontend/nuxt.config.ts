@@ -23,6 +23,10 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      script: [{
+        src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
+        "data-domain": "30"
+      }],
     },
   },
 });
