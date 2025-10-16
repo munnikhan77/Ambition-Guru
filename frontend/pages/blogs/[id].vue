@@ -9,6 +9,7 @@
         :titleSuffix2="blog.titleSuffix2"
         :description="blog.shortDescription"
         layout="center"
+        wrapper-class="H2 w-full text-center flex flex-col gap-6 break-words"
       />
 
       <div class="flex justify-center items-center gap-3 text-sm text-[#5C6A7C]">
@@ -38,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
 import { useBlogsStore } from "@/stores/blogs";
 import CallToActionText from "~/components/CallToActionText.vue";

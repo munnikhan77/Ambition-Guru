@@ -18,12 +18,6 @@ import { Carousel, Slide } from "vue3-carousel";
 import "vue3-carousel/carousel.css";
 import { useClientStore } from "~/stores/clients";
 
-import esewa from "~/assets/svgs/clients/esewa.svg";
-import annapurna_media from "~/assets/svgs/clients/annapurna-media.svg";
-import brij_cement from "~/assets/svgs/clients/brij-cement.svg";
-import cg_learning from "~/assets/svgs/clients/cg-learning.svg";
-import news_karkhana from "~/assets/svgs/clients/news-karkhana.svg";
-
 const carouselConfig = {
   itemsToShow: 3, // Show 1 item on mobile
   wrapAround: true,
@@ -42,22 +36,9 @@ const carouselConfig = {
 
 const clientStore = useClientStore();
 
-// Fallback clients
-const fallbackClients = [
-  { id: 1, name: "eSewa", logo: esewa },
-  { id: 2, name: "Annapurna Media", logo: annapurna_media },
-  { id: 3, name: "Brij Cement", logo: brij_cement },
-  { id: 4, name: "CG Learning", logo: cg_learning },
-  { id: 5, name: "News Karkhana", logo: news_karkhana },
-];
-
 // Mapping clients from API
 const clients = computed(() => {
   const apiClients = clientStore.clients as any[];
-  
-  if (!apiClients || apiClients.length === 0) {
-    return fallbackClients;
-  }
 
   return apiClients.map((client: any) => ({
     id: client.id,
