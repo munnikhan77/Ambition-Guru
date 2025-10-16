@@ -244,41 +244,33 @@ const footerNavItems = [
   
 ];
 
-// Icon mapping for social media platforms
-const socialIconMap: Record<string, string> = {
-  facebook: facebook,
-  instagram: instagram,
-  twitter: twitter,
-  x: twitter,
-  linkedin: linkedin,
-  youtube: youtube,
-};
+// Define socialInfo first
+const socialInfo = computed(() => {
+  const data = websiteInfoStore.socialInfo as any;
+  if (!data || Object.keys(data).length === 0) return [];
 
-// Mapping social media from API
+  const items = [];
+  if (data.facebook) items.push({ icon: facebook, alt: "Facebook", to: data.facebook });
+  if (data.instagram) items.push({ icon: instagram, alt: "Instagram", to: data.instagram });
+  if (data.twitter) items.push({ icon: twitter, alt: "X", to: data.twitter });
+  if (data.linkedin) items.push({ icon: linkedin, alt: "LinkedIn", to: data.linkedin });
+  if (data.youtube) items.push({ icon: youtube, alt: "YouTube", to: data.youtube });
+
+  return items;
+});
+
+// Use a fallback when API hasn’t loaded yet
+const defaultSocials = [
+  { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
+  { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
+  { icon: twitter, alt: "X", to: "https://x.com/sociair" },
+  { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
+  { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
+];
+
+// Computed that merges API or fallback
 const socialMediaItems = computed(() => {
-  const socialData = websiteInfoStore.socialInfo as any;
-  
-  if (!socialData || !Array.isArray(socialData) || socialData.length === 0) {
-    // Fallback to default values
-    return [
-      { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
-      { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
-      { icon: twitter, alt: "X", to: "https://x.com/sociair" },
-      { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
-      { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
-    ];
-  }
-
-  return socialData.map((item: any) => {
-    const platformName = item.platform?.toLowerCase() || item.name?.toLowerCase() || "";
-    const icon = socialIconMap[platformName] || facebook;
-    
-    return {
-      icon,
-      alt: item.platform || item.name || "Social Media",
-      to: item.link || item.url || "#",
-    };
-  });
+  return socialInfo.value.length > 0 ? socialInfo.value : defaultSocials;
 });
 
 const partnerships = [
