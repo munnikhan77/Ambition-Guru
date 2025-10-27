@@ -1,47 +1,64 @@
 <template>
-  <div class="bg-[#FBFCFE]">
-    <div class="gap-0 relative">
-      <ImageWithContent
-        title="Where Conversations Become"
-        highlight="Action"
-        description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
-        size="lg"
-        type="image"
-        :imageSrc="moduleHero"
-        imageAlt="Sociair Call Page Module"
-        imageClass=" h-[527px] right-0"
-        buttonLabel="Try Sociair Call"
-        buttonTo="/"
-      />
-    </div>
+  <div class="bg-[#FBFCFE] overflow-hidden">
+    <ImageWithContent
+      title="Where Conversations Become"
+      highlight="Action"
+      description="Transform every customer interaction into a meaningful record — with smart call logging, real-time insights, and seamless CRM linking, all in one powerful module."
+      size="lg"
+      type="image"
+      :imageSrc="moduleHero"
+      imageAlt="Sociair Call Page Module"
+      imageClass="w-full h-full -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto "
+      buttonLabel="Book a free trial"
+      buttonTo=""
+      @button-click="openRegisterModal"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) -4.93%,
+          rgba(240, 248, 254, 0.35) 5.97%,
+          rgba(254, 248, 243, 0.8) 70.36%,
+          rgba(254, 248, 243, 0.6) 100.34%
+        );
+      "
+    />
     <VideoWithTitle
+      type="image"
       title="Turn Conversations Into"
       highlight="Outcomes"
       layout="center"
-      :videoSrc="videoSrc"
+      :imageSrc="titleWithImage"
       :playIcon="play_video"
+      style="
+        background: linear-gradient(
+          1.7deg,
+          rgba(254, 248, 243, 0.2) 44.34%,
+          rgba(254, 248, 243, 0.9) 119.44%
+        );
+      "
     />
     <ImageWithContent
       title="Smart Calling Made"
       highlight="Seamless"
       description="Say goodbye to third-party tools with Sociair’s powerful built-in phone system, you can make and receive calls directly from your dashboard. "
-      titleClass="pr-100"
       type="image"
       :imageSrc="mobile"
-      imageClass="w-[614px] h-[566px]"
+      imageClass="w-full h-full scale-130 sm:scale-100 pr-10 sm:pr-0"
       imageAlt="Sociair Call Page Mobile"
-      buttonLabel="Start A Call Now"
-      buttonTo="/"
+      buttonLabel="Start a call now"
+      buttonTo=""
+      @button-click="openRegisterModal"
     />
-    <div class="py-20">
+    <div class="py-10 md:py-20 web-container lg:!pt-0">
       <CallToActionText
         highlight="Everything"
         titleSuffix="You Need In A Call"
         layout="center"
+        class="mb-6 md:mb-8"
       />
-      <NuxtLink
-        to="/"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center py-10 px-30 gap-8"
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
       >
         <Grid
           v-for="(post, i) in posts"
@@ -51,22 +68,19 @@
           :description="post.description"
           :borderColor="post.borderColor"
           :iconshadowClass="post.iconshadowClass"
-          class="w-[320px]"
+          class="w-full max-w-[320px] mx-auto md:mx-0"
           type="icon"
-          button="yes"
-          buttonLabel="Try Now"
-          buttonTo="/"
         />
-      </NuxtLink>
+      </div>
     </div>
 
-    <img
-      src="assets/svgs/effortlesslyBanner.svg"
-      alt="quickBannar"
-      class="absolute mt-45 pl-98 z-10"
-    />
     <section>
-      <div class="gap-0 relative">
+      <div class="gap-0 relative overflow-hidden web-container">
+        <img
+          src="assets/svgs/effortlesslyBanner.svg"
+          alt="quickBannar"
+          class="hidden lg:block absolute lg:top-55 lg:left-110  z-10 scale-150"
+        />
         <ImageWithContent
           title="Effortless Call"
           highlight="Logging"
@@ -76,47 +90,57 @@
           type="image"
           :imageSrc="CallLogging"
           imageAlt="Sociair Call Page Module"
-          imageClass=" w-[756px] h-[576px] right-0"
-          buttonLabel="Try Logging Call"
-          buttonTo="/"
+          Class="!m-0 !p-0 grid grid-col-1 lg:grid-cols-2 items-center justify-center relative"
+          imageClass="w-full h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
+          buttonLabel="Try logging call"
+          buttonTo=""
+          @button-click="openRegisterModal"
         />
       </div>
     </section>
 
-    <div class="gap-10 px-30 py-20">
-      <img
-        src="assets/img/NeverMissCall.png"
-        alt="Never miss Call"
-        class="w-[700px] mx-auto mt-10"
-      />
-      <CallToActionText
-        title="Never Miss A"
-        highlight="Call"
-        titleSuffix=", Even On A"
-        highlightSuffix="Move"
-        layout="center"
-        class="mt-10"
-      />
-      <div class="flex items-center justify-center mt-10 gap-3">
-        <NuxtLink to="/" class="flex items-center space-x-2">
-          <img
-            src="/assets/svgs/google-play.svg"
-            alt="Sociair Logo"
-            class="h-[48px] flex items-center"
+    <div class="container mx-auto px-4 py-10 md:py-20">
+      <div class="flex flex-col items-center">
+        <img
+          src="assets/img/NeverMissCall.png"
+          alt="Never miss Call"
+          class="w-full max-w-[700px] mx-auto md:mt-10"
+        />
+        <div class="w-full max-w-3xl text-center mt-8 md:mt-12">
+          <CallToActionText
+            title="Never Miss A"
+            highlight="Call"
+            titleSuffix=", Even On A"
+            highlightSuffix="Move"
+            layout="center"
           />
-        </NuxtLink>
-        <NuxtLink to="/" class="flex items-center space-x-2">
-          <img
-            src="/assets/svgs/app-store.svg"
-            alt="Sociair Logo"
-            class="h-[48px]"
-          />
-        </NuxtLink>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4 mt-8 md:mt-12">
+          <NuxtLink
+            to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
+            target="_blank"
+            class="inline-flex"
+          >
+            <img
+              src="/assets/svgs/google-play.svg"
+              alt="Get on Google Play"
+              class="h-12 md:h-[60px] w-auto"
+            />
+          </NuxtLink>
+          <!-- <NuxtLink to="" target="_blank" class="inline-flex">
+            <img
+              src="/assets/svgs/app-store.svg"
+              alt="Download on the App Store"
+              class="h-12 md:h-[60px] w-auto"
+            />
+          </NuxtLink> -->
+        </div>
       </div>
     </div>
     <div>
       <GetStartedSection />
     </div>
+    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
 </template>
 
@@ -124,10 +148,11 @@
 import CallToActionText from "~/components/CallToActionText.vue";
 
 import moduleHero from "/assets/img/moduleHero.png";
-import mobile from "/assets/svgs/mobile.svg";
+import mobile from "/assets/img/mobiles.png";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
-import videoSrc from "@/assets/videos/testvideo.mp4";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+import titleWithImage from "/assets/img/conversation-into-outcome.png";
 import play_video from "@/assets/svgs/play_video.svg";
 import Grid from "~/components/Grid.vue";
 
@@ -137,6 +162,7 @@ import orangetagIcon from "/assets/svgs/modulesIcon/orangeTag.svg";
 
 import CallLogging from "/assets/img/CallLogging.png";
 import GetStartedSection from "~/components/GetStartedSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -164,4 +190,15 @@ const posts = [
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
 ];
+
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
+
 </script>

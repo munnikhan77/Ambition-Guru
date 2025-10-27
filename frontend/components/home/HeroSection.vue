@@ -1,7 +1,7 @@
 <template>
   <section>
     <div
-      class="bg-[#FBFCFE]"
+      class="bg-[#FBFCFE] overflow-hidden"
       style="
         background: linear-gradient(
           8.8deg,
@@ -13,26 +13,47 @@
         );
       "
     >
-      <div class="gap-0 relative">
+      <div class="gap-0">
         <ImageWithContent
           highlight="Super App"
           titleSuffix="For Your Businesses"
           description="Easily manage orders, track deliveries, handle payments, connect with delivery partners and grow your business all in one place."
           highlightColor="Gradient"
-          Class="grid grid-cols-2 lg:grid-cols-2 items-center pt-20 pb-15 px-30 !font-bold"
+          highlightClass="font-900"
+          Class="grid grid-col-1 lg:grid-cols-2 items-center justify-center xl:h-[60vh] lg:gap-40"
+          imageClass="w-full h-full scale-110"
           size="lg-b"
           type="image"
           :imageSrc="homeHero"
           imageAlt="Sociair Call Page Module"
-          buttonLabel="Get Started Now"
-          buttonTo="/"
+          buttonLabel="Book a free trial"
+          titleClass="leading-[1.3] !font-bold"
+          buttonTo=""
+          @button-click="openRegisterModal"
+          tag="h2"
         />
       </div>
-
+      <BaseAuthModal
+        :visible="showRegisterModal"
+        initial-modal="register"
+        @close="closeRegisterModal"
+      />
       <div
-        class="grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center pb-20 px-30 gap-8 relative object cover"
+        class="web-container lg:h-[50vh] grid grid-cols-1 grid-rows-1 sm:grid-cols-2 lg:grid-cols-3 items-center sm:gap-8 relative object-cover"
       >
-        <div v-for="(post, i) in posts" :key="i" :class="post.class">
+        <div
+          v-for="(post, i) in posts"
+          :key="i"
+          class="flex justify-center items-center"
+          :class="[
+            post.class,
+            'sm:border-l border-[#DEEAFB] pl-4',
+            'sm:border-l-0',
+            'md:border-l md:pl-6',
+            'lg:border-l lg:pl-6',
+            i === 0 ? 'md:border-l-0 md:pl-0 lg:border-l-0 lg:pl-0' : '',
+          ]"
+        >
           <img
             :src="post.imageSrc"
             alt="post image"
@@ -51,12 +72,22 @@
 </template>
 
 <script setup lang="ts">
-import homeHero from "/assets/svgs/homeHero.svg";
-
+import { ref } from "vue";
+import homeHero from "/assets/img/homeHero.png";
 import salesGrowth from "/assets/svgs/salesGrowth.svg";
 import activeUsers from "/assets/svgs/activeUsers.svg";
 import happyClient from "/assets/svgs/happyClients.svg";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
 const posts = [
   {
     imageSrc: salesGrowth,
@@ -69,14 +100,14 @@ const posts = [
     title: "Active Users",
     description: "1000+",
     class:
-      "flex gap-4 items-center border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
+      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
   },
   {
     imageSrc: happyClient,
     title: "Happy Clients",
     description: "2000+",
     class:
-      "flex gap-4 items-center border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
+      "flex gap-4 items-center sm:border-l border-[#DEEAFB] h-[115px] px-8 py-6 gap-6",
   },
 ];
 </script>

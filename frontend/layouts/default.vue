@@ -1,22 +1,25 @@
 <template>
-  <div class="flex flex-col min-h-screen">
-    <header class="py-4">
-      <AppHeader />
-    </header>
+  <div>
+    <UiToaster />
 
-    <main class="py-6 flex-grow">
-      <UContainer class="px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto">
+    <div class="flex flex-col min-h-screen bg-white max-w-[100vw]">
+      <header class="py-4">
+        <AppHeader />
+      </header>
+
+      <main class="pt-10 flex-grow">
         <slot />
-      </UContainer>
-    </main>
+      </main>
 
-    <footer class="mt-8 bg-[#091D38]">
-      <AppFooter />
-    </footer>
+      <footer class="bg-[#091D38]">
+        <AppFooter />
+      </footer>
+    </div>
   </div>
 </template>
 
 <script setup>
-import AppHeader from "@/components/layouts/AppHeader.vue";
-import AppFooter from "@/components/layouts/AppFooter.vue";
+  import AppFooter from "@/components/layouts/AppFooter.vue";
+  import AppHeader from "@/components/layouts/AppHeader.vue";
+  import UiToaster from "~/components/UiToaster.vue";
 </script>

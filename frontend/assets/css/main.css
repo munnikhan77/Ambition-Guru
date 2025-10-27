@@ -1,3 +1,18 @@
 @import "tailwindcss";
-/* @import "@nuxt/ui"; */
 @import "./custom.scss";
+
+/* @import "@nuxt/ui"; */
+/* 
+@theme {
+            --success: "#00A12D";
+                    --success-50": "#F2FAF4";
+                    --success-100": "#D9F1E0";
+                    success-200": "#B2E3C0";
+                    success-300": "#80D096";
+                    success-400": "#4DBD6C";
+                    success-500": "#00A12D";
+                    success-600": "#008124";
+                    success-700": "#00611B";
+                    success-800": "#004012";
+                    success-900": "#002009";
+} */

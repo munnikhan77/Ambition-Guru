@@ -1,36 +1,62 @@
 <template>
-  <div class="grid grid-cols-1 flex items-center py-20 px-20">
-    <div class="max-w-[740px] mx-auto w-full flex flex-col gap-6 rounded-md">
-      <CallToActionText
-        title="Say Goodbye to"
-        highlight="Multiple"
-        title-suffix="Tools-Sociair Brings It"
-        highlight-suffix="All"
-        description="Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all with a seamless, all-in-one experience."
-        title-class="w-[576px] mx-auto"
-        layout="center"
-      />
-      <div class="flex justify-center gap-4 text-sm text-gray-500">
-        <span>{{ detail[0].date }}</span>
-        <span>•</span>
-        <span>{{ detail[0].time }}</span>
+  <div
+    style="
+      background: linear-gradient(
+        180.42deg,
+        rgba(240, 248, 254, 0.04) -20.35%,
+        rgba(240, 248, 254, 0.25) -4.93%,
+        rgba(240, 248, 254, 0.35) 5.97%,
+        rgba(254, 248, 243, 0.8) 70.36%,
+        rgba(254, 248, 243, 0.6) 100.34%
+      );
+    "
+  >
+    <div class="items-center py-20 px-20">
+      <div class="max-w-[788px] mx-auto w-full flex flex-col rounded-md">
+        <CallToActionText
+          title="Say Goodbye to"
+          highlight="Multiple"
+          title-suffix="Tools-Sociair Brings It"
+          highlight-suffix="All"
+          description="Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all with a seamless, all-in-one experience."
+          title-class="w-[576px] mx-auto"
+          descriptionClass=" mb-4 text-[#73849B] P3"
+          layout="center"
+        />
+
+        <div
+          class="flex justify-center items-center gap-3 text-sm text-gray-500"
+        >
+          <span>{{ detail[0].date }}</span>
+          <div class="w-2 h-2 rounded-full bg-[#DEEAFB]"></div>
+          <span>{{ detail[0].time }}</span>
+        </div>
+        <div class="max-w-[740px] mx-auto overflow-hidden mt-6 mb-20">
+          <img
+            :src="detail[0].image"
+            alt="Blog visual"
+            class="w-[840px] h-[300px] rounded-[32px] object-cover"
+          />
+        </div>
       </div>
-    </div>
-    <div class="max-w-[740px] mx-auto overflow-hidden mt-6 mb-20">
-      <img
-        :src="detail[0].image"
-        alt="Blog visual"
-        class="w-[840px] h-[528px] rounded-[32px] object-cover"
-      />
-    </div>
-    <div class="max-w-[740px] mx-auto text-[#5C6A7C] P5-S">
-      {{ detail[0].detail }}
+      <div
+        class="max-w-[740px] mx-auto text-[#5C6A7C] P5-S"
+        style="
+          background: linear-gradient(
+            1.7deg,
+            rgba(254, 248, 243, 0.2) 44.34%,
+            rgba(254, 248, 243, 0.9) 119.44%
+          );
+        "
+      >
+        {{ detail[0].detail }}
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import blog3 from "@/assets/img/blog3.png";
+import blog3 from "@/assets/img/blogs/blog3.jpg";
 import CallToActionText from "~/components/CallToActionText.vue";
 const detail = [
   {

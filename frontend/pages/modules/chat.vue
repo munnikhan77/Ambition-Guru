@@ -1,6 +1,18 @@
 <template>
-  <div class="relative">
-    <div class="gap-2 py-40">
+  <div class="bg-[#FBFCFE] overflow-clip">
+    <div
+      class="gap-2"
+      style="
+        background: linear-gradient(
+          180.42deg,
+          rgba(240, 248, 254, 0.04) -20.35%,
+          rgba(240, 248, 254, 0.25) 5.55%,
+          rgba(240, 248, 254, 0.35) 32.96%,
+          rgba(253, 242, 251, 0.4) 70.36%,
+          rgba(253, 242, 251, 0.2) 100.34%
+        );
+      "
+    >
       <ImageWithContent
         title="Conversations That"
         highlight="Connect"
@@ -12,133 +24,123 @@
         type="image"
         :imageSrc="chatHero"
         imageAlt="Sociair Chat Page Module"
-        imageClass="absolute h-[520px] mt-20 mb-20"
+        imageClass="w-full h-full scale-110 sm:scale-100 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto"
         buttonLabel="Try Sociair Chat"
-        buttonTo="/"
+        buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
-    <div class="grid relative grid-cols-12 ml-20">
-      <div class="col-span-2 z-10 bg-white pr-50 w-[200px] mb-20">
-        <div
-          class="pt-80 divide-y divide-[#DEEAFB]"
-          style="position: sticky !important; top: 0px; right: 0px; z-index: 10"
-        >
-          <DashboardIcon
-            v-for="(icon, i) in icons"
-            :key="i"
-            :imageSrc="icon.imageSrc"
-            :title="icon.title"
-          />
-        </div>
-      </div>
-
-      <div class="col-span-10">
-        <div class="py-20">
+    <div class="web-container">
+      <div>
+        <div class="pb-10 md:pbss-20">
           <CallToActionText
             title="Just The Way"
             highlight="Chat"
             titleSuffix="Should Be"
             layout="center"
-            class="mb-10 w-[1200px] text-center"
+            class="mb-8 md:mb-10 w-full text-center"
           />
-          <NuxtLink
-            to="/"
-            class="grid grid-cols-1 grid-rows-3 sm:grid-cols-2 lg:grid-cols-3 w-[967px] h-[432px] gap-6"
-          >
-            <Grid
-              v-for="(post, i) in posts"
-              :key="i"
-              :imageSrc="post.imageSrc"
-              :title="post.title"
-              :borderColor="post.borderColor"
-              :iconshadowClass="post.iconshadowClass"
-              iconClass="w-[306px] h-[128px] rounded-[32px] flex flex-col px-8 py-6 gap-4"
-              type="icon"
-            />
-          </NuxtLink>
+          <div class="space-y-4">
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full gap-4 md:gap-6 items-center mx-auto"
+            >
+              <Grid
+                v-for="(post, i) in posts"
+                :key="i"
+                :imageSrc="post.imageSrc"
+                :title="post.title"
+                :borderColor="post.borderColor"
+                :iconshadowClass="post.iconshadowClass"
+                :iconClass="'w-full max-w-[400px] h-[100px] sm:h-[128px] rounded-[16px] md:rounded-[32px] flex flex-col px-4 py-3 sm:px-6 md:px-8 sm:py-6 gap-2 sm:gap-4 mx-auto'"
+                type="icon"
+              />
+            </div>
+          </div>
         </div>
 
         <VideoWithTitle
           title="Turn Conversations Into"
           highlight="Outcomes"
-          layout="left"
-          :videoSrc="videoSrc"
-          :playIcon="play_video"
-          class="w-full h-[550px] py-20"
+          layout="center"
+          type="image"
+          :imageSrc="outcomeImage"
+          class="w-full h-auto lg:h-[550px]"
         />
-        <div class="mt-80 mb-60 relative">
+
+        <div class="mt-10 md:mt-48 md:mb-10 relative">
           <img
             src="assets/svgs/instantlyBanner.svg"
             alt="quickBannar"
-            class="absolute mt-30 pl-88"
+            class="hidden lg:block absolute pl-110 pt-80 scale-130"
           />
-          <div class="pt-50">
+          <div class="pt-0">
             <ImageWithContent
               title="Your Favorite Replies, On"
               highlight="Standby"
               description="No more typing the same answers again and again. With Quick Replies, respond instantly, consistently, and with one click."
               size="m"
               type="image"
-              Class="pl-0"
+              Class="!px-0 !mx-0 grid grid-cols-1 md:grid-cols-2 items-center py-6 md:py-10 px-4 md:px-30 gap-4 md:gap-8"
               :imageSrc="chatStandby"
               imageAlt="Sociair Call Page Module"
-              imageClass="absolute right-0 w-[700px] h-[600px] top-0 "
+              imageClass="w-full  h-full object-cover -mr-10 md:-mr-40 lg:-mr-80 lg:py-18"
+              :textWrapperClass="'w-full md:!w-[200px] text-center md:text-left'"
               buttonLabel="Try it Call"
-              buttonTo="/"
+              buttonTo=""
+              @button-click="openRegisterModal"
             />
           </div>
         </div>
 
-        <div class="gap-10 py-20">
-          <img
-            src="assets/img/ChatAi.png"
-            alt="Never miss Call"
-            class="w-[976px]"
-          />
+        <div>
+          <div class="flex justify-center items-center">
+            <img
+              src="assets/img/ChatAi.png"
+              alt="Never miss Call"
+              class="w-full h-full "
+            />
+          </div>
           <CallToActionText
-            title="Never Miss A"
-            highlight="Call"
-            titleSuffix=", Even On A"
-            highlightSuffix="Move"
+            title="Your AI Assistant That Never"
+            highlight="Misses"
+            titleSuffix="A"
+            highlightSuffix="Call"
             layout="center"
-            class="mt-10"
+            class="mt-6 md:mt-10"
           />
-          <div class="flex items-center justify-center mt-10 gap-3">
-            <NuxtLink to="/" class="flex items-center space-x-2">
+          <div class="flex items-center justify-center mt-6 md:mt-10 gap-3">
+            <NuxtLink to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share" class="flex items-center space-x-2">
               <img
                 src="/assets/svgs/google-play.svg"
                 alt="Sociair Logo"
-                class="h-[48px] flex items-center"
+                class="h-[40px] md:h-[48px] flex items-center"
               />
             </NuxtLink>
-            <NuxtLink to="/" class="flex items-center space-x-2">
+            <!-- <NuxtLink to="" class="flex items-center space-x-2">
               <img
                 src="/assets/svgs/app-store.svg"
                 alt="Sociair Logo"
-                class="h-[48px]"
+                class="h-[40px] md:h-[48px]"
               />
-            </NuxtLink>
+            </NuxtLink> -->
           </div>
         </div>
       </div>
     </div>
-    <div>
-      <GetStartedSection />
-    </div>
+
+    <GetStartedSection />
+    <BaseAuthModal :visible="isRegisterModalOpen" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
+  
 </template>
 
 <script setup lang="ts">
-import type { NavigationMenuItem } from "@nuxt/ui";
-
 import CallToActionText from "~/components/CallToActionText.vue";
 import ImageWithContent from "~/components/ImageWithContent.vue";
 import VideoWithTitle from "~/components/VideoWithTitle.vue";
 import Grid from "~/components/Grid.vue";
-
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "@/assets/svgs/play_video.svg";
+import GetStartedSection from "~/components/GetStartedSection.vue";
 
 import link from "/assets/svgs/modulesIcon/link.svg";
 import message from "/assets/svgs/modulesIcon/message.svg";
@@ -149,14 +151,10 @@ import chatInterface from "/assets/svgs/modulesIcon/chatInterface.svg";
 import multiTab from "/assets/svgs/modulesIcon/multiTab.svg";
 import setting from "/assets/svgs/modulesIcon/setting.svg";
 
-import messageIcon from "/assets/svgs/modulesIcon/messageIcon.svg";
-import commentIcon from "/assets/svgs/modulesIcon/commentIcon.svg";
-
 import chatHero from "/assets/img/chatHero.png";
 import chatStandby from "/assets/img/chatStandby.png";
-
-import GetStartedSection from "~/components/GetStartedSection.vue";
-import DashboardIcon from "~/components/modules/DashboardIcon.vue";
+import outcomeImage from "/assets/img/conversation-into-outcome.png";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const posts = [
   {
@@ -203,33 +201,17 @@ const posts = [
   },
   {
     imageSrc: setting,
-    title: "Unified Chat Interface",
+    title: "Embedded Troubleshooting",
     borderColor: "#FBEADD",
     iconshadowClass: "shadow-[2px_2px_10px_0px_#F9CBA81A]",
   },
 ];
 
-const icons = [
-  {
-    imageSrc: messageIcon,
-    title: "Messages",
-  },
-  {
-    imageSrc: commentIcon,
-    title: "Comments",
-  },
-];
-
-// const item = ref([
-// {
-// label: "Messages",
-// to: "/modules/messages",
-// icon: messageIcon,
-// },
-// {
-// label: "Comments",
-// to: "/modules/comments",
-// icon: commentIcon,
-// },
-// ]) as Ref<NavigationMenuItem[]>;
+const isRegisterModalOpen = ref(false);
+const openRegisterModal = () => {
+  isRegisterModalOpen.value = true;
+};
+const closeRegisterModal = () => {
+  isRegisterModalOpen.value = false;
+};  
 </script>

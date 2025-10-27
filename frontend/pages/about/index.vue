@@ -10,11 +10,12 @@
         powerful platform — built to scale with your business, driven by
         simplicity and intelligence."
         type="image"
-        imageClass="w-[651px] h-[514px] object-cover "
+        imageClass="w-full h-full object-cover scale-110"
         :imageSrc="aboutUs"
         imageAlt="about us image"
         buttonLabel="Start Your Journey"
-        buttonTo="/"
+        buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
 
@@ -31,15 +32,16 @@
         description2="Our mission is simple: to empower growing businesses with the tools they
         need to work smarter, move faster, and scale seamlessly."
         type="image"
-        imageClass="w-[600px] h-[394px] rounded-[20px] object-cover"
+        imageClass="w-full h-full rounded-[20px] object-cover"
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"
-        buttonTo="/"
+        buttonTo=""
+        @button-click="openRegisterModal"
       />
     </div>
     <!-- OUR VALUES -->
-    <div class="items-center py-20 px-30 gap-20">
+    <div class="web-container items-center py-20 px-30 gap-20">
       <CallToActionText
         title="Our"
         highlight="Values"
@@ -50,7 +52,7 @@
     </div>
 
     <!-- WATCH A DEMO -->
-    <VideoWithTitle
+    <!-- <VideoWithTitle
       title="How It"
       highlight="Works"
       titleSuffix=", Watch A"
@@ -58,6 +60,13 @@
       layout="center"
       :videoSrc="videoSrc"
       :playIcon="play_video"
+    /> -->
+        <VideoWithTitle
+      type="image"
+      title="Work, Shop, Connect, and Manage All With "
+      highlight="Sociair."
+      layout="center"
+      :imageSrc="workShopConnect"
     />
 
     <!-- SYSTEM BEHIND SUCCESS -->
@@ -66,15 +75,17 @@
       highlight="Success"
       description="All your business essentials — from customer chats to reports — come together in one connected platform. Sociair makes every tool work smarter, together."
       type="image"
-      imageClass="w-[500px] h-[468px] "
+      imageClass="w-full h-full"
       :imageSrc="SystemBehindSuccess"
       imageAlt="what we are image"
       buttonLabel="Discover the Platform"
-      buttonTo="/"
+      buttonTo=""
+      @button-click="openRegisterModal"
     />
 
     <!-- GET STARTED -->
     <GetStartedSection />
+    <BaseAuthModal :visible="showRegisterModal" :initial-modal="'register'" @close="closeRegisterModal" />
   </div>
 </template>
 
@@ -84,11 +95,23 @@ import ImageWithContent from "~/components/ImageWithContent.vue";
 import CallToActionText from "~/components/CallToActionText.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
 
-import videoSrc from "@/assets/videos/testvideo.mp4";
-import play_video from "@/assets/svgs/play_video.svg";
+// import videoSrc from "@/assets/videos/testvideo.mp4";
+// import play_video from "@/assets/svgs/play_video.svg";
+import workShopConnect from "assets/img/work-shop-connect.png";
 
-import aboutUs from "assets/svgs/aboutUs.svg";
+import aboutUs from "assets/img/aboutUs.png";
 import whatWeAre from "/assets/img/aboutUs2.png";
 import SystemBehindSuccess from "/assets/img/Group.png";
 import GridSection from "./gridSection.vue";
+import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
+
+const showRegisterModal = ref(false);
+
+const openRegisterModal = () => {
+  showRegisterModal.value = true;
+};
+
+const closeRegisterModal = () => {
+  showRegisterModal.value = false;
+};
 </script>
