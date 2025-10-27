@@ -2,7 +2,7 @@
   <div class="flex items-center justify-center gap-2 sm:gap-3 my-8 flex-wrap">
     <!-- Previous Button -->
     <button
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base"
+      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
       :disabled="currentPage === 1"
       @click="previousPage"
     >
@@ -15,7 +15,7 @@
         v-for="page in visiblePages"
         :key="page"
         :class="[
-          'min-w-[40px] sm:min-w-[44px] h-[40px] sm:h-[44px] rounded-full font-semibold transition-all duration-200 text-sm sm:text-base',
+          'min-w-[40px] sm:min-w-[44px] h-[40px] sm:h-[44px] rounded-full font-semibold transition-all duration-200 text-sm sm:text-base cursor-pointer',
           currentPage === page
             ? 'bg-[#2374E1] text-[#F0F8FE] shadow-md'
             : 'border border-[#DEEAFB] text-[#2374E1] hover:bg-[#F0F8FE] hover:border-[#2374E1]',
@@ -32,7 +32,7 @@
     <!-- Next Button -->
     <button
       :disabled="currentPage === totalPages"
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base"
+      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
       @click="nextPage"
     >
       Next

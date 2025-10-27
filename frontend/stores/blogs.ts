@@ -40,7 +40,7 @@ export const useBlogsStore = defineStore("blogs", () => {
       const response = await $api.get("/central/website/blogs", {
         params: {
           page,
-          per_page: perPage,
+          rowsPerPage: perPage,
         },
       });
       console.log('API Response:', {
