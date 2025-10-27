@@ -1,25 +1,22 @@
 <template>
   <Carousel
+    v-if="clients.length > 0"
     v-bind="carouselConfig"
     :autoplay="1500"
     :infinite="true"
     style="background: linear-gradient(3.27deg, #FBFCFE -105.87%, #FBFCFE -105.87%, rgba(253, 242, 251, 1) 224%);"
   >
-    <Slide v-for="client in clients" :key="client.name">
+    <Slide v-for="client in clients" :key="client.id">
       <img :src="client.logo" :alt="client.name" class="h-[40px]" />
     </Slide>
   </Carousel>
 </template>
 
 <script setup lang="ts">
+import { onMounted } from "vue";
 import { Carousel, Slide } from "vue3-carousel";
 import "vue3-carousel/carousel.css";
-
-import esewa from "~/assets/svgs/clients/esewa.svg";
-import annapurna_media from "~/assets/svgs/clients/annapurna-media.svg";
-import brij_cement from "~/assets/svgs/clients/brij-cement.svg";
-import cg_learning from "~/assets/svgs/clients/cg-learning.svg";
-import news_karkhana from "~/assets/svgs/clients/news-karkhana.svg";
+import { useClientStore } from "~/stores/clients";
 
 const carouselConfig = {
   itemsToShow: 3, // Show 1 item on mobile
@@ -37,26 +34,20 @@ const carouselConfig = {
   },
 };
 
-const clients = [
-  {
-    name: "eSewa",
-    logo: esewa,
-  },
-  {
-    name: "Annapurna Media",
-    logo: annapurna_media,
-  },
-  {
-    name: "Brij Cement",
-    logo: brij_cement,
-  },
-  {
-    name: "CG Learning",
-    logo: cg_learning,
-  },
-  {
-    name: "News Karkhana",
-    logo: news_karkhana,
-  },
-];
+const clientStore = useClientStore();
+
+// Mapping clients from API
+const clients = computed(() => {
+  const apiClients = clientStore.clients as any[];
+
+  return apiClients.map((client: any) => ({
+    id: client.id,
+    name: client.name || "Client",
+    logo: client.upload?.path || "",
+  }));
+});
+
+onMounted(async () => {
+  await clientStore.getClients();
+});
 </script>

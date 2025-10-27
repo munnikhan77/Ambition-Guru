@@ -55,10 +55,32 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from "vue";
 import { UButton } from "#components";
 import Grid from "~/components/Grid.vue";
 import { useBlogsStore } from "@/stores/blogs";
 
 const store = useBlogsStore();
-const posts = store.blogs.slice(0, 3);
+const posts = ref([]);
+
+async function loadBlogs() {
+  try {
+    const data = await store.getBlogs();
+    posts.value = data.slice(0, 3).map((item) => ({
+      id: item.id,
+      imageSrc: item.image || "/assets/img/default-blog.png",
+      heading: item.title || "",
+      shortDescription: item.short_description || "",
+      date: item.created_at_parsed || "",
+      detail: item.description || "",
+      slug: item.slug || "",
+    }));
+  } catch (error) {
+    console.error("Failed to load blogs:", error);
+  }
+}
+
+onMounted(() => {
+  loadBlogs();
+});
 </script>
