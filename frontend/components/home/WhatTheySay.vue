@@ -116,12 +116,11 @@ const testimonialStore = useTestimonialStore();
 // Mapping testimonials data
 const posts = computed(() => {
   return testimonialStore.testimonials.map((item: any) => ({
-    imageSrc: item.upload?.path || item.image || "/assets/img/default-user.png",
+    imageSrc: item.upload?.path || "/assets/img/default-user.png",
     description: item.content || item.description || "",
     title: item.name || item.title || "",
     titleSuffix: item.subtitle ? `, ${item.subtitle}` : "",
-    logo: item.created_by?.photo || item.company_logo || "",
-    // logo: item.logo || item.company_logo || "",
+    logo: item.upload_multiple?.path || "",
   }));
 });
 

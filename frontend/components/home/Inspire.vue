@@ -50,7 +50,7 @@
         }"
       >
         <swiper-slide
-          v-for="(post, index) in posts"
+          v-for="(post, index) in stories"
           :key="index"
           class="flex justify-center items-center px-2 sm:px-4"
         >
@@ -153,104 +153,130 @@
 <script setup lang="ts">
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Navigation, Autoplay } from "swiper/modules";
+import { useStoryStore } from "~/stores/stories";
+
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/autoplay";
 
 // Import assets
-import ag from "/assets/svgs/clients/SociairPeople/ag.svg";
-import esewa from "assets/svgs/clients/SociairPeople/eSewa.svg";
-import npl from "/assets/svgs/clients/SociairPeople/npl.svg";
+// import ag from "/assets/svgs/clients/SociairPeople/ag.svg";
+// import esewa from "assets/svgs/clients/SociairPeople/eSewa.svg";
+// import npl from "/assets/svgs/clients/SociairPeople/npl.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
 
-const posts = [
-  {
-    imageSrc: ag,
-    description:
-      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
-    name: "Ambition Guru",
-    location: "Durbarmarg, Kathmandu",
-  },
-  {
-    imageSrc: esewa,
-    description:
-      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
-    name: "eSewa",
-    location: "Pulchowk, Lalitpur",
-  },
-  {
-    imageSrc: npl,
-    description:
-      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
-    name: "National Path Lab",
-    location: "Laxmi Narayan Temple, Tangal Kathmandu",
-  },
-  {
-    imageSrc: ag,
-    description:
-      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
-    name: "Ambition Guru",
-    location: "Durbarmarg, Kathmandu",
-  },
-  {
-    imageSrc: esewa,
-    description:
-      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
-    name: "eSewa",
-    location: "Pulchowk, Lalitpur",
-  },
-  {
-    imageSrc: npl,
-    description:
-      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
-    name: "National Path Lab",
-    location: "Laxmi Narayan Temple, Tangal Kathmandu",
-  },
-  {
-    imageSrc: ag,
-    description:
-      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
-    name: "Ambition Guru",
-    location: "Durbarmarg, Kathmandu",
-  },
-  {
-    imageSrc: esewa,
-    description:
-      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
-    name: "eSewa",
-    location: "Pulchowk, Lalitpur",
-  },
-  {
-    imageSrc: npl,
-    description:
-      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
-    name: "National Path Lab",
-    location: "Laxmi Narayan Temple, Tangal Kathmandu",
-  },
+const storyStore = useStoryStore();
 
-  {
-    imageSrc: ag,
-    description:
-      "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
-    name: "Ambition Guru",
-    location: "Durbarmarg, Kathmandu",
-  },
-  {
-    imageSrc: esewa,
-    description:
-      "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
-    name: "eSewa",
-    location: "Pulchowk, Lalitpur",
-  },
-  {
-    imageSrc: npl,
-    description:
-      "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
-    name: "National Path Lab",
-    location: "Laxmi Narayan Temple, Tangal Kathmandu",
-  },
-];
+const stories = computed(() => {
+  const apiStories = storyStore.stories as any[];
+  
+  if (!apiStories || apiStories.length === 0) {
+    return [];
+  }
+
+  return apiStories.map((story: any) => ({
+    id: story.id,
+    name: story.company_name || "Company",
+    description: story.content || "",
+    location: story.company_address || "",
+    imageSrc: story.upload?.path || "",
+  }));
+});
+
+onMounted(async () => {
+  if (storyStore.stories.length === 0) {
+    await storyStore.getStories();
+  }
+});
+
+// const posts = [
+//   {
+//     imageSrc: ag,
+//     description:
+//       "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+//     name: "Ambition Guru",
+//     location: "Durbarmarg, Kathmandu",
+//   },
+//   {
+//     imageSrc: esewa,
+//     description:
+//       "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+//     name: "eSewa",
+//     location: "Pulchowk, Lalitpur",
+//   },
+//   {
+//     imageSrc: npl,
+//     description:
+//       "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+//     name: "National Path Lab",
+//     location: "Laxmi Narayan Temple, Tangal Kathmandu",
+//   },
+//   {
+//     imageSrc: ag,
+//     description:
+//       "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+//     name: "Ambition Guru",
+//     location: "Durbarmarg, Kathmandu",
+//   },
+//   {
+//     imageSrc: esewa,
+//     description:
+//       "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+//     name: "eSewa",
+//     location: "Pulchowk, Lalitpur",
+//   },
+//   {
+//     imageSrc: npl,
+//     description:
+//       "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+//     name: "National Path Lab",
+//     location: "Laxmi Narayan Temple, Tangal Kathmandu",
+//   },
+//   {
+//     imageSrc: ag,
+//     description:
+//       "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+//     name: "Ambition Guru",
+//     location: "Durbarmarg, Kathmandu",
+//   },
+//   {
+//     imageSrc: esewa,
+//     description:
+//       "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+//     name: "eSewa",
+//     location: "Pulchowk, Lalitpur",
+//   },
+//   {
+//     imageSrc: npl,
+//     description:
+//       "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+//     name: "National Path Lab",
+//     location: "Laxmi Narayan Temple, Tangal Kathmandu",
+//   },
+
+//   {
+//     imageSrc: ag,
+//     description:
+//       "Every idea starts small, but with support and community, it grows. Sociair has helped countless individuals and businesses turn their dreams into reality, whether it’s selling online, reaching new customers, or connecting with loved ones. These stories show us the power of technology when it’s designed to serve people first.",
+//     name: "Ambition Guru",
+//     location: "Durbarmarg, Kathmandu",
+//   },
+//   {
+//     imageSrc: esewa,
+//     description:
+//       "Behind every order, chat, and connection, there’s a story of someone making life easier. From small businesses growing online to friends staying close, Sociair is full of little wins that inspire us every day. These stories remind us why we started, and why we keep building a platform that cares for people.",
+//     name: "eSewa",
+//     location: "Pulchowk, Lalitpur",
+//   },
+//   {
+//     imageSrc: npl,
+//     description:
+//       "Sociair isn’t just an app, it’s a place where stories come alive. From entrepreneurs finding their first customer to families staying connected across distances, every experience inspires us to do more. These stories are about trust, growth, and togetherness, reminding us that when people connect, amazing things can happen.",
+//     name: "National Path Lab",
+//     location: "Laxmi Narayan Temple, Tangal Kathmandu",
+//   },
+// ];
 
 // scale and fade cards based on progress
 function onProgress(swiper: any) {
