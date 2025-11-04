@@ -120,7 +120,7 @@ const posts = computed(() => {
     description: item.content || item.description || "",
     title: item.name || item.title || "",
     titleSuffix: item.subtitle ? `, ${item.subtitle}` : "",
-    logo: item.upload_multiple?.path || "",
+    logo: item.upload_multiple[0]?.path || "",
   }));
 });
 
