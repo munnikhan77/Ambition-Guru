@@ -133,7 +133,7 @@
       >
         <button
           v-if="showGoToTop"
-          class="w-12 h-12 flex items-center justify-center fixed bottom-8 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
+          class="w-12 h-12 flex items-center justify-center fixed bottom-20 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
           aria-label="Go to top"
           @click="goToTop"
         >
