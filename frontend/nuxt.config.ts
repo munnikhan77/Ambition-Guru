@@ -80,6 +80,11 @@ export default defineNuxtConfig({
           async: true,
           defer: true,
         },
+        {
+          src: "https://chat-website.sociair.io/profile/inject.js?host=https://qa.sociair.io",
+          "data-domain": "47",
+          defer: true,
+        },
       ],
     },
   },
