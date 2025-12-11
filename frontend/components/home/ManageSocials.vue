@@ -14,7 +14,7 @@
         :imageSrc="socialMedia"
         imageAlt="Sociair Call Page Module"
         buttonLabel="Connect Profiles"
-        buttonTo="modules/socialmedia"
+        buttonTo="/modules/socialmedia"
       />
 
       <div class="web-container">
