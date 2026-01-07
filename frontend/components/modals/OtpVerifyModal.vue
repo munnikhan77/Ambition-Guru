@@ -10,7 +10,15 @@
         class="absolute top-1 right-1 p-1 hover:opacity-70 transition-opacity cursor-pointer"
         @click="$emit('close')"
       >
-        ✕
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M18 6L6 18M6 6L18 18"
+            stroke="#154687"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
 
       <h2 class="text-xl font-semibold text-[#154687] text-center">
@@ -29,7 +37,7 @@
           type="text"
           maxlength="6"
           placeholder="Enter OTP"
-          class="w-full border border-[#2374E1] rounded-full px-6 py-3 text-center tracking-widest text-lg"
+          class="w-full border border-blue-100 rounded-full px-6 py-3 text-center tracking-widest text-lg focus:outline-none"
         />
 
         <div class="text-center">
@@ -113,9 +121,7 @@
         mobile_number: props.phone!,
         otp: otp.value,
       });
-      Toast.success("Registration successfull");
       emit("verified");
-      emit("close");
     } catch (err) {
       console.error(err);
       Toast.error("Invalid or Expired OTP entered");

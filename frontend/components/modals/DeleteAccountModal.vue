@@ -12,13 +12,21 @@
           aria-label="Close"
           @click="$emit('close')"
         >
-          ✕
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="#154687"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
 
-        <div class="flex flex-col gap-3 items-center">
+        <div class="flex flex-col gap-3">
           <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
           <h2 class="text-xl font-semibold text-[#154687]">Delete Account</h2>
-          <p class="text-gray-500 text-sm text-center">
+          <p class="text-gray-500 text-sm">
             Please confirm your mobile number and give a reason for account
             deletion.
           </p>
@@ -31,7 +39,7 @@
             <label class="text-gray-500 text-sm font-medium pl-4">
               Mobile Number <span class="text-red-500 font-bold">*</span>
             </label>
-            <div class="bg-white border border-red-200 rounded-full px-6 py-4">
+            <div class="bg-white border border-blue-100 rounded-full px-6 py-4">
               <input
                 v-model="deleteForm.phone"
                 required
@@ -53,14 +61,14 @@
               required
               placeholder="Enter your reason..."
               rows="4"
-              class="w-full border border-red-200 rounded-2xl px-6 py-4 bg-white outline-none text-gray-700 text-sm resize-none"
+              class="w-full border border-blue-100 rounded-2xl px-6 py-4 bg-white outline-none text-gray-700 text-sm resize-none"
             />
           </div>
 
           <!-- Next -->
           <button
             type="submit"
-            class="bg-red-500 text-white rounded-full py-3 text-lg font-medium w-full mt-2 cursor-pointer"
+            class="bg-[#2374E1] text-white rounded-full py-3 text-lg font-medium w-full mt-2 cursor-pointer"
             :disabled="isDeleting"
           >
             {{ isDeleting ? "Finding tenants..." : "Next" }}
@@ -82,7 +90,15 @@
           aria-label="Close"
           @click="$emit('close')"
         >
-          ✕
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="#154687"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
 
         <TenantsDeletionListModal
@@ -105,7 +121,15 @@
           aria-label="Close"
           @click="$emit('close')"
         >
-          ✕
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18 6L6 18M6 6L18 18"
+              stroke="#154687"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
 
         <h3 class="text-center text-2xl font-semibold text-[#154687]">
@@ -160,7 +184,7 @@
 
         <!-- Confirm Button -->
         <button
-          class="bg-[#154687] text-white rounded-full py-3 text-lg font-medium w-full mt-2"
+          class="bg-[#2374E1] text-white rounded-full py-3 text-lg font-medium w-full mt-2"
           :disabled="!otp"
           @click="confirmDelete"
         >

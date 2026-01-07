@@ -54,7 +54,7 @@
                 v-model="username"
                 type="text"
                 placeholder="Enter your username, email or number"
-                class="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                class="w-full px-4 py-3 border border-blue-100 rounded-full focus:outline-none"
               >
             </div>
 

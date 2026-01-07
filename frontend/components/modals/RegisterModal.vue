@@ -210,8 +210,6 @@
       Toast.success(`OTP code has been sent to ${userData.phone}`);
 
       emit("show-otp", userData.phone, userData.name, userData.email);
-      // emit("show-success");
-      emit("close");
     } catch (err) {
       console.error(err);
       Toast.error("Registration Failed");
