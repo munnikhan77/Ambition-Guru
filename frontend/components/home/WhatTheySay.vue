@@ -1,5 +1,6 @@
 <template>
   <div
+    v-if="posts.length"
     class="lg:px-40"
     style="
       background: linear-gradient(

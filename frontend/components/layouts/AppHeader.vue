@@ -458,11 +458,6 @@
     closeLoginModal();
   };
 
-  const handleRegisterSuccess = () => {
-    showRegisterModal.value = false;
-    showSuccessModal.value = true;
-  };
-
   const closeSuccessModal = () => {
     showSuccessModal.value = false;
   };
@@ -520,7 +515,7 @@
 
   const handleOtpVerified = () => {
     showOtpModal.value = false;
-    // further actions
+    showSuccessModal.value = true;
   };
 
   onMounted(() => {
