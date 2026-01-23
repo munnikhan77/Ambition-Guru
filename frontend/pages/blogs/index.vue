@@ -36,6 +36,7 @@
     </div>
     <!-- Blog Grid -->
     <div
+      v-if="posts.length"
       id="featured-posts"
       class="web-container px-4 md:px-8 lg:px-30 pb-20"
       style="

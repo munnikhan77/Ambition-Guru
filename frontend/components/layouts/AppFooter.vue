@@ -188,14 +188,14 @@ const footerNavItems = [
   {
     title: "Modules",
     modules: [
-      { label: "Social Media", to: "modules/socialmedia" },
-      { label: "Ecommerce", to: "modules/ecommerce" },
-      { label: "Tickets", to: "modules/ticket" },
-      { label: "Chats", to: "modules/chat" },
-      { label: "Calls", to: "modules/call" },
+      { label: "Social Media", to: "/modules/socialmedia" },
+      { label: "Ecommerce", to: "/modules/ecommerce" },
+      { label: "Tickets", to: "/modules/ticket" },
+      { label: "Chats", to: "/modules/chat" },
+      { label: "Calls", to: "/modules/call" },
 
-      // { label: "Chat", to: "modules/chat" },
-      // { label: "Calls", to: "modules/call" },
+      // { label: "Chat", to: "/modules/chat" },
+      // { label: "Calls", to: "/modules/call" },
       // { label: "Deals", to: "" },
       // { label: "Accounting", to: "" },
       // { label: "Sales", to: "" },

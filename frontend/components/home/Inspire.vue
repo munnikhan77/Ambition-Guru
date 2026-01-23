@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 bg-[#FBFCFE] overflow-x-hidden">
+  <section v-if="stories.length" class="py-20 bg-[#FBFCFE] overflow-x-hidden">
     <CallToActionText
       title="We Have Stories To"
       highlight="Inspire"
@@ -7,7 +7,7 @@
       layout="center"
     />
 
-    <div class="relative w-full max-w-screen-2xl mx-auto mt-10 h-[450px]">
+    <div class="relative w-full max-w-screen-2xl mx-auto mt-10 h-auto">
       <!-- Custom Prev Button -->
       <button
         class="hidden swiper-button-prev-custom absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:flex items-center justify-center transition-all duration-300 cursor-pointer rounded-full"
@@ -24,10 +24,10 @@
 
       <!-- Swiper -->
       <swiper
-        :loop="true"
+        v-if="stories.length > 0"
+        :loop="stories.length > 3"
         :centeredSlides="true"
         :watchSlidesProgress="true"
-        :loopedSlides="3"
         :navigation="{
           nextEl: '.swiper-button-next-custom',
           prevEl: '.swiper-button-prev-custom',
@@ -42,11 +42,11 @@
         @setTransition="onSetTransition"
         class="testimonial-swiper"
         :breakpoints="{
-          320: { slidesPerView: 1, spaceBetween: -20 }, // Mobile
-          640: { slidesPerView: 1.2, spaceBetween: -100 }, // Small tablets
-          768: { slidesPerView: 1.5, spaceBetween: -100 }, // Tablets
-          1024: { slidesPerView: 2, spaceBetween: -100 }, // Small desktops
-          1280: { slidesPerView: 2.2, spaceBetween: -100 }, // Large screens
+          320: { slidesPerView: 1, spaceBetween: -20 },
+          640: { slidesPerView: 1.2, spaceBetween: -100 },
+          768: { slidesPerView: 1.5, spaceBetween: -100 },
+          1024: { slidesPerView: 2, spaceBetween: -100 },
+          1280: { slidesPerView: 2.2, spaceBetween: -100 },
         }"
       >
         <swiper-slide
@@ -330,7 +330,7 @@ function onSetTransition(swiper: any, transition: number) {
 
 .testimonial-swiper .swiper-slide {
   width: 100%;
-  height: 30rem;
+  height: auto;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -344,8 +344,8 @@ function onSetTransition(swiper: any, transition: number) {
 } */
 
 .testimonial-card {
-  width: 43.75rem;
-  height: auto;
+  width: 100%;
+  max-width: 700px;
   display: flex;
   flex-direction: column;
 }

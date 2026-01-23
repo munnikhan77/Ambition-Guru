@@ -1,5 +1,5 @@
 <template>
-  <div class="py-12 sm:py-16 lg:py-20 px-4 web-container">
+  <div v-if="posts.length" class="py-12 sm:py-16 lg:py-20 px-4 web-container">
     <div
       class="flex flex-col md:flex-row md:items-center md:justify-between p-8"
     >
