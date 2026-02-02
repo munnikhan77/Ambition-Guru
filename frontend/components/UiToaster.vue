@@ -75,12 +75,12 @@
     CheckmarkCircle02Icon,
     HugeiconsIcon,
   } from "@hugeicons-pro/core-stroke-rounded";
-  import { useToast } from "~/composables/useToast";
+  import { useCustomToast } from "~/composables/useCustomToast";
 
   import DOMPurify from "dompurify";
   // import DynamicHugeIcon from "./DynamicHugeIcon.vue";
 
-  const { toasts, pauseTimer, resumeTimer, closeToast } = useToast();
+  const { toasts, pauseTimer, resumeTimer, closeToast } = useCustomToast();
   const router = useRouter();
 
   const sanitizeHtml = (html: string) => {

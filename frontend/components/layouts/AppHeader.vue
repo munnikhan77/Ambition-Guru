@@ -161,7 +161,7 @@
           <UButton
             label="Register"
             class="bg-[#2374E1] px-4 xl:px-[32px] py-[12px] text-[#F0F8FE] rounded-[100px] hover:bg-[#1E63C7] transition-colors font-semibold xl:text-base cursor-pointer"
-            @click="openRegisterModal"
+            @click="navigateTo('/register')"
           />
         </div>
       </nav>
@@ -335,7 +335,7 @@
 <script setup lang="ts">
   import { useRoute } from "#imports";
   import { onBeforeUnmount, onMounted, ref } from "vue";
-  // import { useToast } from "@/composables/useToast";
+  // import { useCustomToast } from "@/composables/useCustomToast";
   import type { LoginDataItem } from "@/interfaces/loginInterface";
   import arrowDownIcon from "assets/svgs/arrow-down.svg";
   import callIcon from "assets/svgs/icons/callIcon.svg";
@@ -365,7 +365,7 @@
   const otpUserEmail = ref("");
 
   const tenantList = ref<LoginDataItem[]>([]);
-  // const { Toast } = useToast();
+  // const { Toast } = useCustomToast();
 
   const navItems = [
     { label: "Home", to: "/" },

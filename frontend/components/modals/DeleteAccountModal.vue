@@ -196,7 +196,7 @@
 </template>
 
 <script setup lang="ts">
-  import { useToast } from "@/composables/useToast";
+  import { useCustomToast } from "@/composables/useCustomToast";
   import { useFormStore } from "@/stores/forms";
   import { computed, onUnmounted, ref, watch } from "vue";
   import TenantsDeletionListModal from "./TenantsDeletionListModal.vue";
@@ -207,7 +207,7 @@
   const emit = defineEmits(["close", "delete-success"]);
 
   const formStore = useFormStore();
-  const { Toast } = useToast();
+  const { Toast } = useCustomToast();
 
   const step = ref<"delete" | "tenant" | "otp">("delete");
 
