@@ -15,7 +15,7 @@
         >
           <!-- Logo inside clock -->
           <img
-            src="/assets/clock-icons/sociair-logo.svg"
+            src="/assets/clock-icons/sociair-new-logo.svg"
             alt="Sociair logo"
             class="absolute w-[126.72px] h-8 opacity-40 select-none"
             style="top: 430px; left: 228px"

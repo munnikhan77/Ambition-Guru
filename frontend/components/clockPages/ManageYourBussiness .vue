@@ -5,7 +5,7 @@
       <div class="left-column flex flex-col items-center gap-10 md:w-1/2">
         <div class="clock-container relative w-[581.25px] h-[581.25px] flex-shrink-0 md:scale-75 lg:scale-100">
           <!-- <img src="/assets/clock-icons/clock-bg.svg" alt="Clock background" class="absolute inset-0 w-full h-full rounded-full border-[2.5px] border-white backdrop-blur-sm"> -->
-          <img src="/assets/clock-icons/sociair-logo.svg" alt="Sociair logo" class="absolute w-[126.72px] h-8 opacity-40" style="top: 430px; left: 228.62px;">
+          <img src="/assets/clock-icons/sociair-new-logo.svg" alt="Sociair logo" class="absolute w-[126.72px] h-8 opacity-40" style="top: 430px; left: 228.62px;">
 
           <div class="clock-hands absolute" style="top: 176px; left: 167.62px; width: 182.23px; height: 131.23px;">
             <img src="/assets/clock-icons/hour-hand.svg" alt="Clock hour hand" class="absolute" style="top: 17.97px; left: 122.62px;">
