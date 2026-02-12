@@ -22,7 +22,7 @@
       </button>
 
       <div class="flex flex-col items-center gap-2">
-        <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
+        <img src="/assets/svgs/sociair-new-logo.svg" alt="Logo" class="w-28" />
         <h2 class="text-2xl font-bold text-gray-700">Enter Password</h2>
       </div>
 

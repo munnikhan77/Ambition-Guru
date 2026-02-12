@@ -8,7 +8,7 @@
         <div class="flex-shrink-0">
           <NuxtLink to="/" class="flex items-center space-x-2">
             <img
-              src="/assets/svgs/sociair-logo.svg"
+              src="/assets/svgs/sociair-new-logo.svg"
               alt="Sociair Logo"
               class="h-[28px] sm:h-[32px]"
               loading="lazy"

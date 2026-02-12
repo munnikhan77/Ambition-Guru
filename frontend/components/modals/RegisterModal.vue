@@ -28,7 +28,7 @@
 
         <!-- Header -->
         <div class="flex flex-col gap-3">
-          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
+          <img src="/assets/svgs/sociair-new-logo.svg" alt="Logo" class="w-28" />
           <p class="text-lg font-semibold text-gray-700">
             <span
               class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
