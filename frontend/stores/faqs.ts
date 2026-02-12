@@ -11,7 +11,7 @@
         try {
           const response = await $api.get("/central/website/faqs");
           faqs.value = response.data.data || [];
-          return faqs.value;
+          return faqs.value.reverse();
         } catch (err) {
           console.error("Error fetching FAQs:", err);
           throw err;

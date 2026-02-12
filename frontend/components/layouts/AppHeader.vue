@@ -8,7 +8,7 @@
         <div class="flex-shrink-0">
           <NuxtLink to="/" class="flex items-center space-x-2">
             <img
-              src="/assets/svgs/sociair-logo.svg"
+              src="/assets/svgs/sociair-new-logo.svg"
               alt="Sociair Logo"
               class="h-[28px] sm:h-[32px]"
               loading="lazy"
@@ -230,6 +230,8 @@
                 <NuxtLink
                   v-for="mod in modules"
                   :key="mod.label"
+                  v-motion
+                  :hovered="{ scale: 1.05 }"
                   :to="mod.to"
                   class="flex items-start gap-3 p-3 rounded-lg hover:bg-[#F0F8FE] transition-colors"
                   @click="closeMobileMenu"
