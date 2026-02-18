@@ -24,7 +24,7 @@
         </button>
 
         <div class="flex flex-col gap-3">
-          <img src="/assets/svgs/sociair-logo.svg" alt="Logo" class="w-28" />
+          <img src="/assets/svgs/sociair-new-logo.svg" alt="Logo" class="w-28" />
           <h2 class="text-xl font-semibold text-[#154687]">Delete Account</h2>
           <p class="text-gray-500 text-sm">
             Please confirm your mobile number and give a reason for account

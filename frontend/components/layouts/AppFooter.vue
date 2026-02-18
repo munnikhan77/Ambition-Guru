@@ -4,7 +4,7 @@
         <div class="flex flex-col gap-10">
           <NuxtLink to="/" class="flex items-center space-x-2">
             <img
-              src="/assets/svgs/sociair-logo.svg"
+              src="/assets/svgs/sociair-new-logo.svg"
               alt="Sociair Logo"
               class="h-[50.5px]"
               loading="lazy"
