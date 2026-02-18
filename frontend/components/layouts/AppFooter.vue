@@ -120,7 +120,7 @@
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
       <p class="P3 text-[#DEEAFB] text-center">
-        2025 &copy; All Rights Reserved
+        {{ new Date().getFullYear() }} &copy; All Rights Reserved
       </p>
       <!-- Floating Go to Top Button -->
       <transition
