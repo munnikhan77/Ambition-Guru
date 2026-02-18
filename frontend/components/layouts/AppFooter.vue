@@ -119,6 +119,7 @@
       </div>
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
+
       <p class="P3 text-[#DEEAFB] text-center">
         {{ new Date().getFullYear() }} &copy; All Rights Reserved
       </p>
