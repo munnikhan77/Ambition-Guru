@@ -101,7 +101,12 @@ const otpDigits = ref<string[]>(["", "", "", "", "", ""]);
 const otpInputs = ref<(HTMLInputElement | null)[]>([]);
 const resendCooldown = ref(0);
 
-// Mask email for display
+const formatTime = (seconds: number) => {
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+  return `${min}:${sec.toString().padStart(2, "0")}`;
+};
+
 const maskedEmail = computed(() => {
   const email = registrationForm.value.email || "";
   if (!email) return "";
@@ -116,22 +121,18 @@ const maskedEmail = computed(() => {
   return `${maskedUsername}@${domain}`;
 });
 
-// Check if all OTP digits are filled
 const isOtpComplete = computed(() => {
   return otpDigits.value.every((digit) => digit.trim() !== "");
 });
 
-// Get complete OTP string
 const otpCode = computed(() => {
   return otpDigits.value.join("");
 });
 
-// Handle input in OTP boxes
 const handleOtpInput = (event: Event, index: number) => {
   const input = event.target as HTMLInputElement;
   const value = input.value;
 
-  // Only allow numbers
   if (!/^\d*$/.test(value)) {
     otpDigits.value[index] = "";
     return;
@@ -139,13 +140,11 @@ const handleOtpInput = (event: Event, index: number) => {
 
   otpDigits.value[index] = value;
 
-  // Auto-advance to next input
   if (value && index < 5) {
     otpInputs.value[index + 1]?.focus();
   }
 };
 
-// Handle backspace and arrow keys
 const handleKeyDown = (event: KeyboardEvent, index: number) => {
   if (event.key === "Backspace" && !otpDigits.value[index] && index > 0) {
     otpInputs.value[index - 1]?.focus();
@@ -156,7 +155,6 @@ const handleKeyDown = (event: KeyboardEvent, index: number) => {
   }
 };
 
-// Handle paste event
 const handlePaste = (event: ClipboardEvent) => {
   event.preventDefault();
   const pastedData = event.clipboardData?.getData("text") || "";
@@ -168,7 +166,6 @@ const handlePaste = (event: ClipboardEvent) => {
     }
   });
 
-  // Focus the next empty input or the last one
   const nextEmptyIndex = otpDigits.value.findIndex((d) => !d);
   if (nextEmptyIndex !== -1) {
     otpInputs.value[nextEmptyIndex]?.focus();
@@ -177,7 +174,6 @@ const handlePaste = (event: ClipboardEvent) => {
   }
 };
 
-// Verify OTP
 const handleVerifyOtp = async () => {
   if (!isOtpComplete.value) {
     Toast.error("Please enter the complete OTP code");
@@ -208,7 +204,6 @@ const handleVerifyOtp = async () => {
   }
 };
 
-// Resend OTP
 const handleResendOtp = async () => {
   if (resendCooldown.value > 0) return;
 
@@ -216,7 +211,6 @@ const handleResendOtp = async () => {
     await registrationStore.generateOtp(registrationForm.value);
     Toast.success("OTP code has been resent to your email");
 
-    // Start cooldown
     resendCooldown.value = 60;
     const interval = setInterval(() => {
       resendCooldown.value--;
@@ -230,7 +224,6 @@ const handleResendOtp = async () => {
   }
 };
 
-// Auto-focus first input on mount
 onMounted(() => {
   otpInputs.value[0]?.focus();
 });

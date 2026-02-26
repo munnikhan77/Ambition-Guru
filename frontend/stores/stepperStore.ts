@@ -1,13 +1,22 @@
 import { defineStore } from "pinia"
-import { ref } from "vue"
+import { ref, watch, onMounted } from "vue"
 
 export const useStepperStore = defineStore("step", () => {
-  const currentStep = useCookie<number>("currentStep", { 
-    default: () => 0,
-    maxAge: 60 * 60 * 24,
-  })
-  
+  const currentStep = ref(0)
   const totalSteps = ref(6)
+
+  onMounted(() => {
+    const savedStep = localStorage.getItem("currentStep")
+    if (savedStep !== null) {
+      currentStep.value = Number(savedStep)
+    }
+  })
+
+  watch(currentStep, (newStep) => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("currentStep", String(newStep))
+    }
+  })
 
   const nextStep = () => {
     if (currentStep.value < totalSteps.value) {

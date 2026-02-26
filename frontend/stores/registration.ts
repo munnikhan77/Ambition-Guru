@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { RegistrationForm } from "~/interfaces/registrationInterface";
+// import { useStepperStore } from "~/stores/stepperStore";
 
 export const useRegistrationStore = defineStore("form", () => {
   const registrationForm = ref<RegistrationForm>({
@@ -16,16 +17,25 @@ export const useRegistrationStore = defineStore("form", () => {
   const loading = ref<boolean>(false);
 
   const STORAGE_KEY = "registration-form";
-  const tenantCreated = ref(false);
 
-  // Save to localStorage (browser only)
+  const tenantCreationStarted = ref(false);
+  const databaseMigrating = ref(false);
+  const databaseSeeding = ref(false);
+  const userCreating = ref(false);
+  const tenantCreationCompleted = ref(false);
+  const setupMessage = ref("");
+  const setupProgress = ref(0);
+  const tenantId = ref("");
+  const userInvitationLink = ref("");
+
+  // const stepperStore = useStepperStore();
+
   const saveToLocal = () => {
     if (typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(registrationForm.value));
     }
   };
 
-  // Restore from localStorage (browser only)
   const restoreFromLocal = () => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -38,7 +48,6 @@ export const useRegistrationStore = defineStore("form", () => {
     }
   };
 
-  // Clear localStorage (browser only)
   const clearLocal = () => {
     if (typeof window !== "undefined") {
       localStorage.removeItem(STORAGE_KEY);
@@ -52,6 +61,8 @@ export const useRegistrationStore = defineStore("form", () => {
       domain_name: "",
       extra: {},
     };
+    setupMessage.value = "";
+    setupProgress.value = 0;
   };
 
   const generateOtp = async (formData: { name: string; email?: string }) => {
@@ -89,7 +100,9 @@ export const useRegistrationStore = defineStore("form", () => {
       loading.value = false;
     }
   };
+
   const submitRegistration = async (payload: RegistrationForm) => {
+    tenantCreationStarted.value = true;
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
@@ -107,12 +120,81 @@ export const useRegistrationStore = defineStore("form", () => {
     try {
       const response = await $api.post(
         `/central/website/create-tenant/${registrationId}`,
+        { tenant_id: tenantId },
       );
-      tenantCreated.value = true;
+      tenantId.value = response?.data?.data?.tenant_id;
+      listenForTenantSetupJob(tenantId.value);
       return response.data;
     } finally {
       loading.value = false;
+      // stepperStore.setCurrentStep(0);
     }
+  };
+
+  // const getUserInvitationLink = async (tenantId: string) => {
+  //   const { $api } = useNuxtApp();
+  //   loading.value = true;
+
+  //   try {
+  //     const response = await $api.post(
+  //       `/central/website/get-user-invitation-link/${tenantId}`,
+  //     );
+  //     userInvitationLink.value = response?.data?.invitation_link;
+  //     tenantCreationCompleted.value = true;
+  //     return response.data;
+  //   } finally {
+  //     loading.value = false;
+  //   }
+  // };
+
+  const listenForTenantSetupJob = (tenantId: string) => {
+    if (!tenantId) return;
+
+    const { $socket } = useNuxtApp();
+    const channelName = `tenant_setup_${tenantId}`;
+
+    if (!$socket.connected) {
+      $socket.connect();
+    }
+
+    $socket.leave(channelName);
+
+    $socket
+      .channel(channelName)
+      .listen(
+        "\\Modules\\Central\\Events\\SendSocketForTenantSetupProgress",
+        (event: any) => {
+          console.log("Tenant setup event:", event);
+
+          setupMessage.value = event.message;
+          setupProgress.value = event.progress;
+
+          switch (event.step) {
+            case "migration-started":
+              databaseMigrating.value = true;
+              break;
+
+            case "seeding-started":
+              databaseSeeding.value = true;
+              break;
+
+            case "user-creation-started":
+              userCreating.value = true;
+              break;
+
+            case "tenant-creation-completed":
+              // getUserInvitationLink(tenantId);
+              break;
+              
+            case "user-invitation-generated":
+              if (event.extra?.invitation_url) {
+                userInvitationLink.value = event.extra.invitation_url;
+                tenantCreationCompleted.value = true;
+              }
+              break;
+          }
+        },
+      );
   };
 
   return {
@@ -126,6 +208,13 @@ export const useRegistrationStore = defineStore("form", () => {
     checkDomainExist,
     submitRegistration,
     createTenant,
-    tenantCreated
+    setupMessage,
+    setupProgress,
+    tenantCreationStarted,
+    databaseMigrating,
+    databaseSeeding,
+    userCreating,
+    tenantCreationCompleted,
+    userInvitationLink,
   };
 });
