@@ -749,9 +749,9 @@
   integrity sha512-Bfkfsqx2NNFSRUsskTiq7qGNQc+gOTf0I7jx2UaQeuhTxAiIDLsjhuOFvm96APVM0S3L7VaVz2MmasdC5ri31Q==
 
 "@hugeicons/vue@^1.0.3":
-  version "1.0.3"
-  resolved "https://npm.hugeicons.com/@hugeicons/vue/-/vue-1.0.3.tgz"
-  integrity sha512-DF9A277Ej4Eahu11Hkd3v6V0eZ1NHWZWs9OOByJaxGekgG8q7DAbkhltIo3bqsoxVprxaKSX3Mmn5a2dyzLsHA==
+  version "1.0.4"
+  resolved "https://registry.yarnpkg.com/@hugeicons/vue/-/vue-1.0.4.tgz#f333e5ac034acb7f6b976141b261ae2dab40f6d0"
+  integrity sha512-OtFEXbyW5jYUig98C/n/HygktLvfF5Ga6nN6gK8R0E0jCrVw3EfgoZZVXqo+xGxyIjH5R1wdbg6nJrtf6mzLKQ==
 
 "@humanfs/core@^0.19.1":
   version "0.19.1"
