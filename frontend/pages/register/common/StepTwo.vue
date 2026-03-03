@@ -57,7 +57,7 @@
       </div>
     </div>
 
-    <StepperFooter />
+    <StepperFooter :can-proceed="isOptionSelected" />
   </div>
 </template>
 
@@ -127,6 +127,8 @@ const othersSelected = computed(
 
 const selectOption = (index: number) => {
   const option = options.value[index];
+  
+  if(!option) return;
 
   if (option.id === "others") {
     options.value.forEach((o, i) => (o.selected = i === index));
@@ -139,6 +141,14 @@ const selectOption = (index: number) => {
   }
 };
 
+const isOptionSelected = computed(() => {
+  const anySelected = options.value.some(o => o.selected && o.id !== 'others');
+
+  const others = options.value.find(o => o.id === 'others')?.selected;
+  const othersFilled = others && otherInput.value.trim().length > 0;
+
+  return anySelected || othersFilled || false;
+});
 const selectedOptions = computed(() => {
   return options.value
     .filter((o) => o.selected && o.id !== "others")
@@ -147,16 +157,40 @@ const selectedOptions = computed(() => {
 
 watch(
   [selectedOptions, otherInput],
-  ([options, others]) => {
+  ([opts, others]) => {
     if (isRestoring.value) return;
 
     registrationStore.registrationForm.extra.step2 = {
-      options: options,
-      others: otherInput.value ? others : "",
+      options: opts,
+      others: others || "",
     };
 
     registrationStore.saveToLocal();
   },
-  { immediate: true },
+  { deep: true }
 );
+
+onMounted(() => {
+  isRestoring.value = true;
+
+  registrationStore.restoreFromLocal();
+
+  const step2 = registrationStore.registrationForm.extra?.step2;
+
+  if (step2) {
+    options.value.forEach((o) => {
+      o.selected = step2.options?.includes(o.title) || false;
+    });
+
+    if (step2.others) {
+      const othersOption = options.value.find((o) => o.id === "others");
+      if (othersOption) {
+        othersOption.selected = true;
+        otherInput.value = step2.others;
+      }
+    }
+  }
+
+  isRestoring.value = false;
+});
 </script>

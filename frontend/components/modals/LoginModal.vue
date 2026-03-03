@@ -74,7 +74,7 @@
             Don't have an account?
             <a
               class="text-[#2374E1] font-medium cursor-pointer"
-              @click="$emit('show-register')"
+              @click="$router.push('/register')"
               >Register Now</a
             >
           </p>

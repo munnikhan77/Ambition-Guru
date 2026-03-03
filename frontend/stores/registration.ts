@@ -3,6 +3,13 @@ import { ref } from "vue";
 import type { RegistrationForm } from "~/interfaces/registrationInterface";
 // import { useStepperStore } from "~/stores/stepperStore";
 
+interface TenantSetupEvent {
+  message: string;
+  progress: number;
+  step: string;
+  extra?: Record<string, unknown>;
+}
+
 export const useRegistrationStore = defineStore("form", () => {
   const registrationForm = ref<RegistrationForm>({
     name: "",
@@ -118,10 +125,7 @@ export const useRegistrationStore = defineStore("form", () => {
     loading.value = true;
 
     try {
-      const response = await $api.post(
-        `/central/website/create-tenant/${registrationId}`,
-        { tenant_id: tenantId },
-      );
+      const response = await $api.post(`/central/website/create-tenant/${registrationId}`);
       tenantId.value = response?.data?.data?.tenant_id;
       listenForTenantSetupJob(tenantId.value);
       return response.data;
@@ -163,7 +167,7 @@ export const useRegistrationStore = defineStore("form", () => {
       .channel(channelName)
       .listen(
         "\\Modules\\Central\\Events\\SendSocketForTenantSetupProgress",
-        (event: any) => {
+        (event: TenantSetupEvent) => {
           console.log("Tenant setup event:", event);
 
           setupMessage.value = event.message;
@@ -187,7 +191,7 @@ export const useRegistrationStore = defineStore("form", () => {
               break;
               
             case "user-invitation-generated":
-              if (event.extra?.invitation_url) {
+              if (event.extra?.invitation_url && typeof event.extra.invitation_url === "string") {
                 userInvitationLink.value = event.extra.invitation_url;
                 tenantCreationCompleted.value = true;
               }
@@ -216,5 +220,7 @@ export const useRegistrationStore = defineStore("form", () => {
     userCreating,
     tenantCreationCompleted,
     userInvitationLink,
+    tenantId,
+    listenForTenantSetupJob,
   };
 });

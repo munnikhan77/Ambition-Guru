@@ -154,12 +154,12 @@ const stepText = computed(() => {
     case 3:
       return "Loading resources...";
     case 4:
-      return `
-  <span class="text-gray-400 text-center">
-    <div class="mb-1.5">Your workplace is ready.</div>
-    <div>Click <strong class="text-blue-600">"Proceed"</strong> to start using the web application.</div>
-  </span>
-`;
+      return`
+      <span class="text-gray-400 text-center">
+        <div class="mb-1.5">Your workplace is ready.</div>
+        <div>Click <strong class="text-blue-600">"Proceed"</strong> to start using the web application.</div>
+      </span>
+      `;
     default:
       return "";
   }
@@ -195,11 +195,31 @@ const startCountdown = () => {
     countdown.value--;
     if (countdown.value === 0) {
       clearInterval(countdownTimer.value);
+      localStorage.removeItem("tenantId");
       stepperStore.setCurrentStep(0);
       window.location.href = registrationStore.userInvitationLink;
     }
   }, 1000);
 };
+
+onMounted(() => {
+  advanceToStep(0);
+
+  const savedTenantId = localStorage.getItem("tenantId");
+  if (savedTenantId) {
+    if (!registrationStore.tenantId) {
+      registrationStore.tenantId = savedTenantId;
+    }
+    registrationStore.listenForTenantSetupJob(savedTenantId);
+  }
+});
+
+onUnmounted(() => {
+  clearTimers();
+  clearInterval(countdownTimer.value);
+  stepperStore.setCurrentStep(0);
+  localStorage.removeItem("tenantId");
+});
 </script>
 
 <style scoped>

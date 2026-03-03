@@ -63,7 +63,7 @@
       </div>
     </div>
 
-    <StepperFooter />
+    <StepperFooter :can-proceed="isOptionSelected" />
   </div>
 </template>
 
@@ -88,7 +88,6 @@ import StepperFooter from "./StepperFooter.vue";
 
 const registrationStore = useRegistrationStore();
 
-// Options
 const options = ref([
   {
     id: "manage-calls",
@@ -156,6 +155,8 @@ const othersSelected = computed(
 const selectOption = (index: number) => {
   const option = options.value[index];
 
+  if (!option) return;
+
   if (option.id === "others") {
     options.value.forEach((o, i) => (o.selected = i === index));
     otherInput.value = "";
@@ -173,39 +174,51 @@ const selectedOptions = computed(() => {
     .map((o) => o.title);
 });
 
+const isOptionSelected = computed(() => {
+  const anySelected = options.value.some(o => o.selected && o.id !== 'others');
+
+  const others = options.value.find(o => o.id === 'others')?.selected;
+  const othersFilled = others && otherInput.value.trim().length > 0;
+
+  return anySelected || othersFilled || false;
+});
+
 watch(
   [selectedOptions, otherInput],
-  ([options, others]) => {
+  ([opts, others]) => {
     if (isRestoring.value) return;
 
     registrationStore.registrationForm.extra.step1 = {
-      options: options,
-      others: otherInput.value ? others : "",
+      options: opts,
+      others: others || "",
     };
 
     registrationStore.saveToLocal();
   },
-  { immediate: true },
+  { deep: true }
 );
 
-// onMounted(() => {
-//   isRestoring.value = true;
+onMounted(() => {
+  isRestoring.value = true;
 
-//   registrationStore.restoreFromLocal();
+  registrationStore.restoreFromLocal();
 
-//   const step1 = registrationStore.registrationForm.extra.step1;
-//   if (step1) {
-//     options.value.forEach((o) => {
-//       o.selected = step1.features?.includes(o.title) || false;
-//     });
+  const step1 = registrationStore.registrationForm.extra?.step1;
 
-//     const othersOption = options.value.find((o) => o.title === "Others");
-//     if (othersOption && step1.others) {
-//       othersOption.selected = true;
-//       otherInput.value = step1.others;
-//     }
-//   }
+  if (step1) {
+    options.value.forEach((o) => {
+      o.selected = step1.options?.includes(o.title) || false;
+    });
 
-//   isRestoring.value = false;
-// });
+    if (step1.others) {
+      const othersOption = options.value.find((o) => o.id === "others");
+      if (othersOption) {
+        othersOption.selected = true;
+        otherInput.value = step1.others;
+      }
+    }
+  }
+
+  isRestoring.value = false;
+});
 </script>

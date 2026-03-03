@@ -8,7 +8,7 @@
           Tell us about your organization
         </h1>
 
-        <form class="space-y-6">
+        <form class="space-y-6" @submit.prevent>
           <div class="flex flex-col gap-2">
             <label class="text-sm font-semibold text-slate-600">
               Organization name <span class="text-red-500">*</span>
@@ -17,8 +17,17 @@
               v-model="registrationStore.registrationForm.organization_name"
               type="text"
               placeholder="eg. Sociair"
-              class="w-full px-5 py-4.5 rounded-full border border-gray-100 bg-gray-50/30 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all placeholder:text-gray-300"
+              :class="[
+                'w-full px-5 py-4 rounded-full border bg-gray-50/30 focus:outline-none transition-all placeholder:text-gray-300',
+                errors.organization_name
+                  ? 'border-red-400 focus:border-red-400 focus:ring-1 focus:ring-red-400'
+                  : 'border-gray-100 focus:border-blue-400 focus:ring-1 focus:ring-blue-400',
+              ]"
+              @blur="validateField('organization_name')"
             />
+            <p v-if="errors.organization_name" class="text-xs text-red-500 font-medium px-4">
+              {{ errors.organization_name }}
+            </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -30,9 +39,19 @@
                 v-model="registrationStore.registrationForm.full_name"
                 type="text"
                 placeholder="eg. Ram Thapa"
-                class="w-full px-5 py-4.5 rounded-full border border-gray-100 bg-gray-50/30 focus:outline-none focus:border-blue-400 transition-all placeholder:text-gray-300"
+                :class="[
+                  'w-full px-5 py-4 rounded-full border bg-gray-50/30 focus:outline-none transition-all placeholder:text-gray-300',
+                  errors.full_name
+                    ? 'border-red-400 focus:border-red-400 focus:ring-1 focus:ring-red-400'
+                    : 'border-gray-100 focus:border-blue-400 focus:ring-1 focus:ring-blue-400',
+                ]"
+                @blur="validateField('full_name')"
               />
+              <p v-if="errors.full_name" class="text-xs text-red-500 font-medium px-4">
+                {{ errors.full_name }}
+              </p>
             </div>
+
             <div class="flex flex-col gap-2">
               <label class="text-sm font-semibold text-slate-600">
                 Mobile Number <span class="text-red-500">*</span>
@@ -41,8 +60,18 @@
                 v-model="registrationStore.registrationForm.mobile_number"
                 type="text"
                 placeholder="eg. 9800000001"
-                class="w-full px-5 py-4.5 rounded-full border border-gray-100 bg-gray-50/30 focus:outline-none focus:border-blue-400 transition-all placeholder:text-gray-300"
+                maxlength="10"
+                :class="[
+                  'w-full px-5 py-4 rounded-full border bg-gray-50/30 focus:outline-none transition-all placeholder:text-gray-300',
+                  errors.mobile_number
+                    ? 'border-red-400 focus:border-red-400 focus:ring-1 focus:ring-red-400'
+                    : 'border-gray-100 focus:border-blue-400 focus:ring-1 focus:ring-blue-400',
+                ]"
+                @blur="validateField('mobile_number')"
               />
+              <p v-if="errors.mobile_number" class="text-xs text-red-500 font-medium px-4">
+                {{ errors.mobile_number }}
+              </p>
             </div>
           </div>
 
@@ -56,14 +85,15 @@
                 type="text"
                 placeholder="Enter a domain name"
                 :class="[
-                  'w-full px-5 py-4.5 rounded-full border bg-gray-50/30 focus:outline-none transition-all placeholder:text-gray-300 pr-36',
+                  'w-full px-5 py-4 rounded-full border bg-gray-50/30 focus:outline-none transition-all placeholder:text-gray-300 pr-36',
                   domainStatus === 'available'
                     ? 'border-green-400 focus:border-green-400 focus:ring-1 focus:ring-green-400'
-                    : domainStatus === 'taken'
+                    : domainStatus === 'taken' || errors.domain_name
                     ? 'border-red-400 focus:border-red-400 focus:ring-1 focus:ring-red-400'
                     : 'border-gray-100 focus:border-blue-400 focus:ring-1 focus:ring-blue-400',
                 ]"
                 @input="onDomainInput"
+                @blur="validateField('domain_name')"
               />
 
               <div class="absolute right-5 flex items-center gap-2 pointer-events-none">
@@ -102,7 +132,11 @@
               </div>
             </div>
 
-            <p v-if="domainStatus === 'available'" class="text-xs text-green-600 font-medium px-4">
+            <p v-if="errors.domain_name && domainStatus === 'idle'" class="text-xs text-red-500 font-medium px-4">
+              {{ errors.domain_name }}
+            </p>
+
+            <p v-else-if="domainStatus === 'available'" class="text-xs text-green-600 font-medium px-4">
               ✓ This domain is available
             </p>
 
@@ -111,7 +145,7 @@
                 ✗ This domain is already taken. Try one of these instead:
               </p>
               <div v-if="suggestedDomains.length" class="flex flex-wrap gap-2 mt-1">
-                <buttono
+                <button
                   v-for="suggestion in suggestedDomains"
                   :key="suggestion"
                   type="button"
@@ -119,7 +153,7 @@
                   @click="applySuggestion(suggestion)"
                 >
                   {{ suggestion }}<span class="text-blue-400">.sociair.io</span>
-                </buttono>
+                </button>
               </div>
             </div>
           </div>
@@ -144,17 +178,20 @@
                 {{ range }}
               </button>
             </div>
+            <p v-if="errors.employee_range" class="text-xs text-red-500 font-medium px-1">
+              {{ errors.employee_range }}
+            </p>
           </div>
         </form>
       </div>
     </main>
 
-    <StepperFooter />
+    <StepperFooter :can-proceed="canProceed" @proceed="onProceed" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, reactive, watch, onMounted, computed } from "vue";
 import StepperHeader from "./StepperHeader.vue";
 import StepperFooter from "./StepperFooter.vue";
 import { useRegistrationStore } from "@/stores/registration";
@@ -163,19 +200,97 @@ const registrationStore = useRegistrationStore();
 const { $api } = useNuxtApp();
 
 const employeeRanges = ["1-10", "11-50", "51-250", "251-500", "500+"];
-const selectedRange = ref(registrationStore.registrationForm.extra.step3 || "");
+
+const selectedRange = ref("");
+const isRestoring = ref(false);
 
 type DomainStatus = "idle" | "checking" | "available" | "taken";
 const domainStatus = ref<DomainStatus>("idle");
-const loading = ref(false);
 const suggestedDomains = ref<string[]>([]);
-
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+const errors = reactive({
+  organization_name: "",
+  full_name: "",
+  mobile_number: "",
+  domain_name: "",
+  employee_range: "",
+});
+
+type ErrorKey = keyof typeof errors;
+
+const validateField = (field: ErrorKey) => {
+  const form = registrationStore.registrationForm;
+
+  switch (field) {
+    case "organization_name":
+      errors.organization_name = form.organization_name?.trim()
+        ? ""
+        : "Organization name is required.";
+      break;
+
+    case "full_name":
+      errors.full_name = form.full_name?.trim()
+        ? ""
+        : "Full name is required.";
+      break;
+
+    case "mobile_number": {
+      const mobile = form.mobile_number?.trim() ?? "";
+      if (!mobile) {
+        errors.mobile_number = "Mobile number is required.";
+      } else if (!/^[0-9]{10}$/.test(mobile)) {
+        errors.mobile_number = "Enter a valid 10-digit mobile number.";
+      } else {
+        errors.mobile_number = "";
+      }
+      break;
+    }
+
+    case "domain_name": {
+      const domain = form.domain_name?.trim() ?? "";
+      if (!domain) {
+        errors.domain_name = "Domain name is required.";
+      } else if (!/^[a-z0-9-]+$/.test(domain)) {
+        errors.domain_name = "Only lowercase letters, numbers, and hyphens allowed.";
+      } else {
+        errors.domain_name = "";
+      }
+      break;
+    }
+
+    case "employee_range":
+      errors.employee_range = selectedRange.value
+        ? ""
+        : "Please select an employee range.";
+      break;
+  }
+};
+
+const validateAll = () => {
+  (Object.keys(errors) as ErrorKey[]).forEach(validateField);
+};
+
+const canProceed = computed(() => {
+  const form = registrationStore.registrationForm;
+
+  const fieldsValid =
+    !!form.organization_name?.trim() &&
+    !!form.full_name?.trim() &&
+    /^[0-9]{10}$/.test(form.mobile_number?.trim() ?? "") &&
+    !!form.domain_name?.trim() &&
+    /^[a-z0-9-]+$/.test(form.domain_name.trim()) &&
+    domainStatus.value === "available" &&
+    !!selectedRange.value;
+
+  const noErrors = Object.values(errors).every((e) => e === "");
+
+  return fieldsValid && noErrors;
+});
 
 const generateSuggestions = (domain: string): string[] => {
   const base = domain.toLowerCase().replace(/[^a-z0-9-]/g, "");
   const suggestions: string[] = [];
-
   const suffixes = ["hq", "app", "team", "hub", "pro"];
   const prefixes = ["my", "get", "the", "go"];
 
@@ -183,9 +298,8 @@ const generateSuggestions = (domain: string): string[] => {
     if (suggestions.length >= 5) break;
     suggestions.push(`${base}${suffix}`);
   }
-
   for (const prefix of prefixes) {
-    if (suggestions.length >= 5) break; 
+    if (suggestions.length >= 5) break;
     suggestions.push(`${prefix}${base}`);
   }
 
@@ -193,16 +307,11 @@ const generateSuggestions = (domain: string): string[] => {
 };
 
 const checkDomainExists = async (domain: string) => {
-  loading.value = true;
   try {
-    const response = await $api.post(`/central/website/check-domain-exist`, {
-      domain,
-    });
+    const response = await $api.post(`/central/website/check-domain-exist`, { domain });
     return response.data;
   } catch (error: any) {
     return error?.response?.data ?? null;
-  } finally {
-    loading.value = false;
   }
 };
 
@@ -210,14 +319,21 @@ const onDomainInput = () => {
   const domain = registrationStore.registrationForm.domain_name?.trim();
 
   if (debounceTimer) clearTimeout(debounceTimer);
-
   suggestedDomains.value = [];
 
   if (!domain) {
     domainStatus.value = "idle";
+    errors.domain_name = "Domain name is required.";
     return;
   }
 
+  if (!/^[a-z0-9-]+$/.test(domain)) {
+    domainStatus.value = "idle";
+    errors.domain_name = "Only lowercase letters, numbers, and hyphens allowed.";
+    return;
+  }
+
+  errors.domain_name = "";
   domainStatus.value = "checking";
 
   debounceTimer = setTimeout(async () => {
@@ -240,10 +356,48 @@ const applySuggestion = (suggestion: string) => {
 
 const selectRange = (range: string) => {
   selectedRange.value = range;
+  errors.employee_range = "";
+};
+
+const onProceed = () => {
+  validateAll();
+  if (!canProceed.value) return;
 };
 
 watch(selectedRange, (range) => {
+  if (isRestoring.value) return;
   registrationStore.registrationForm.extra.step3 = range;
   registrationStore.saveToLocal();
+});
+
+watch(
+  () => ({
+    organization_name: registrationStore.registrationForm.organization_name,
+    full_name: registrationStore.registrationForm.full_name,
+    mobile_number: registrationStore.registrationForm.mobile_number,
+    domain_name: registrationStore.registrationForm.domain_name,
+  }),
+  () => {
+    if (isRestoring.value) return;
+    registrationStore.saveToLocal();
+  },
+  { deep: true }
+);
+
+onMounted(() => {
+  isRestoring.value = true;
+  registrationStore.restoreFromLocal();
+
+  const form = registrationStore.registrationForm;
+
+  if (form.extra?.step3) {
+    selectedRange.value = form.extra.step3;
+  }
+
+  if (form.domain_name) {
+    onDomainInput();
+  }
+
+  isRestoring.value = false;
 });
 </script>

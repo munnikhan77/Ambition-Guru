@@ -4,9 +4,7 @@
       <div class="flex flex-col items-center mb-8">
         <img src="/assets/svgs/sociair-new-logo.svg" alt="Logo" class="w-80" />
         <p class="text-xl font-bold text-gray-700 pl-1">
-          <span
-            class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
-          >
+          <span class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent">
             Super App
           </span>
           For Your Businesses
@@ -18,39 +16,22 @@
           Registration Form
         </h2>
 
-        <form
-          class="w-full flex flex-col gap-5"
-          @submit.prevent="handleRegistration"
-        >
+        <form class="w-full flex flex-col gap-5" @submit.prevent="handleRegistration">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[#64748B] text-[13px] font-medium ml-1"
-              >Name</label
-            >
-            <input
-              v-model="registrationForm.name"
-              type="text"
-              placeholder="eg. Ram Thapa"
-              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
-            />
+            <label class="text-[#64748B] text-[13px] font-medium ml-1">Name</label>
+            <input v-model="registrationForm.name" type="text" placeholder="eg. Ram Thapa"
+              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors" />
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label class="text-[#64748B] text-[13px] font-medium ml-1"
-              >Email Address</label
-            >
-            <input
-              v-model="registrationForm.email"
-              type="email"
-              placeholder="eg. someone@email.com"
-              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
-            />
+            <label class="text-[#64748B] text-[13px] font-medium ml-1">Email Address</label>
+            <input v-model="registrationForm.email" type="email" placeholder="eg. someone@email.com"
+              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors" />
           </div>
 
-          <button
-            type="submit"
+          <button type="submit"
             class="cursor-pointer mt-2 bg-[#2563EB] hover:bg-blue-700 text-white rounded-full py-4.5 text-[15px] font-semibold w-full transition-all shadow-sm"
-            :disabled="isSubmitting"
-          >
+            :disabled="isSubmitting">
             {{ isSubmitting ? "Registering..." : "Register" }}
           </button>
 
@@ -60,23 +41,18 @@
             <div class="flex-grow border-t border-dashed border-gray-300"></div>
           </div>
 
-          <button
-            type="button"
+          <!-- <button type="button"
             class="cursor-pointer border border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB] rounded-full py-4.5 text-[15px] font-bold flex justify-center gap-3 items-center hover:bg-blue-100 transition-colors"
-             @click="handleGoogleSignup"
-          >
+            @click="handleGoogleSignup">
             <img src="/assets/svgs/google-logo.svg" class="w-5 h-5" alt="G" />
             Sign Up using Google
-          </button>
+          </button> -->
         </form>
 
         <div class="mt-6 text-center">
           <p class="text-[13px] text-[#64748B] font-medium">
             Already have an account?
-            <button
-              @click="$router.push('/login')"
-              class="text-[#3B82F6] font-bold hover:underline ml-0.5"
-            >
+            <button  class="text-[#3B82F6] font-bold hover:underline ml-0.5 cursor-pointer" @click="$router.push('/login')">
               Login
             </button>
           </p>
@@ -84,7 +60,7 @@
       </div>
 
       <footer class="mt-20 text-[11px] text-gray-400">
-        Copyright © Sociair 2024.
+        Copyright © Sociair {{ new Date().getFullYear() }}.
       </footer>
     </div>
   </div>
@@ -141,52 +117,56 @@ const handleRegistration = async () => {
   }
 };
 
-const handleGoogleSignup = () => {
-  google.accounts.id.initialize({
-    client_id: import.meta.env.GOOGLE_OAUTH_CLIENT_ID,
-    callback: handleGoogleResponse
-  });
+// const handleGoogleSignup = () => {
+//   google.accounts.id.initialize({
+//     client_id: import.meta.env.GOOGLE_OAUTH_CLIENT_ID,
+//     callback: handleGoogleResponse
+//   });
 
-  // Show the Google popup
-  google.accounts.id.prompt();
-};
+//   // Show the Google popup
+//   google.accounts.id.prompt();
+// };
 
 // This function is called after user signs in with Google
-const handleGoogleResponse = async (response: any) => {
-  try {
-    isSubmitting.value = true;
+// const handleGoogleResponse = async (response: any) => {
+//   try {
+//     isSubmitting.value = true;
 
-    // Decode the JWT token to get user info
-    const base64Url = response.credential.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const user = JSON.parse(decodeURIComponent(escape(window.atob(base64))));
+//     // Decode the JWT token to get user info
+//     const base64Url = response.credential.split('.')[1];
+//     const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+//     const user = JSON.parse(decodeURIComponent(escape(window.atob(base64))));
 
-    const name = user.name;
-    const email = user.email;
+//     const name = user.name;
+//     const email = user.email;
 
-    // Send to your existing registration API
-    const res = await fetch("/api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email })
-    });
+//     // Send to your existing registration API
+//     const res = await fetch("/api/register", {
+//       method: "POST",
+//       headers: { "Content-Type": "application/json" },
+//       body: JSON.stringify({ name, email })
+//     });
 
-    const data = await res.json();
+//     const data = await res.json();
 
-    if (data.success) {
-      alert("Registered successfully!");
-      // Optionally, redirect user
-    } else {
-      alert("Registration failed: " + data.message);
-    }
+//     if (data.success) {
+//       alert("Registered successfully!");
+//       // Optionally, redirect user
+//     } else {
+//       alert("Registration failed: " + data.message);
+//     }
 
-  } catch (error) {
-    console.error(error);
-    alert("Google signup failed");
-  } finally {
-    isSubmitting.value = false;
-  }
-};
+//   } catch (error) {
+//     console.error(error);
+//     alert("Google signup failed");
+//   } finally {
+//     isSubmitting.value = false;
+//   }
+// };
+
+onMounted(() => {
+  registrationStore.restoreFromLocal();
+});
 
 watch(
   [() => registrationForm.value.name, () => registrationForm.value.email],

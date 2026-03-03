@@ -59,12 +59,12 @@
       </div>
     </main>
 
-    <StepperFooter />
+    <StepperFooter :can-proceed="canProceed"/>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { HugeiconsIcon } from "@hugeicons/vue";
 import {
   Briefcase01Icon,
@@ -78,6 +78,7 @@ import StepperFooter from "./StepperFooter.vue";
 import { useRegistrationStore } from "@/stores/registration";
 
 const registrationStore = useRegistrationStore();
+const isRestoring = ref(false);
 
 const accountTypes = [
   { id: "office-business-corporate", title: "Office/Business/ Corporate", icon: Briefcase01Icon },
@@ -86,9 +87,21 @@ const accountTypes = [
   { id: "public-figure", title: "Public Figure", icon: StarFaceIcon },
 ];
 
-const selectedType = ref(registrationStore.registrationForm.extra.step4 || "");
+const selectedType = ref("");
+const canProceed = computed(() => !!selectedType.value);
+
+onMounted(() => {
+  isRestoring.value = true;
+  registrationStore.restoreFromLocal();
+  const savedType = registrationStore.registrationForm.extra?.step4;
+  if (savedType) {
+    selectedType.value = savedType;
+  }
+  isRestoring.value = false;
+});
 
 watch(selectedType, (type) => {
+  if (isRestoring.value) return;
   registrationStore.registrationForm.extra.step4 = type;
   registrationStore.saveToLocal();
 });

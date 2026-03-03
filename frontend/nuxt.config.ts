@@ -13,6 +13,10 @@ export default defineNuxtConfig({
       },
     },
   },
+  typescript: {
+    typeCheck: true,
+    strict: true,
+  },
   modules: [
     "@nuxt/eslint",
     "@nuxt/image",

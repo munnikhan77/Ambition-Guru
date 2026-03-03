@@ -26,8 +26,8 @@
       </div>
 
       <button
-        class="cursor-pointer px-12 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition-all shadow-lg shadow-blue-100 active:scale-95"
-        :disabled="isSubmitting"
+        class="px-12 py-2.5 rounded-full font-medium transition-all shadow-lg text-white cursor-pointer bg-blue-600 hover:bg-blue-700 active:scale-95 disabled:cursor-not-allowed disabled:bg-blue-300 disabled:shadow-none disabled:hover:bg-blue-300"
+        :disabled="isSubmitting || !props.canProceed"
         @click="finalizeRegistration"
       >
         {{ isLastStep ?  'Finalize' : 'Next' }}
@@ -36,10 +36,14 @@
   </footer>
 </template>
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref } from "vue";
 import { useStepperStore } from "~/stores/stepperStore";
 import { useRegistrationStore } from "~/stores/registration";
 import { useCustomToast } from "@/composables/useCustomToast";
+
+const props = defineProps<{
+  canProceed: boolean;
+}>();
 
 const stepperStart = 2;
 const stepperStore = useStepperStore();
@@ -48,7 +52,9 @@ const { Toast } = useCustomToast();
 const isSubmitting = ref(false);
 
 const stepperSteps = computed(() => stepperStore.totalSteps - stepperStart);
-const isLastStep = computed(() => stepperStore.currentStep === stepperStore.totalSteps - 1);
+const isLastStep = computed(
+  () => stepperStore.currentStep === stepperStore.totalSteps - 1,
+);
 
 const finalizeRegistration = async () => {
   if (!isLastStep.value) {
@@ -63,19 +69,19 @@ const finalizeRegistration = async () => {
       registrationStore.registrationForm
     );
 
-    const registrationId = response?.data?.data?.id;
+    const registrationId = response?.data?.id ?? response?.id;
 
     if (!registrationId) {
-      throw new Error("Registration ID not returned from API");
+      return
     }
-
+    if (registrationId) {
+      await registrationStore.createTenant(registrationId);
+    }    
     stepperStore.currentStep = 6;
-    await registrationStore.createTenant(registrationId);
-
-    Toast.success("Registration finalized successfully!");
     registrationStore.clearLocal();
-  } catch (error: any) {
-    Toast.error(error?.message || "Registration failed!");
+  } catch (error: unknown) {
+    const errorMessage = error instanceof Error ? error.message : "Registration failed!";
+    Toast.error(errorMessage);
   } finally {
     isSubmitting.value = false;
   }
