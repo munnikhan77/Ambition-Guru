@@ -1,3 +1,4 @@
+import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 

@@ -80,7 +80,7 @@ const posts = [
   //   },
 ];
 
-function getResponsiveClass(className) {
+function getResponsiveClass(className: string) {
   return className.replace('w-[260px]', 'w-full').replace('h-[192px]', 'min-h-[160px] sm:min-h-[180px] lg:min-h-[192px]');
 }
 </script>

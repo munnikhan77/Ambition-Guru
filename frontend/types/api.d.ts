@@ -6,4 +6,10 @@ declare module "#app" {
   }
 }
 
+declare module "vue" {
+  interface ComponentCustomProperties {
+    $api: AxiosInstance;
+  }
+}
+
 export {};

@@ -1,3 +1,4 @@
+import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { RegistrationForm } from "~/interfaces/registrationInterface";
@@ -73,7 +74,7 @@ export const useRegistrationStore = defineStore("form", () => {
   };
 
   const generateOtp = async (formData: { name: string; email?: string }) => {
-    const { $api } = useNuxtApp();
+    const { $api } = useNuxtApp() as any
     loading.value = true;
     try {
       const response = await $api.post("/central/auth/generate-otp", {

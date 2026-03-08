@@ -65,6 +65,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useFormStore } from "#imports";
 import { useCustomToast } from "@/composables/useCustomToast";
 import { ref } from "vue";
 import CallToActionText from "~/components/CallToActionText.vue";
@@ -81,7 +82,7 @@ const { Toast } = useCustomToast();
 const formStore = useFormStore();
 const loading = ref<boolean>(false);
 const recaptchaToken = ref<string>("");
-const recaptchaComponent = ref(null);
+const recaptchaComponent = ref<InstanceType<typeof ReCaptcha> | null>(null);
 
 const form = ref<ContactForm>({
   name: "",
@@ -148,7 +149,7 @@ const submitForm = async (): Promise<void> => {
     await formStore.submitContactForm({
       ...form.value,
       recaptchaToken: recaptchaToken.value,
-    });
+    } as any);
 
     Toast.success("Message sent successfully. We will reach out soon!", {
       position: "top-right",
