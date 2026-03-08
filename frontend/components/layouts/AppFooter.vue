@@ -4,7 +4,7 @@
         <div class="flex flex-col gap-10">
           <NuxtLink to="/" class="flex items-center space-x-2">
             <img
-              src="/assets/svgs/sociair-logo.svg"
+              src="/assets/svgs/sociair-new-logo.svg"
               alt="Sociair Logo"
               class="h-[50.5px]"
               loading="lazy"
@@ -55,8 +55,8 @@
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
           </NuxtLink>
-          <!-- <NuxtLink
-            to=""
+          <NuxtLink
+            to="https://apps.apple.com/us/app/sociair/id1637406080"
             target="_blank"
             class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
           >
@@ -65,7 +65,7 @@
               alt="App Store"
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
-          </NuxtLink> -->
+          </NuxtLink>
         </div>
         <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
           <div v-for="item in socialMediaItems" :key="item.to" class="">
@@ -120,7 +120,7 @@
       <div class="h-[1px] bg-[#454F5D] w-full my-6" />
 
       <p class="P3 text-[#DEEAFB] text-center">
-        2025 &copy; All Rights Reserved
+        {{ new Date().getFullYear() }} &copy; All Rights Reserved
       </p>
       <!-- Floating Go to Top Button -->
       <transition

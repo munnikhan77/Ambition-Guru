@@ -124,7 +124,7 @@ export const Toast = {
   },
 };
 
-export const useToast = () => {
+export const useCustomToast = () => {
   return {
     toasts,
     createToast,

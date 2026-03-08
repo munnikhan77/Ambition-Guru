@@ -7,16 +7,25 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      watch: {
+        usePolling: true,
+      },
+    },
+  },
+  typescript: {
+    typeCheck: true,
+    strict: true,
   },
   modules: [
     "@nuxt/eslint",
-    "@nuxt/fonts",
     "@nuxt/image",
     "@nuxt/scripts",
     "@nuxt/ui",
     "@nuxt/icon",
     "@nuxt/devtools",
     "@pinia/nuxt",
+    "@vueuse/motion/nuxt",
   ],
   app: {
     head: {
@@ -83,6 +92,11 @@ export default defineNuxtConfig({
         {
           src: "https://chat-website.sociair.io/profile/inject.js?host=https://qa.sociair.io",
           "data-domain": "47",
+          defer: true,
+        },
+        {
+          src: "https://accounts.google.com/gsi/client",
+          async: true,
           defer: true,
         },
       ],

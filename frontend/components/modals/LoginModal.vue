@@ -74,7 +74,7 @@
             Don't have an account?
             <a
               class="text-[#2374E1] font-medium cursor-pointer"
-              @click="$emit('show-register')"
+              @click="$router.push('/register')"
               >Register Now</a
             >
           </p>
@@ -87,7 +87,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useToast } from '@/composables/useToast';
+import { useCustomToast } from '@/composables/useCustomToast';
 import { useFormStore } from '@/stores/forms';
 
 const props = defineProps({
@@ -101,7 +101,7 @@ const emit = defineEmits(['close', 'show-register', 'show-tenant-list']);
 
 const formStore = useFormStore();
 const username = ref('');
-const { Toast } = useToast();
+const { Toast } = useCustomToast();
 
 const validateInput = (input) => {
   const trimmed = input.trim();

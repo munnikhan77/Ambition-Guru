@@ -126,7 +126,7 @@
 </template>
 
 <script setup lang="ts">
-  import { useToast } from "@/composables/useToast";
+  import { useCustomToast } from "@/composables/useCustomToast";
   import { useFormStore } from "@/stores/forms";
   import { ref } from "vue";
   import { storeToRefs } from 'pinia';
@@ -146,7 +146,7 @@
   }>();
   const formStore = useFormStore();
   const { demoForm } = storeToRefs(formStore);
-  const { Toast } = useToast();
+  const { Toast } = useCustomToast();
   const isSubmitting = ref(false);
 
   const validateForm = () => {

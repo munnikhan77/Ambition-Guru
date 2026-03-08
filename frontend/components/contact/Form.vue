@@ -65,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-import { useToast } from "@/composables/useToast";
+import { useCustomToast } from "@/composables/useCustomToast";
 import { ref } from "vue";
 import CallToActionText from "~/components/CallToActionText.vue";
 import ReCaptcha from "~/components/ReCaptcha.vue";
@@ -77,7 +77,7 @@ interface ContactForm {
   message: string;
 }
 
-const { Toast } = useToast();
+const { Toast } = useCustomToast();
 const formStore = useFormStore();
 const loading = ref<boolean>(false);
 const recaptchaToken = ref<string>("");
