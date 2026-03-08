@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from "vue";
 import backgroundImage from "./assets/svgs/readyToSimplify.svg";
 import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 // const emit = defineEmits(['button-click'])

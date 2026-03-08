@@ -67,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import CallToActionText from "./CallToActionText.vue";
 
 const emit = defineEmits(["button-click"]);

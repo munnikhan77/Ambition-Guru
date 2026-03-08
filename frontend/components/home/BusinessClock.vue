@@ -243,6 +243,7 @@ import campaigns from "~/assets/svgs/clock/campaigns.png";
 import crm from "~/assets/svgs/clock/crm.png";
 import accounting from "~/assets/svgs/clock/accounting.png";
 import report from "~/assets/svgs/clock/report.png";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const currentTime = ref<Date>(new Date());
 
@@ -267,13 +268,13 @@ const updateTime = (): void => {
 };
 
 // Format time for digital display
-const formatTime = (time: Date): string => {
-  return time.toLocaleTimeString("en-US", {
-    hour12: true,
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-};
+// const formatTime = (time: Date): string => {
+//   return time.toLocaleTimeString("en-US", {
+//     hour12: true,
+//     hour: "2-digit",
+//     minute: "2-digit",
+//   });
+// };
 
 let timeInterval: NodeJS.Timeout;
 

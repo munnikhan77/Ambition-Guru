@@ -90,7 +90,7 @@ import { ref } from 'vue';
 import { useCustomToast } from '@/composables/useCustomToast';
 import { useFormStore } from '@/stores/forms';
 
-const props = defineProps({
+defineProps({
   showLoginModal: {
     type: Boolean,
     default: false
@@ -103,7 +103,7 @@ const formStore = useFormStore();
 const username = ref('');
 const { Toast } = useCustomToast();
 
-const validateInput = (input) => {
+const validateInput = (input: string) => {
   const trimmed = input.trim();
   
   if (!trimmed) {
@@ -135,7 +135,7 @@ const handleLogin = async () => {
   // Validate input
   const validation = validateInput(username.value);
   if (!validation.isValid) {
-    Toast.error(validation.message);
+    Toast.error(validation.message || "Invalid input");
     return;
   }
 

@@ -165,6 +165,7 @@ import "swiper/css/autoplay";
 // import npl from "/assets/svgs/clients/SociairPeople/npl.svg";
 import arrowLeft from "/assets/svgs/arrowLeft.svg";
 import arrowRight from "/assets/svgs/arrowRight.svg";
+import { computed, onMounted } from "vue";
 
 const storyStore = useStoryStore();
 
