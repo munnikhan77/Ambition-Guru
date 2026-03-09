@@ -47,9 +47,6 @@ interface ContactPost {
 
 const websiteInfoStore = useWebsiteInfoStore();
 
-// Fetch contact info during SSR
-await websiteInfoStore.getContactInfo();
-
 // Fallback constants
 const fallback = {
   email: "info@sociair.com",
@@ -99,10 +96,7 @@ const posts = computed<ContactPost[]>(() => {
   return items;
 });
 
-// Optional: ensure it refreshes on client hydration (useful if SSR cached)
 onMounted(async () => {
-  if (!websiteInfoStore.contactInfo || Object.keys(websiteInfoStore.contactInfo).length === 0) {
-    await websiteInfoStore.getContactInfo();
-  }
+  await websiteInfoStore.getContactInfo();
 });
 </script>

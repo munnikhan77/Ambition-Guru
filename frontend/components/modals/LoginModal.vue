@@ -74,7 +74,7 @@
             Don't have an account?
             <a
               class="text-[#2374E1] font-medium cursor-pointer"
-              @click="$emit('show-register')"
+              @click="$router.push('/register')"
               >Register Now</a
             >
           </p>
@@ -87,10 +87,10 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useToast } from '@/composables/useToast';
+import { useCustomToast } from '@/composables/useCustomToast';
 import { useFormStore } from '@/stores/forms';
 
-const props = defineProps({
+defineProps({
   showLoginModal: {
     type: Boolean,
     default: false
@@ -101,9 +101,9 @@ const emit = defineEmits(['close', 'show-register', 'show-tenant-list']);
 
 const formStore = useFormStore();
 const username = ref('');
-const { Toast } = useToast();
+const { Toast } = useCustomToast();
 
-const validateInput = (input) => {
+const validateInput = (input: string) => {
   const trimmed = input.trim();
   
   if (!trimmed) {
@@ -135,7 +135,7 @@ const handleLogin = async () => {
   // Validate input
   const validation = validateInput(username.value);
   if (!validation.isValid) {
-    Toast.error(validation.message);
+    Toast.error(validation.message || "Invalid input");
     return;
   }
 

@@ -55,8 +55,8 @@
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
           </NuxtLink>
-          <!-- <NuxtLink
-            to=""
+          <NuxtLink
+            to="https://apps.apple.com/us/app/sociair/id1637406080"
             target="_blank"
             class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
           >
@@ -65,7 +65,7 @@
               alt="App Store"
               class="h-10 sm:h-12 lg:h-[48px] object-contain"
             />
-          </NuxtLink> -->
+          </NuxtLink>
         </div>
         <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
           <div v-for="item in socialMediaItems" :key="item.to" class="">

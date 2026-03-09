@@ -1,4 +1,5 @@
-    import { defineStore } from "pinia";
+import { useNuxtApp } from "#app";
+import { defineStore } from "pinia";
     import { ref } from "vue";
     
     export const useFaqStore = defineStore("faq", () => {
@@ -11,7 +12,7 @@
         try {
           const response = await $api.get("/central/website/faqs");
           faqs.value = response.data.data || [];
-          return faqs.value;
+          return faqs.value.reverse();
         } catch (err) {
           console.error("Error fetching FAQs:", err);
           throw err;

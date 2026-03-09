@@ -68,16 +68,16 @@
 </template>
 
 <script setup lang="ts">
-  import { useToast } from "@/composables/useToast";
+  import { useCustomToast } from "@/composables/useCustomToast";
   import { useFormStore } from "@/stores/forms";
   import { computed, onMounted, onUnmounted,ref } from "vue";
 
   const timeLeft = ref(120);
-  const timerInterval = ref<NodeJS.Timeout | null>(null);
+  const timerInterval = ref<ReturnType<typeof setInterval> | null>(null);
   const isExpired = ref(false);
   const emit = defineEmits(["close", "verified"]);
 
-  const { Toast } = useToast();
+  const { Toast } = useCustomToast();
   const formStore = useFormStore();
 
   const otp = ref("");

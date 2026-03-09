@@ -75,12 +75,13 @@
     CheckmarkCircle02Icon,
     HugeiconsIcon,
   } from "@hugeicons-pro/core-stroke-rounded";
-  import { useToast } from "~/composables/useToast";
+  import { useCustomToast } from "~/composables/useCustomToast";
 
   import DOMPurify from "dompurify";
+import { useRouter } from "vue-router";
   // import DynamicHugeIcon from "./DynamicHugeIcon.vue";
 
-  const { toasts, pauseTimer, resumeTimer, closeToast } = useToast();
+  const { toasts, pauseTimer, resumeTimer, closeToast } = useCustomToast();
   const router = useRouter();
 
   const sanitizeHtml = (html: string) => {
@@ -89,7 +90,7 @@
     });
   };
 
-  const getTextStyleClass = (type) => {
+  const getTextStyleClass = (type: string | number) => {
     const textClasses = {
       default: "P3 bg-gray-100 text-gray-700 border border-gray-200",
       success: "P3 bg-[#F2FAF4] text-[#00A12D] border border-[#00A12D]",
@@ -103,10 +104,10 @@
     //   info: 'P3 bg-primary-50 text-primary-500 border border-primary-100',
     //   warn: 'P3 bg-tertiary-50 text-tertiary-500 border border-tertiary-100',
     // }
-    return textClasses[type] || textClasses.default;
+    return textClasses[type as keyof typeof textClasses] || textClasses.default;
   };
 
-  const getPositionClass = (position) => {
+  const getPositionClass = (position: string | number) => {
     const positionClasses = {
       "top-left": "fixed top-4 left-4",
       "top-center": "fixed top-4 left-1/2 transform -translate-x-1/2",
@@ -115,7 +116,7 @@
       "bottom-center": "fixed bottom-4 left-1/2 transform -translate-x-1/2",
       "bottom-right": "fixed bottom-4 right-4",
     };
-    return positionClasses[position] || positionClasses["top-right"];
+    return positionClasses[position as keyof typeof positionClasses] || positionClasses["top-right"];
   };
 
   // const getToastIcon = (type) => {
@@ -128,7 +129,7 @@
   //   return icons[type] || null;
   // };
 
-  const getToastStyle = (index, position) => {
+  const getToastStyle = (index: number, position: string) => {
     const gap = 12;
     const toastHeight = 60;
     const step = gap + toastHeight;

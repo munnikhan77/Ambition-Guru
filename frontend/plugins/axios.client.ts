@@ -1,3 +1,4 @@
+import { defineNuxtPlugin, useRuntimeConfig } from "#app";
 import axios from "axios";
 
 export default defineNuxtPlugin((nuxtApp) => {

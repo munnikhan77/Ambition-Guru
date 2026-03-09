@@ -62,10 +62,11 @@
 </template>
 
 <script setup lang="ts">
-  import type { LoginDataItem } from "@/interfaces/loginInterface";
+  import { useCustomToast } from "#imports";
+import type { LoginDataItem } from "@/interfaces/loginInterface";
   import { CircleArrowRight02Icon } from "@hugeicons-pro/core-stroke-rounded";
   import { HugeiconsIcon } from "@hugeicons/vue";
-  const { Toast } = useToast();
+  const { Toast } = useCustomToast();
 
   const props = defineProps<{
     tenants: LoginDataItem[];

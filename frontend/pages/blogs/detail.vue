@@ -27,13 +27,13 @@
         <div
           class="flex justify-center items-center gap-3 text-sm text-gray-500"
         >
-          <span>{{ detail[0].date }}</span>
+          <span>{{ detail[0]?.date }}</span>
           <div class="w-2 h-2 rounded-full bg-[#DEEAFB]"></div>
-          <span>{{ detail[0].time }}</span>
+          <span>{{ detail[0]?.time }}</span>
         </div>
         <div class="max-w-[740px] mx-auto overflow-hidden mt-6 mb-20">
           <img
-            :src="detail[0].image"
+            :src="detail[0]?.image"
             alt="Blog visual"
             class="w-[840px] h-[300px] rounded-[32px] object-cover"
           />
@@ -49,7 +49,7 @@
           );
         "
       >
-        {{ detail[0].detail }}
+        {{ detail[0]?.detail }}
       </div>
     </div>
   </div>

@@ -50,12 +50,12 @@
 </template>
 
 <script setup lang="ts">
-  import { useToast } from "@/composables/useToast";
+  import { useCustomToast } from "@/composables/useCustomToast";
   import { ref } from "vue";
 
   const emit = defineEmits(["close"]);
 
-  const { Toast } = useToast();
+  const { Toast } = useCustomToast();
 
   const passwordInput = ref("");
   const HARD_CODED_PASSWORD = "kazi@123";
