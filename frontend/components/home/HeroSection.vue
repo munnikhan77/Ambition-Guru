@@ -28,8 +28,7 @@
           imageAlt="Sociair Call Page Module"
           buttonLabel="Book a free trial"
           titleClass="leading-[1.3] !font-bold"
-          buttonTo=""
-          @button-click="openRegisterModal"
+          buttonTo="/register"
           tag="h2"
         />
       </div>
@@ -81,9 +80,9 @@ import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;

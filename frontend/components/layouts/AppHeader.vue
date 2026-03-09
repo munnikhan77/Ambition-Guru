@@ -18,11 +18,12 @@
 
         <!-- Medium screen: Auth buttons + hamburger -->
         <div class="hidden sm:flex lg:hidden items-center gap-2">
-          <UButton
-            label="Login"
-            class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors !font-semibold cursor-pointer"
-            @click="openLoginModal"
-          />
+          <NuxtLink to="/login">
+            <UButton
+              label="Login"
+              class="bg-[#F0F8FE] px-4 py-2 text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors !font-semibold cursor-pointer"
+            />
+          </NuxtLink>
 
           <NuxtLink to="/register">
             <UButton
@@ -154,11 +155,12 @@
 
         <!-- Desktop Auth Buttons -->
         <div class="hidden lg:flex gap-2 xl:gap-4 py-4">
-          <UButton
-            label="Login"
-            class="bg-[#F0F8FE] px-4 xl:px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors font-semibold xl:text-base cursor-pointer"
-            @click="openLoginModal"
-          />
+          <NuxtLink to="/login">
+            <UButton
+              label="Login"
+              class="bg-[#F0F8FE] px-4 xl:px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hover:bg-[#E1F4FD] transition-colors font-semibold xl:text-base cursor-pointer"
+            />
+          </NuxtLink>
           <NuxtLink to="/register">
             <UButton
               label="Register"
@@ -427,9 +429,9 @@ const modules = [
   // },
 ];
 
-const openLoginModal = () => {
-  showLoginModal.value = true;
-};
+// const openLoginModal = () => {
+//   showLoginModal.value = true;
+// };
 
 const closeLoginModal = () => {
   showLoginModal.value = false;

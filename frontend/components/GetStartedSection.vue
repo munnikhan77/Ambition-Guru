@@ -33,7 +33,7 @@
 
       <!-- Button -->
       <div class="z-10 flex justify-center sm:justify-end">
-        <UiButton to="" label="Book a free trial" class="cursor-pointer" @click="openRegisterModal" />
+        <UiButton to="/register" label="Book a free trial" class="cursor-pointer"/>
       </div>
     </div>
   </div>
@@ -51,9 +51,9 @@ import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;
