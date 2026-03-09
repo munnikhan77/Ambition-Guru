@@ -12,8 +12,7 @@
       imageAlt="Sociair Call Page Module"
       imageClass="-mr-10 lg:-mr-40 xl:-mr-40 lg:scale-110"
       buttonLabel="Book a free trial"
-      buttonTo=""
-      @button-click="openRegisterModal"
+      buttonTo="/register"
       style="
         background: linear-gradient(
           180.42deg,
@@ -81,8 +80,7 @@
           imageAlt="Sociair Call Page Module"
           imageClass="-ml-20 lg:-ml-60 xl:-ml-72 object-cover scale-130 my-20"
           buttonLabel="Try It Now"
-          buttonTo=""
-          @button-click="openRegisterModal"
+          buttonTo="/register"
         />
       </div>
     </section>
@@ -171,9 +169,9 @@ const posts = [
 ];
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;

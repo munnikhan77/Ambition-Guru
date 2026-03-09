@@ -10,8 +10,7 @@
       imageAlt="Sociair Call Page Module"
       imageClass="w-full h-full -mr-4 lg:-mr-24 xl:-mr-30 h-auto mb-0 object-cover mx-auto "
       buttonLabel="Book a free trial"
-      buttonTo=""
-      @button-click="openRegisterModal"
+      buttonTo="/register"
       style="
         background: linear-gradient(
           180.42deg,
@@ -47,8 +46,7 @@
       imageClass="w-full h-full scale-130 sm:scale-100 pr-10 sm:pr-0"
       imageAlt="Sociair Call Page Mobile"
       buttonLabel="Start a call now"
-      buttonTo=""
-      @button-click="openRegisterModal"
+      buttonTo="/register"
     />
     <div class="py-10 md:py-20 web-container lg:!pt-0">
       <CallToActionText
@@ -93,8 +91,7 @@
           Class="!m-0 !p-0 grid grid-col-1 lg:grid-cols-2 items-center justify-center relative"
           imageClass="w-full h-auto scale-130 sm:scale-110 mb-10  sm:mb-0 ml-auto -mr-10 lg:-mr-30"
           buttonLabel="Try logging call"
-          buttonTo=""
-          @button-click="openRegisterModal"
+          buttonTo="/register"
         />
       </div>
     </section>
@@ -193,9 +190,9 @@ const posts = [
 
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;

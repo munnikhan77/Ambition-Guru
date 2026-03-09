@@ -14,8 +14,7 @@
         :imageSrc="aboutUs"
         imageAlt="about us image"
         buttonLabel="Start Your Journey"
-        buttonTo=""
-        @button-click="openRegisterModal"
+        buttonTo="/register"
       />
     </div>
 
@@ -36,8 +35,7 @@
         :imageSrc="whatWeAre"
         imageAlt="what we are image"
         buttonLabel="Explore Our Platform"
-        buttonTo=""
-        @button-click="openRegisterModal"
+        buttonTo="/register"
       />
     </div>
     <!-- OUR VALUES -->
@@ -79,8 +77,7 @@
       :imageSrc="SystemBehindSuccess"
       imageAlt="what we are image"
       buttonLabel="Discover the Platform"
-      buttonTo=""
-      @button-click="openRegisterModal"
+      buttonTo="/register"
     />
 
     <!-- GET STARTED -->
@@ -107,9 +104,9 @@ import BaseAuthModal from "~/components/modals/BaseAuthModal.vue";
 
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;

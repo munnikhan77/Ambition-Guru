@@ -15,10 +15,9 @@
         />
         <div class="mt-6 md:mt-[38px]">
           <UiButton
-            to="/"
+            to="/register"
             label="Start a Free Trial"
             class="cursor-pointer"
-            @click="openRegisterModal"
           />
         </div>
       </div>
@@ -46,7 +45,7 @@ const closeRegisterModal = () => {
   showRegisterModal.value = false;
 };
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 </script>

@@ -26,8 +26,7 @@
         imageAlt="Sociair Call Page Module"
         imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto scale-140 -mr-10 md:-mr-20 lg:-mr-30 py-18"
         buttonLabel="Book a Free Trial"
-        buttonTo=""
-        @button-click="openRegisterModal"
+        buttonTo="/register"
       />
     </div>
 
@@ -72,8 +71,7 @@
         :imageSrc="ecommerceHazzle"
         imageAlt="ecommerce hazzle"
         buttonLabel="Create Your Website"
-        buttonTo=""
-        @button-click="openRegisterModal"
+        buttonTo="/register"
       />
     </div>
 
@@ -101,8 +99,7 @@
         imageClass="w-full max-w-md lg:max-w-lg xl:max-w-xl h-auto object-cover mx-auto"
         imageAlt="Sociair Call Page Mobile"
         buttonLabel="Start Selling Now"
-        buttonTo=""
-        @button-click="openRegisterModal"
+        buttonTo="/register"
       />
     </div>
 
@@ -182,9 +179,9 @@ const posts = [
 ];
 const showRegisterModal = ref(false);
 
-const openRegisterModal = () => {
-  showRegisterModal.value = true;
-};
+// const openRegisterModal = () => {
+//   showRegisterModal.value = true;
+// };
 
 const closeRegisterModal = () => {
   showRegisterModal.value = false;
