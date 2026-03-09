@@ -10,7 +10,6 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@hugeicons-pro/core-solid-sharp": "^3.1.0",
     "@hugeicons-pro/core-stroke-rounded": "^1.0.16",
     "@hugeicons/vue": "^1.0.3",
     "@nuxt/eslint": "^1.4.1",
