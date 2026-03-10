@@ -2,15 +2,15 @@
   <div class="fixed inset-0 bg-white flex items-center justify-center z-50 p-4">
     <div class="w-full max-w-md flex flex-col items-center">
       <div class="flex flex-col items-center mb-8">
-        <NuxtLink>
+        <NuxtLink to="/">
           <img
-            src="/assets/svgs/sociair-new-logo.svg"
-            alt="Logo"
-            class="w-80"
+              src="/assets/svgs/sociair-new-logo.svg"
+              alt="Logo"
+              class="w-80"
           />
-          <p class="text-xl font-bold text-gray-700">
+          <p class="text-xl font-bold text-gray-700 pl-1">
             <span
-              class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
+                class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
             >
               Super App
             </span>
