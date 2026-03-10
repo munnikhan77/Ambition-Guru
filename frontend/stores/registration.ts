@@ -71,12 +71,11 @@ export const useRegistrationStore = defineStore("registration", () => {
     setupProgress.value = 0;
   };
 
-  const generateOtp = async (formData: { name: string; email?: string }) => {
+  const generateOtp = async (formData: { email?: string }) => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
       const response = await $api.post("/central/auth/generate-otp", {
-        name: formData.name,
         email: formData.email,
       });
       return response.data;
@@ -218,7 +217,6 @@ export const useRegistrationStore = defineStore("registration", () => {
               break;
 
             case "tenant-creation-completed":
-              // getUserInvitationLink(tenantId);
               break;
 
             case "user-invitation-generated":

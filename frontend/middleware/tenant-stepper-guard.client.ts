@@ -11,14 +11,15 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   const store = useRegistrationStore()
+  const { currentStep } = storeToRefs(store);
 
-  if (!store.currentStep) {
+  if (currentStep.value == 0) {
     await store.getCurrentStep(tenantId)
   }
 
-  const step = store.currentStep ?? 0
+  const step = currentStep.value ?? 0
 
-  if (step === 0 && to.path !== '/register') {
+  if (step == 0 && to.path != '/register') {
     return navigateTo('/register', { replace: true })
   }
 

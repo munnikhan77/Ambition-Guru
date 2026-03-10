@@ -206,7 +206,6 @@ const handleRegistration = async () => {
 
   try {
     await registrationStore.generateOtp({
-      name: registrationForm.value.full_name,
       email: registrationForm.value.email,
     });
     Toast.success("OTP sent successfully");
@@ -266,6 +265,7 @@ const handleRegistration = async () => {
 // };
 
 onMounted(() => {
+  localStorage.removeItem("tenantId");
   registrationStore.restoreFromLocal();
 });
 

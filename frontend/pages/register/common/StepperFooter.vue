@@ -2,7 +2,7 @@
   <footer class="w-full flex flex-col items-center px-10 py-8 border-t border-gray-50">
     <div class="w-full flex justify-between items-center max-w-6xl">
       <button
-        :disabled="stepperStore.currentStep === 1"
+        :disabled="stepperStore.currentStep === 2"
         class="cursor-pointer px-10 py-2.5 rounded-full border border-blue-400 text-blue-500 font-medium hover:bg-blue-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         @click="stepperStore.prevStep"
       >
@@ -16,8 +16,9 @@
             :key="i"
             :class="[
               'h-1.5 w-8 rounded-full transition-colors duration-300',
-              i <= stepperStore.currentStep - stepperStart + 1 ? 'bg-blue-600' : 'bg-blue-100'
+              i <= stepperStore.currentStep - stepperStart + 1 ? 'bg-blue-600' : 'bg-blue-100 cursor-pointer'
             ]"
+            @click="i > stepperStore.currentStep - stepperStart + 1 && handleStepClick(i)"
           ></div>
         </div>
         <span class="text-xs text-gray-400 font-medium">
@@ -56,6 +57,10 @@ const isLastStep = computed(
   () => stepperStore.currentStep === stepperStore.totalSteps - 1,
 );
 
+const handleStepClick = (step: number) => {
+  stepperStore.setCurrentStep(step + 1);
+};
+
 const finalizeRegistration = async () => {
   if (!isLastStep.value) {
     stepperStore.nextStep();
@@ -69,6 +74,7 @@ const finalizeRegistration = async () => {
       registrationStore.registrationForm
     );
 
+    // show toast error in case of nay error here
     const registrationId = response?.data?.id ?? response?.id;
 
     if (!registrationId) {
@@ -78,6 +84,7 @@ const finalizeRegistration = async () => {
       await registrationStore.createTenant(registrationId);
     }    
     const tenantId = registrationStore.tenantId;
+    localStorage.setItem('tenantId', tenantId);
     await navigateTo(`/register/${tenantId}`);
     registrationStore.clearLocal();
     stepperStore.clearLocal();

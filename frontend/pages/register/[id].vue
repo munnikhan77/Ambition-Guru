@@ -3,9 +3,9 @@
     <header class="w-full flex justify-center pt-10">
       <NuxtLink to="/">
         <img
-          src="/assets/svgs/sociair-new-logo.svg"
-          alt="SOCIAIR"
-          class="h-10"
+            src="/assets/svgs/sociair-new-logo.svg"
+            alt="SOCIAIR"
+            class="h-10"
         />
       </NuxtLink>
     </header>
@@ -16,32 +16,32 @@
           <client-only>
             <transition name="fade" mode="out-in">
               <Vue3Lottie
-                :key="displayStep"
-                :animationData="currentAnimation"
-                :height="400"
-                :width="400"
-                :autoPlay="true"
-                :loop="displayStep !== 4"
-                @onComplete="onAnimationComplete"
+                  :key="displayStep"
+                  :animationData="currentAnimation"
+                  :height="400"
+                  :width="400"
+                  :autoPlay="true"
+                  :loop="displayStep !== 5"
+                  @onComplete="onAnimationComplete"
               />
             </transition>
           </client-only>
         </div>
 
         <p
-          v-if="displayStep === 4"
-          class="text-gray-400 text-sm font-medium tracking-wide"
+            v-if="displayStep === 5"
+            class="text-gray-400 text-sm font-medium tracking-wide"
         >
           You're All Set!
         </p>
         <p
-          class="mt-1.5 text-gray-400 text-sm font-medium tracking-wide text-center"
-          v-html="stepText"
+            class="mt-3 text-gray-600 text-lg font-medium tracking-wide text-center"
+            v-html="stepText"
         ></p>
         <NuxtLink
-          v-if="displayStep === 4"
-          :to="registrationStore.userInvitationLink"
-          class="w-full mt-6 flex items-center justify-center rounded-full bg-blue-600 py-3 text-lg font-semibold text-white transition duration-200 ease-in-out hover:bg-blue-700 active:scale-95"
+            v-if="displayStep === 5"
+            :to="registrationStore.userInvitationLink"
+            class="w-full mt-6 flex items-center justify-center rounded-full bg-blue-600 py-3 text-lg font-semibold text-white transition duration-200 ease-in-out hover:bg-blue-700 active:scale-95"
         >
           Proceed ({{ countdown }}s)
         </NuxtLink>
@@ -53,26 +53,29 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onUnmounted } from "vue";
-import { Vue3Lottie } from "vue3-lottie";
-import { useRegistrationStore } from "~/stores/registration";
-import { useStepperStore } from "~/stores/stepperStore";
+import {computed, ref, watch, onMounted, onUnmounted} from "vue";
+import {Vue3Lottie} from "vue3-lottie";
+import {useRegistrationStore} from "~/stores/registration";
+import {useStepperStore} from "~/stores/stepperStore";
 
-import { userCreationAnimation } from "~/assets/lottie/userCreationAnimation";
-import { loadingAnimation } from "~/assets/lottie/loadingAnimation";
-import { databaseMigrationAnimation } from "~/assets/lottie/databaseMigrationAnimation";
-import { databaseSeedingAnimation } from "~/assets/lottie/databaseSeedingAnimation";
-import { successAnimation } from "~/assets/lottie/successAnimation";
+import {userCreationAnimation} from "~/assets/lottie/userCreationAnimation";
+import {loadingAnimation} from "~/assets/lottie/loadingAnimation";
+import {databaseMigrationAnimation} from "~/assets/lottie/databaseMigrationAnimation";
+import {databaseSeedingAnimation} from "~/assets/lottie/databaseSeedingAnimation";
+import {successAnimation} from "~/assets/lottie/successAnimation";
 
 const registrationStore = useRegistrationStore();
 const stepperStore = useStepperStore();
+
+const {currentStep} = storeToRefs(registrationStore);
 
 const ANIMATION_MIN_TIMES: Record<number, number> = {
   0: 10000,
   1: 4000,
   2: 4000,
   3: 5000,
-  4: 0,
+  4: 3000,
+  5: 0,
 };
 
 const ANIMATION_MAX_TIMES: Record<number, number | null> = {
@@ -80,21 +83,64 @@ const ANIMATION_MAX_TIMES: Record<number, number | null> = {
   1: 10000,
   2: 10000,
   3: 10000,
-  4: null,
+  4: 10000,
+  5: null,
 };
 
-const displayStep = ref(0);
+const displayStep = ref(1);
 const minTimeElapsed = ref(false);
 const minTimeTimer = ref<ReturnType<typeof setTimeout> | null>(null);
 const maxTimeTimer = ref<ReturnType<typeof setTimeout> | null>(null);
 
+const countdown = ref(10);
+const countdownTimer = ref<ReturnType<typeof setInterval>>();
+
 const rawStep = computed(() => {
-  if (registrationStore.tenantCreationCompleted) return 4;
-  if (registrationStore.userCreating) return 3;
-  if (registrationStore.databaseSeeding) return 2;
-  if (registrationStore.databaseMigrating) return 1;
-  if (registrationStore.tenantCreationStarted) return 0;
+  if (registrationStore.tenantCreationCompleted) return 5;
+  if (registrationStore.userCreating) return 4;
+  if (registrationStore.databaseSeeding) return 3;
+  if (registrationStore.databaseMigrating) return 2;
+  if (registrationStore.tenantCreationStarted) return 1;
   return 0;
+});
+
+const stepText = computed(() => {
+  switch (displayStep.value) {
+    case 1:
+      return "Setting up your organization profile ...";
+    case 2:
+      return "Preparing your workspace ...";
+    case 3:
+      return "Setting up your account data ...";
+    case 4:
+      return "Almost there, loading your experience ...";
+    case 5:
+      return `
+     <span class="text-gray-600 text-center">
+  <div class="mb-3">Your workspace is all set and ready to go.</div>
+  <div>You will be redirected shortly. If not, click <strong class="text-blue-600">"Proceed"</strong> to continue.</div>
+</span>
+      `;
+    default:
+      return "";
+  }
+});
+
+const currentAnimation = computed(() => {
+  switch (displayStep.value) {
+    case 1:
+      return userCreationAnimation;
+    case 2:
+      return databaseMigrationAnimation;
+    case 3:
+      return databaseSeedingAnimation;
+    case 4:
+      return loadingAnimation;
+    case 5:
+      return successAnimation;
+    default:
+      return userCreationAnimation;
+  }
 });
 
 const clearTimers = () => {
@@ -107,7 +153,6 @@ const clearTimers = () => {
     maxTimeTimer.value = null;
   }
 };
-
 const advanceToStep = (step: number) => {
   clearTimers();
   displayStep.value = step;
@@ -131,7 +176,7 @@ const advanceToStep = (step: number) => {
     }, maxTime);
   }
 
-  if (step === 4) startCountdown();
+  if (step === 5) startCountdown();
 };
 
 watch(rawStep, (newRaw) => {
@@ -140,60 +185,9 @@ watch(rawStep, (newRaw) => {
   }
 });
 
-onMounted(() => {
-  advanceToStep(0);
-});
-
-onUnmounted(() => {
-  clearTimers();
-  clearInterval(countdownTimer.value);
-});
-
-const stepText = computed(() => {
-  switch (displayStep.value) {
-    case 0:
-      return "Setting up your organization profile...";
-    case 1:
-      return "Migrating database...";
-    case 2:
-      return "Seeding database...";
-    case 3:
-      return "Loading resources...";
-    case 4:
-      return `
-      <span class="text-gray-400 text-center">
-        <div class="mb-1.5">Your workplace is ready.</div>
-        <div>Click <strong class="text-blue-600">"Proceed"</strong> to start using the web application.</div>
-      </span>
-      `;
-    default:
-      return "";
-  }
-});
-
-const currentAnimation = computed(() => {
-  switch (displayStep.value) {
-    case 0:
-      return userCreationAnimation;
-    case 1:
-      return databaseMigrationAnimation;
-    case 2:
-      return databaseSeedingAnimation;
-    case 3:
-      return loadingAnimation;
-    case 4:
-      return successAnimation;
-    default:
-      return userCreationAnimation;
-  }
-});
-
 const onAnimationComplete = () => {
   console.log(`[Animation] Step ${displayStep.value} animation completed`);
 };
-
-const countdown = ref(10);
-const countdownTimer = ref<ReturnType<typeof setInterval>>();
 
 const startCountdown = () => {
   countdown.value = 10;
@@ -201,18 +195,18 @@ const startCountdown = () => {
     countdown.value--;
     if (countdown.value === 0) {
       clearInterval(countdownTimer.value);
-      localStorage.removeItem("tenantId");
       stepperStore.setCurrentStep(0);
       window.location.href = registrationStore.userInvitationLink;
     }
   }, 1000);
 };
 
-onMounted(() => {
-  advanceToStep(0);
-
+onMounted(async () => {
   const savedTenantId = localStorage.getItem("tenantId");
   if (savedTenantId) {
+    await registrationStore.getCurrentStep(savedTenantId);
+    advanceToStep(currentStep.value);
+
     if (!registrationStore.tenantId) {
       registrationStore.tenantId = savedTenantId;
     }
@@ -224,7 +218,6 @@ onUnmounted(() => {
   clearTimers();
   clearInterval(countdownTimer.value);
   stepperStore.setCurrentStep(0);
-  localStorage.removeItem("tenantId");
 });
 
 definePageMeta({

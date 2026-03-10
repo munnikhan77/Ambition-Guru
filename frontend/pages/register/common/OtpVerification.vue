@@ -25,7 +25,7 @@
         </h2>
 
         <p
-          class="text-[#94A3B8] text-[13px] leading-relaxed text-center max-w-[320px] mb-8"
+            class="text-[#94A3B8] text-[13px] leading-relaxed text-center max-w-[320px] mb-8"
         >
           We have sent you a 6-digit OTP code to your email address
           <span class="font-semibold text-gray-500">"{{ maskedEmail }}"</span>.
@@ -33,33 +33,33 @@
         </p>
 
         <form
-          class="w-full flex flex-col items-center gap-6"
-          @submit.prevent="handleVerifyOtp"
+            class="w-full flex flex-col items-center gap-6"
+            @submit.prevent="handleVerifyOtp"
         >
           <div class="flex gap-2.5 justify-center">
             <input
-              v-for="(digit, index) in otpDigits"
-              :key="index"
-              :ref="(el) => (otpInputs[index] = el as HTMLInputElement | null)"
-              v-model="otpDigits[index]"
-              type="text"
-              placeholder="-"
-              inputmode="numeric"
-              maxlength="1"
-              class="w-14 h-14 text-center border border-[#E2E8F0] rounded-[14px] text-lg font-medium outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
-              @input="handleOtpInput($event, index)"
-              @keydown="handleKeyDown($event, index)"
-              @paste="handlePaste"
+                v-for="(digit, index) in otpDigits"
+                :key="index"
+                :ref="(el) => (otpInputs[index] = el as HTMLInputElement | null)"
+                v-model="otpDigits[index]"
+                type="text"
+                placeholder="-"
+                inputmode="numeric"
+                maxlength="1"
+                class="w-14 h-14 text-center border border-[#E2E8F0] rounded-[14px] text-lg font-medium outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
+                @input="handleOtpInput($event, index)"
+                @keydown="handleKeyDown($event, index)"
+                @paste="handlePaste"
             />
           </div>
 
           <div class="text-[13px] font-medium">
             <span class="text-[#94A3B8]">Didn't receive the code? </span>
             <button
-              v-if="resendCooldown <= 0"
-              type="button"
-              class="text-[#3B82F6] font-bold hover:underline cursor-pointer"
-              @click="handleResendOtp"
+                v-if="resendCooldown <= 0"
+                type="button"
+                class="text-[#3B82F6] font-bold hover:underline cursor-pointer"
+                @click="handleResendOtp"
             >
               {{ isResending ? "Resending Otp..." : "Resend Otp" }}
             </button>
@@ -69,14 +69,14 @@
           </div>
 
           <button
-            type="submit"
-            class="w-full mt-4 rounded-full py-3.5 text-[15px] font-semibold transition-all shadow-sm cursor-pointer"
-            :class="
+              type="submit"
+              class="w-full mt-4 rounded-full py-3.5 text-[15px] font-semibold transition-all shadow-sm cursor-pointer"
+              :class="
               isOtpComplete
                 ? 'bg-[#2563EB] text-white hover:bg-blue-700'
                 : 'bg-[#DBEAFE] text-[#BFDBFE] cursor-not-allowed'
             "
-            :disabled="isSubmitting || !isOtpComplete"
+              :disabled="isSubmitting || !isOtpComplete"
           >
             {{ isSubmitting ? "Verifying..." : "Verify" }}
           </button>
@@ -91,16 +91,16 @@
 </template>
 
 <script setup lang="ts">
-import { useCustomToast } from "@/composables/useCustomToast";
-import { useRegistrationStore } from "@/stores/registration";
-import { useStepperStore } from "~/stores/stepperStore";
-import { ref, computed, onMounted } from "vue";
-import { storeToRefs } from "pinia";
+import {useCustomToast} from "@/composables/useCustomToast";
+import {useRegistrationStore} from "@/stores/registration";
+import {useStepperStore} from "~/stores/stepperStore";
+import {ref, computed, onMounted} from "vue";
+import {storeToRefs} from "pinia";
 
 const registrationStore = useRegistrationStore();
 const stepperStore = useStepperStore();
-const { registrationForm } = storeToRefs(registrationStore);
-const { Toast } = useCustomToast();
+const {registrationForm} = storeToRefs(registrationStore);
+const {Toast} = useCustomToast();
 
 const isSubmitting = ref(false);
 const otpDigits = ref<string[]>(["", "", "", "", "", ""]);
@@ -126,9 +126,9 @@ const maskedEmail = computed(() => {
   if (!username || username.length <= 2) return email;
 
   const maskedUsername =
-    username[0] +
-    "*".repeat(username.length - 2) +
-    username[username.length - 1];
+      username[0] +
+      "*".repeat(username.length - 2) +
+      username[username.length - 1];
 
   return `${maskedUsername}@${domain}`;
 });
@@ -208,7 +208,7 @@ const handleVerifyOtp = async () => {
     }
   } catch (error: unknown) {
     Toast.error(
-      error instanceof Error ? error.message : "OTP verification failed",
+        error instanceof Error ? error.message : "OTP verification failed",
     );
     otpDigits.value = ["", "", "", "", "", ""];
     otpInputs.value[0]?.focus();
@@ -225,21 +225,25 @@ const handleResendOtp = async () => {
     await registrationStore.generateOtp(registrationForm.value);
     Toast.success("OTP code has been resent to your email");
 
-    resendCooldown.value = 2 * 60;
-    const interval = setInterval(() => {
-      resendCooldown.value--;
-      if (resendCooldown.value <= 0) {
-        clearInterval(interval);
-        isResending.value = false;
-      }
-    }, 1000);
+    timeInterval()
   } catch (error) {
     console.error(error);
     Toast.error("Failed to resend OTP. Please try again.");
   }
 };
+const timeInterval = () => {
+  resendCooldown.value = 2 * 60;
+  const interval = setInterval(() => {
+    resendCooldown.value--;
+    if (resendCooldown.value <= 0) {
+      clearInterval(interval);
+      isResending.value = false;
+    }
+  }, 1000);
+};
 
 onMounted(() => {
   otpInputs.value[0]?.focus();
+  timeInterval()
 });
 </script>
