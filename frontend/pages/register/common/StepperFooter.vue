@@ -2,7 +2,7 @@
   <footer class="w-full flex flex-col items-center px-10 py-8 border-t border-gray-50">
     <div class="w-full flex justify-between items-center max-w-6xl">
       <button
-        :disabled="stepperStore.currentStep === 2"
+        :disabled="stepperStore.currentStep === 1"
         class="cursor-pointer px-10 py-2.5 rounded-full border border-blue-400 text-blue-500 font-medium hover:bg-blue-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         @click="stepperStore.prevStep"
       >
@@ -77,8 +77,10 @@ const finalizeRegistration = async () => {
     if (registrationId) {
       await registrationStore.createTenant(registrationId);
     }    
-    stepperStore.currentStep = 6;
+    const tenantId = registrationStore.tenantId;
+    await navigateTo(`/register/${tenantId}`);
     registrationStore.clearLocal();
+    stepperStore.clearLocal();
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : "Registration failed!";
     Toast.error(errorMessage);

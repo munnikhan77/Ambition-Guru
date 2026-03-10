@@ -30,26 +30,68 @@
         >
           <div class="flex flex-col gap-1.5">
             <label class="text-[#64748B] text-[13px] font-medium ml-1"
-              >Name</label
+              >Full Name<span class="text-red-500">*</span></label
             >
             <input
-              v-model="registrationForm.name"
+              v-model="registrationForm.full_name"
               type="text"
               placeholder="eg. Ram Thapa"
-              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
+              :class="[
+                'w-full border rounded-full px-5 py-4.5 text-sm outline-none transition-colors',
+                errors.full_name
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-[#E2E8F0] focus:border-blue-400',
+              ]"
+              @blur="validateField('full_name')"
             />
+
+            <p v-if="errors.full_name" class="text-xs text-red-500 ml-2">
+              {{ errors.full_name }}
+            </p>
           </div>
 
           <div class="flex flex-col gap-1.5">
             <label class="text-[#64748B] text-[13px] font-medium ml-1"
-              >Email Address</label
+              >Email Address<span class="text-red-500">*</span></label
             >
             <input
               v-model="registrationForm.email"
-              type="email"
-              placeholder="eg. someone@email.com"
-              class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
+              type="text"
+              placeholder="eg. ram.thapa@example.com"
+              :class="[
+                'w-full border rounded-full px-5 py-4.5 text-sm outline-none transition-colors',
+                errors.email
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-[#E2E8F0] focus:border-blue-400',
+              ]"
+              @blur="validateField('email')"
             />
+
+            <p v-if="errors.email" class="text-xs text-red-500 ml-2">
+              {{ errors.email }}
+            </p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[#64748B] text-[13px] font-medium ml-1"
+              >Mobile Number<span class="text-red-500">*</span></label
+            >
+            <input
+              v-model="registrationForm.mobile_number"
+              type="text"
+              placeholder="eg. 9801234567"
+              maxlength="10"
+              :class="[
+                'w-full border rounded-full px-5 py-4.5 text-sm outline-none transition-colors',
+                errors.mobile_number
+                  ? 'border-red-400 focus:border-red-400'
+                  : 'border-[#E2E8F0] focus:border-blue-400',
+              ]"
+              @blur="validateField('mobile_number')"
+            />
+
+            <p v-if="errors.mobile_number" class="text-xs text-red-500 ml-2">
+              {{ errors.mobile_number }}
+            </p>
           </div>
 
           <button
@@ -57,7 +99,7 @@
             class="cursor-pointer mt-2 bg-[#2563EB] hover:bg-blue-700 text-white rounded-full py-4.5 text-[15px] font-semibold w-full transition-all shadow-sm"
             :disabled="isSubmitting"
           >
-            {{ isSubmitting ? "Registering..." : "Register" }}
+            {{ isSubmitting ? "Sending Otp..." : "Register" }}
           </button>
 
           <div class="flex items-center my-2">
@@ -107,26 +149,54 @@ const { Toast } = useCustomToast();
 const isSubmitting = ref(false);
 const stepperStore = useStepperStore();
 
-const validateForm = () => {
-  if (!registrationForm.value.name?.trim()) {
-    Toast.error("Name is required");
-    return false;
-  }
+const errors = reactive({
+  full_name: "",
+  email: "",
+  mobile_number: "",
+});
 
-  if (registrationForm.value.name.trim().length < 2) {
-    Toast.error("Name must be at least 2 characters");
-    return false;
-  }
+type ErrorKey = keyof typeof errors;
 
-  if (registrationForm.value.email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(registrationForm.value.email.trim())) {
-      Toast.error("Invalid email");
-      return false;
+const validateField = (field: ErrorKey) => {
+  const form = registrationForm.value;
+
+  switch (field) {
+    case "full_name":
+      errors.full_name = form.full_name?.trim() ? "" : "Full name is required";
+      break;
+
+    case "email":
+      if (!form.email?.trim()) {
+        errors.email = "Email is required";
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+        errors.email = "Enter a valid email";
+      } else {
+        errors.email = "";
+      }
+      break;
+
+    case "mobile_number": {
+      const mobile = form.mobile_number?.trim() ?? "";
+
+      if (!mobile) {
+        errors.mobile_number = "Mobile number is required";
+      } else if (!/^[0-9]{10}$/.test(mobile)) {
+        errors.mobile_number = "Enter a valid 10 digit mobile number";
+      } else {
+        errors.mobile_number = "";
+      }
+
+      break;
     }
   }
+};
 
-  return true;
+const validateForm = () => {
+  validateField("full_name");
+  validateField("email");
+  validateField("mobile_number");
+
+  return !Object.values(errors).some((error) => error !== "");
 };
 
 const handleRegistration = async () => {
@@ -135,13 +205,16 @@ const handleRegistration = async () => {
   isSubmitting.value = true;
 
   try {
-    await registrationStore.generateOtp(registrationForm.value);
+    await registrationStore.generateOtp({
+      name: registrationForm.value.full_name,
+      email: registrationForm.value.email,
+    });
     Toast.success("OTP sent successfully");
+    stepperStore.currentStep = 1;
   } catch {
     Toast.error("Registration failed");
   } finally {
     isSubmitting.value = false;
-    stepperStore.currentStep = 1;
   }
 };
 
@@ -197,7 +270,11 @@ onMounted(() => {
 });
 
 watch(
-  [() => registrationForm.value.name, () => registrationForm.value.email],
+  [
+    () => registrationForm.value.full_name,
+    () => registrationForm.value.email,
+    () => registrationForm.value.mobile_number,
+  ],
   () => {
     registrationStore.saveToLocal();
   },
