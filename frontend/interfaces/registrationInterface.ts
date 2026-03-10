@@ -3,7 +3,6 @@ export interface RegistrationExtra {
 }
 
 export interface RegistrationForm {
-  name: string
   email: string
   organization_name: string
   full_name: string

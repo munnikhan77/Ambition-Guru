@@ -13,7 +13,6 @@ interface TenantSetupEvent {
 
 export const useRegistrationStore = defineStore("registration", () => {
   const registrationForm = ref<RegistrationForm>({
-    name: "",
     email: "",
     organization_name: "",
     full_name: "",
@@ -35,7 +34,7 @@ export const useRegistrationStore = defineStore("registration", () => {
   const setupProgress = ref(0);
   const tenantId = ref("");
   const userInvitationLink = ref("");
-
+  const currentStep = ref<number>(0);
   // const stepperStore = useStepperStore();
 
   const saveToLocal = () => {
@@ -61,7 +60,6 @@ export const useRegistrationStore = defineStore("registration", () => {
       localStorage.removeItem(STORAGE_KEY);
     }
     registrationForm.value = {
-      name: "",
       email: "",
       organization_name: "",
       full_name: "",
@@ -74,7 +72,7 @@ export const useRegistrationStore = defineStore("registration", () => {
   };
 
   const generateOtp = async (formData: { name: string; email?: string }) => {
-    const { $api } = useNuxtApp() as any
+    const { $api } = useNuxtApp();
     loading.value = true;
     try {
       const response = await $api.post("/central/auth/generate-otp", {
@@ -126,13 +124,45 @@ export const useRegistrationStore = defineStore("registration", () => {
     loading.value = true;
 
     try {
-      const response = await $api.post(`/central/website/create-tenant/${registrationId}`);
+      const response = await $api.post(
+        `/central/website/create-tenant/${registrationId}`,
+      );
       tenantId.value = response?.data?.data?.tenant_id;
+      localStorage.setItem("tenantId", tenantId.value);
+      await setCurrentStep(tenantId.value, 1);
       listenForTenantSetupJob(tenantId.value);
       return response.data;
     } finally {
       loading.value = false;
       // stepperStore.setCurrentStep(0);
+    }
+  };
+
+  const setCurrentStep = async (tenantId: string, step: number) => {
+    const { $api } = useNuxtApp();
+    try {
+      const response = await $api.post(
+        `/central/website/set-tenant-creation-step/${tenantId}`,
+        {
+          step: step,
+        },
+      );
+      return response.data;
+    } catch (error) {
+      console.error("Failed to update step", error);
+    }
+  };
+
+  const getCurrentStep = async (tenantId: string) => {
+    const { $api } = useNuxtApp();
+    try {
+      const response = await $api.get(
+        `/central/website/get-tenant-creation-step/${tenantId}`,
+      );
+      currentStep.value = response.data.data.current_step;
+      return response.data;
+    } catch (error) {
+      console.error("Failed to update step", error);
     }
   };
 
@@ -190,9 +220,12 @@ export const useRegistrationStore = defineStore("registration", () => {
             case "tenant-creation-completed":
               // getUserInvitationLink(tenantId);
               break;
-              
+
             case "user-invitation-generated":
-              if (event.extra?.invitation_url && typeof event.extra.invitation_url === "string") {
+              if (
+                event.extra?.invitation_url &&
+                typeof event.extra.invitation_url === "string"
+              ) {
                 userInvitationLink.value = event.extra.invitation_url;
                 tenantCreationCompleted.value = true;
               }
@@ -223,5 +256,8 @@ export const useRegistrationStore = defineStore("registration", () => {
     userInvitationLink,
     tenantId,
     listenForTenantSetupJob,
+    setCurrentStep,
+    getCurrentStep,
+    currentStep,
   };
 });

@@ -30,7 +30,7 @@
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="flex flex-col gap-2">
               <label class="text-sm font-semibold text-slate-600">
                 Full Name <span class="text-red-500">*</span>
@@ -73,7 +73,7 @@
                 {{ errors.mobile_number }}
               </p>
             </div>
-          </div>
+          </div> -->
 
           <div class="flex flex-col gap-2">
             <label class="text-sm font-semibold text-slate-600">
@@ -168,7 +168,7 @@
                 :key="range"
                 type="button"
                 :class="[
-                  'px-6 py-2 rounded-full border text-sm font-medium transition-all',
+                  'px-6 py-2 rounded-full border text-sm font-medium transition-all cursor-pointer',
                   selectedRange === range
                     ? 'border-blue-500 bg-blue-50 text-blue-600'
                     : 'border-gray-100 text-gray-500 hover:border-blue-200',
@@ -229,23 +229,23 @@ const validateField = (field: ErrorKey) => {
         : "Organization name is required.";
       break;
 
-    case "full_name":
-      errors.full_name = form.full_name?.trim()
-        ? ""
-        : "Full name is required.";
-      break;
+    // case "full_name":
+    //   errors.full_name = form.full_name?.trim()
+    //     ? ""
+    //     : "Full name is required.";
+    //   break;
 
-    case "mobile_number": {
-      const mobile = form.mobile_number?.trim() ?? "";
-      if (!mobile) {
-        errors.mobile_number = "Mobile number is required.";
-      } else if (!/^[0-9]{10}$/.test(mobile)) {
-        errors.mobile_number = "Enter a valid 10-digit mobile number.";
-      } else {
-        errors.mobile_number = "";
-      }
-      break;
-    }
+    // case "mobile_number": {
+    //   const mobile = form.mobile_number?.trim() ?? "";
+    //   if (!mobile) {
+    //     errors.mobile_number = "Mobile number is required.";
+    //   } else if (!/^[0-9]{10}$/.test(mobile)) {
+    //     errors.mobile_number = "Enter a valid 10-digit mobile number.";
+    //   } else {
+    //     errors.mobile_number = "";
+    //   }
+    //   break;
+    // }
 
     case "domain_name": {
       const domain = form.domain_name?.trim() ?? "";
@@ -276,8 +276,6 @@ const canProceed = computed(() => {
 
   const fieldsValid =
     !!form.organization_name?.trim() &&
-    !!form.full_name?.trim() &&
-    /^[0-9]{10}$/.test(form.mobile_number?.trim() ?? "") &&
     !!form.domain_name?.trim() &&
     /^[a-z0-9-]+$/.test(form.domain_name.trim()) &&
     domainStatus.value === "available" &&
