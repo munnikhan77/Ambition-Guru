@@ -11,7 +11,7 @@ interface TenantSetupEvent {
   extra?: Record<string, unknown>;
 }
 
-export const useRegistrationStore = defineStore("form", () => {
+export const useRegistrationStore = defineStore("registration", () => {
   const registrationForm = ref<RegistrationForm>({
     name: "",
     email: "",

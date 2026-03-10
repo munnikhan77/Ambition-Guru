@@ -3,16 +3,18 @@
     <div class="w-full max-w-md flex flex-col items-center">
       <!-- Header -->
       <div class="flex flex-col items-center mb-8">
-        <img src="/assets/svgs/sociair-new-logo.svg" class="w-80" />
+        <NuxtLink to="/">
+          <img src="/assets/svgs/sociair-new-logo.svg" class="w-80" />
 
-        <p class="text-xl font-bold text-gray-700 pl-1">
-          <span
-            class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
-          >
-            Super App
-          </span>
-          For Your Businesses
-        </p>
+          <p class="text-xl font-bold text-gray-700 pl-1">
+            <span
+              class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
+            >
+              Super App
+            </span>
+            For Your Businesses
+          </p>
+        </NuxtLink>
       </div>
 
       <!-- Body -->

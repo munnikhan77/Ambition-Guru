@@ -1,16 +1,23 @@
 <template>
   <div class="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
     <div class="w-full max-w-md flex flex-col items-center">
-
       <!-- Header -->
       <div class="flex flex-col items-center mb-8">
-        <img src="/assets/svgs/sociair-new-logo.svg" alt="Logo" class="w-80" />
-        <p class="text-xl font-bold text-gray-700 pl-1">
-          <span class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent">
-            Super App
-          </span>
-          For Your Businesses
-        </p>
+        <NuxtLink to="/">
+          <img
+            src="/assets/svgs/sociair-new-logo.svg"
+            alt="Logo"
+            class="w-80"
+          />
+          <p class="text-xl font-bold text-gray-700 pl-1">
+            <span
+              class="bg-gradient-to-r from-blue-500 to-pink-500 bg-clip-text text-transparent"
+            >
+              Super App
+            </span>
+            For Your Businesses
+          </p>
+        </NuxtLink>
       </div>
 
       <!-- Body -->
@@ -20,7 +27,6 @@
         </h2>
 
         <form class="w-full flex flex-col gap-5" @submit.prevent="handleLogin">
-
           <!-- Username / Email / Phone -->
           <div class="flex flex-col gap-1.5">
             <label class="text-[#64748B] text-[13px] font-medium ml-1">
@@ -62,7 +68,6 @@
       <footer class="mt-20 text-[11px] text-gray-400">
         Copyright © Sociair {{ new Date().getFullYear() }}.
       </footer>
-
     </div>
   </div>
 </template>
@@ -84,7 +89,11 @@ const formStore = useFormStore();
 
 const validateInput = (input: string) => {
   const trimmed = input.trim();
-  if (!trimmed) return { isValid: false, message: "Please enter your username, email or phone number" };
+  if (!trimmed)
+    return {
+      isValid: false,
+      message: "Please enter your username, email or phone number",
+    };
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (emailRegex.test(trimmed)) return { isValid: true, type: "email" };
@@ -95,7 +104,10 @@ const validateInput = (input: string) => {
   const usernameRegex = /^[a-zA-Z0-9_]{3,}$/;
   if (usernameRegex.test(trimmed)) return { isValid: true, type: "username" };
 
-  return { isValid: false, message: "Enter a valid username, email or phone number" };
+  return {
+    isValid: false,
+    message: "Enter a valid username, email or phone number",
+  };
 };
 
 const handleLogin = async () => {
@@ -128,7 +140,8 @@ const handleLogin = async () => {
       props.nextStep(response.data, username.value.trim());
     }
   } catch (err: any) {
-    const msg = err?.response?.data?.message || "Something went wrong. Please try again.";
+    const msg =
+      err?.response?.data?.message || "Something went wrong. Please try again.";
     Toast.error(msg);
   } finally {
     isSubmitting.value = false;
