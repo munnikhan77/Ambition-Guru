@@ -2,9 +2,7 @@
   <div class="min-h-screen flex flex-col font-sans text-slate-800 bg-white">
     <StepperHeader />
 
-    <main
-      class="grow flex flex-col items-center justify-center px-4 py-12"
-    >
+    <main class="grow flex flex-col items-center justify-center px-4 py-12">
       <div class="w-full max-w-4xl">
         <h1 class="text-2xl font-bold text-slate-800 mb-8 text-left md:ml-4">
           Choose your Account Type
@@ -17,10 +15,10 @@
             :class="[
               'p-8 rounded-4xl border-2 transition-all cursor-pointer flex flex-col gap-4 h-full',
               selectedType === type.id
-              ? 'border-blue-500 bg-blue-50/30'
-              : 'border-gray-100 bg-white hover:border-blue-200',
+                ? 'border-blue-500 bg-blue-50/30'
+                : 'border-gray-100 bg-white hover:border-blue-200',
             ]"
-          @click="selectedType = type.id"
+            @click="selectedType = type.id"
           >
             <div
               :class="[
@@ -59,12 +57,12 @@
       </div>
     </main>
 
-    <StepperFooter :can-proceed="canProceed"/>
+    <StepperFooter :can-proceed="canProceed" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { HugeiconsIcon } from "@hugeicons/vue";
 import {
   Briefcase01Icon,
@@ -80,24 +78,46 @@ import { useRegistrationStore } from "@/stores/registration";
 const registrationStore = useRegistrationStore();
 const isRestoring = ref(false);
 
-const accountTypes = [
-  { id: "OFFICE_BUSINESS_CORPORATE", title: "Office/Business/Corporate", icon: Briefcase01Icon },
-  { id: "E_COMMERCE", title: "Ecommerce", icon: ShoppingCart02Icon },
-  { id: "MEDIA_HOUSE", title: "Media House", icon: ComputerVideoIcon },
-  { id: "PUBLIC_FIGURE", title: "Public Figure", icon: StarFaceIcon },
-];
+const iconMap: Record<string, any> = {
+  Briefcase01Icon,
+  ShoppingCart02Icon,
+  ComputerVideoIcon,
+  StarFaceIcon,
+};
+
+const accountTypes = ref<Array<{
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+}>>([]);
+
+const fetchAccountTypes = async () => {
+  const { $api } = useNuxtApp();
+  try {
+    const response = await $api.get(`/central/website/get-tenant-types`);
+    accountTypes.value = response.data.data.map((item: any) => ({
+      id: item.value,
+      title: item.label,
+      description: item.description,
+      icon: iconMap[item.icon] || Briefcase01Icon,
+    }));
+  } catch (error) {
+    console.error("Failed to fetch account types:", error);
+  }
+};
 
 const selectedType = ref("");
 const canProceed = computed(() => !!selectedType.value);
 
-onMounted(() => {
+onMounted(async () => {
   isRestoring.value = true;
   registrationStore.restoreFromLocal();
   const savedType = registrationStore.registrationForm.extra?.step4;
-  if (savedType) {
-    selectedType.value = savedType;
-  }
+  if (savedType) selectedType.value = savedType;
   isRestoring.value = false;
+
+  await fetchAccountTypes();
 });
 
 watch(selectedType, (type) => {
