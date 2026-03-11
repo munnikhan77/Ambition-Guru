@@ -1,14 +1,6 @@
 <template>
   <div class="min-h-screen flex flex-col bg-white">
-    <header class="w-full flex justify-center pt-10">
-      <NuxtLink to="/">
-        <img
-            src="/assets/svgs/sociair-new-logo.svg"
-            alt="SOCIAIR"
-            class="h-10"
-        />
-      </NuxtLink>
-    </header>
+    <StepperHeader />
 
     <main class="grow flex flex-col items-center justify-center p-4">
       <div class="flex flex-col items-center">
@@ -63,6 +55,7 @@ import {loadingAnimation} from "~/assets/lottie/loadingAnimation";
 import {databaseMigrationAnimation} from "~/assets/lottie/databaseMigrationAnimation";
 import {databaseSeedingAnimation} from "~/assets/lottie/databaseSeedingAnimation";
 import {successAnimation} from "~/assets/lottie/successAnimation";
+import StepperHeader from "~/pages/register/common/StepperHeader.vue";
 
 const registrationStore = useRegistrationStore();
 const stepperStore = useStepperStore();
@@ -190,7 +183,7 @@ const onAnimationComplete = () => {
 };
 
 const startCountdown = () => {
-  countdown.value = 10;
+  countdown.value = 5;
   countdownTimer.value = setInterval(() => {
     countdown.value--;
     if (countdown.value === 0) {
