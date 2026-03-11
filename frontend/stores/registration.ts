@@ -2,7 +2,6 @@ import { useNuxtApp } from "#app";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { RegistrationForm } from "~/interfaces/registrationInterface";
-// import { useStepperStore } from "~/stores/stepperStore";
 
 interface TenantSetupEvent {
   message: string;
@@ -35,7 +34,6 @@ export const useRegistrationStore = defineStore("registration", () => {
   const tenantId = ref("");
   const userInvitationLink = ref("");
   const currentStep = ref<number>(0);
-  // const stepperStore = useStepperStore();
 
   const saveToLocal = () => {
     if (typeof window !== "undefined") {
@@ -133,7 +131,6 @@ export const useRegistrationStore = defineStore("registration", () => {
       return response.data;
     } finally {
       loading.value = false;
-      // stepperStore.setCurrentStep(0);
     }
   };
 
@@ -206,17 +203,21 @@ export const useRegistrationStore = defineStore("registration", () => {
           switch (event.step) {
             case "migration-started":
               databaseMigrating.value = true;
+              // setCurrentStep(tenantId, 1);
               break;
 
             case "seeding-started":
               databaseSeeding.value = true;
+              setCurrentStep(tenantId, 2);
               break;
 
             case "user-creation-started":
               userCreating.value = true;
+              setCurrentStep(tenantId, 3);
               break;
 
             case "tenant-creation-completed":
+                // setCurrentStep(tenantId, 4);
               break;
 
             case "user-invitation-generated":
@@ -226,6 +227,7 @@ export const useRegistrationStore = defineStore("registration", () => {
               ) {
                 userInvitationLink.value = event.extra.invitation_url;
                 tenantCreationCompleted.value = true;
+                setCurrentStep(tenantId, 0);
               }
               break;
           }

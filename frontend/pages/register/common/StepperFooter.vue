@@ -15,10 +15,12 @@
             v-for="i in stepperSteps"
             :key="i"
             :class="[
-              'h-1.5 w-8 rounded-full transition-colors duration-300',
-              i <= stepperStore.currentStep - stepperStart + 1 ? 'bg-blue-600' : 'bg-blue-100 cursor-pointer'
+              'h-1.5 w-8 rounded-full transition-colors duration-300 cursor-pointer',
+              i <= stepperStore.currentStep - stepperStart + 1
+                ? 'bg-blue-600'
+                : 'bg-blue-100',
             ]"
-            @click="i > stepperStore.currentStep - stepperStart + 1 && handleStepClick(i)"
+            @click="handleStepClick(i)"
           ></div>
         </div>
         <span class="text-xs text-gray-400 font-medium">
@@ -58,7 +60,16 @@ const isLastStep = computed(
 );
 
 const handleStepClick = (step: number) => {
-  stepperStore.setCurrentStep(step + 1);
+  const actualStep = stepperStart + step - 1;
+
+  if (actualStep <= stepperStore.currentStep) {
+    stepperStore.setCurrentStep(actualStep);
+    return;
+  }
+  
+  if (props.canProceed) {
+    stepperStore.setCurrentStep(actualStep);
+  }
 };
 
 const finalizeRegistration = async () => {
@@ -74,7 +85,6 @@ const finalizeRegistration = async () => {
       registrationStore.registrationForm
     );
 
-    // show toast error in case of nay error here
     const registrationId = response?.data?.id ?? response?.id;
 
     if (!registrationId) {

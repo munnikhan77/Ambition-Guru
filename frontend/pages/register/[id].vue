@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col bg-white">
     <StepperHeader/>
 
-    <main class="grow flex flex-col items-center justify-center p-4 bg-red-600">
+    <main class="grow flex flex-col items-center justify-center p-4">
       <div class="flex flex-col items-center">
 
         <div
