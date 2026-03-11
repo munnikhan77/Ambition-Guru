@@ -16,7 +16,6 @@
                   :width="400"
                   :autoPlay="true"
                   :loop="displayStep !== 5"
-                  @onComplete="onAnimationComplete"
               />
             </transition>
           </client-only>
@@ -164,7 +163,6 @@ const advanceToStep = (step: number) => {
   const maxTime = ANIMATION_MAX_TIMES[step];
   if (maxTime !== null && maxTime !== undefined) {
     maxTimeTimer.value = setTimeout(() => {
-      console.warn(`[Animation] Step ${step} hit max time of ${maxTime}ms`);
       if (rawStep.value > displayStep.value) {
         advanceToStep(rawStep.value);
       }
@@ -179,10 +177,6 @@ watch(rawStep, (newRaw) => {
     advanceToStep(newRaw);
   }
 });
-
-const onAnimationComplete = () => {
-  console.log(`[Animation] Step ${displayStep.value} animation completed`);
-};
 
 const startCountdown = () => {
   countdown.value = 5;

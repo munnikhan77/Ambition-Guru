@@ -203,21 +203,14 @@ export const useRegistrationStore = defineStore("registration", () => {
           switch (event.step) {
             case "migration-started":
               databaseMigrating.value = true;
-              // setCurrentStep(tenantId, 1);
               break;
 
             case "seeding-started":
               databaseSeeding.value = true;
-              setCurrentStep(tenantId, 2);
               break;
 
             case "user-creation-started":
               userCreating.value = true;
-              setCurrentStep(tenantId, 3);
-              break;
-
-            case "tenant-creation-completed":
-                // setCurrentStep(tenantId, 4);
               break;
 
             case "user-invitation-generated":
@@ -227,7 +220,6 @@ export const useRegistrationStore = defineStore("registration", () => {
               ) {
                 userInvitationLink.value = event.extra.invitation_url;
                 tenantCreationCompleted.value = true;
-                setCurrentStep(tenantId, 0);
               }
               break;
           }
