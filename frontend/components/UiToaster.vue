@@ -30,7 +30,7 @@
               getIconBgClass(toast.type),
             ]"
           >
-            <component :is="getToastIcon(toast.type)" :size="15" />
+            <HugeiconsIcon :icon="getToastIcon(toast.type)" :size="15" :stroke-width="1.5" />
           </span>
 
           <!-- Body -->
@@ -86,6 +86,7 @@ import {
   Alert01Icon,
 } from "@hugeicons-pro/core-stroke-rounded";
 import { useCustomToast } from "~/composables/useCustomToast";
+import { HugeiconsIcon } from "@hugeicons/vue";
 import DOMPurify from "dompurify";
 import { useRouter } from "vue-router";
 

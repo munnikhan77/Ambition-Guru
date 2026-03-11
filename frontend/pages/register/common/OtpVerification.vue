@@ -207,9 +207,19 @@ const handleVerifyOtp = async () => {
       Toast.error(response.message || "Invalid OTP");
     }
   } catch (error: unknown) {
-    Toast.error(
-        error instanceof Error ? error.message : "OTP verification failed",
-    );
+    const err = error as any;
+    const serverMsg = err?.response?.data?.message
+      || err?.response?.data?.error
+      || err?.response?.data?.detail
+      || err?.message;
+
+    const isBadRequest = err?.response?.status === 400;
+    const finalMsg = isBadRequest
+      ? (serverMsg || "Invalid OTP")
+      : (serverMsg || "OTP verification failed. Please try again.");
+
+    Toast.error(finalMsg);
+
     otpDigits.value = ["", "", "", "", "", ""];
     otpInputs.value[0]?.focus();
   } finally {
