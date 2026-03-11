@@ -81,10 +81,10 @@ const registrationStore = useRegistrationStore();
 const isRestoring = ref(false);
 
 const accountTypes = [
-  { id: "office-business-corporate", title: "Office/Business/ Corporate", icon: Briefcase01Icon },
-  { id: "ecommerce", title: "Ecommerce", icon: ShoppingCart02Icon },
-  { id: "media-house", title: "Media House", icon: ComputerVideoIcon },
-  { id: "public-figure", title: "Public Figure", icon: StarFaceIcon },
+  { id: "OFFICE_BUSINESS_CORPORATE", title: "Office/Business/Corporate", icon: Briefcase01Icon },
+  { id: "E_COMMERCE", title: "Ecommerce", icon: ShoppingCart02Icon },
+  { id: "MEDIA_HOUSE", title: "Media House", icon: ComputerVideoIcon },
+  { id: "PUBLIC_FIGURE", title: "Public Figure", icon: StarFaceIcon },
 ];
 
 const selectedType = ref("");
