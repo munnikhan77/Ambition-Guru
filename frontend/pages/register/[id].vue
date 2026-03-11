@@ -1,10 +1,12 @@
 <template>
   <div class="min-h-screen flex flex-col bg-white">
-    <StepperHeader />
+    <StepperHeader/>
 
-    <main class="grow flex flex-col items-center justify-center p-4">
+    <main class="grow flex flex-col items-center justify-center p-4 bg-red-600">
       <div class="flex flex-col items-center">
-        <div class="relative flex items-center justify-center scale-120">
+
+        <div
+            :class="['relative flex items-center justify-center', displayStep == 5 ? 'scale-70' : [1].includes(displayStep) ? 'scale-170' : 'scale-120']">
           <client-only>
             <transition name="fade" mode="out-in">
               <Vue3Lottie
@@ -27,13 +29,13 @@
           You're All Set!
         </p>
         <p
-            class="mt-3 text-gray-600 text-lg font-medium tracking-wide text-center"
+            class="mt-3 text-gray-600 text-md font-medium tracking-wide text-center"
             v-html="stepText"
         ></p>
         <NuxtLink
             v-if="displayStep === 5"
             :to="registrationStore.userInvitationLink"
-            class="w-full mt-6 flex items-center justify-center rounded-full bg-blue-600 py-3 text-lg font-semibold text-white transition duration-200 ease-in-out hover:bg-blue-700 active:scale-95"
+            class="w-full mt-3 flex items-center justify-center rounded-full bg-blue-600 py-2 text-md font-semibold text-white transition duration-200 ease-in-out hover:bg-blue-700 active:scale-95"
         >
           Proceed ({{ countdown }}s)
         </NuxtLink>
