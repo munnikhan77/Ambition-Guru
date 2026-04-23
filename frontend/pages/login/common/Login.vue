@@ -46,7 +46,7 @@
             v-if="loginMode === 'text'"
             v-model="username"
             type="text"
-            placeholder="Enter your username, email or phone"
+            placeholder="Enter your username, email"
             class="w-full border border-[#E2E8F0] rounded-full px-5 py-4.5 text-sm outline-none focus:border-blue-400 placeholder:text-gray-300 transition-colors"
           />
 
@@ -306,7 +306,7 @@ const validateInput = () => {
   } else {
     const trimmed = username.value.trim();
     if (!trimmed) {
-      Toast.error("Please enter your username, email or phone number");
+      Toast.error("Please enter your username, email");
       return false;
     }
     return true;
