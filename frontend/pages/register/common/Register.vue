@@ -75,20 +75,96 @@
             <label class="text-[#64748B] text-[13px] font-medium ml-1"
               >Mobile Number<span class="text-red-500">*</span></label
             >
-            <input
-              v-model="registrationForm.mobile_number"
-              type="text"
-              placeholder="eg. 9801234567"
-              maxlength="10"
-              :class="[
-                'w-full border rounded-full px-5 py-4.5 text-sm outline-none transition-colors',
-                errors.mobile_number
-                  ? 'border-red-400 focus:border-red-400'
-                  : 'border-[#E2E8F0] focus:border-blue-400',
-              ]"
-              @blur="validateField('mobile_number')"
-            />
-
+            <div ref="dropdownRef" class="relative w-full">
+              <div
+                class="flex items-center border rounded-full focus-within:border-blue-400"
+                :class="
+                  errors.mobile_number ? 'border-red-400' : 'border-[#E2E8F0]'
+                "
+              >
+                <button
+                  type="button"
+                  class="flex items-center gap-1.5 px-4 py-4 bg-gray-50 border-r border-[#E2E8F0] rounded-l-full shrink-0 cursor-pointer"
+                  @click.stop="toggleDropdown"
+                >
+                  <span class="text-base leading-none">{{
+                    selectedCountry.flag
+                  }}</span>
+                  <span class="text-sm text-gray-700 tabular-nums">{{
+                    selectedCountry.dialCode
+                  }}</span>
+                  <svg
+                    class="w-3 h-3 text-gray-400 transition-transform duration-200"
+                    :class="showDropdown ? 'rotate-180' : ''"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path
+                      d="M6 9l6 6 6-6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+                <input
+                  v-model="registrationForm.mobile_number"
+                  type="tel"
+                  placeholder="Mobile number"
+                  maxlength="10"
+                  class="flex-1 px-4 py-4 text-sm outline-none bg-transparent rounded-r-full"
+                  @blur="validateField('mobile_number')"
+                />
+              </div>
+              <Teleport to="body">
+                <div
+                  v-if="showDropdown"
+                  data-phone-dropdown
+                  class="fixed z-[9999] bg-white border border-[#E2E8F0] rounded-xl shadow-xl overflow-hidden"
+                  :style="dropdownStyle"
+                >
+                  <div class="p-2 border-b border-[#E2E8F0] bg-white">
+                    <input
+                      ref="searchInputRef"
+                      v-model="searchQuery"
+                      type="text"
+                      placeholder="Search country or dial code..."
+                      class="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-400"
+                      @click.stop
+                    />
+                  </div>
+                  <div class="overflow-y-auto max-h-64">
+                    <div
+                      v-if="filteredCountries.length === 0"
+                      class="px-4 py-4 text-sm text-gray-400 text-center"
+                    >
+                      No countries found
+                    </div>
+                    <button
+                      v-for="c in filteredCountries"
+                      :key="c.iso2"
+                      type="button"
+                      class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-blue-50 transition-colors text-left cursor-pointer truncate"
+                      :class="
+                        c.iso2 === selectedCountry.iso2
+                          ? 'bg-blue-50 font-medium'
+                          : ''
+                      "
+                      @click.stop="selectCountry(c)"
+                    >
+                      <span class="text-base w-6 text-center shrink-0">{{
+                        c.flag
+                      }}</span>
+                      <span class="text-gray-400 w-12 shrink-0 tabular-nums">{{
+                        c.dialCode
+                      }}</span>
+                      <span class="text-gray-700 truncate">{{ c.name }}</span>
+                    </button>
+                  </div>
+                </div>
+              </Teleport>
+            </div>
             <p v-if="errors.mobile_number" class="text-xs text-red-500 ml-2">
               {{ errors.mobile_number }}
             </p>
@@ -135,12 +211,45 @@
     </div>
   </div>
 </template>
+
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
+import { ref, watch, onMounted, computed, nextTick, reactive } from "vue";
 import { useRegistrationStore } from "~/stores/registration";
 import { storeToRefs } from "pinia";
 import { useCustomToast } from "@/composables/useCustomToast";
 import { useStepperStore } from "~/stores/stepperStore";
+import { getCountries, getCountryCallingCode } from "libphonenumber-js";
+import type { CountryCode } from "libphonenumber-js";
+
+interface CountryOption {
+  iso2: CountryCode;
+  dialCode: string;
+  name: string;
+  flag: string;
+}
+
+const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+function iso2ToFlag(iso2: string): string {
+  return iso2
+    .toUpperCase()
+    .split("")
+    .map((c) => String.fromCodePoint(0x1f1e6 - 65 + c.charCodeAt(0)))
+    .join("");
+}
+
+function buildCountryList(): CountryOption[] {
+  return getCountries()
+    .map((iso2: CountryCode) => ({
+      iso2,
+      dialCode: "+" + getCountryCallingCode(iso2),
+      name: displayNames.of(iso2) ?? iso2,
+      flag: iso2ToFlag(iso2),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+const allCountries = buildCountryList();
 
 const registrationStore = useRegistrationStore();
 const { registrationForm } = storeToRefs(registrationStore);
@@ -153,6 +262,84 @@ const errors = reactive({
   full_name: "",
   email: "",
   mobile_number: "",
+});
+
+const showDropdown = ref(false);
+const searchQuery = ref("");
+const dropdownRef = ref<HTMLElement | null>(null);
+const searchInputRef = ref<HTMLInputElement | null>(null);
+const dropdownStyle = ref<Record<string, string>>({
+  width: "250px",
+});
+
+const selectedCountry = ref<CountryOption>(
+  (allCountries.find((c) => c.iso2 === "NP") ?? allCountries[0])!,
+);
+
+const filteredCountries = computed(() => {
+  const q = searchQuery.value.toLowerCase().trim().replace(/^\+/, "");
+  if (!q) return allCountries;
+  return allCountries.filter(
+    (c) =>
+      c.name.toLowerCase().includes(q) ||
+      c.dialCode.replace("+", "").includes(q) ||
+      c.iso2.toLowerCase().includes(q),
+  );
+});
+
+function updateDropdownPosition() {
+  if (!dropdownRef.value) return;
+  const rect = dropdownRef.value.getBoundingClientRect();
+  dropdownStyle.value = {
+    top: `${rect.bottom + 4}px`,
+    left: `${rect.left}px`,
+    width: "250px",
+  };
+}
+
+const toggleDropdown = async () => {
+  if (!showDropdown.value) {
+    updateDropdownPosition();
+    showDropdown.value = true;
+    searchQuery.value = "";
+    await nextTick();
+    searchInputRef.value?.focus();
+  } else {
+    showDropdown.value = false;
+  }
+};
+
+const selectCountry = (c: CountryOption) => {
+  selectedCountry.value = c;
+  showDropdown.value = false;
+  searchQuery.value = "";
+};
+
+const handleOutsideClick = (e: MouseEvent) => {
+  const target = e.target as Node;
+  const teleportedDropdown = document.querySelector("[data-phone-dropdown]");
+  if (
+    dropdownRef.value?.contains(target) ||
+    teleportedDropdown?.contains(target)
+  )
+    return;
+  showDropdown.value = false;
+};
+
+const handleRepositionEvents = () => {
+  if (showDropdown.value) updateDropdownPosition();
+};
+
+onMounted(() => {
+  document.addEventListener("click", handleOutsideClick);
+  window.addEventListener("scroll", handleRepositionEvents, true);
+  window.addEventListener("resize", handleRepositionEvents);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener("click", handleOutsideClick);
+  window.removeEventListener("scroll", handleRepositionEvents, true);
+  window.removeEventListener("resize", handleRepositionEvents);
 });
 
 type ErrorKey = keyof typeof errors;
@@ -205,9 +392,14 @@ const handleRegistration = async () => {
   isSubmitting.value = true;
 
   try {
+    const fullMobileNumber = `${selectedCountry.value.dialCode}${registrationForm.value.mobile_number}`;
+    registrationForm.value.mobile_number = fullMobileNumber;
+    registrationStore.saveToLocal();
+
     await registrationStore.generateOtp({
       email: registrationForm.value.email,
     });
+
     Toast.success("OTP sent successfully");
     stepperStore.currentStep = 1;
   } catch {
