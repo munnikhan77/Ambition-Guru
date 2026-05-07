@@ -233,6 +233,10 @@ const footerNavItems = [
         label: "Privacy Policy",
         to: "/privacy-policy",
       },
+      {
+        label: "Information Security Policy",
+        to: "/information-security-policy",
+      },
     ],
   },
   {
