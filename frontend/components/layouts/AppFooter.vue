@@ -246,8 +246,8 @@ const footerNavItems = [
   {
     title: "Account",
     modules: [
-    
       { label: "Delete Account", to: "" },
+      { label: "Report an Issue", to: "/report-issue" },
     ],
   },
   
