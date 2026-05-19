@@ -237,6 +237,10 @@ const footerNavItems = [
         label: "Information Security Policy",
         to: "/information-security-policy",
       },
+      {
+        label: "Child Safety Standards",
+        to: "/child-safety-standards",
+      },
     ],
   },
   {
