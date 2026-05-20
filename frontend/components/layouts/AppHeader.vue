@@ -1,12 +1,15 @@
 <template>
   <div>
-    <nav class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-5 sm:px-8 lg:px-12 ">
-
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-5 sm:px-8 lg:px-12 transition-colors duration-300"
+      :class="isDark ? 'bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]' : 'bg-transparent'"
+    >
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <img
           src="/assets/svgs/ambitionGuru.svg"
           alt="Ambition Guru College"
-          class="h-8 w-auto object-contain brightness-0 invert"
+          class="h-8 w-auto object-contain transition-all duration-300"
+          :class="isDark ? 'brightness-0' : 'brightness-0 invert'"
           loading="lazy"
         />
       </NuxtLink>
@@ -15,8 +18,12 @@
         <li v-for="item in navItems" :key="item.to">
           <NuxtLink
             :to="item.to"
-            class="flex items-center gap-0.5 text-[13.5px] font-medium text-white/80 hover:text-white transition-colors whitespace-nowrap"
-            :class="route.path === item.to ? '!text-white font-semibold' : ''"
+            class="flex items-center gap-0.5 text-[13.5px] font-medium transition-colors whitespace-nowrap"
+            :class="[
+              isDark
+                ? route.path === item.to ? 'text-[#1a202c] font-semibold' : 'text-[#4b5563] hover:text-[#1a202c]'
+                : route.path === item.to ? '!text-white font-semibold' : 'text-white/80 hover:text-white'
+            ]"
           >
             {{ item.label }}
             <!-- dropdown chevron -->
@@ -41,7 +48,10 @@
 
       <NuxtLink
         to="/contact"
-        class="hidden lg:flex items-center gap-1.5 border border-white/70 text-white text-[13px] font-medium px-4 py-1.5 rounded-full hover:bg-white/10 transition-colors whitespace-nowrap"
+        class="hidden lg:flex items-center gap-1.5 text-[13px] font-medium px-4 py-1.5 rounded-full transition-colors whitespace-nowrap"
+        :class="isDark
+          ? 'border border-[#1a202c] text-[#1a202c] hover:bg-[#1a202c] hover:text-white'
+          : 'border border-white/70 text-white hover:bg-white/10'"
       >
         Send Inquiry
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -50,7 +60,8 @@
       </NuxtLink>
 
       <button
-        class="lg:hidden ml-auto p-2 text-white"
+        class="lg:hidden ml-auto p-2 transition-colors"
+        :class="isDark ? 'text-[#1a202c]' : 'text-white'"
         :aria-expanded="showMobileMenu"
         @click.stop="showMobileMenu = !showMobileMenu"
       >
@@ -106,11 +117,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "#imports";
 
 const route = useRoute();
 const showMobileMenu = ref(false);
+
+const isDark = computed(() => route.path.startsWith('/about') || route.path.startsWith('/blogs'));
 
 const navItems = [
   { label: "Home",        to: "/" },
