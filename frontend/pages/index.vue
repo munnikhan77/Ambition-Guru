@@ -1,7 +1,7 @@
 <template>
   <div class="bg-[#FBFCFE] relative">
     <!-- Hero section -->
-    <HeroSection class="lg:h-[100vh]"/>
+    <HeroSection />
 
     <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
