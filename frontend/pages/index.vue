@@ -3,6 +3,8 @@
     <!-- Hero section -->
     <HeroSection />
 
+    <ChooseTimeline />
+
     <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
       <SocialMedia />
@@ -31,6 +33,9 @@
 
 <script setup lang="ts">
   import HeroSection from "@/components/home/HeroSection.vue";
+import WhyChooseTimeline from "@/components/home/WhyChooseTimeline.vue";
+
+
 import SocialMedia from "~/components/home/animation/socialMedia.vue";
 import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
 import ReadyToSimplify from "~/components/home/ReadyToSimplify.vue";
@@ -44,6 +49,7 @@ import WhatTheySay from "~/components/home/WhatTheySay.vue";
 import SociairSays from "~/components/home/SociairSays.vue";
 import FAQ from "~/components/home/FAQ.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
+import ChooseTimeline from "~/components/home/ChooseTimeline.vue";
 // import BusinessClock from "~/components/home/BusinessClock.vue";
 
 // import videoSrc from "@/assets/videos/testvideo.mp4";

@@ -1,9 +1,7 @@
 <template>
   <div>
-    <!-- ── Fixed Navbar ──────────────────────────────────────────── -->
     <nav class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-5 sm:px-8 lg:px-12 ">
 
-      <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <img
           src="/assets/svgs/ambitionGuru.svg"
@@ -13,7 +11,6 @@
         />
       </NuxtLink>
 
-      <!-- Desktop Nav -->
       <ul class="hidden lg:flex items-center gap-8 ml-auto mr-6">
         <li v-for="item in navItems" :key="item.to">
           <NuxtLink
@@ -42,7 +39,6 @@
         </li>
       </ul>
 
-      <!-- Send Inquiry Button — outlined style matching image -->
       <NuxtLink
         to="/contact"
         class="hidden lg:flex items-center gap-1.5 border border-white/70 text-white text-[13px] font-medium px-4 py-1.5 rounded-full hover:bg-white/10 transition-colors whitespace-nowrap"
@@ -53,7 +49,6 @@
         </svg>
       </NuxtLink>
 
-      <!-- Mobile hamburger -->
       <button
         class="lg:hidden ml-auto p-2 text-white"
         :aria-expanded="showMobileMenu"
@@ -69,7 +64,6 @@
       </button>
     </nav>
 
-    <!-- Mobile Menu -->
     <transition
       enter-active-class="transition duration-200 ease-out"
       enter-from-class="opacity-0 -translate-y-2"
