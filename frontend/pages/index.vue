@@ -5,6 +5,10 @@
 
     <ChooseTimeline />
 
+    <OurFeaturesSection />
+
+    <EnrollmentToEmploymentSection />
+
     <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
       <SocialMedia />
@@ -34,7 +38,8 @@
 <script setup lang="ts">
   import HeroSection from "@/components/home/HeroSection.vue";
 import WhyChooseTimeline from "@/components/home/WhyChooseTimeline.vue";
-
+import OurFeaturesSection from "@/components/home/OurFeaturesSection.vue";
+import EnrollmentToEmploymentSection from "@/components/home/EnrollmentToEmploymentSection.vue";
 
 import SocialMedia from "~/components/home/animation/socialMedia.vue";
 import ClientsCarousel from "~/components/home/ClientsCarousel.vue";

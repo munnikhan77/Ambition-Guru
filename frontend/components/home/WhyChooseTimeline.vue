@@ -6,7 +6,6 @@
         {{ title }} <strong class="font-bold">{{ highlight }}</strong>
       </h2>
 
-      <!-- SVG Defs for arrow marker -->
       <svg width="0" height="0" class="absolute hidden">
         <defs>
           <marker id="timeline-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -19,10 +18,7 @@
         <div v-for="(step, i) in steps" :key="'mob-'+i" class="flex flex-col">
           <img :src="step.featuredImage" class="w-full aspect-[4/3] object-cover rounded-[20px] shadow-lg" />
           <div class="bg-white rounded-[20px] shadow-[0_12px_40px_rgba(0,0,0,0.08)] p-6 relative mt-[-40px] z-10 mx-4">
-            <div 
-              class="absolute -top-5 w-10 h-10 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg" 
-              :class="i % 2 === 0 ? 'right-6' : 'left-6'"
-            >
+            <div class="absolute -top-5 right-6 w-10 h-10 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="white">
                 <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
               </svg>
@@ -34,35 +30,21 @@
       </div>
 
       <div class="hidden md:grid grid-cols-3 gap-8 lg:gap-12 relative">
-        
-        <!-- Continuous Column 1 -->
         <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col1Items" :key="'c1-'+i">
-            <img 
-              :src="item.src" 
-              class="w-full object-cover rounded-[24px]" 
-              :class="[item.aspect, item.type === 'bg' ? 'grayscale opacity-[0.25] shadow-sm' : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10']" 
-            />
+            <img :src="item.src" class="w-full object-cover rounded-[24px]" :class="[item.aspect, item.type === 'bg' ? 'grayscale opacity-[0.25] shadow-sm' : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10']" />
           </template>
         </div>
 
         <div class="flex flex-col gap-8 lg:gap-12 pt-24 lg:pt-32">
           <template v-for="(item, i) in col2Items" :key="'c2-'+i">
-            <img 
-              :src="item.src" 
-              class="w-full object-cover grayscale opacity-[0.25] rounded-[24px] shadow-sm" 
-              :class="item.aspect" 
-            />
+            <img :src="item.src" class="w-full object-cover grayscale opacity-[0.25] rounded-[24px] shadow-sm" :class="item.aspect" />
           </template>
         </div>
 
         <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col3Items" :key="'c3-'+i">
-            <img 
-              :src="item.src" 
-              class="w-full object-cover rounded-[24px]" 
-              :class="[item.aspect, item.type === 'bg' ? 'grayscale opacity-[0.25] shadow-sm' : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10']" 
-            />
+            <img :src="item.src" class="w-full object-cover rounded-[24px]" :class="[item.aspect, item.type === 'bg' ? 'grayscale opacity-[0.25] shadow-sm' : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10']" />
           </template>
         </div>
 
@@ -71,14 +53,11 @@
             class="absolute bg-white rounded-[24px] shadow-[0_20px_60px_rgba(0,0,0,0.08)] p-8 lg:p-10 z-30 flex flex-col justify-center"
             :style="{ 
               top: `calc(${10 + i * 20}% - 40px)`, 
-              [i % 2 === 0 ? 'left' : 'right']: '6%', 
-              width: '42%' 
+              [cardAlign[i]]: '8%', 
+              width: '40%' 
             }"
           >
-            <div 
-              class="absolute -top-6 w-12 h-12 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg"
-              :class="i % 2 === 0 ? 'right-10' : 'left-10'"
-            >
+            <div class="absolute -top-6 right-10 w-12 h-12 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="white">
                 <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
               </svg>
@@ -89,21 +68,27 @@
         </template>
 
         <template v-for="(step, i) in steps.slice(0, 4)" :key="'line-'+i">
-          <div 
-            class="absolute w-[50%] z-20 pointer-events-none"
-            :style="{ 
-              top: `calc(${10 + i * 20}% + 80px)`, 
-              height: `calc(20% - 120px)`, 
-              left: '25%' 
-            }"
-          >
+          <div v-if="i === 0" class="absolute w-[60%] z-20 pointer-events-none" :style="{ top: `calc(${10 + i * 20}% + 80px)`, height: `calc(20% - 120px)`, left: '20%' }">
              <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
-                <path v-if="i % 2 === 0" d="M 10 0 C 10 70, -10 60, 0 40 C 10 20, 90 30, 90 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
-                <path v-else d="M 90 0 C 90 70, 110 60, 100 40 C 90 20, 10 30, 10 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
+                <path d="M 15 0 C 15 70, -10 60, 5 40 C 20 20, 85 30, 85 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
+             </svg>
+          </div>
+          <div v-if="i === 1" class="absolute w-[35%] z-20 pointer-events-none" :style="{ top: `calc(${10 + i * 20}% + 80px)`, height: `calc(20% - 120px)`, right: '10%' }">
+             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+                <path d="M 50 0 C 50 70, -20 70, -20 40 C -20 10, 50 30, 50 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
+             </svg>
+          </div>
+          <div v-if="i === 2" class="absolute w-[60%] z-20 pointer-events-none" :style="{ top: `calc(${10 + i * 20}% + 80px)`, height: `calc(20% - 120px)`, left: '20%' }">
+             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+                <path d="M 85 0 C 85 70, 110 60, 95 40 C 80 20, 15 30, 15 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
+             </svg>
+          </div>
+          <div v-if="i === 3" class="absolute w-[60%] z-20 pointer-events-none" :style="{ top: `calc(${10 + i * 20}% + 80px)`, height: `calc(20% - 120px)`, left: '20%' }">
+             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible">
+                <path d="M 15 0 C 15 70, -10 60, 5 40 C 20 20, 85 30, 85 100" fill="none" stroke="#1a1f3c" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" marker-end="url(#timeline-arrow)" vector-effect="non-scaling-stroke" />
              </svg>
           </div>
         </template>
-
       </div>
     </div>
   </section>
@@ -124,6 +109,8 @@ const props = defineProps<{
     bg3?: string
   }>
 }>()
+
+const cardAlign = ['left', 'right', 'right', 'left', 'right']
 
 const col1Items = computed(() => {
   return [
