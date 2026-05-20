@@ -9,6 +9,15 @@
 
     <EnrollmentToEmploymentSection />
 
+    <LatestNewsSection />
+    <VerticalSection />
+
+    <ConnectWithUsSection />
+
+    <LifeAtCollegeSection />
+
+    <CampusChiefMessageSection />
+
     <!-- SocialMedia + ClientsCarousel grouped -->
     <div class="relative">
       <SocialMedia />
@@ -40,6 +49,10 @@
 import WhyChooseTimeline from "@/components/home/WhyChooseTimeline.vue";
 import OurFeaturesSection from "@/components/home/OurFeaturesSection.vue";
 import EnrollmentToEmploymentSection from "@/components/home/EnrollmentToEmploymentSection.vue";
+import LatestNewsSection from "@/components/home/LatestNewsSection.vue";
+import ConnectWithUsSection from "@/components/home/ConnectWithUsSection.vue";
+import LifeAtCollegeSection from "@/components/home/LifeAtCollegeSection.vue";
+import CampusChiefMessageSection from "@/components/home/CampusChiefMessageSection.vue";
 
 import SocialMedia from "~/components/home/animation/socialMedia.vue";
 import ClientsCarousel from "~/components/home/ClientsCarousel.vue";
@@ -55,6 +68,7 @@ import SociairSays from "~/components/home/SociairSays.vue";
 import FAQ from "~/components/home/FAQ.vue";
 import GetStartedSection from "~/components/GetStartedSection.vue";
 import ChooseTimeline from "~/components/home/ChooseTimeline.vue";
+import VerticalSection from "~/components/home/VerticalSection.vue";
 // import BusinessClock from "~/components/home/BusinessClock.vue";
 
 // import videoSrc from "@/assets/videos/testvideo.mp4";

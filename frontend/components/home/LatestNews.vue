@@ -1,0 +1,96 @@
+<template>
+  <section class="bg-white py-16 md:py-24 overflow-hidden w-full">
+    <div class="w-full  px-4 sm:px-8  relative">
+      
+      <!-- Section Header -->
+      <div class="flex justify-between items-end mb-12 md:mb-16">
+        <h2 class="text-3xl md:text-[38px] text-[#2c3242] font-light">
+          {{ titlePrefix }} <strong class="font-bold text-[#1a202c]">{{ titleHighlight }}</strong>
+        </h2>
+        
+        <!-- Carousel Controls -->
+        <div class="hidden md:flex gap-4">
+          <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-[#1a202c] hover:bg-gray-50 transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-[#1a202c] hover:bg-gray-50 transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- News Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div 
+          v-for="(item, index) in newsItems" 
+          :key="index"
+          class="flex flex-col group cursor-pointer"
+        >
+          <!-- Image -->
+          <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-6">
+            <img 
+              :src="item.image" 
+              :alt="item.title" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Content -->
+          <div class="flex flex-col flex-grow">
+            <!-- Title -->
+            <h3 class="text-[20px] lg:text-[22px] font-bold text-[#1a202c] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors">
+              {{ item.title }}
+            </h3>
+            
+            <!-- Meta Information -->
+            <div class="flex justify-between items-center text-[13px] text-[#6b7280] mb-4">
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>{{ item.date }}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>{{ item.shares }}</span>
+              </div>
+            </div>
+
+            <!-- Excerpt -->
+            <p class="text-[#6b7280] text-[14px] leading-relaxed">
+              {{ item.excerpt }}
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+defineProps<{
+  titlePrefix: string
+  titleHighlight: string
+  newsItems: Array<{
+    title: string
+    date: string
+    shares: string
+    excerpt: string
+    image: string
+  }>
+}>()
+</script>
