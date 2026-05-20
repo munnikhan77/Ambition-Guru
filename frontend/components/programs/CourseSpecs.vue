@@ -149,63 +149,63 @@ interface SpecItem {
   value: string;
 }
 
-withDefaults(
-  defineProps<{
-    items?: SpecItem[];
-  }>(),
-  {
-    items: () => [
-      {
-        icon: BookIcon,
-        label: "Course Title",
-        value: "Bachelor of Science in Computer Science and Information Technology"
-      },
-      {
-        icon: AbbrIcon,
-        label: "Abbreviation",
-        value: "BSc CSIT"
-      },
-      {
-        icon: SchoolIcon,
-        label: "University",
-        value: "Rajarshi Janak University"
-      },
-      {
-        icon: FlagIcon,
-        label: "Degree Level",
-        value: "Bachelors"
-      },
-      {
-        icon: ClockIcon,
-        label: "Duration",
-        value: "4 years (8 semesters)"
-      },
-      {
-        icon: MonitorIcon,
-        label: "Field",
-        value: "Computer Science & Information Technology"
-      },
-      {
-        icon: SettingsIcon,
-        label: "Skills Gained",
-        value: "Programming, Web Development, Software Engineering, Database Management, Networking, Cybersecurity"
-      },
-      {
-        icon: BriefcaseIcon,
-        label: "Career Opportunities",
-        value: "Software Developer, Web Developer, IT Officer, System Analyst, Network Administrator, Cybersecurity Specialist"
-      },
-      {
-        icon: UsersIcon,
-        label: "Learning Approach",
-        value: "Lectures, Lab Sessions, Projects, Internships, Research"
-      },
-      {
-        icon: BuildingIcon,
-        label: "Industry Demand",
-        value: "Software Engineering, AI & Machine Learning, Data Science, Cloud Computing, Cybersecurity"
-      }
-    ]
-  }
-);
+// withDefaults(
+//   defineProps<{
+//     items?: SpecItem[];
+//   }>(),
+//   {
+//     items: () => [
+//       {
+//         icon: BookIcon,
+//         label: "Course Title",
+//         value: "Bachelor of Science in Computer Science and Information Technology"
+//       },
+//       {
+//         icon: AbbrIcon,
+//         label: "Abbreviation",
+//         value: "BSc CSIT"
+//       },
+//       {
+//         icon: SchoolIcon,
+//         label: "University",
+//         value: "Rajarshi Janak University"
+//       },
+//       {
+//         icon: FlagIcon,
+//         label: "Degree Level",
+//         value: "Bachelors"
+//       },
+//       {
+//         icon: ClockIcon,
+//         label: "Duration",
+//         value: "4 years (8 semesters)"
+//       },
+//       {
+//         icon: MonitorIcon,
+//         label: "Field",
+//         value: "Computer Science & Information Technology"
+//       },
+//       {
+//         icon: SettingsIcon,
+//         label: "Skills Gained",
+//         value: "Programming, Web Development, Software Engineering, Database Management, Networking, Cybersecurity"
+//       },
+//       {
+//         icon: BriefcaseIcon,
+//         label: "Career Opportunities",
+//         value: "Software Developer, Web Developer, IT Officer, System Analyst, Network Administrator, Cybersecurity Specialist"
+//       },
+//       {
+//         icon: UsersIcon,
+//         label: "Learning Approach",
+//         value: "Lectures, Lab Sessions, Projects, Internships, Research"
+//       },
+//       {
+//         icon: BuildingIcon,
+//         label: "Industry Demand",
+//         value: "Software Engineering, AI & Machine Learning, Data Science, Cloud Computing, Cybersecurity"
+//       }
+//     ]
+//   }
+// );
 </script>

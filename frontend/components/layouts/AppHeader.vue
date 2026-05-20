@@ -123,7 +123,7 @@ import { useRoute } from "#imports";
 const route = useRoute();
 const showMobileMenu = ref(false);
 
-const isDark = computed(() => route.path.startsWith('/about') || route.path.startsWith('/blogs') || route.path.startsWith('/programs'));
+const isDark = computed(() => route.path.startsWith('/about') || route.path.startsWith('/blogs') || route.path.startsWith('/programs') || route.path.startsWith('/contact'));
 
 const navItems = [
   { label: "Home",        to: "/" },
