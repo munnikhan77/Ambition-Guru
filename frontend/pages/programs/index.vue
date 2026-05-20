@@ -17,6 +17,9 @@
       title="Why B.Sc.CSIT Course in Nepal?" 
       description="The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels who has a strong background in science and mathematics and who want to pursue a career in the IT field. This four-year program covers key areas such as Networking, Artificial Intelligence, Software Development, Database Management, and Programming, offering a comprehensive foundation in computing and information technology. The curriculum provides a balance of theoretical knowledge and hands-on experience, ensuring students are well-prepared for the rapidly evolving IT industry."
     />
+
+    <!-- Component 4: Dynamic Reusable Dashboard Specifications Section -->
+    <CourseSpecsSection program-slug="bsc-csit" />
   </div>
 </template>
 
@@ -24,6 +27,7 @@
 import CourseHero from "~/components/programs/CourseHero.vue";
 import CourseWhySectionLeft from "~/components/programs/CourseWhySectionLeft.vue";
 import CourseWhySectionRight from "~/components/programs/CourseWhySectionRight.vue";
+import CourseSpecsSection from "~/components/programs/CourseSpecsSection.vue";
 
 useHead({
   title: "B.Sc.CSIT Program | Ambition Guru College",
