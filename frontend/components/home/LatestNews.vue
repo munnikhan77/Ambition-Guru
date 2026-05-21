@@ -1,6 +1,6 @@
 <template>
   <section class="bg-white py-16 md:py-24 overflow-hidden w-full">
-    <div class="w-full  px-4 sm:px-8  relative">
+    <div class=" max-w-[1376px] web-container mx-auto px-4 sm:px-8  relative">
       
       <!-- Section Header -->
       <div class="flex justify-between items-end mb-12 md:mb-16">

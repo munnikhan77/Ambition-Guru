@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 sm:px-10 md:px-20 py-10 md:py-20">
     <div
-      class="relative grid items-center max-w-[1200px] mx-auto gap-6 rounded-[30px] border border-[#FBEADD] bg-[#FEF8F3] p-6 sm:p-10 md:p-12"
+      class="relative grid items-center max-w-[1376px] mx-auto gap-6 rounded-[30px] border border-[#FBEADD] bg-[#FEF8F3] p-6 sm:p-10 md:p-12"
       :class="{
         'grid-cols-1 text-center': true, // Mobile (stacked)
         'sm:grid-cols-[70%_30%] sm:text-left': true, // Tablet

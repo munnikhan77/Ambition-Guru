@@ -1,6 +1,6 @@
 <template>
   <section class="bg-white py-16 md:py-24 w-full overflow-hidden">
-    <div class="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-16">
+    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16">
 
       <!-- Section Heading -->
       <h2 class="text-center text-[32px] md:text-[40px] font-light text-[#1a202c] mb-14 leading-tight">

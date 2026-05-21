@@ -1,6 +1,6 @@
 <template>
   <section class="bg-[#fcfdfe] py-16 md:py-24 overflow-hidden w-full">
-    <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-8">
+    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8">
       
       <!-- Specs Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">

@@ -29,7 +29,7 @@
 
     <div
       v-if="type === 'video'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
+      class="relative w-full max-w-[1376px] mx-auto rounded-[42px] overflow-hidden mt-8"
     >
       <video
         ref="videoRef"
@@ -48,7 +48,7 @@
 
     <div
       v-if="type === 'image'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden mt-8"
+      class="relative w-full max-w-[1376px] mx-auto rounded-[42px] overflow-hidden mt-8"
     >
       <img
         :src="imageSrc"
@@ -93,7 +93,7 @@ const props = withDefaults(
   }>(),
   {
     videoClass:
-      "relative w-full max-w-full sm:max-w-[600px] md:max-w-[800px] lg:max-w-[1200px] mx-auto rounded-[50px] overflow-hidden mt-4 sm:mt-6",
+      "relative w-full max-w-full sm:max-w-[600px] md:max-w-[800px] lg:max-w-[1376px] mx-auto rounded-[50px] overflow-hidden mt-4 sm:mt-6",
     playClass:
       "absolute inset-0 flex items-center justify-center bg-black/10 cursor-pointer",
     class: "py-10 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 lg:px-12",

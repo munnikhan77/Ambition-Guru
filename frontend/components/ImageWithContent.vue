@@ -43,7 +43,7 @@
     <!-- Video -->
     <div
       v-if="type === 'video'"
-      class="relative w-full max-w-[1200px] mx-auto rounded-[42px] overflow-hidden"
+      class="relative w-full max-w-[1376px] mx-auto rounded-[42px] overflow-hidden"
     >
       <video
         ref="videoRef"

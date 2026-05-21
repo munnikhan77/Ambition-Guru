@@ -1,7 +1,7 @@
 <template>
   <section class="bg-white py-16 w-full border-t border-gray-100">
     <div
-      class="w-full px-8 flex flex-col lg:flex-row items-start gap-12 lg:gap-20"
+      class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row items-start gap-12 lg:gap-20"
     >
       <!-- LEFT CONTENT -->
       <div class="flex-1 w-full text-left">

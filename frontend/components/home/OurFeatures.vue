@@ -1,6 +1,6 @@
 <template>
   <section class="bg-[#f5f7fc] py-16 md:py-24 overflow-hidden w-full">
-    <div class="w-full   px-8 sm:px-4 relative">
+    <div class="web-container max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 relative">
       
       <!-- Section Title -->
       <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] mb-12 md:mb-16 font-light">
