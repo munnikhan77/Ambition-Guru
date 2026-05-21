@@ -12,6 +12,10 @@
           :class="isDark ? 'brightness-0' : 'brightness-0 invert'"
           loading="lazy"
         />
+        <span
+          class="text-[13px] font-semibold tracking-wide uppercase leading-tight transition-colors duration-300"
+          :class="isDark ? 'text-[#1a202c]' : 'text-white'"
+        >Ambition Guru College</span>
       </NuxtLink>
 
       <ul class="hidden lg:flex items-center gap-8 ml-auto mr-6">
@@ -48,10 +52,10 @@
 
       <NuxtLink
         to="/contact"
-        class="hidden lg:flex items-center gap-1.5 text-[13px] font-medium px-4 py-1.5 rounded-full transition-colors whitespace-nowrap"
+        class="hidden lg:flex items-center gap-1.5 text-[13px] font-semibold px-5 py-2 rounded-md transition-colors whitespace-nowrap"
         :class="isDark
-          ? 'border border-[#1a202c] text-[#1a202c] hover:bg-[#1a202c] hover:text-white'
-          : 'border border-white/70 text-white hover:bg-white/10'"
+          ? 'bg-[#1a202c] text-white hover:bg-[#2d3748]'
+          : 'bg-white text-[#1a202c] hover:bg-white/90'"
       >
         Send Inquiry
         <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

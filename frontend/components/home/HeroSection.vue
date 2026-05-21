@@ -89,8 +89,8 @@ onMounted(() => {
 });
 
 const programs = [
-  { title: "Information Technology", sub: "BSc.CSIT | BCA",  to: "/programs/it",         dark: false },
-  { title: "Management",             sub: "BBAI | MBA",       to: "/programs/management", dark: true  },
+  { title: "BSc.CSIT | BCA",  sub: "Information Technology", to: "/programs/it",         dark: false },
+  { title: "Management",      sub: "BBAI | MBA",              to: "/programs/management", dark: true  },
 ];
 </script>
 
@@ -99,7 +99,8 @@ const programs = [
 .hero-wrapper {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh; /* dynamic viewport height — hides mobile browser chrome */
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -134,14 +135,14 @@ const programs = [
 .hero-content {
   position: relative;
   z-index: 1;
-  flex: 1;
+  flex: 1;                   /* grows to fill all remaining space above bottom bar */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 80px 24px 36px;
+  padding: 80px 24px 24px;
   text-align: center;
-  gap: 36px;
+  gap: 32px;
 }
 
 /* ── Text Block ──────────────────────────────────────────────────── */
@@ -155,12 +156,21 @@ const programs = [
 }
 
 .hero-heading {
-  font-size: clamp(26px, 4.8vw, 56px);
+  font-size: clamp(22px, 3.2vw, 44px);
   font-weight: 400;
   line-height: 1.18;
   color: #ffffff;
   margin: 0;
   letter-spacing: -0.3px;
+  white-space: nowrap;   /* force single line on desktop */
+}
+
+/* Allow wrapping only on small mobile */
+@media (max-width: 600px) {
+  .hero-heading {
+    white-space: normal;
+    font-size: clamp(22px, 6vw, 34px);
+  }
 }
 
 .hero-heading strong {
@@ -224,6 +234,7 @@ const programs = [
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  flex-shrink: 0;  /* never compress — always full height */
 }
 
 @media (max-width: 540px) {
@@ -291,6 +302,7 @@ const programs = [
   background-color: #181e2e;
   padding: 13px 24px;
   text-align: center;
+  flex-shrink: 0; /* never compress */
 }
 
 .affiliation-text {
