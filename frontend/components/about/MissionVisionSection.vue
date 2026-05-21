@@ -1,6 +1,6 @@
 <template>
   <section class="py-16 md:py-24 w-full">
-    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16">
+    <div class="web-container max-w-[1376px]">
       <h2
         class="text-center text-[28px] font-semibold leading-tight text-[#2E353E] md:text-[40px]"
       >

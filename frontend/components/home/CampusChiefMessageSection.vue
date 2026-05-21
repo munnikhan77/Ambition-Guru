@@ -5,7 +5,7 @@
     :messageParagraphs="messageParagraphs"
     authorName="Prakash Pandey"
     authorTitle="Campus Chief, Ambition Guru College"
-    chiefImage="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=800&q=80"
+    chiefImage="/chiefImage.png"
   />
 </template>
 
