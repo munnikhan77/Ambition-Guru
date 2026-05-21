@@ -13,7 +13,7 @@ const collegeImageSets = [
   // Set 1
   [
     {
-      url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
+      url: "assets/img/home/imagee.png",
       alt: "Student working on laptop in classroom"
     },
     {

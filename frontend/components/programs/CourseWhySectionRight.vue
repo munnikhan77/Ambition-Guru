@@ -1,6 +1,6 @@
 <template>
   <section class="bg-[#fafbfc] py-16 md:py-24 overflow-hidden w-full border-t border-gray-100">
-    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
+    <div class="web-container max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row-reverse items-center gap-12 md:gap-20">
 
       <!-- Right Column: Image — slides in from the right -->
       <div
