@@ -1,6 +1,6 @@
 <template>
   <section class="bg-white py-16 w-full border-t border-gray-100">
-    <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-8 flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
+    <div class="w-full px-8  flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
       
       <!-- Left Column: Copywriting & Letter Illustration -->
       <div class="flex-1 w-full text-left">

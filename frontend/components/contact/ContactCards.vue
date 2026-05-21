@@ -1,6 +1,6 @@
 <template>
   <section class="bg-white py-12 w-full">
-    <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+    <div class="w-full  px-8  grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
       
       <!-- Card 1: Phone -->
       <a 
