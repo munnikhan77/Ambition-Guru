@@ -3,7 +3,7 @@
     <!-- Overlay to ensure text readability if background is too strong -->
     <div class="absolute inset-0 bg-white/70 backdrop-blur-[2px]"></div>
 
-    <div class="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
+    <div class="w-full  px-4 sm:px-8 lg:px-16 relative z-10">
       
       <!-- Section Title -->
       <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] mb-12 md:mb-16 font-light">

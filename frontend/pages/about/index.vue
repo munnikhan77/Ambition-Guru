@@ -1,21 +1,24 @@
 <template>
   <div class="bg-white min-h-screen">
-    
-    <!-- Unified Reusable Common Hero Section -->
-    <CommonHero 
-      titlePrefix="Our" 
-      titleHighlight="College" 
+
+    <!-- Hero: matches design — "Our College" + student in Ambition Guru tee -->
+    <CommonHero
+      titlePrefix="Our"
+      titleHighlight="College"
       description="AG College fosters innovation, collaboration, and growth students with knowledge and opportunities."
-      imageSrc="assets/img/Image.png"
-      imageAlt="Student portrait"
+      imageSrc="https://images.unsplash.com/photo-1544717302-de2938b70022?auto=format&fit=crop&w=600&q=80"
+      imageAlt="Ambition Guru College student"
     />
 
-    <!-- Mission & Vision Section placed dynamically -->
-    <MissionVisionSection 
-      title="Visionary Goals," 
-      highlight="Impactful Mission" 
-      :items="missionVisionItems" 
+    <!-- Mission & Vision Section -->
+    <MissionVisionSection
+      title="Visionary Goals,"
+      highlight="Impactful Mission"
+      :items="missionVisionItems"
     />
+
+    <!-- Board Directors Carousel -->
+    <BoardDirectors />
 
   </div>
 </template>
@@ -23,6 +26,7 @@
 <script setup lang="ts">
 import CommonHero from "~/components/common/CommonHero.vue";
 import MissionVisionSection from "~/components/about/MissionVisionSection.vue";
+import BoardDirectors from "~/components/about/BoardDirectors.vue";
 
 useHead({
   title: "Our College | Ambition Guru College",
@@ -44,7 +48,7 @@ const missionVisionItems = [
   {
     icon: "vision" as const,
     title: "Our Vision",
-    quote: '"पढ़न र सिक्न" - To learn and grow',
+    quote: '"पढ़न र सिक्न" - To learn and grow',
     description: "Breaking barriers with learning that is accessible and affordable, ensuring every ambition becomes achievable."
   }
 ];
