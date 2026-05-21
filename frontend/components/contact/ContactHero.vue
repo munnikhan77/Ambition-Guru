@@ -3,7 +3,7 @@
     titlePrefix="Contact"
     titleHighlight="Us"
     description="AG College fosters innovation, collaboration, and growth students with knowledge and opportunities."
-    imageSrc="https://images.unsplash.com/photo-1549923746-c502d488f3aa?auto=format&fit=crop&w=600&q=80"
+    imageSrc="/Image.png"
     imageAlt="Support representative with headset"
   />
 </template>

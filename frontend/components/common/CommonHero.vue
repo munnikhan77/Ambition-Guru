@@ -16,38 +16,34 @@
         </p>
       </div>
 
-      <!-- Right Side: Student Image + Floating Cards & Deco -->
       <div class="flex-1 w-full flex items-end justify-center relative min-h-[380px] md:min-h-[450px] mt-8 md:mt-0">
         
-        <!-- Faint Hexagonal Emblem in background -->
-        <div class="absolute right-0 bottom-0 w-[280px] md:w-[380px] h-[280px] md:h-[380px] opacity-[0.03] select-none pointer-events-none">
-          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-            <polygon points="100,5 180,50 180,150 100,195 20,150 20,50" fill="none" stroke="#1a202c" stroke-width="4"/>
-          </svg>
+        <!-- Background Logo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] md:w-[550px] opacity-[0.05] select-none pointer-events-none z-0">
+          <img src="/ambitions.png" alt="Background Logo" class="w-full h-auto object-contain"/>
         </div>
 
-        <!-- Floating Card: Learn and Earn -->
+        <!-- Learn and Earn Graphic -->
         <div 
           v-if="showLearnEarn"
-          class="absolute top-[10%] left-[5%]  cursor-pointer"
+          class="absolute top-[5%] md:top-[10%] left-0 md:-left-[20%] z-20 w-[200px] md:w-[320px] select-none pointer-events-none"
         >
-        <img src="assets/img/learnandLean.png" :alt="imageAlt" class="w-full h-full object-cover"/>
-          
+          <img src="/learnandLean.png" alt="Learn and Earn" class="w-full h-auto object-contain"/>
         </div>
 
+        <!-- Graduation Cap Graphic -->
         <div 
           v-if="showGradCap"
-          class="absolute top-[15%] right-[10%]  p-4.5 z-20 hover:scale-105 transition-transform duration-300 select-none cursor-pointer"
+          class="absolute top-[15%] md:top-[20%] right-0 md:-right-[5%] z-20 w-[70px] md:w-[100px] hover:scale-105 transition-transform duration-300 select-none cursor-pointer"
         >
-
-        <img src="assets/img/ConvocationCap.png" :alt="imageAlt" class="w-full h-full object-cover"/>
-          
+          <img src="/ConvocationCap.png" alt="Graduation Cap" class="w-full h-auto object-contain"/>
         </div>
 
+        <!-- Main Student Image -->
         <img
           :src="imageSrc"
           :alt="imageAlt"
-          class="relative z-10 max-h-[380px] md:max-h-[440px] w-auto object-contain object-bottom select-none pointer-events-none"
+          class="relative z-10 max-h-[380px] md:max-h-[460px] w-auto object-contain object-bottom select-none pointer-events-none"
         />
 
       </div>

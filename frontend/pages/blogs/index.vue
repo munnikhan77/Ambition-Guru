@@ -6,7 +6,7 @@
       titlePrefix="Our" 
       titleHighlight="Blogs" 
       description="AG College fosters innovation, collaboration, and growth students with knowledge and opportunities."
-      imageSrc="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=600&q=80"
+       imageSrc="/Image.png"
       imageAlt="Student reading a book"
     />
 
