@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-white py-16 md:py-20 overflow-hidden select-none w-full">
+  <section class="bg-white  overflow-hidden select-none w-full">
 
     <!-- Title -->
     <div class="text-center mb-12 px-4">

@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-white py-16 md:py-24 overflow-hidden w-full">
+  <section class="bg-white  overflow-hidden w-full">
     <div class=" max-w-[1376px] web-container mx-auto px-4 sm:px-8  relative">
       
       <!-- Section Header -->
