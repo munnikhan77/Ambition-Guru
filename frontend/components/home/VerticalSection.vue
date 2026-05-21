@@ -13,24 +13,20 @@ const verticalsData = {
     { name: "Ambition Guru", logoSrc: ambitionGuru },
     {
       name: "Rahamat Services Pvt. Ltd.",
-      logoSrc: "https://placehold.co/160x64/ffffff/333333?text=Rahamat+Services"
-    },
-    {
-      name: "SIN Pvt. Ltd.",
-      logoSrc: "https://placehold.co/160x64/ffffff/333333?text=SIN+Pvt.+Ltd."
+      logoSrc: "/f1 2.png"
     },
     {
       name: "Tech Nepal",
-      logoSrc: "https://placehold.co/160x64/ffffff/333333?text=Tech+Nepal"
+      logoSrc: "/rahamat-removebg-preview 1.png"
     },
     { name: "Ambition Guru", logoSrc: ambitionGuru },
     {
       name: "Rahamat Services Pvt. Ltd.",
-      logoSrc: "https://placehold.co/160x64/ffffff/333333?text=Rahamat+Services"
+      logoSrc: "/rahamat-removebg-preview 1.png"
     },
     {
       name: "SIN Pvt. Ltd.",
-      logoSrc: "https://placehold.co/160x64/ffffff/333333?text=SIN+Pvt.+Ltd."
+      logoSrc: "/sttn-removebg-preview 1.png"
     },
   ],
 };
