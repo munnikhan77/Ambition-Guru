@@ -23,16 +23,22 @@
 
       <!-- Desktop Nav -->
       <ul class="hidden lg:flex items-center gap-8 ml-auto mr-6">
-        <li v-for="item in navItems" :key="item.to">
+        <li
+          v-for="item in navItems"
+          :key="item.to"
+          class="relative py-2"
+          @mouseenter="item.hasDropdown ? showCoursesDropdown = true : null"
+          @mouseleave="item.hasDropdown ? showCoursesDropdown = false : null"
+        >
           <NuxtLink
-            :to="item.to"
+            :to="item.hasDropdown ? '#' : item.to"
             class="group relative flex items-center gap-0.5 text-[14px] font-semibold whitespace-nowrap transition-all duration-300 hover:-translate-y-[1px]"
             :class="[
               isDark
-                ? route.path === item.to
+                ? (route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs')))
                   ? 'text-[#1a202c] font-semibold'
                   : 'text-[#4b5563] hover:text-[#1a202c]'
-                : route.path === item.to
+                : (route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs')))
                   ? '!text-white font-semibold'
                   : 'text-white/80 hover:text-white'
             ]"
@@ -51,7 +57,8 @@
               stroke-width="2.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="mt-0.5 opacity-70 transition-transform duration-300 group-hover:translate-y-[1px]"
+              class="mt-0.5 opacity-70 transition-transform duration-300"
+              :class="showCoursesDropdown ? 'rotate-180' : ''"
             >
               <polyline points="6 9 12 15 18 9"/>
             </svg>
@@ -60,9 +67,34 @@
             <span
               class="absolute left-0 -bottom-1 h-[2px] rounded-full bg-current
               transition-all duration-300"
-              :class="route.path === item.to ? 'w-full' : 'w-0 group-hover:w-full'"
+              :class="(route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs'))) ? 'w-full' : 'w-0 group-hover:w-full'"
             />
           </NuxtLink>
+
+          <!-- Dropdown Container Card -->
+          <transition
+            enter-active-class="transition duration-150 ease-out"
+            enter-from-class="opacity-0 translate-y-1 scale-95"
+            enter-to-class="opacity-100 translate-y-0 scale-100"
+            leave-active-class="transition duration-100 ease-in"
+            leave-from-class="opacity-100 translate-y-0 scale-100"
+            leave-to-class="opacity-0 translate-y-1 scale-95"
+          >
+            <div
+              v-if="item.hasDropdown && showCoursesDropdown"
+              class="absolute top-[32px] left-1/2 -translate-x-1/2 bg-white border border-gray-100 rounded-[16px] shadow-[0_15px_40px_rgba(0,0,0,0.08)] py-2 w-[160px] z-50 text-left"
+            >
+              <NuxtLink
+                v-for="sub in coursesDropdownItems"
+                :key="sub.to"
+                :to="sub.to"
+                class="block px-5 py-2.5 text-[14.5px] font-bold text-[#1c2230] hover:text-[#0088ff] hover:bg-gray-50 transition-colors duration-200"
+                @click="showCoursesDropdown = false"
+              >
+                {{ sub.label }}
+              </NuxtLink>
+            </div>
+          </transition>
         </li>
       </ul>
 
@@ -111,14 +143,35 @@
       >
         <ul class="flex flex-col px-5 py-4 gap-1">
           <li v-for="item in navItems" :key="item.to">
-            <NuxtLink
-              :to="item.to"
-              class="block px-3 py-2.5 text-[14px] font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-              :class="route.path === item.to ? '!text-white bg-white/10' : ''"
-              @click="showMobileMenu = false"
-            >
-              {{ item.label }}
-            </NuxtLink>
+            <template v-if="!item.hasDropdown">
+              <NuxtLink
+                :to="item.to"
+                class="block px-3 py-2.5 text-[14px] font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                :class="route.path === item.to ? '!text-white bg-white/10' : ''"
+                @click="showMobileMenu = false"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </template>
+            <template v-else>
+              <!-- Collapsible courses item for mobile -->
+              <div class="px-3 py-2.5">
+                <span class="block text-[13px] font-bold text-white/50 mb-2 uppercase tracking-wider">
+                  {{ item.label }}
+                </span>
+                <div class="flex flex-col gap-1 pl-3 border-l border-white/10">
+                  <NuxtLink
+                    v-for="sub in coursesDropdownItems"
+                    :key="sub.to"
+                    :to="sub.to"
+                    class="block py-2.5 text-[14px] font-semibold text-white/80 hover:text-white"
+                    @click="showMobileMenu = false"
+                  >
+                    {{ sub.label }}
+                  </NuxtLink>
+                </div>
+              </div>
+            </template>
           </li>
 
           <li class="pt-2 border-t border-white/10 mt-1">
@@ -144,6 +197,7 @@ const route = useRoute();
 
 const showMobileMenu = ref(false);
 const scrolled = ref(false);
+const showCoursesDropdown = ref(false);
 
 // scroll handler
 const handleScroll = () => {
@@ -173,6 +227,7 @@ watch(
   () => route.path,
   () => {
     showMobileMenu.value = false;
+    showCoursesDropdown.value = false;
     setupNavbar();
   }
 );
@@ -192,5 +247,12 @@ const navItems = [
   { label: "Our College", to: "/about" },
   { label: "Courses", to: "/programs", hasDropdown: true },
   { label: "Blog", to: "/blogs" },
+];
+
+const coursesDropdownItems = [
+  { label: "B.Sc.CSIT", to: "/programs/bsc-csit" },
+  { label: "BCA", to: "/programs/bca" },
+  { label: "BBA", to: "/programs/bba" },
+  { label: "MBA", to: "/programs/mba" }
 ];
 </script>

@@ -1,6 +1,6 @@
 <template>
-  <section class="bg-white overflow-hidden w-full">
-    <div class="web-container max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
+  <section class="bg-white py-16 w-full overflow-hidden animate-fade-in">
+    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
 
       <!-- Left Column: Image -->
       <div
@@ -8,24 +8,35 @@
         class="flex-1 w-full flex justify-center relative slide-wrap"
         :class="visible ? 'is-visible' : 'is-hidden'"
       >
-        <div class="relative inline-block">
+        <div class="relative w-full max-w-[400px] md:max-w-[440px]">
           <img
             :src="image"
-            :alt="imageAlt || title"
-            class="w-[260px] sm:w-[300px] md:w-[340px] lg:w-[380px] object-contain drop-shadow-2xl"
+            :alt="imageAlt || title || 'Course illustration'"
+            class="w-full h-auto rounded-[16px] object-cover shadow-[0_12px_35px_rgba(0,0,0,0.03)] border border-gray-100/60"
           />
         </div>
       </div>
 
-      <!-- Right Column: Text -->
-      <div class="flex-1 text-left">
-        <h2 class="text-[28px] md:text-[34px] font-bold text-[#1a202c] leading-snug mb-6">
+      <!-- Right Column: Text Content -->
+      <div class="flex-1 text-left flex flex-col justify-center">
+        <!-- Optional Title Header -->
+        <h2
+          v-if="title"
+          class="text-[28px] md:text-[34px] font-bold text-[#1c2230] leading-snug mb-6"
+        >
           {{ title }}
         </h2>
 
-        <p class="text-[15px] md:text-[16px] text-gray-500 leading-[1.8] text-justify">
-          {{ description }}
-        </p>
+        <!-- Paragraphs array -->
+        <div class="space-y-5">
+          <p
+            v-for="(para, idx) in paragraphs"
+            :key="idx"
+            class="text-[14.5px] md:text-[15.5px] text-[#5c6a7c] leading-[1.8] text-justify font-medium"
+          >
+            {{ para }}
+          </p>
+        </div>
       </div>
 
     </div>
@@ -38,16 +49,17 @@ import { ref, onMounted, onUnmounted } from "vue";
 const props = withDefaults(
   defineProps<{
     title?: string;
-    description?: string;
+    paragraphs?: string[];
     image?: string;
     imageAlt?: string;
   }>(),
   {
-    title: "Why B.Sc.CSIT Course in Nepal?",
-    description:
-      "The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels with a strong background in science and mathematics and who want to pursue a career in the IT field. This four-year program covers Networking, AI, Software Development, Database Management, and Programming.",
-    image: "/phone.png",
-    imageAlt: "",
+    title: "",
+    paragraphs: () => [
+      "The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels with a strong background in science and mathematics and who want to pursue a career in the IT field."
+    ],
+    image: "/image 336.png",
+    imageAlt: ""
   }
 );
 
@@ -62,8 +74,8 @@ onMounted(() => {
       visible.value = entry.isIntersecting;
     },
     {
-      threshold: 0.25,
-      rootMargin: "0px 0px -80px 0px",
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
     }
   );
 
@@ -83,17 +95,15 @@ onUnmounted(() => {
   will-change: transform, opacity, filter;
 }
 
-/* hidden (left side) */
 .is-hidden {
   opacity: 0;
-  transform: translateX(-100px) scale(0.95);
-  filter: blur(6px);
+  transform: translateX(-40px);
+  filter: blur(4px);
 }
 
-/* visible */
 .is-visible {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translateX(0);
   filter: blur(0);
 }
 </style>
