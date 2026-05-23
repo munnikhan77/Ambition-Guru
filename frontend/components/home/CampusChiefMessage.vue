@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-[#f8f9fa] pb-16  overflow-hidden w-full ">
+  <section class="bg-[#f8f9fa]   overflow-hidden w-full ">
     <div class=" max-w-[1376px] web-container">
       <div class="bg-white rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative pt-10 md:pt-14  border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-8 md:gap-12 overflow-hidden">
         

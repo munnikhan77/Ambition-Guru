@@ -6,17 +6,20 @@
 
     <OurFeaturesSection />
 
+    <LifeAtCollegeSection />
+
+    <VerticalSection />
+    
+    <CampusChiefMessageSection />
+
     <EnrollmentToEmploymentSection />
 
     <LatestNewsSection />
 
-    <VerticalSection />
 
     <ConnectWithUsSection />
 
-    <LifeAtCollegeSection />
 
-    <CampusChiefMessageSection />
   </div>
 </template>
 

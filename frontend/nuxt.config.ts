@@ -25,22 +25,29 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      title: "Sociair - Your one window for Business Solutions",
+      title: "Ambition Guru College - Where every Ambition finds its Path",
       htmlAttrs: {
         lang: "en",
       },
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        {
+          rel: "icon",
+          type: "image/x-icon",
+          href: "/favicon.ico",
+        },
+      ],
+
       meta: [
         {
           hid: "og:title",
           property: "og:title",
-          content: "Sociair - Your one window for Business Solutions",
+          content: "Ambition Guru College - Where every Ambition finds its Path",
         },
         {
           hid: "og:description",
           property: "og:description",
           content:
-            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+            "Ambition Guru College offers B.Sc.CSIT, BCA, BBA and MBA programs with a learn and earn approach, industry exposure, and real-world skills.",
         },
         {
           hid: "og:image",
@@ -50,7 +57,7 @@ export default defineNuxtConfig({
         {
           hid: "og:url",
           property: "og:url",
-          content: "https://sociair.com",
+           content: "https://sociair.com",
         },
         {
           hid: "twitter:card",
@@ -60,22 +67,22 @@ export default defineNuxtConfig({
         {
           hid: "twitter:title",
           name: "twitter:title",
-          content: "Sociair - Your one window for Business Solutions",
+          content: "Ambition Guru College - Where every Ambition finds its Path",
         },
         {
           hid: "twitter:description",
           name: "twitter:description",
           content:
-            "Comprehensive business solutions for all your needs. Accelerate your revenue and transform your business with our innovative tools.",
+            "Study B.Sc.CSIT, BCA, BBA and MBA with practical learning, internships, and career support.",
         },
         {
           hid: "twitter:image",
           name: "twitter:image",
-          content: "https://sociair.com/sociair-thumbnail.jpg",
+           content: "https://sociair.com/sociair-thumbnail.jpg",
         },
       ],
       script: [
-        {
+          {
           src: "https://rybbit.sociair.xyz/api/script.js",
           "data-site-id": "3",
           defer: true,
@@ -98,7 +105,7 @@ export default defineNuxtConfig({
     port: 3000,
   },
   runtimeConfig: {
-    public: {
+     public: {
       API_URL:
         process.env.NUXT_PUBLIC_API_BASE_URL ||
         "https://new-central-api.sociair.com/api",

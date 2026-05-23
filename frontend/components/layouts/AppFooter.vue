@@ -65,7 +65,7 @@
           </svg>
 
           <span
-            class="text-[13.5px] font-extrabold tracking-[0.04em] uppercase leading-[1.2] text-[#111827]"
+            class="text-[18px] font-bold tracking-[0.04em] uppercase leading-[1.2] text-[#292B3A]"
           >
             Ambition Guru College
           </span>
@@ -116,9 +116,9 @@
           :key="section.key"
           class="flex flex-col gap-3"
         >
-          <h4 class="text-[14px] font-bold text-[#1a202c] m-0">
+          <p class="text-[18px] font-bold text-[#292B3A] m-0">
             {{ section.title }}
-          </h4>
+          </p>
 
           <ul class="list-none flex flex-col gap-2.5 p-0 m-0">
 
@@ -140,9 +140,9 @@
         <!-- Contact -->
         <div class="flex flex-col gap-3">
 
-          <h4 class="text-[14px] font-bold text-[#1a202c] m-0">
+          <p class="text-[14px] font-bold text-[#1a202c] m-0">
             Contact Us
-          </h4>
+          </p>
 
           <ul class="list-none flex flex-col gap-3 p-0 m-0">
 

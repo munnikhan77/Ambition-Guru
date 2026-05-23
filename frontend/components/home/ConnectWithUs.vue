@@ -5,7 +5,7 @@
         
         <!-- Left Side: Text and Buttons -->
         <div class="md:col-span-8 flex flex-col items-start">
-          <h2 class="text-4xl md:text-[56px] font-bold text-[#1a202c] leading-tight mb-8">
+          <h2 class="text-4xl md:text-[64px] font-bold text-[#292B3A] leading-tight mb-8">
             {{ title }}
           </h2>
           
@@ -37,7 +37,7 @@
 
         <!-- Right Side: QR Code -->
         <div class="md:col-span-4 flex justify-start md:justify-end">
-          <div class="bg-[#f4f5f8] rounded-[24px] p-6 flex flex-col items-center justify-center w-full max-w-[240px]">
+          <div class="bg-[#ECEDF480] rounded-b-[24px] p-6 flex flex-col items-center justify-center w-full max-w-[240px]">
             <div class="bg-white p-3 rounded-[16px] mb-4 shadow-sm w-full aspect-square flex items-center justify-center">
               <img 
                 :src="qrImage" 
