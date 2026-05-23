@@ -18,7 +18,7 @@
     />
 
     <!-- Board Directors Carousel -->
-    <!-- <BoardDirectors /> -->
+    <BoardDirectors />
 
   </div>
 </template>

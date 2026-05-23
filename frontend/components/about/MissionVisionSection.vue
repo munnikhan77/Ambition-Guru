@@ -1,5 +1,5 @@
 <template>
-  <section class="py-16 md:py-24 w-full">
+  <section class=" w-full">
     <div class="web-container max-w-[1376px]">
       <h2
         class="text-center text-[28px] font-semibold leading-tight text-[#2E353E] md:text-[40px]"

@@ -125,7 +125,7 @@
     </div>
 
     <div
-      class="relative z-10 bg-[#181e2e] py-[13px] px-6 text-center shrink-0"
+      class="relative z-10 bg-[black] py-[13px] px-6 text-center shrink-0"
     >
       <p
         class="m-0 text-[13.5px] font-medium text-white tracking-[0.2px]"
