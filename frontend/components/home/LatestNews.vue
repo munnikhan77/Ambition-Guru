@@ -9,7 +9,7 @@
         </h2>
         
         <!-- Carousel Controls -->
-        <div class="hidden md:flex gap-4">
+        <div class="hidden md:flex gap-4" v-if="showbutton">
           <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-[#1a202c] hover:bg-gray-50 transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -83,8 +83,9 @@
 
 <script setup lang="ts">
 defineProps<{
-  titlePrefix: string
-  titleHighlight: string
+  titlePrefix?: string
+  titleHighlight?: string
+  showbutton?: boolean
   newsItems: Array<{
     title: string
     date: string

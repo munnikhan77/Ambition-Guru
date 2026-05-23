@@ -3,6 +3,8 @@
     titlePrefix="Latest" 
     titleHighlight="News & Events" 
     :newsItems="newsData" 
+    :showbutton="true"
+
   />
 </template>
 

@@ -22,62 +22,17 @@
             :href="`mailto:${content.supportEmail}`"
             class="text-[#3b82f6] hover:underline font-medium"
           >
-            {{ content.supportEmail }}
-          </a>
-        </p>
-
-        <!-- Illustration -->
-        <div
-          class="w-full max-w-[340px] aspect-square mx-auto relative flex items-center justify-center select-none pointer-events-none"
-        >
-          <!-- Floating Elements -->
-          <div
-            v-for="(bubble, index) in floatingDots"
-            :key="index"
-            :class="bubble.class"
-          ></div>
-
-          <!-- Plane -->
-          <svg
-            class="absolute top-[15%] left-[45%] text-[#fcd34d] animate-pulse"
-            width="38"
-            height="38"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
-          </svg>
-
-          <!-- Envelope -->
-          <div
-            class="relative w-[220px] h-[150px] bg-[#fbbf24] rounded-[24px] shadow-[0_15px_40px_-10px_rgba(251,191,36,0.4)] flex flex-col justify-end overflow-visible"
-          >
-            <!-- Paper -->
-            <div
-              class="absolute -top-[35px] left-1/2 transform -translate-x-1/2 w-[180px] h-[110px] bg-white rounded-[16px] shadow-sm border border-gray-100 p-3 flex flex-col gap-1.5 z-0 animate-pulse"
-            >
-              <div class="w-12 h-2 bg-[#eef2f6] rounded"></div>
-
-              <div
-                v-for="(line, index) in paperLines"
-                :key="index"
-                :class="line"
-              ></div>
-            </div>
-
-            <div
-              class="w-full h-[85px]  relative z-10 flex items-center justify-center"
-            >
-            <div>
-              <img src="assets/img/Footer.png">
-            </div>
-    
-            </div>
-          </div>
+          {{ content.supportEmail }}
+        </a>
+      </p>
+      
+      <div
+      class="w-full h-[200px] pt-[30px] aspect-square mx-auto relative flex items-center justify-center select-none pointer-events-none"
+      >
+      <img src="assets/img/Frame 2043684406 (1).png">
         </div>
       </div>
 
-      <!-- FORM -->
       <div
         class="flex-1 w-full bg-white rounded-[32px] p-6 sm:p-8   text-left"
       >

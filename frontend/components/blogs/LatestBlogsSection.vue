@@ -1,28 +1,30 @@
 <template>
   <div class="bg-white pb-20">
-    <!-- Reusable LatestNews component configured for Blog Archive -->
-    <LatestNews 
-      titlePrefix="Our Latest" 
-      titleHighlight="Stories" 
-      :newsItems="mappedBlogs" 
-    />
-
-    <!-- Pagination Controls (only visible if there are multiple pages) -->
-    <div v-if="pagination && pagination.total > pagination.per_page" class="flex justify-center mt-8">
-      <UiPagination
-        v-model="currentPage"
-        :total-items="pagination.total"
-        :items-per-page="pagination.per_page"
+    <div class="max-w-[1376px] web-container mx-auto">
+      <!-- High-Fidelity Custom Blog Grid -->
+      <BlogGrid 
+        :blogs="posts" 
+        :loading="store.loading"
+        @reset="loadBlogs"
       />
+
+      <!-- Pagination Controls (only visible if there are multiple pages) -->
+      <div v-if="pagination && pagination.total > pagination.per_page" class="flex justify-center mt-12">
+        <UiPagination
+          v-model="currentPage"
+          :total-items="pagination.total"
+          :items-per-page="pagination.per_page"
+        />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from "vue";
+import { ref, watch, onMounted } from "vue";
 import { storeToRefs } from "pinia";
 import { useBlogsStore } from "@/stores/blogs";
-import LatestNews from "~/components/home/LatestNews.vue";
+import BlogGrid from "~/components/blogs/BlogGrid.vue";
 import UiPagination from "~/components/common/UiPagination.vue";
 
 interface Post {
@@ -43,17 +45,6 @@ const allPosts = ref<Post[]>([]);
 const posts = ref<Post[]>([]);
 const currentPage = ref(1);
 const itemsPerPage = 9;
-
-// Map posts to match newsItems schema expected by LatestNews.vue
-const mappedBlogs = computed(() => {
-  return posts.value.map((post) => ({
-    title: post.heading,
-    date: post.date,
-    shares: post.readTime ? `${post.readTime} read` : "1K shares",
-    excerpt: post.shortDescription,
-    image: post.imageSrc
-  }));
-});
 
 async function loadBlogs() {
   try {
@@ -109,3 +100,4 @@ onMounted(() => {
   loadBlogs();
 });
 </script>
+

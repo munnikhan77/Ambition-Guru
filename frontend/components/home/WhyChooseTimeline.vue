@@ -8,10 +8,7 @@
 
       <svg width="0" height="0" class="absolute hidden">
         <defs>
-          <marker id="timeline-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
-            orient="auto">
-            <path d="M 0 1 L 8 5 L 0 9 z" fill="#1a1f3c" opacity="0.6" />
-          </marker>
+          <!-- <img src="assets/img/image 589 (1).svg"/> -->
         </defs>
       </svg>
 
@@ -94,11 +91,8 @@
 
     <div class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col w-full h-full">
       
-      <div class="absolute -top-6 -right-3 w-14 h-14 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg z-40">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" fill="white">
-          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
-          <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
-        </svg>
+      <div class="absolute -top-6 -right-3 w-14 h-14 flex items-center justify-center  z-40">
+       <img src="assets/img/Convocation.png"/>
       </div>
 
       <h3 class="text-[22px] lg:text-[24px] font-bold text-[#1f243c] mb-4">
