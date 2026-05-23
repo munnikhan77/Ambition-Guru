@@ -16,7 +16,6 @@
       description="The curriculum is specifically crafted to match global engineering standards while staying highly aligned with the local industry demands. Through workshops, internships, and research opportunities, graduates build high-value leadership profiles that are in demand by elite tech companies worldwide."
     />
 
-    <!-- Dynamic Reusable Dashboard Specifications Section -->
     <CourseSpecsSection :program-slug="slug" />
   </div>
 </template>

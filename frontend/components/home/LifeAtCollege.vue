@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-white pt-[80px] overflow-hidden w-full ">
+  <section class="bg-white  overflow-hidden w-full ">
     <!-- Title -->
     <div class="w-full px-4 sm:px-8 lg:px-16 max-w-[1376px] mx-auto mb-12">
       <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] font-light">

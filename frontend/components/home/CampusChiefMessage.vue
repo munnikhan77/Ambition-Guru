@@ -1,7 +1,7 @@
 <template>
   <section class="bg-[#f8f9fa]   overflow-hidden w-full ">
     <div class=" max-w-[1376px] web-container">
-      <div class="bg-white rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative pt-10 md:pt-14  border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-8 md:gap-12 overflow-hidden">
+      <div class="bg-white rounded-[10px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] relative pt-10 md:pt-14  border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-8 md:gap-12 overflow-hidden">
         
         <div class="flex-1 relative pb-10 md:pb-14 z-10 mt-4 md:mt-6 px-[20px]">
           <div class="absolute -top-6 -left-4 md:-top-8 md:-left-6 select-none pointer-events-none opacity-40 z-0">

@@ -65,28 +65,13 @@
               ></div>
             </div>
 
-            <!-- Envelope Flap -->
             <div
-              class="w-full h-[85px] bg-[#f59e0b] rounded-b-[24px] relative z-10 flex items-center justify-center"
+              class="w-full h-[85px]  relative z-10 flex items-center justify-center"
             >
-              <svg
-                width="220"
-                height="85"
-                viewBox="0 0 220 85"
-                fill="none"
-                class="absolute bottom-0 left-0"
-              >
-                <path
-                  d="M0 0 L110 50 L220 0 L220 85 L0 85 Z"
-                  fill="#d97706"
-                />
-
-                <path
-                  d="M0 0 L110 50 L220 0"
-                  stroke="#b45309"
-                  stroke-width="1.5"
-                />
-              </svg>
+            <div>
+              <img src="assets/img/Footer.png">
+            </div>
+    
             </div>
           </div>
         </div>

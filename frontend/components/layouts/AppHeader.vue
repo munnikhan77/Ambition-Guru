@@ -14,8 +14,8 @@
           loading="lazy"
         />
         <span
-          class="text-[13px] font-semibold tracking-wide uppercase leading-tight transition-colors duration-300"
-          :class="isDark ? 'text-[#1a202c]' : 'text-white'"
+          class="text-[14px] font-semibold tracking-wide uppercase leading-tight transition-colors duration-300"
+          :class="isDark ? 'text-[#292B3A]' : 'text-white'"
         >
           Ambition Guru College
         </span>
@@ -26,7 +26,7 @@
         <li v-for="item in navItems" :key="item.to">
           <NuxtLink
             :to="item.to"
-            class="group relative flex items-center gap-0.5 text-[13.5px] font-medium whitespace-nowrap transition-all duration-300 hover:-translate-y-[1px]"
+            class="group relative flex items-center gap-0.5 text-[14px] font-semibold whitespace-nowrap transition-all duration-300 hover:-translate-y-[1px]"
             :class="[
               isDark
                 ? route.path === item.to

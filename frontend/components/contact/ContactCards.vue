@@ -1,7 +1,7 @@
 <template>
   <section class="bg-white py-12 w-full">
     <div
-      class="w-full px-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+      class="w-full max-w-[1370px] px-8 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
     >
       <component
         v-for="(card, index) in contactCards"

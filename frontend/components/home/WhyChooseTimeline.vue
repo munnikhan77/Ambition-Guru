@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-[#f5f7fc] py-16 md:py-28 overflow-hidden w-full">
+  <section class="bg-[#f5f7fc] py-16 md:pt-28 overflow-hidden w-full">
     <div class="w-full max-w-[1206px] mx-auto px-4 sm:px-8 lg:px-16 relative">
 
       <h2 class="text-center text-3xl md:text-[38px] text-[#1a202c] mb-16 md:mb-24 font-medium">
