@@ -1,5 +1,8 @@
 <template>
   <div class="bg-[#FBFCFE] relative">
+    <!-- Dynamic Admission Poster Overlay on Mount -->
+    <AdmissionModal />
+
     <HeroSection />
 
     <ChooseTimeline />
@@ -19,7 +22,6 @@
 
     <ConnectWithUsSection />
 
-
   </div>
 </template>
 
@@ -34,4 +36,5 @@ import LifeAtCollegeSection from "@/components/home/LifeAtCollegeSection.vue";
 import CampusChiefMessageSection from "@/components/home/CampusChiefMessageSection.vue";
 import ChooseTimeline from "~/components/home/ChooseTimeline.vue";
 import VerticalSection from "~/components/home/VerticalSection.vue";
+import AdmissionModal from "~/components/home/AdmissionModal.vue";
 </script>
