@@ -17,19 +17,19 @@ const testimonialsData = [
     name: "NANCY GUPTA",
     role: "English Mentor",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "/avatar_1.png"
+    avatar: "assets/img/Nancy.png"
   },
   {
     name: "SONIT MAN BUDDHACHARYA",
     role: "Web Developer",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "/avatar_2.png"
+    avatar: "assets/img/sonit.png"
   },
   {
     name: "NABINA SINGH",
     role: "Academic Content Creator",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "/avatar_3.png"
+    avatar: "assets/img/mabina.png"
   }
 ];
 </script>

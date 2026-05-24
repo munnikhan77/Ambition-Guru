@@ -10,7 +10,7 @@ const verticalsData = {
   titlePrefix: "Our",
   titleHighlight: "Verticals",
   partners: [
-    { name: "Ambition Guru", logoSrc: ambitionGuru },
+    { name: "Ambition Guru", logoSrc: "assets/img/ambitionguru.png" },
     {
       name: "Rahamat Services Pvt. Ltd.",
       logoSrc: "/f1 2.png"

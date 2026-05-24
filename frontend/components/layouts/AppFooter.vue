@@ -2,7 +2,7 @@
   <footer class="bg-white border-t border-gray-200 relative">
 
     <div
-      class="py-[40px] px-[120px]  grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-12 items-start "
+      class="pt-[40px] px-6 sm:px-10 md:px-16 lg:px-[120px]  grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-12 items-start "
     >
 
       <div class="flex flex-col gap-4">
@@ -12,57 +12,12 @@
           to="/"
           class="inline-flex items-center gap-2.5 no-underline"
         >
-          <!-- Inline SVG -->
-          <svg
-            class="w-[38px] h-[38px] shrink-0"
-            viewBox="0 0 46 46"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect
-              x="1"
-              y="1"
-              width="44"
-              height="44"
-              rx="6"
-              stroke="#1a202c"
-              stroke-width="2"
-              fill="none"
-            />
-
-            <path
-              d="M23 8 L35 13 L35 24 C35 31 28 37 23 39 C18 37 11 31 11 24 L11 13 Z"
-              stroke="#1a202c"
-              stroke-width="2"
-              fill="none"
-              stroke-linejoin="round"
-            />
-
-            <path
-              d="M23 15 L23 33"
-              stroke="#1a202c"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-
-            <path
-              d="M23 15 C20 13 16 13.5 14 15 L14 30 C16 28.5 20 28 23 30"
-              stroke="#1a202c"
-              stroke-width="1.6"
-              fill="none"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <path
-              d="M23 15 C26 13 30 13.5 32 15 L32 30 C30 28.5 26 28 23 30"
-              stroke="#1a202c"
-              stroke-width="1.6"
-              fill="none"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          <img
+            src="/assets/svgs/ambitionGuru.svg"
+            alt="Ambition Guru College"
+            class="w-[38px] h-[38px] object-contain brightness-0 shrink-0"
+            loading="lazy"
+          />
 
           <span
             class="text-[18px] font-bold tracking-[0.04em] uppercase leading-[1.2] text-[#292B3A]"
@@ -73,14 +28,14 @@
 
         <!-- Description -->
         <p
-          class="text-[13px] leading-[1.65] text-[#5c6a7c] max-w-[270px] m-0"
+          class="text-[18px]  leading-[1.65] text-[#646884] max-w-[270px] m-0"
         >
           {{ siteDescription }}
         </p>
 
         <!-- Social -->
-        <div>
-          <p class="text-[13px] font-semibold text-[#1a202c] mb-2">
+        <div class="mt-6">
+          <p class="text-[18px] font-bold text-[#292B3A] mb-2">
             Follow us on
           </p>
 
@@ -116,7 +71,7 @@
           :key="section.key"
           class="flex flex-col gap-3"
         >
-          <p class="text-[18px] font-bold text-[#292B3A] m-0">
+          <p class="text-[14px] font-bold text-[#1a202c] m-0">
             {{ section.title }}
           </p>
 
@@ -128,7 +83,7 @@
             >
               <NuxtLink
                 :to="item.to"
-                class="text-[13.5px] text-[#5c6a7c] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                class="text-[16px]  text-[#292B3A] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ item.label }}
               </NuxtLink>
@@ -171,7 +126,7 @@
               </span>
 
               <span
-                class="text-[13px] text-[#5c6a7c] leading-[1.45]"
+                class="text-[16px] text-[#292B3A] leading-[1.45]"
               >
                 {{ contactAddress }}
               </span>
@@ -203,7 +158,7 @@
 
               <NuxtLink
                 :to="`mailto:${contactEmail}`"
-                class="text-[13px] text-[#5c6a7c] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
+                class="text-[16px] text-[#292B3A] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
               >
                 {{ contactEmail }}
               </NuxtLink>
@@ -233,8 +188,8 @@
               </span>
 
               <NuxtLink
-                :to="`tel:${contactPhone}`"
-                class="text-[13px] text-[#5c6a7c] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                :to="`tel:${contactPhoneDial}`"
+                class="text-[16px] text-[#292B3A] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ contactPhone }}
               </NuxtLink>
@@ -244,14 +199,13 @@
         </div>
 
       </div>
-          <div class="">
+          <div class="col-span-full w-full mt-8">
       <div
         class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 py-4"
       >
 
-        <p class="text-[13px] text-[#5c6a7c] m-0">
-          Copyright © {{ new Date().getFullYear() }}
-          Ambition Guru. All rights Reserved
+        <p class="text-[18px] text-[#292B3A]  m-0">
+          Copyright © 2024 Ambition Guru. All rights Reserved
         </p>
 
         <div class="flex items-center gap-5 flex-wrap">
@@ -260,7 +214,7 @@
             v-for="link in legalLinks"
             :key="link.label"
             :to="link.to"
-            class="text-[13px] font-medium text-[#1a202c] no-underline hover:text-[#2374e1] transition-colors duration-200"
+            class="text-[16px] text-[#292B3A] no-underline hover:text-[#2374e1] transition-colors duration-200"
           >
             {{ link.label }}
           </NuxtLink>
@@ -310,14 +264,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from "vue";
-import { useWebsiteInfoStore } from "~/stores/websiteinfo";
 
 import instagram from "assets/img/insta.png";
 import facebook from "assets/img/facebook.png";
 import youtube from "assets/img/youtube.png";
 import tiktok from "assets/img/tiktok.png";
-
-const websiteInfoStore = useWebsiteInfoStore();
 
 // ─── Static Content ─────────────────────────────────────
 const siteDescription =
@@ -329,12 +280,12 @@ const footerNavItems = [
     title: "Company",
     modules: [
       { label: "About Us", to: "/about" },
-      { label: "Blog", to: "/blog" },
+      { label: "Blog", to: "/blogs" },
     ],
   },
   {
     key: "programs",
-    title: "Company",
+    title: "Programs",
     modules: [
       { label: "B.SC.CSIT", to: "/programs/bsc-csit" },
       { label: "BCA", to: "/programs/bca" },
@@ -344,55 +295,14 @@ const footerNavItems = [
   },
 ];
 
+// ─── Legal Links ────────────────────────────────────────
 const legalLinks = [
   { label: "Privacy Policy", to: "/privacy-policy" },
   { label: "Terms & Conditions", to: "/terms-and-conditions" },
 ];
 
-// ─── Social Media ───────────────────────────────────────
-const socialInfo = computed(() => {
-  const data = websiteInfoStore.socialInfo as any;
-
-  if (!data || Object.keys(data).length === 0) return [];
-
-  const items: any[] = [];
-
-  if (data.instagram) {
-    items.push({
-      icon: instagram,
-      alt: "Instagram",
-      to: data.instagram,
-    });
-  }
-
-  if (data.tiktok) {
-    items.push({
-      icon: tiktok,
-      alt: "TikTok",
-      to: data.tiktok,
-    });
-  }
-
-  if (data.facebook) {
-    items.push({
-      icon: facebook,
-      alt: "Facebook",
-      to: data.facebook,
-    });
-  }
-
-  if (data.youtube) {
-    items.push({
-      icon: youtube,
-      alt: "YouTube",
-      to: data.youtube,
-    });
-  }
-
-  return items;
-});
-
-const defaultSocials = [
+// ─── Static Social Media ────────────────────────────────
+const socialMediaItems = computed(() => [
   {
     icon: instagram,
     alt: "Instagram",
@@ -413,32 +323,22 @@ const defaultSocials = [
     alt: "YouTube",
     to: "https://www.youtube.com",
   },
-];
+]);
 
-const socialMediaItems = computed(() =>
-  socialInfo.value.length > 0
-    ? socialInfo.value
-    : defaultSocials
-);
-
-// ─── Contact Info ───────────────────────────────────────
+// ─── Static Contact Info ───────────────────────────────
 const contactAddress = computed(() => {
-  const data = websiteInfoStore.contactInfo as any;
-  return data?.address || "Ambition Building, Durbar Marg Kathmandu";
+  return "Ambition Building, Putalisadak, Kathmandu";
 });
 
 const contactEmail = computed(() => {
-  const data = websiteInfoStore.contactInfo as any;
-  return data?.email || "info@ambitiongurucollege.edu.np";
+  return "info@ambitiongurucollege.edu.np";
 });
 
 const contactPhone = computed(() => {
-  const data = websiteInfoStore.contactInfo as any;
+  return "01-5970295, +971 4 436 8888";
+});
 
-  if (data?.contact_numbers?.length > 0) {
-    return data.contact_numbers[0];
-  }
-
+const contactPhoneDial = computed(() => {
   return "01-5970295";
 });
 
@@ -464,11 +364,8 @@ const handleScroll = () => {
     (scrollTop / docHeight) * 100 >= 35;
 };
 
-onMounted(async () => {
+onMounted(() => {
   window.addEventListener("scroll", handleScroll);
-
-  await websiteInfoStore.getContactInfo();
-  await websiteInfoStore.getSocialInfo();
 });
 
 onUnmounted(() => {
