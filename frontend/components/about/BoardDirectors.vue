@@ -138,14 +138,14 @@ withDefaults(
         role: "Academic Director",
         title: "Academic Director, Ambition Guru College",
         message: "Dear Students, Education is not just about acquiring knowledge — it's about transforming your mindset and discovering your unique potential. At Ambition Guru College, we believe in nurturing well-rounded leaders who are technically sound, ethically grounded, and globally competitive. Our faculty members are industry veterans who bridge the gap between academic theory and practical implementation. I invite you to take full advantage of the resources, mentorship, and community we offer. Your journey to excellence begins here!",
-        image: "/avatar_1.png"
+        image: "/chiefImage.png"
       },
       {
         name: "Sita Karki",
         role: "Student Affairs Director",
         title: "Student Affairs Director, Ambition Guru College",
         message: "Welcome to a community that truly cares about your growth — academically, personally, and professionally. At Ambition Guru, we are committed to creating an inclusive, supportive environment where every student feels heard and valued. From career counseling and mental wellness support to vibrant student clubs and events, we ensure your college experience is enriching in every dimension. You are not just enrolling in a college — you are joining a family that is invested in your success from day one.",
-        image: "/avatar_2.png"
+        image: "/chiefImage.png"
       },
       {
         name: "Ramesh Adhikari",

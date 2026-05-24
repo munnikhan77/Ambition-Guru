@@ -8,32 +8,35 @@
 
 <script setup lang="ts">
 import OurFeatures from "./OurFeatures.vue";
+import youngImage from "~/assets/img/young.png";
+import recordedClassImage from "~/assets/img/image2.png";
+import assignmentImage from "~/assets/img/image3.png";
 
 const featuresData = [
   {
     title: "Live Class",
     description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
-    image: "/feature-live.png"
+    image: youngImage
   },
   {
     title: "Recorded Class",
     description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
-    image: "/feature-recorded.png"
+    image: recordedClassImage
   },
   {
     title: "Assignment",
     description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
-    image: "/feature-assignment.png"
-  },
-   {
-    title: "Live Class",
-    description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
-    image: "/feature-live.png"
+    image: assignmentImage
   },
    {
     title: "Assignment",
     description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
-    image: "/feature-assignment.png"
+    image: youngImage
+  },
+   {
+    title: "Assignment",
+    description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
+    image: assignmentImage
   }
 ];
 </script>

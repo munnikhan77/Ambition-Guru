@@ -11,25 +11,28 @@
 <script setup lang="ts">
 import EnrollmentToEmployment from "./EnrollmentToEmployment.vue";
 import backgroundImage from "~/assets/img/Background.jpg";
+import nancyAvatar from "~/assets/img/Nancy.png";
+import sonitAvatar from "~/assets/img/sonit.png";
+import mabinaAvatar from "~/assets/img/mabina.png";
 
 const testimonialsData = [
   {
     name: "NANCY GUPTA",
     role: "English Mentor",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "assets/img/Nancy.png"
+    avatar: nancyAvatar
   },
   {
     name: "SONIT MAN BUDDHACHARYA",
     role: "Web Developer",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "assets/img/sonit.png"
+    avatar: sonitAvatar
   },
   {
     name: "NABINA SINGH",
     role: "Academic Content Creator",
     text: "My experience at Sharda University is great and memorable. The mentors at Sharda University helped us enhance my academic and interpersonal skills. I am thankful to Training & Placement c...",
-    avatar: "assets/img/mabina.png"
+    avatar: mabinaAvatar
   }
 ];
 </script>

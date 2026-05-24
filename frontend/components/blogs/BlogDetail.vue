@@ -73,12 +73,12 @@
         </div>
       </header>
 
-      <!-- Featured Image Hero Card -->
-      <div class="w-full rounded-[24px] md:rounded-[36px] overflow-hidden shadow-xl mb-16 border border-gray-100 bg-[#E8EEF5]">
+      <!-- Featured Image -->
+      <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-16 bg-[#E8EEF5]">
         <img 
           :src="blog.imageSrc" 
           :alt="blog.title || blog.heading" 
-          class="w-full h-auto max-h-[580px] object-cover object-center"
+          class="w-full h-full object-cover object-center"
         />
       </div>
 
@@ -87,8 +87,8 @@
         
         <!-- Left Side: Article Content Body (Spans 8 columns) -->
         <main class="lg:col-span-8 flex flex-col">
-          <!-- Short Introduction Excerpt with Premium Styling -->
-          <div class="P5-S text-[#1c2230] font-medium leading-[1.7] mb-8 border-l-4 border-[#0088ff] pl-5 bg-blue-50/20 py-4 rounded-r-2xl">
+          <!-- Short Introduction Excerpt -->
+          <div class="text-[#6b7280] text-[14px] leading-relaxed mb-8">
             {{ blog.shortDescription }}
           </div>
 
@@ -229,23 +229,42 @@
             v-for="item in relatedBlogs" 
             :key="item.id"
             :to="'/blogs/' + item.id"
-            class="flex flex-col group cursor-pointer bg-white transition-all duration-300 hover:-translate-y-1"
+            class="flex flex-col group cursor-pointer bg-white"
           >
-            <div class="w-full aspect-[16/10] rounded-2xl overflow-hidden mb-4 bg-gray-50 border border-gray-100">
+            <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-6 bg-gray-50">
               <img 
                 :src="item.imageSrc || '/assets/img/default-blog.png'" 
                 :alt="item.heading" 
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
-            <h4 class="text-lg font-bold text-[#1c2230] leading-snug group-hover:text-[#0088ff] transition-colors line-clamp-2 mb-2">
+            <h4 class="text-[20px] lg:text-[22px] font-bold text-[#1a202c] leading-snug group-hover:text-[#00aaff] transition-colors line-clamp-2 mb-4">
               {{ item.heading }}
             </h4>
-            <div class="flex items-center gap-1 text-xs text-[#8A9EB5]">
-              <span>{{ item.date }}</span>
-              <span>•</span>
-              <span>{{ item.readTime ? `${item.readTime} read` : '1K shares' }}</span>
+            <div class="flex justify-between items-center text-[13px] text-[#6b7280] mb-4">
+              <div class="flex items-center gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>{{ item.date }}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                <span>{{ item.readTime ? `${item.readTime} read` : '1K shares' }}</span>
+              </div>
             </div>
+            <p class="text-[#6b7280] text-[14px] leading-relaxed line-clamp-3">
+              {{ item.shortDescription }}
+            </p>
           </NuxtLink>
         </div>
       </section>
@@ -404,6 +423,13 @@ const handleSubscribe = () => {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 </style>
