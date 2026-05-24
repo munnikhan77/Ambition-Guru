@@ -24,6 +24,16 @@ const featuresData = [
     title: "Assignment",
     description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
     image: "/feature-assignment.png"
+  },
+   {
+    title: "Assignment",
+    description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
+    image: "/feature-assignment.png"
+  },
+   {
+    title: "Assignment",
+    description: "Real-time interaction between students and instructors. Students can ask questions, participate in discussions, and receive instant feedback on their work.",
+    image: "/feature-assignment.png"
   }
 ];
 </script>

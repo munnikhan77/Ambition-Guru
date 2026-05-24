@@ -2,9 +2,9 @@
   <section class="bg-[#f5f7fc] py-16 md:pt-28 overflow-hidden w-full">
     <div class="w-full max-w-[1206px] mx-auto px-4 sm:px-8 lg:px-16 relative">
 
-      <h2 class="text-center text-3xl md:text-[38px] text-[#1a202c] mb-16 md:mb-24 font-medium">
+      <p class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-16 md:mb-24 font-light">
         {{ title }} <strong class="font-bold">{{ highlight }}</strong>
-      </h2>
+      </p>
 
       <svg width="0" height="0" class="absolute hidden">
         <defs>
@@ -38,7 +38,7 @@
               item.type === 'bg'
                 ? 'grayscale opacity-[0.25] shadow-sm'
                 : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
-              i === 0 ? 'pl-[50px] ' : ''
+              i === 0 ? 'pl-[50px] border-none' : ''
             ]" />
           </template>
         </div>

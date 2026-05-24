@@ -33,7 +33,7 @@
         </h1>
 
         <p
-          class="text-[clamp(14px,1.6vw,16px)] leading-[1.8] text-white/85 max-w-[620px] font-medium"
+          class="text-[clamp(24px,1.6vw,16px)] leading-[1.8] text-white/85 max-w-[620px] font-[400px]"
         >
           Ambition Guru College fosters innovation, collaboration, and growth, empowering students with knowledge and opportunities.
         </p>
@@ -49,12 +49,9 @@
       <!-- Scrolling double white chevrons -->
       <div
         aria-hidden="true"
-        class="absolute bottom-[200px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 animate-bounce select-none pointer-events-none"
+        class="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 animate-bounce select-none pointer-events-none"
       >
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-85">
-          <polyline points="7 13 12 18 17 13"/>
-          <polyline points="7 6 12 11 17 6"/>
-        </svg>
+      <img src="assets/img/Red down arrows 2.png"/>
       </div>
       
     </div>
@@ -67,7 +64,7 @@
         class="flex items-center justify-between gap-4 px-8 py-10 bg-[#e6edf8] text-[#292B3A] transition duration-300 relative group min-h-[140px]"
       >
         <div class="flex flex-col gap-[6px]">
-          <h2 class="m-0 leading-none font-bold text-[28px] md:text-[34px] text-[#292B3A] flex items-center select-none">
+          <p class="m-0 leading-none font-medium text-[28px]  text-[#292B3A] flex items-center select-none">
             <NuxtLink 
               to="/programs/bsc-csit" 
               class="hover:text-[#0088ff] transition-colors duration-200"
@@ -81,8 +78,8 @@
             >
               BCA
             </NuxtLink>
-          </h2>
-          <p class="m-0 text-[13.5px] md:text-[14.5px] text-[#292B3A]/60 font-semibold tracking-wide uppercase mt-1">
+          </p>
+          <p class="m-0  text-[24px] text-black font-medium tracking-wide uppercase mt-1">
             Information Technology
           </p>
         </div>
@@ -113,10 +110,10 @@
         class="flex items-center justify-between gap-4 px-8 py-10 bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
       >
         <div class="flex flex-col gap-[6px]">
-          <h2 class="m-0 leading-none font-bold text-[28px] md:text-[34px] text-white tracking-wide select-none">
+          <h2 class="m-0 leading-none font-medium text-[28px] md:text-[40px] text-white tracking-wide select-none">
             Management
           </h2>
-          <p class="m-0 text-[13.5px] md:text-[14.5px] text-gray-400 font-semibold tracking-wider uppercase mt-1">
+          <p class="m-0  text-[20px] text-gray-400 font-medium tracking-wider uppercase mt-1">
             <NuxtLink 
               to="/programs/bba" 
               class="hover:text-white transition-colors duration-200"
