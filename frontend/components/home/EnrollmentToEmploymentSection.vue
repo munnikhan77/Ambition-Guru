@@ -1,7 +1,7 @@
 <template>
   <EnrollmentToEmployment
     title="Enrollment to Employment"
-    backgroundImage="/success_bg.png"
+    :backgroundImage="backgroundImage"
     actionText="Read more success stories"
     actionLink="#"
     :testimonials="testimonialsData"
@@ -10,6 +10,7 @@
 
 <script setup lang="ts">
 import EnrollmentToEmployment from "./EnrollmentToEmployment.vue";
+import backgroundImage from "~/assets/img/Background.jpg";
 
 const testimonialsData = [
   {

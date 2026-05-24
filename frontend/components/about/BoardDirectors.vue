@@ -76,14 +76,14 @@
                 </div>
               </div>
               
-              <div class="mt-auto pt-6 border-t border-gray-200/40 w-full">
+              <!-- <div class="mt-auto pt-6 border-t border-gray-200/40 w-full">
                 <p class="text-[15.5px] font-bold text-[#1c2230] mb-0.5">
                   {{ director.name }}
                 </p>
                 <p class="text-[12px] text-[#8a9eb5] font-semibold truncate">
                   {{ director.title.split(',')[0] }}
                 </p>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

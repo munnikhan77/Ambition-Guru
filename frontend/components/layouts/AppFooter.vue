@@ -312,10 +312,10 @@
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { useWebsiteInfoStore } from "~/stores/websiteinfo";
 
-import instagram from "~/assets/svgs/instagram.svg";
-import facebook from "~/assets/svgs/facebook.svg";
-import youtube from "~/assets/svgs/youtube.svg";
-import tiktok from "~/assets/svgs/tiktok.svg";
+import instagram from "assets/img/insta.png";
+import facebook from "assets/img/facebook.png";
+import youtube from "assets/img/youtube.png";
+import tiktok from "assets/img/tiktok.png";
 
 const websiteInfoStore = useWebsiteInfoStore();
 
