@@ -2,7 +2,7 @@
   <ConnectWithUs 
     title="Connect with Us" 
     :buttons="btnData" 
-    qrImage="/qr_code.png" 
+    :qrImage="qrImage"
     qrTextTop="Scan & Download" 
     qrTextBottom="Catalogue" 
   />
@@ -10,6 +10,7 @@
 
 <script setup lang="ts">
 import ConnectWithUs from "./ConnectWithUs.vue";
+import qrImage from "~/assets/img/qr-code (1).png";
 
 const btnData = [
   { label: "Contact Us", link: "#" },

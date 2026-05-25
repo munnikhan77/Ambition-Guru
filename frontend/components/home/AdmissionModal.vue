@@ -22,7 +22,7 @@
         leave-from-class="opacity-100 scale-100 translate-y-0"
         leave-to-class="opacity-0 scale-95 translate-y-4"
       >
-        <div class="bg-white rounded-[8px] p-6 max-w-[430px] w-full shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 flex flex-col gap-4 animate-scale-up">
+        <div class="bg-white rounded-[8px] p-6 max-w-[530px] w-full shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 flex flex-col gap-4 animate-scale-up">
           
           <!-- Mockup Inside Banner Poster Card -->
           <div class="relative w-full rounded-[6px] border border-gray-200/80 bg-white overflow-hidden flex flex-col pt-6">

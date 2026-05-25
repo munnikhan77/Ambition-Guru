@@ -15,9 +15,8 @@ import BlogDetail from "~/components/blogs/BlogDetail.vue";
 const previewBlog = {
   id: 0,
   imageSrc: blog3,
-  heading: "Say Goodbye to Multiple Tools",
   title: "Say Goodbye to Multiple Tools",
-  shortDescription: "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all with a seamless, all-in-one experience.",
+  excerpt: "Switching between CRMs, marketing tools, and helpdesks? See how Sociair replaces them all with a seamless, all-in-one experience.",
   detail: `
     <p>Businesses today rely on a complex ecosystem of tools—CRM platforms, marketing software, support systems, and analytics dashboards. While each serves a purpose, juggling between them becomes chaotic. That's where Sociair steps in.</p>
     
@@ -35,9 +34,8 @@ const previewBlog = {
     <p>At its core, Sociair was built with one key philosophy: simplicity that powers complexity. The platform includes essential modules such as CRM for tracking leads and customer profiles, a powerful ticketing system for support teams, marketing campaign planners, real-time chat and calling features for internal or external communication, and an analytics dashboard that offers comprehensive reports across all active modules. Every screen, interaction, and animation within Sociair has been designed to reduce clutter, save time, and keep your entire team aligned toward common goals.</p>
   `,
   date: "24 January 2024",
-  time: "09:45 AM",
+  shares: "6 min read",
   slug: "say-goodbye-to-multiple-tools",
-  readTime: "6 min",
   tags: ["SaaS Integration", "Productivity", "Innovation"]
 };
 
@@ -45,10 +43,10 @@ const mockRelatedBlogs = [
   {
     id: 1,
     imageSrc: "/news_futsal.png",
-    heading: "A Recap of the Ambition Guru College Futsal Final",
+    title: "A Recap of the Ambition Guru College Futsal Final",
     date: "Apr 12, 2026, 4:13 PM",
-    readTime: "5 min",
-    shortDescription: "The court was a blur of movement, the sidelines were a roar of sound, and the atmosphere was nothing short of electric.",
+    shares: "5 min read",
+    excerpt: "The court was a blur of movement, the sidelines were a roar of sound, and the atmosphere was nothing short of electric.",
     detail: "",
     slug: "futsal-final",
     tags: []
@@ -56,10 +54,10 @@ const mockRelatedBlogs = [
   {
     id: 2,
     imageSrc: "/news_toppers.png",
-    heading: "Ambition Guru College Celebrates Two University Toppers in BCA and B.Sc. CSIT Programs",
+    title: "Ambition Guru College Celebrates Two University Toppers in BCA and B.Sc. CSIT Programs",
     date: "Feb 10, 2026, 10:02 AM",
-    readTime: "4 min",
-    shortDescription: "Ambition Guru College proudly celebrates a remarkable academic milestone as two of our students have emerged as University Toppers.",
+    shares: "4 min read",
+    excerpt: "Ambition Guru College proudly celebrates a remarkable academic milestone as two of our students have emerged as University Toppers.",
     detail: "",
     slug: "university-toppers",
     tags: []
@@ -67,10 +65,10 @@ const mockRelatedBlogs = [
   {
     id: 3,
     imageSrc: "/news_mba.png",
-    heading: "2 Year MBA Program in Kathmandu l Ambition Guru College",
+    title: "2 Year MBA Program in Kathmandu l Ambition Guru College",
     date: "Feb 10, 2026, 11:06 AM",
-    readTime: "8 min",
-    shortDescription: "Looking for a top MBA college in Kathmandu to advance your career? Ambition Guru College offers a 2 Year MBA Program.",
+    shares: "8 min read",
+    excerpt: "Looking for a top MBA college in Kathmandu to advance your career? Ambition Guru College offers a 2 Year MBA Program.",
     detail: "",
     slug: "mba-program",
     tags: []
@@ -87,4 +85,3 @@ useHead({
   ]
 });
 </script>
-

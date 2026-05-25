@@ -6,7 +6,7 @@
       titlePrefix="Our"
       titleHighlight="College"
       description="AG College fosters innovation, collaboration, and growth students with knowledge and opportunities."
-      imageSrc="/Image.png"
+      imageSrc="public/Our College - Girl Image_1.png"
       imageAlt="Ambition Guru College student"
     />
 

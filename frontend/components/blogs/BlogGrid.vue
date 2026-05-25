@@ -90,12 +90,12 @@ import BlogCard from "./BlogCard.vue";
 interface Post {
   id: number;
   imageSrc: string;
-  heading: string;
-  shortDescription: string;
+  title: string;
+  excerpt: string;
   date: string;
+  shares: string;
   detail: string;
   slug: string;
-  readTime: string | null;
   tags: string[];
 }
 

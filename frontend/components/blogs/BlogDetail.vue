@@ -32,7 +32,7 @@
       <!-- Main Blog Header -->
       <header class="max-w-[1000px] mb-12">
         <h1 class="text-3xl md:text-[44px] lg:text-[52px] text-[#1c2230] font-extrabold leading-[1.2] tracking-tight mb-8">
-          {{ blog.title || blog.heading }}
+          {{ blog.title }}
         </h1>
         
         <!-- Author & Publication Metadata -->
@@ -62,13 +62,15 @@
             <span class="text-sm font-medium">{{ blog.date }}</span>
           </div>
 
-          <!-- Reading Time Badge -->
-          <div class="flex items-center gap-2" v-if="blog.readTime || blog.time">
+          <div class="flex items-center gap-2">
             <svg class="text-[#8A9EB5]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
             </svg>
-            <span class="text-sm font-medium">{{ blog.readTime ? `${blog.readTime} read` : blog.time }}</span>
+            <span class="text-sm font-medium">{{ blog.shares }}</span>
           </div>
         </div>
       </header>
@@ -77,7 +79,7 @@
       <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-16 bg-[#E8EEF5]">
         <img 
           :src="blog.imageSrc" 
-          :alt="blog.title || blog.heading" 
+          :alt="blog.title" 
           class="w-full h-full object-cover object-center"
         />
       </div>
@@ -89,7 +91,7 @@
         <main class="lg:col-span-8 flex flex-col">
           <!-- Short Introduction Excerpt -->
           <div class="text-[#6b7280] text-[14px] leading-relaxed mb-8">
-            {{ blog.shortDescription }}
+            {{ blog.excerpt }}
           </div>
 
           <!-- Main Dynamic Body Content -->
@@ -177,7 +179,7 @@
           </div>
 
           <!-- Academic Newsletter Block -->
-          <div class="bg-gradient-to-br from-[#1c2230] to-[#2d3a56] p-8 rounded-[24px] text-white shadow-lg relative overflow-hidden">
+          <!-- <div class="bg-gradient-to-br from-[#1c2230] to-[#2d3a56] p-8 rounded-[24px] text-white shadow-lg relative overflow-hidden">
             <div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-white/5 blur-2xl"></div>
             <h4 class="text-xl font-bold mb-3">Stay updated with AG College</h4>
             <p class="text-[13.5px] text-[#A0AEC0] leading-relaxed mb-6">
@@ -201,7 +203,7 @@
                 </svg>
               </button>
             </form>
-          </div>
+          </div> -->
         </aside>
       </div>
 
@@ -234,12 +236,12 @@
             <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-6 bg-gray-50">
               <img 
                 :src="item.imageSrc || '/assets/img/default-blog.png'" 
-                :alt="item.heading" 
+                :alt="item.title" 
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
             <h4 class="text-[20px] lg:text-[22px] font-bold text-[#1a202c] leading-snug group-hover:text-[#00aaff] transition-colors line-clamp-2 mb-4">
-              {{ item.heading }}
+              {{ item.title }}
             </h4>
             <div class="flex justify-between items-center text-[13px] text-[#6b7280] mb-4">
               <div class="flex items-center gap-2">
@@ -259,11 +261,11 @@
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
                   <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                 </svg>
-                <span>{{ item.readTime ? `${item.readTime} read` : '1K shares' }}</span>
+                <span>{{ item.shares }}</span>
               </div>
             </div>
             <p class="text-[#6b7280] text-[14px] leading-relaxed line-clamp-3">
-              {{ item.shortDescription }}
+              {{ item.excerpt }}
             </p>
           </NuxtLink>
         </div>
@@ -280,12 +282,12 @@ import { useNuxtApp } from '#app';
 interface Post {
   id: number;
   imageSrc: string;
-  heading: string;
-  shortDescription: string;
+  title: string;
+  excerpt: string;
   date: string;
+  shares: string;
   detail: string;
   slug: string;
-  readTime: string | null;
   tags: string[];
 }
 

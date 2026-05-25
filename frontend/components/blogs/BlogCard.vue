@@ -7,7 +7,7 @@
     <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-6 bg-[#F5F7FA] relative">
       <img 
         :src="blog.imageSrc || '/assets/img/default-blog.png'" 
-        :alt="blog.heading" 
+        :alt="blog.title" 
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         loading="lazy"
         @error="handleImageError"
@@ -17,7 +17,7 @@
     <!-- Content -->
     <div class="flex flex-col flex-grow">
       <h3 class="text-[20px] lg:text-[22px] font-bold text-[#1a202c] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors">
-        {{ blog.heading }}
+        {{ blog.title }}
       </h3>
       
       <div class="flex justify-between items-center text-[13px] text-[#6b7280] mb-4">
@@ -38,14 +38,12 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
           </svg>
-          <span>
-            {{ blog.readTime ? `${blog.readTime} read` : '1K shares' }}
-          </span>
+          <span>{{ blog.shares }}</span>
         </div>
       </div>
 
       <p class="text-[#6b7280] text-[14px] leading-relaxed line-clamp-3">
-        {{ blog.shortDescription }}
+        {{ blog.excerpt }}
       </p>
     </div>
   </NuxtLink>
@@ -55,12 +53,12 @@
 interface Post {
   id: number;
   imageSrc: string;
-  heading: string;
-  shortDescription: string;
+  title: string;
+  excerpt: string;
   date: string;
+  shares: string;
   detail: string;
   slug: string;
-  readTime: string | null;
   tags: string[];
 }
 

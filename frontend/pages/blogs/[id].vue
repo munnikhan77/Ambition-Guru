@@ -62,18 +62,17 @@ import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import { useBlogsStore } from "@/stores/blogs";
 import BlogDetail from "~/components/blogs/BlogDetail.vue";
+import { staticBlogs } from "~/data/staticBlogs";
 
 interface Post {
   id: number;
   imageSrc: string;
-  heading: string;
   title: string;
-  shortDescription: string;
+  excerpt: string;
   detail: string;
   date: string;
-  time: string;
+  shares: string;
   slug: string;
-  readTime: string | null;
   tags: string[];
 }
 
@@ -84,40 +83,48 @@ const { loading } = storeToRefs(store);
 const blogId = Number(route.params.id);
 const blog = ref<Post | null>(null);
 
+const staticBlog = computed(() => {
+  return staticBlogs.find((item) => item.id === blogId) || null;
+});
+
 // Get related blogs from Pinia store, filtering out the current article
 const relatedBlogs = computed(() => {
-  return store.blogs
-    .filter((b) => b.id !== blogId)
-    .slice(0, 3)
-    .map((b) => ({
-      id: b.id,
-      imageSrc: b.image || "/assets/img/default-blog.png",
-      heading: b.title || "",
-      shortDescription: b.short_description || "",
-      date: b.created_at_parsed || "",
-      detail: b.description || "",
-      slug: b.slug || "",
-      readTime: b.read_time || null,
-      tags: b.tags || [],
-    }));
+  if (store.blogs && store.blogs.length) {
+    return store.blogs
+      .filter((b) => b.id !== blogId)
+      .slice(0, 3)
+      .map((b) => ({
+        id: b.id,
+        imageSrc: b.image || "/assets/img/default-blog.png",
+        title: b.title || "",
+        excerpt: b.short_description || "",
+        date: b.created_at_parsed || "",
+        shares: b.read_time ? `${b.read_time} read` : "1K shares",
+        detail: b.description || "",
+        slug: b.slug || "",
+        tags: b.tags || [],
+      }));
+  }
+
+  return staticBlogs.filter((item) => item.id !== blogId).slice(0, 3);
 });
 
 // Setup Dynamic SEO head configuration
 const updateSeoHead = (newBlog: Post) => {
   useHead({
-    title: `${newBlog.title || newBlog.heading} | Ambition Guru College`,
+    title: `${newBlog.title} | Ambition Guru College`,
     meta: [
       {
         name: "description",
-        content: newBlog.shortDescription || "Read the latest update from Ambition Guru College."
+        content: newBlog.excerpt || "Read the latest update from Ambition Guru College."
       },
       {
         property: "og:title",
-        content: `${newBlog.title || newBlog.heading} | Ambition Guru College`
+        content: `${newBlog.title} | Ambition Guru College`
       },
       {
         property: "og:description",
-        content: newBlog.shortDescription || ""
+        content: newBlog.excerpt || ""
       },
       {
         property: "og:image",
@@ -140,19 +147,28 @@ onMounted(async () => {
         id: foundBlog.id,
         imageSrc: foundBlog.image || "/assets/img/default-blog.png",
         title: foundBlog.title || "",
-        heading: foundBlog.title || "",
-        shortDescription: foundBlog.short_description || "",
+        excerpt: foundBlog.short_description || "",
         detail: foundBlog.description || "",
         date: foundBlog.created_at_parsed || "",
-        time: foundBlog.published_time || "",
+        shares: foundBlog.read_time ? `${foundBlog.read_time} read` : "1K shares",
         slug: foundBlog.slug || "",
-        readTime: foundBlog.read_time || null,
         tags: foundBlog.tags || [],
       };
+      updateSeoHead(blog.value);
+      return;
+    }
+
+    if (staticBlog.value) {
+      blog.value = staticBlog.value;
       updateSeoHead(blog.value);
     }
   } catch (error) {
     console.error("Failed loading blog detail:", error);
+
+    if (staticBlog.value) {
+      blog.value = staticBlog.value;
+      updateSeoHead(blog.value);
+    }
   }
 });
 </script>
@@ -195,4 +211,3 @@ onMounted(async () => {
   }
 }
 </style>
-
