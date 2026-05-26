@@ -11,7 +11,7 @@
           </strong>
           <span v-if="titleSuffix" class="font-light"> {{ titleSuffix }}</span>
         </h1>
-        <p class="text-[16px] md:text-[17px] text-[#4b5563] leading-[1.8] max-w-[460px]">
+        <p class="text-[16px] md:text-[24px] text-[#292B3A] leading-[1.8] max-w-[460px]">
           {{ description }}
         </p>
       </div>

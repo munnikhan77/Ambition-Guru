@@ -31,7 +31,7 @@
 
       <div class="hidden md:grid grid-cols-4 gap-8 lg:gap-[23px] relative">
 
-        <div class="flex flex-col gap-8 lg:gap-12 col1-animate">
+        <div class="flex flex-col gap-8 lg:gap-[20px] col1-animate">
           <template v-for="(item, i) in col1Items" :key="'c1-' + i">
             <img :src="item.src" class="w-full object-cover rounded-[16px] col1-img" :class="[
               item.aspect,
@@ -108,16 +108,13 @@
 
         <!-- CONNECTING LINES -->
         <template v-for="(step, i) in steps.slice(0, 4)" :key="'line-' + i">
-
-          <div v-if="i === 0" class="absolute w-[60%] z-20 pointer-events-none" :style="{
+          
+          <div v-if="i === 0" class="absolute w-[60%] z-40 pointer-events-none" :style="{
             top: `calc(${10 + i * 20}% + 80px)`,
             height: `calc(20% - 120px)`,
-            left: '20%'
+            left: '25%'
           }">
-            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M 15 0 C 15 70, -10 60, 5 40 C 20 20, 85 30, 85 100" fill="none" stroke="#1a1f3c"
-                stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" vector-effect="non-scaling-stroke" />
-            </svg>
+          <img src="assets/img/arrow1.svg"/>
           </div>
 
           <div v-if="i === 1" class="absolute w-[35%] z-20 pointer-events-none" :style="{
@@ -125,32 +122,24 @@
             height: `calc(20% - 120px)`,
             right: '10%'
           }">
-            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M 50 0 C 50 70, -20 70, -20 40 C -20 10, 50 30, 50 100" fill="none" stroke="#1a1f3c"
-                stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" vector-effect="non-scaling-stroke" />
-            </svg>
-          </div>
-
-          <div v-if="i === 2" class="absolute w-[60%] z-20 pointer-events-none" :style="{
-            top: `calc(${10 + i * 20}% + 80px)`,
+          
+          
+        </div>
+        
+             <div v-if="i === 2" class="absolute w-[60%] z-40 pointer-events-none" :style="{
+            top: '49%',
             height: `calc(20% - 120px)`,
-            left: '20%'
+            left: '25%'
           }">
-            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M 85 0 C 85 70, 110 60, 95 40 C 80 20, 15 30, 15 100" fill="none" stroke="#1a1f3c"
-                stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" vector-effect="non-scaling-stroke" />
-            </svg>
+          <img src="assets/img/arrow1.svg"/>
           </div>
 
           <div v-if="i === 3" class="absolute w-[60%] z-20 pointer-events-none" :style="{
-            top: `calc(${10 + i * 20}% + 80px)`,
+            top: '69%',
             height: `calc(20% - 120px)`,
-            left: '20%'
+            left: '45%'
           }">
-            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M 15 0 C 15 70, -10 60, 5 40 C 20 20, 85 30, 85 100" fill="none" stroke="#1a1f3c"
-                stroke-width="1.5" stroke-dasharray="6 6" opacity="0.4" vector-effect="non-scaling-stroke" />
-            </svg>
+          <img src="assets/img/arrow2.svg"/>
           </div>
 
         </template>

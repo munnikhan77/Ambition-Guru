@@ -1,6 +1,6 @@
 <template>
   <section class="relative py-16 md:py-24 overflow-hidden w-full bg-cover bg-center" :style="{ backgroundImage: `url(${backgroundImage})` }">
-    <div class="absolute inset-0 bg-white/70 backdrop-blur-[2px]"></div>
+    <div class="absolute inset-0"></div>
 
     <div class="w-full px-4 sm:px-8 lg:px-16 relative z-10">
 
