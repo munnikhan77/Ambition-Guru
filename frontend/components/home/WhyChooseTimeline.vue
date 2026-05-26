@@ -31,9 +31,10 @@
 
       <div class="hidden md:grid grid-cols-4 gap-8 lg:gap-[23px] relative">
 
-        <div class="flex flex-col gap-8 lg:gap-[20px] col1-animate">
+        <!-- COLUMN 1 -->
+        <div class="flex flex-col gap-8 lg:gap-[20px]">
           <template v-for="(item, i) in col1Items" :key="'c1-' + i">
-            <img :src="item.src" class="w-full object-cover rounded-[16px] col1-img" :class="[
+            <img :src="item.src" class="w-full object-cover rounded-[16px]" :class="[
               item.aspect,
               item.type === 'bg'
                 ? 'grayscale opacity-[0.25] shadow-sm'
@@ -60,15 +61,14 @@
                 ? 'grayscale opacity-[0.25] shadow-sm'
                 : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
               i === 0 ? 'mt-[50px]' : ''
-
             ]" />
           </template>
         </div>
 
-        <!-- COLUMN 4 — slides in from right -->
-        <div class="flex flex-col gap-8 lg:gap-12 col4-animate">
+        <!-- COLUMN 4 -->
+        <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col4Items" :key="'c4-' + i">
-            <img :src="item.src" class="w-full object-cover rounded-[23px] col4-img" :class="[
+            <img :src="item.src" class="w-full object-cover rounded-[23px]" :class="[
               item.aspect,
               item.type === 'bg'
                 ? 'grayscale opacity-[0.25] shadow-sm'
@@ -78,33 +78,33 @@
         </div>
 
         <!-- FLOATING STEP CARDS -->
-   <template v-for="(step, i) in steps" :key="'card-' + i">
-  <div
-    class="absolute z-30"
-    :style="{
-      top: cardPositions[i]?.top,
-      left: cardPositions[i]?.left,
-      width: '32%'
-    }"
-  >
-    <div class="absolute inset-x-0 bottom-0 top-4 bg-[#e5e7eb] rounded-[36px] translate-y-[12px] -z-10"></div>
+        <template v-for="(step, i) in steps" :key="'card-' + i">
+          <div
+            class="absolute z-30"
+            :style="{
+              top: cardPositions[i]?.top,
+              left: cardPositions[i]?.left,
+              width: '32%'
+            }"
+          >
+            <div class="absolute inset-x-0 bottom-0 top-4 bg-[#e5e7eb] rounded-[36px] translate-y-[12px] -z-10"></div>
 
-    <div class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col w-full h-full">
-      
-      <div class="absolute -top-6 -right-3 w-14 h-14 flex items-center justify-center  z-40">
-       <img src="assets/img/Convocation.png"/>
-      </div>
+            <div class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col w-full h-full">
+              
+              <div class="absolute -top-6 -right-3 w-14 h-14 flex items-center justify-center z-40">
+                <img src="assets/img/Convocation.png"/>
+              </div>
 
-      <h3 class="text-[22px] lg:text-[24px] font-bold text-[#1f243c] mb-4">
-        {{ step.title }}
-      </h3>
+              <h3 class="text-[22px] lg:text-[24px] font-bold text-[#1f243c] mb-4">
+                {{ step.title }}
+              </h3>
 
-      <p class="text-[15px] text-gray-500 leading-[1.75]">
-        {{ step.description }}
-      </p>
-    </div>
-  </div>
-</template>
+              <p class="text-[15px] text-gray-500 leading-[1.75]">
+                {{ step.description }}
+              </p>
+            </div>
+          </div>
+        </template>
 
         <!-- CONNECTING LINES -->
         <template v-for="(step, i) in steps.slice(0, 4)" :key="'line-' + i">
@@ -114,7 +114,7 @@
             height: `calc(20% - 120px)`,
             left: '25%'
           }">
-          <img src="assets/img/arrow1.svg"/>
+            <img src="assets/img/arrow1.svg"/>
           </div>
 
           <div v-if="i === 1" class="absolute w-[35%] z-20 pointer-events-none" :style="{
@@ -122,16 +122,14 @@
             height: `calc(20% - 120px)`,
             right: '10%'
           }">
-          
-          
-        </div>
-        
-             <div v-if="i === 2" class="absolute w-[60%] z-40 pointer-events-none" :style="{
+          </div>
+
+          <div v-if="i === 2" class="absolute w-[60%] z-40 pointer-events-none" :style="{
             top: '49%',
             height: `calc(20% - 120px)`,
             left: '25%'
           }">
-          <img src="assets/img/arrow1.svg"/>
+            <img src="assets/img/arrow1.svg"/>
           </div>
 
           <div v-if="i === 3" class="absolute w-[60%] z-20 pointer-events-none" :style="{
@@ -139,7 +137,7 @@
             height: `calc(20% - 120px)`,
             left: '45%'
           }">
-          <img src="assets/img/arrow2.svg"/>
+            <img src="assets/img/arrow2.svg"/>
           </div>
 
         </template>
@@ -150,7 +148,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps<{
   title: string
@@ -164,8 +162,6 @@ const props = defineProps<{
     bg3?: string
   }>
 }>()
-
-const cardAlign = ['left', 'right', 'right', 'left', 'right']
 
 const cardPositions = [
   { top: '4%', left: '19%' },
@@ -215,55 +211,5 @@ const col4Items = computed(() => {
     { type: 'bg', src: props.steps[3]?.bg3, aspect: 'aspect-[16/9]' },
     { type: 'featured', src: props.steps[4]?.featuredImage, aspect: 'aspect-[4/5]' },
   ].filter(item => item.src)
-})
-
-
-let scrollHandler: (() => void) | null = null
-
-onMounted(() => {
-  const style = document.createElement('style')
-  style.textContent = `
-    .col1-img {
-      opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .col4-img {
-      opacity: 0;
-      transform: translateX(60px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .col1-img.in-view,
-    .col4-img.in-view {
-      opacity: 1 !important;
-      transform: translateX(0) !important;
-    }
-    .col1-img.grayscale.in-view {
-      opacity: 0.25 !important;
-    }
-    .col4-img.grayscale.in-view {
-      opacity: 0.25 !important;
-    }
-  `
-  document.head.appendChild(style)
-
-  const imgs = document.querySelectorAll<HTMLElement>('.col1-img, .col4-img')
-
-  scrollHandler = () => {
-    const vh = window.innerHeight
-    imgs.forEach((img) => {
-      const rect = img.getBoundingClientRect()
-      // image is "in view" when it has crossed 85% from the top and isn't past the top
-      const visible = rect.top < vh * 0.85 && rect.bottom > 0
-      img.classList.toggle('in-view', visible)
-    })
-  }
-
-  window.addEventListener('scroll', scrollHandler, { passive: true })
-  scrollHandler() // run once on mount for anything already visible
-})
-
-onBeforeUnmount(() => {
-  if (scrollHandler) window.removeEventListener('scroll', scrollHandler)
 })
 </script>
