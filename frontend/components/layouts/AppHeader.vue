@@ -7,18 +7,18 @@
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <img
-          src="/assets/svgs/ambitionGuru.svg"
+          src="/assets/svgs/AG College Logo.png"
           alt="Ambition Guru College"
           class="h-8 w-auto object-contain transition-all duration-300"
           :class="isDark ? 'brightness-0' : 'brightness-0 invert'"
           loading="lazy"
         />
-        <span
+        <!-- <span
           class="text-[14px] font-semibold tracking-wide uppercase leading-tight transition-colors duration-300"
           :class="isDark ? 'text-[#292B3A]' : 'text-white'"
         >
           Ambition Guru College
-        </span>
+        </span> -->
       </NuxtLink>
 
       <!-- Desktop Nav -->
