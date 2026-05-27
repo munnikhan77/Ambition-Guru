@@ -49,7 +49,7 @@
           <div class="flex-grow min-h-[40px]"></div>
 
           <!-- Image -->
-          <div class="mt-auto px-4 lg:px-8 relative w-full h-[220px] lg:h-[280px]">
+          <div class="mt-auto px-4 lg:px-8 relative w-full h-[220px] lg:h-[286px]">
             <img
               :src="feature.image"
               :alt="feature.title"

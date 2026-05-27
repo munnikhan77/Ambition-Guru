@@ -2,71 +2,58 @@
   <section class="bg-white py-16 md:py-20 w-full overflow-hidden animate-fade-in">
     <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16">
 
-      <!-- 2-Column Grid of Spec Items -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 border border-[#e5e7eb] rounded-t-[6px] overflow-hidden">
+      <!-- 2-Column Grid of Individual Spec Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <template v-for="(spec, index) in items" :key="index">
-          <div
-            class="flex items-start gap-5 px-6 py-5"
-            :class="{
-              'sm:border-r border-[#e5e7eb]': index % 2 === 0,
-              'border-b border-[#e5e7eb]': index < items.length - (items.length % 2 === 0 ? 2 : 1)
-            }"
-          >
-            <!-- Icon (plain, no box) -->
-            <div class="flex-shrink-0 mt-[2px]">
-              <component :is="iconMap[spec.label] || IconDefault" class="w-5 h-5 text-[#6b7280]" />
+          <div class="flex items-start gap-5 px-6 py-6  border-[#DEEAFB] rounded-[14px] bg-white shadow-md w-full">
+            <!-- Icon Box -->
+            <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
+              <component :is="iconMap[spec.label] || IconDefault" class="w-5 h-5 text-[#374151]" />
             </div>
             <!-- Label + Value -->
             <div class="flex flex-col min-w-0">
-              <span class="text-[14px] font-bold text-[#111827] leading-snug mb-[3px]">{{ spec.label }}</span>
-              <span class="text-[13px] text-[#4b6bfb] font-normal leading-relaxed underline decoration-[#4b6bfb] underline-offset-2">{{ spec.value }}</span>
+              <span class="text-[15px] font-bold text-[#111827] leading-snug mb-[5px]">{{ spec.label }}</span>
+              <span class="text-[13.5px] text-[#4b6bfb] font-normal leading-relaxed underline decoration-[#4b6bfb] underline-offset-2">{{ spec.value }}</span>
             </div>
           </div>
         </template>
       </div>
 
-      <!-- Course Structure Row: label | Download PDF | OR | QR Code -->
-      <div class="border border-t-0 border-[#e5e7eb] rounded-b-[6px] flex flex-col sm:flex-row items-center overflow-hidden">
+      <!-- Course Structure: full-width card below the grid -->
+      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
 
-        <!-- Left: icon + label + download button -->
-        <div class="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-5 px-6 py-5">
-          <!-- Icon + text -->
-          <div class="flex items-center gap-5">
-            <div class="flex-shrink-0 mt-[2px]">
-              <svg class="w-5 h-5 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
-              </svg>
-            </div>
-            <div>
-              <span class="text-[14px] font-bold text-[#111827] block leading-snug mb-[3px]">Course Structure</span>
-              <span class="text-[13px] text-[#4b6bfb] font-normal underline decoration-[#4b6bfb] underline-offset-2">Scan or download PDF</span>
-            </div>
+        <!-- Icon + label -->
+        <div class="flex items-start gap-5 flex-1">
+          <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#374151]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
           </div>
+          <div>
+            <span class="text-[15px] font-bold text-[#111827] block leading-snug mb-[5px]">Course Structure</span>
+            <span class="text-[13.5px] text-[#4b6bfb] font-normal underline decoration-[#4b6bfb] underline-offset-2">Scan or download PDF</span>
+          </div>
+        </div>
 
-          <!-- Download PDF button -->
+        <!-- Download PDF button + OR + QR Code -->
+        <div class="flex items-center gap-5 ml-0 sm:ml-4 flex-shrink-0">
           <a
             :href="pdfLink"
             target="_blank"
-            class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-2 rounded-[6px] transition-all duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap ml-0 sm:ml-4"
+            class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition-colors duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap"
           >
             Download PDF
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <polyline points="19 12 12 19 5 12"></polyline>
             </svg>
           </a>
-        </div>
 
-        <!-- OR separator -->
-        <div class="hidden sm:flex items-center px-5 py-5 text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">
-          OR
-        </div>
+          <span class="text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">OR</span>
 
-        <!-- QR Code -->
-        <div class="flex items-center px-6 py-4">
           <img
             src="/qr_code.png"
             alt="QR Code to download PDF"
