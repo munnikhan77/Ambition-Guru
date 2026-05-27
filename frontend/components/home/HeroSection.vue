@@ -27,14 +27,14 @@
       
       <!-- Text Block -->
       <div class="flex flex-col items-center gap-[18px] max-w-[800px] w-full ">
-        <h1
-          class="text-white font-normal leading-[1.2] tracking-[-0.5px] text-[clamp(24px,4.5vw,52px)] whitespace-nowrap max-[720px]:whitespace-normal"
+        <p
+          class="text-white font-normal text-[56px] leading-[1.2] tracking-[-0.5px]  whitespace-nowrap max-[720px]:whitespace-normal"
         >
           Empowering our Students to <strong class="font-bold">Learn &amp; Earn</strong>
-        </h1>
+        </p>
 
         <p
-          class="text-[clamp(24px,1.6vw,16px)] leading-[1.8] text-white/85 max-w-[620px] font-[400px]"
+          class="text-[24px] leading-[1.8] text-white/85 max-w-[620px] font-[400px]"
         >
           Ambition Guru College fosters innovation, collaboration, and growth, empowering students with knowledge and opportunities.
         </p>
@@ -64,32 +64,32 @@
     
     <!-- Column 1: IT (BSc.CSIT | BCA) -->
     <div 
-      class="flex items-center justify-between gap-4 px-8 py-10 bg-[#e6edf8] text-[#292B3A] transition duration-300 relative group min-h-[140px]"
+      class="flex  justify-between gap-4 px-[20px] pt-[24px]  bg-[#e6edf8] text-[#292B3A] transition duration-300 relative group min-h-[140px]"
     >
       <div class="flex flex-col gap-[6px]">
         <p class="m-0 leading-none font-medium text-[28px]  text-[#292B3A] flex items-center select-none">
           <NuxtLink 
             to="/programs/bsc-csit" 
-            class="text-[#292B3A] hover:text-[#0088ff] transition-colors duration-200"
+            class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
           >
             BSc.CSIT
           </NuxtLink>
-          <span class="mx-2 text-[#292B3A]/30 font-light font-sans">|</span>
+          <span class="mx-2 text-[##292B3A] font-medium text-[40px] font-sans ">|</span>
           <NuxtLink 
             to="/programs/bca" 
-            class="text-[#292B3A] hover:text-[#0088ff] transition-colors duration-200"
+            class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
           >
             BCA
           </NuxtLink>
         </p>
-        <p class="m-0  text-[24px] text-black font-medium tracking-wide uppercase mt-1">
+        <p class="m-0 text-[24px] text-[#292B3A] font-normal tracking-wide  mt-1">
           Information Technology
         </p>
       </div>
 
       <NuxtLink 
         to="/programs/bsc-csit" 
-        class="shrink-0 flex items-center text-[#292B3A]/80 hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
+        class="shrink-0 flex items-center text-[#111111] hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
         aria-label="View IT courses details"
       >
         <svg
@@ -110,25 +110,25 @@
 
     <!-- Column 2: Management (BBA | MBA) -->
     <div 
-      class="flex items-center justify-between gap-4 px-8 py-10 bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
+      class="flex pt-[24px] justify-between gap-4 px-8  bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
     >
       <div class="flex flex-col gap-[6px]">
         <p class="m-0 leading-none text-[20px] text-gray-400 font-medium tracking-wider uppercase">
           <NuxtLink 
             to="/programs/bba" 
-            class="hover:text-[#0088ff] transition-colors duration-200"
+            class="hover:text-[#0088ff] text-[40px] font-[500px] text-[#FFFFFF] transition-colors duration-200"
           >
             BBA
           </NuxtLink>
-          <span class="mx-2 text-gray-600">|</span>
+          <span class="mx-2 text-white font-mediun text-[40px]">|</span>
           <NuxtLink 
             to="/programs/mba" 
-            class="hover:text-[#0088ff] transition-colors duration-200"
+            class="hover:text-[#0088ff] text-[#FFFFFF] text-[40px] font-[500px] transition-colors duration-200"
           >
             MBA
           </NuxtLink>
         </p>
-        <h2 class="m-0 leading-none font-medium text-[28px] md:text-[40px] text-white tracking-wide select-none mt-1">
+        <h2 class="m-0 leading-none font-normal text-[24px]  text-white tracking-wide select-none mt-1">
           Management
         </h2>
       </div>

@@ -101,7 +101,7 @@
       <!-- CTA Button -->
       <NuxtLink
         to="/contact"
-        class="hidden lg:flex items-center gap-1.5 text-[13px] font-semibold px-5 py-2 rounded-md transition-colors whitespace-nowrap"
+        class="hidden lg:flex items-center gap-1.5 text-[13px] font-normal px-5 py-2 rounded-md transition-colors whitespace-nowrap"
         :class="isDark
           ? 'bg-[#1a202c] text-white hover:bg-[#2d3748]'
           : 'bg-white text-[#1a202c] hover:bg-white/90'"
