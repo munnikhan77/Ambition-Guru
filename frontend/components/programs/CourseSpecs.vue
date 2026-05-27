@@ -3,70 +3,74 @@
     <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16">
 
       <!-- 2-Column Grid of Spec Items -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-gray-200 rounded-[4px] overflow-hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 border border-[#e5e7eb] rounded-t-[6px] overflow-hidden">
         <template v-for="(spec, index) in items" :key="index">
           <div
-            class="flex items-start gap-4 px-6 py-5 border-b border-gray-200"
+            class="flex items-start gap-5 px-6 py-5"
             :class="{
-              'sm:border-r': index % 2 === 0,
-              'border-b': index < items.length - (items.length % 2 === 0 ? 2 : 1)
+              'sm:border-r border-[#e5e7eb]': index % 2 === 0,
+              'border-b border-[#e5e7eb]': index < items.length - (items.length % 2 === 0 ? 2 : 1)
             }"
           >
-            <!-- Icon -->
-            <div class="flex-shrink-0 mt-0.5">
-              <component :is="iconMap[spec.label]" class="w-5 h-5 text-[#6b7280]" />
+            <!-- Icon (plain, no box) -->
+            <div class="flex-shrink-0 mt-[2px]">
+              <component :is="iconMap[spec.label] || IconDefault" class="w-5 h-5 text-[#6b7280]" />
             </div>
             <!-- Label + Value -->
             <div class="flex flex-col min-w-0">
-              <span class="text-[12px] font-semibold text-[#9ca3af] uppercase tracking-widest mb-1">{{ spec.label }}</span>
-              <span class="text-[13.5px] text-[#374151] font-medium leading-relaxed">{{ spec.value }}</span>
+              <span class="text-[14px] font-bold text-[#111827] leading-snug mb-[3px]">{{ spec.label }}</span>
+              <span class="text-[13px] text-[#4b6bfb] font-normal leading-relaxed underline decoration-[#4b6bfb] underline-offset-2">{{ spec.value }}</span>
             </div>
           </div>
         </template>
       </div>
 
-      <!-- Course Structure Row: Download PDF + QR Code -->
-      <div class="border border-t-0 border-gray-200 rounded-b-[4px] flex flex-col sm:flex-row items-center sm:items-stretch overflow-hidden">
-        <!-- Label + Download -->
-        <div class="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-5 sm:border-r border-gray-200">
-          <!-- Icon + Label -->
-          <div class="flex items-center gap-4">
-            <div class="flex-shrink-0">
-              <!-- Document icon -->
+      <!-- Course Structure Row: label | Download PDF | OR | QR Code -->
+      <div class="border border-t-0 border-[#e5e7eb] rounded-b-[6px] flex flex-col sm:flex-row items-center overflow-hidden">
+
+        <!-- Left: icon + label + download button -->
+        <div class="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-5 px-6 py-5">
+          <!-- Icon + text -->
+          <div class="flex items-center gap-5">
+            <div class="flex-shrink-0 mt-[2px]">
               <svg class="w-5 h-5 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
                 <line x1="16" y1="13" x2="8" y2="13"/>
                 <line x1="16" y1="17" x2="8" y2="17"/>
-                <polyline points="10 9 9 9 8 9"/>
               </svg>
             </div>
             <div>
-              <span class="text-[12px] font-semibold text-[#9ca3af] uppercase tracking-widest block mb-1">Course Structure</span>
-              <span class="text-[13px] text-[#6b7280] font-medium">View as downloadable PDF</span>
+              <span class="text-[14px] font-bold text-[#111827] block leading-snug mb-[3px]">Course Structure</span>
+              <span class="text-[13px] text-[#4b6bfb] font-normal underline decoration-[#4b6bfb] underline-offset-2">Scan or download PDF</span>
             </div>
           </div>
-          <!-- Download Button -->
+
+          <!-- Download PDF button -->
           <a
             :href="pdfLink"
             target="_blank"
-            class="inline-flex items-center gap-2 bg-[#1f2937] hover:bg-[#111827] text-white text-[12px] font-bold px-5 py-2.5 rounded-[6px] transition-all duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap ml-0 sm:ml-auto"
+            class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-2 rounded-[6px] transition-all duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap ml-0 sm:ml-4"
           >
             Download PDF
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <polyline points="19 12 12 19 5 12"></polyline>
             </svg>
           </a>
         </div>
 
-        <!-- QR Code section -->
-        <div class="flex items-center gap-3 px-6 py-5">
-          <span class="text-[11.5px] font-semibold text-[#9ca3af] uppercase tracking-wider">QR</span>
+        <!-- OR separator -->
+        <div class="hidden sm:flex items-center px-5 py-5 text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">
+          OR
+        </div>
+
+        <!-- QR Code -->
+        <div class="flex items-center px-6 py-4">
           <img
             src="/qr_code.png"
             alt="QR Code to download PDF"
-            class="w-[64px] h-[64px] object-contain"
+            class="w-[80px] h-[80px] object-contain"
           />
         </div>
       </div>
@@ -140,16 +144,18 @@ const IconClock: Component = {
 const IconLayers: Component = {
   render: () =>
     h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
-      h("polygon", { points: "12 2 2 7 12 12 22 7 12 2" }),
-      h("polyline", { points: "2 17 12 22 22 17" }),
-      h("polyline", { points: "2 12 12 17 22 12" })
+      h("rect", { x: "2", y: "3", width: "20", height: "14", rx: "2" }),
+      h("line", { x1: "8", y1: "21", x2: "16", y2: "21" }),
+      h("line", { x1: "12", y1: "17", x2: "12", y2: "21" })
     ])
 };
 
 const IconZap: Component = {
   render: () =>
     h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
-      h("polygon", { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" })
+      h("circle", { cx: "12", cy: "12", r: "10" }),
+      h("line", { x1: "2", y1: "12", x2: "22", y2: "12" }),
+      h("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" })
     ])
 };
 

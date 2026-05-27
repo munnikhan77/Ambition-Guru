@@ -98,7 +98,7 @@
             @click="goTo(i)"
             class="transition-all duration-300 rounded-full outline-none"
             :class="i === activeIndex
-              ? 'w-5 h-1.5 bg-[#0088ff]'
+              ? 'w-5 h-1.5 bg-[#292B3A]'
               : 'w-1.5 h-1.5 bg-[#d1d5db] hover:bg-gray-400'"
             :aria-label="`Go to slide ${i + 1}`"
           />

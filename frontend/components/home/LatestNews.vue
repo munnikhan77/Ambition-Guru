@@ -73,7 +73,7 @@
               </h3>
 
               <!-- Meta Information -->
-              <div class="flex justify-between items-center text-[13px] text-[#6b7280] mb-4">
+              <div class="flex justify-between items-center text-[14px] font-normal text-[#646884] mb-4">
                 <div class="flex items-center gap-2">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -96,7 +96,7 @@
               </div>
 
               <!-- Excerpt -->
-              <p class="text-[#6b7280] text-[14px] leading-relaxed">
+              <p class="text-[#646884] text-[16px] font-normal leading-relaxed">
                 {{ item.excerpt }}
               </p>
             </div>

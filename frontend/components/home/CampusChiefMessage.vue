@@ -9,23 +9,23 @@
           </div>
 
           <div class="relative z-10">
-            <h2 class="text-2xl md:text-[34px] text-[#2c3242] font-light mb-8 leading-snug">
-              {{ titlePrefix }} <strong class="font-bold text-[#1a202c]">{{ titleHighlight }}</strong>
+            <h2 class="text-2xl md:text-[42px] text-[#292B3A] font-[300px] mb-8 leading-snug">
+              {{ titlePrefix }} <strong class="font-bold text-[#292B3A]">{{ titleHighlight }}</strong>
             </h2>
 
             <div class="space-y-4 pr-0 md:pr-4">
               <p 
                 v-for="(paragraph, i) in messageParagraphs" 
                 :key="i"
-                class="text-[#292B3A] text-[15px] md:text-[24px]  leading-[1.8] text-justify"
+                class="text-[#292B3A] font-normal text-[15px] md:text-[24px]  leading-[1.8] text-justify"
               >
                 {{ paragraph }}
               </p>
             </div>
 
             <div class="mt-8 pt-2">
-              <p class="font-bold text-[#1a202c] text-[15px] md:text-[16px] mb-1">{{ authorName }}</p>
-              <p class="font-bold text-[#4b5563] text-[13px] md:text-[14px]">{{ authorTitle }}</p>
+              <p class="font-bold text-[#292B3A] text-[15px] md:text-[24px] mb-1">{{ authorName }}</p>
+              <p class="font-bold text-[#292B3A] text-[13px] md:text-[24px]">{{ authorTitle }}</p>
             </div>
           </div>
         </div>
