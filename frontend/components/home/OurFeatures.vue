@@ -119,7 +119,7 @@ function handleMouseLeave() {
 }
 
 /* Fade edges so cards bleed in/out */
-.mask-marquee {
+/* .mask-marquee {
   mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -134,7 +134,7 @@ function handleMouseLeave() {
     black 92%,
     transparent 100%
   );
-}
+} */
 
 .marquee-track {
   animation: marquee 50s linear infinite;

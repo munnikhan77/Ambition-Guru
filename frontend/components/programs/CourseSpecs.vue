@@ -12,8 +12,8 @@
             </div>
             <!-- Label + Value -->
             <div class="flex flex-col min-w-0">
-              <span class="text-[15px] font-bold text-[#111827] leading-snug mb-[5px]">{{ spec.label }}</span>
-              <span class="text-[13.5px] text-[#4b6bfb] font-normal leading-relaxed underline decoration-[#4b6bfb] underline-offset-2">{{ spec.value }}</span>
+              <span class="text-[24px] font-semibold text-[#111827] leading-snug mb-[5px]">{{ spec.label }}</span>
+              <span class="text-[16px] text-[#1D1D1F] font-medium leading-relaxed underline decoration-[#1D1D1F] underline-offset-2">{{ spec.value }}</span>
             </div>
           </div>
         </template>
