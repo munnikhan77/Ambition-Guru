@@ -1,57 +1,74 @@
 <template>
-  <section class="bg-[#fbfcfd] pb-20 md:pb-28 w-full overflow-hidden animate-fade-in">
+  <section class="bg-white py-16 md:py-20 w-full overflow-hidden animate-fade-in">
     <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16">
-      
-      <!-- Unified Spec Table Container -->
-      <div class="w-full border border-gray-200/80 rounded-[12px] overflow-hidden shadow-[0_6px_30px_rgba(0,0,0,0.015)]">
-        
-        <!-- Table Header -->
-        <div class="bg-[#0088ff] text-white text-[14.5px] font-bold px-6 py-4.5 tracking-wider uppercase select-none">
-          Course Details
-        </div>
-        
-        <!-- Table Body -->
-        <div class="flex flex-col">
-          <!-- Dynamically Rendered Spec Rows -->
-          <div 
-            v-for="(spec, index) in items" 
-            :key="index"
-            class="flex flex-col sm:flex-row border-b border-gray-200/70"
+
+      <!-- 2-Column Grid of Spec Items -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-gray-200 rounded-[4px] overflow-hidden">
+        <template v-for="(spec, index) in items" :key="index">
+          <div
+            class="flex items-start gap-4 px-6 py-5 border-b border-gray-200"
+            :class="{
+              'sm:border-r': index % 2 === 0,
+              'border-b': index < items.length - (items.length % 2 === 0 ? 2 : 1)
+            }"
           >
-            <!-- Label Column -->
-            <div class="w-full sm:w-1/3 min-w-[200px] bg-[#f9fafc] sm:border-r border-gray-200/70 px-6 py-4.5 text-[13.5px] font-bold text-[#1c2230] select-none flex items-center">
-              {{ spec.label }}
+            <!-- Icon -->
+            <div class="flex-shrink-0 mt-0.5">
+              <component :is="iconMap[spec.label]" class="w-5 h-5 text-[#6b7280]" />
             </div>
-            <!-- Value Column -->
-            <div class="w-full sm:w-2/3 bg-white px-6 py-4.5 text-[13.5px] md:text-[14px] text-[#5c6a7c] font-medium leading-relaxed flex items-center">
-              {{ spec.value }}
-            </div>
-          </div>
-
-          <!-- Course Structure (PDF Download Button) Row -->
-          <div class="flex flex-col sm:flex-row">
-            <!-- Label Column -->
-            <div class="w-full sm:w-1/3 min-w-[200px] bg-[#f9fafc] sm:border-r border-gray-200/70 px-6 py-4.5 text-[13.5px] font-bold text-[#1c2230] select-none flex items-center">
-              Course Structure
-            </div>
-            <!-- Value Column -->
-            <div class="w-full sm:w-2/3 bg-white px-6 py-4.5 flex items-center">
-              <a 
-                :href="pdfLink"
-                target="_blank"
-                class="inline-flex items-center gap-2 bg-[#374151] hover:bg-[#1f2937] text-white text-[12px] font-bold px-4 py-2.5 rounded-[6px] active:scale-[0.98] transition-all duration-150 shadow-sm"
-              >
-                Download PDF
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-              </a>
+            <!-- Label + Value -->
+            <div class="flex flex-col min-w-0">
+              <span class="text-[12px] font-semibold text-[#9ca3af] uppercase tracking-widest mb-1">{{ spec.label }}</span>
+              <span class="text-[13.5px] text-[#374151] font-medium leading-relaxed">{{ spec.value }}</span>
             </div>
           </div>
+        </template>
+      </div>
 
+      <!-- Course Structure Row: Download PDF + QR Code -->
+      <div class="border border-t-0 border-gray-200 rounded-b-[4px] flex flex-col sm:flex-row items-center sm:items-stretch overflow-hidden">
+        <!-- Label + Download -->
+        <div class="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-5 sm:border-r border-gray-200">
+          <!-- Icon + Label -->
+          <div class="flex items-center gap-4">
+            <div class="flex-shrink-0">
+              <!-- Document icon -->
+              <svg class="w-5 h-5 text-[#6b7280]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-[12px] font-semibold text-[#9ca3af] uppercase tracking-widest block mb-1">Course Structure</span>
+              <span class="text-[13px] text-[#6b7280] font-medium">View as downloadable PDF</span>
+            </div>
+          </div>
+          <!-- Download Button -->
+          <a
+            :href="pdfLink"
+            target="_blank"
+            class="inline-flex items-center gap-2 bg-[#1f2937] hover:bg-[#111827] text-white text-[12px] font-bold px-5 py-2.5 rounded-[6px] transition-all duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap ml-0 sm:ml-auto"
+          >
+            Download PDF
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
         </div>
 
+        <!-- QR Code section -->
+        <div class="flex items-center gap-3 px-6 py-5">
+          <span class="text-[11.5px] font-semibold text-[#9ca3af] uppercase tracking-wider">QR</span>
+          <img
+            src="/qr_code.png"
+            alt="QR Code to download PDF"
+            class="w-[64px] h-[64px] object-contain"
+          />
+        </div>
       </div>
 
     </div>
@@ -59,10 +76,9 @@
 </template>
 
 <script setup lang="ts">
-import { type Component } from "vue";
+import { h, type Component } from "vue";
 
 interface SpecItem {
-  icon?: Component;
   label: string;
   value: string;
 }
@@ -74,7 +90,112 @@ withDefaults(
   }>(),
   {
     items: () => [],
-    pdfLink: "file:///home/munnikhan/Downloads/Final-MBA-Curriculum-2025%20(6).pdf"
+    pdfLink: "#"
   }
 );
+
+// SVG icon components mapped to labels
+const IconGraduationCap: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("path", { d: "M22 10v6M2 10l10-5 10 5-10 5z" }),
+      h("path", { d: "M6 12v5c3 3 9 3 12 0v-5" })
+    ])
+};
+
+const IconTag: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("path", { d: "M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" }),
+      h("line", { x1: "7", y1: "7", x2: "7.01", y2: "7" })
+    ])
+};
+
+const IconUniversity: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("path", { d: "M3 21h18" }),
+      h("path", { d: "M3 7l9-4 9 4" }),
+      h("path", { d: "M9 21V7M15 21V7" }),
+      h("path", { d: "M5 21V11M19 21V11M12 21V11" })
+    ])
+};
+
+const IconAward: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("circle", { cx: "12", cy: "8", r: "6" }),
+      h("path", { d: "M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" })
+    ])
+};
+
+const IconClock: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("circle", { cx: "12", cy: "12", r: "10" }),
+      h("polyline", { points: "12 6 12 12 16 14" })
+    ])
+};
+
+const IconLayers: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("polygon", { points: "12 2 2 7 12 12 22 7 12 2" }),
+      h("polyline", { points: "2 17 12 22 22 17" }),
+      h("polyline", { points: "2 12 12 17 22 12" })
+    ])
+};
+
+const IconZap: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("polygon", { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" })
+    ])
+};
+
+const IconBriefcase: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("rect", { x: "2", y: "7", width: "20", height: "14", rx: "2", ry: "2" }),
+      h("path", { d: "M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" })
+    ])
+};
+
+const IconBook: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("path", { d: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" }),
+      h("path", { d: "M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" })
+    ])
+};
+
+const IconTrendingUp: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("polyline", { points: "23 6 13.5 15.5 8.5 10.5 1 18" }),
+      h("polyline", { points: "17 6 23 6 23 12" })
+    ])
+};
+
+const IconDefault: Component = {
+  render: () =>
+    h("svg", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", viewBox: "0 0 24 24", "stroke-linecap": "round", "stroke-linejoin": "round" }, [
+      h("circle", { cx: "12", cy: "12", r: "10" }),
+      h("line", { x1: "12", y1: "8", x2: "12", y2: "12" }),
+      h("line", { x1: "12", y1: "16", x2: "12.01", y2: "16" })
+    ])
+};
+
+const iconMap: Record<string, Component> = {
+  "Course Title": IconGraduationCap,
+  "Abbreviation": IconTag,
+  "University": IconUniversity,
+  "Degree Level": IconAward,
+  "Duration": IconClock,
+  "Field": IconLayers,
+  "Skills Gained": IconZap,
+  "Career Opportunities": IconBriefcase,
+  "Learning Approach": IconBook,
+  "Industry Demand": IconTrendingUp
+};
 </script>

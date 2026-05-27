@@ -37,10 +37,10 @@
         >
           <!-- Text Content -->
           <div class="p-8 lg:p-10 pb-0">
-            <h3 class="text-[22px] lg:text-[24px] font-bold text-[#111827] mb-4">
+            <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">
               {{ feature.title }}
             </h3>
-            <p class="text-[14px] lg:text-[15px] text-[#6b7280] leading-[1.7]">
+            <p class="text-[14px] lg:text-[16px] font-normal text-[#646884] leading-[1.7]">
               {{ feature.description }}
             </p>
           </div>

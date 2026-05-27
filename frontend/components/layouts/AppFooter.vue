@@ -227,7 +227,7 @@
 
 
     <!-- ── Go To Top ───────────────────────────────────── -->
-    <transition
+    <!-- <transition
       enter-active-class="transition duration-500 ease-out"
       enter-from-class="opacity-0 translate-y-10 scale-75"
       enter-to-class="opacity-100 translate-y-0 scale-100"
@@ -257,7 +257,7 @@
           />
         </svg>
       </button>
-    </transition>
+    </transition> -->
 
   </footer>
 </template>

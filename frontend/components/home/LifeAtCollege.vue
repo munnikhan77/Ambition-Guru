@@ -2,9 +2,9 @@
   <section class="overflow-hidden w-full ">
     <!-- Title -->
     <div class="w-full px-4 sm:px-8 lg:px-16 max-w-[1376px] mx-auto mb-12 mt-[20px]">
-      <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] mb-12 md:mb-16 mt-16 font-light">
-        {{ titlePrefix }} <strong class="font-bold text-[#1a202c]">{{ titleHighlight }}</strong>
-      </h2>
+      <p class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-12 md:mb-16 mt-16 font-[300px]">
+        {{ titlePrefix }} <strong class="font-bold  text-[42px]text-[#292B3A]">{{ titleHighlight }}</strong>
+      </p>
     </div>
 
     <!-- Carousel Track Wrapper -->

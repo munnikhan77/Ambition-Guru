@@ -2,17 +2,17 @@
   <section class="bg-white py-16 w-full overflow-hidden animate-fade-in">
     <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
 
-      <!-- Left Column: Image -->
+      <!-- Left Column: Phone Image -->
       <div
         ref="imgCol"
         class="flex-1 w-full flex justify-center relative slide-wrap"
         :class="visible ? 'is-visible' : 'is-hidden'"
       >
-        <div class="relative w-full max-w-[400px] md:max-w-[440px]">
+        <div class="relative w-full max-w-[280px] md:max-w-[320px] flex justify-center">
           <img
             :src="image"
             :alt="imageAlt || title || 'Course illustration'"
-            class="w-full h-auto rounded-[16px] object-cover shadow-[0_12px_35px_rgba(0,0,0,0.03)] border border-gray-100/60"
+            class="w-full h-auto object-contain drop-shadow-2xl"
           />
         </div>
       </div>
@@ -22,7 +22,7 @@
         <!-- Optional Title Header -->
         <h2
           v-if="title"
-          class="text-[28px] md:text-[34px] font-bold text-[#1c2230] leading-snug mb-6"
+          class="text-[26px] md:text-[32px] font-bold text-[#1c2230] leading-snug mb-6"
         >
           {{ title }}
         </h2>
@@ -32,7 +32,7 @@
           <p
             v-for="(para, idx) in paragraphs"
             :key="idx"
-            class="text-[14.5px] md:text-[15.5px] text-[#5c6a7c] leading-[1.8] text-justify font-medium"
+            class="text-[14.5px] md:text-[15px] text-[#5c6a7c] leading-[1.85] text-justify font-medium"
           >
             {{ para }}
           </p>
@@ -58,7 +58,7 @@ const props = withDefaults(
     paragraphs: () => [
       "The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels with a strong background in science and mathematics and who want to pursue a career in the IT field."
     ],
-    image: "/image 336.png",
+    image: "/phone.png",
     imageAlt: ""
   }
 );
