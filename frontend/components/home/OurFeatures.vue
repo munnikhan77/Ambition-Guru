@@ -13,7 +13,7 @@
     </div>
 
     <!-- Marquee Strip (full-width, outside container so cards bleed edge-to-edge) -->
-    <div class="relative w-full overflow-hidden py-4 mask-marquee">
+    <div class="relative w-full py-4 mask-marquee" style="overflow-x: hidden; overflow-y: visible;">
       <div
         ref="trackRef"
         class="marquee-track flex items-stretch gap-6"
@@ -25,7 +25,7 @@
           v-for="(feature, index) in [...features, ...features, ...features, ...features]"
           :key="'feature-' + index"
           class="bg-white rounded-[36px]
-                 shadow-[0_10px_30px_rgba(0,0,0,0.06)]
+                 shadow-lg
                  overflow-hidden flex flex-col
                  cursor-pointer
                  transition-all duration-300

@@ -1,8 +1,8 @@
 <template>
-  <section class="relative py-16 md:py-24 overflow-hidden w-full bg-cover bg-center" :style="{ backgroundImage: `url(${backgroundImage})` }">
+  <section class="relative overflow-hidden w-full bg-cover bg-center" :style="{ backgroundImage: `url(${backgroundImage})` }">
     <div class="absolute inset-0"></div>
 
-    <div class="w-full px-4 sm:px-8 lg:px-16 relative z-10">
+    <div class="web-container px-4 sm:px-8 lg:px-16 relative z-10">
 
       <!-- Section Title -->
       <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] mb-12 md:mb-16 font-light">
@@ -100,14 +100,14 @@
       <div class="flex justify-center mt-8">
         <a :href="actionLink" class="group text-[#0088FF] hover:text-[#0088cc] text-[15px] font-medium transition-colors flex items-center gap-2">
           {{ actionText }}
-          <svg
+          <!-- <svg
             width="16" height="16" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
             class="transition-transform duration-300 group-hover:translate-x-1"
           >
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+          </svg> -->
         </a>
       </div>
 
@@ -121,7 +121,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 defineProps<{
   title: string
   backgroundImage: string
-  actionText: string
+  actionText?: string
   actionLink: string
   testimonials: Array<{
     name: string

@@ -10,13 +10,15 @@
         
         <!-- Carousel Controls -->
         <div class="hidden md:flex gap-4" v-if="showbutton">
-          <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-[#1a202c] hover:bg-gray-50 transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Prev — active/dark -->
+          <button class="w-12 h-12 rounded-full border-2 border-[#292B3A] flex items-center justify-center text-[#292B3A] hover:bg-[#292B3A] hover:text-white transition-colors duration-200">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
           </button>
-          <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-[#1a202c] hover:bg-gray-50 transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Next — inactive/muted -->
+          <button class="w-12 h-12 rounded-full border-2 border-[#d1d5db] flex items-center justify-center text-[#d1d5db] hover:border-[#292B3A] hover:text-[#292B3A] transition-colors duration-200">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </button>

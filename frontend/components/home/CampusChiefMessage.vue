@@ -31,7 +31,7 @@
         </div>
 
         <!-- Right: Chief Image -->
-        <div class="md:w-[420px] flex-shrink-0 flex justify-center md:justify-end self-end relative z-0">
+        <div class="md:w-[420px] flex-shrink-0 flex justify-center md:justify-end self-end relative z-0  mr-25">
           <img 
             :src="chiefImage" 
             :alt="authorName"

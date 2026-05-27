@@ -2,7 +2,6 @@
   <EnrollmentToEmployment
     title="Enrollment to Employment"
     :backgroundImage="backgroundImage"
-    actionText="Read more success stories"
     actionLink="#"
     :testimonials="testimonialsData"
   />

@@ -35,6 +35,20 @@ const newsData = [
     shares: "1K shares",
     excerpt: "Looking for a top MBA college in Kathmandu to advance your career? Ambition Guru College offers a 2 Year MBA Program in Nepal designed to develop industry-ready business leaders with global exposure and practical skills.",
     image: eventOneImage
+  },
+    {
+    title: "2 Year MBA Program in Kathmandu | Ambition Guru College",
+    date: "Feb 10, 2026, 11:06 AM",
+    shares: "1K shares",
+    excerpt: "Looking for a top MBA college in Kathmandu to advance your career? Ambition Guru College offers a 2 Year MBA Program in Nepal designed to develop industry-ready business leaders with global exposure and practical skills.",
+    image: eventOneImage
+  },
+    {
+    title: "2 Year MBA Program in Kathmandu | Ambition Guru College",
+    date: "Feb 10, 2026, 11:06 AM",
+    shares: "1K shares",
+    excerpt: "Looking for a top MBA college in Kathmandu to advance your career? Ambition Guru College offers a 2 Year MBA Program in Nepal designed to develop industry-ready business leaders with global exposure and practical skills.",
+    image: eventOneImage
   }
 ];
 </script>

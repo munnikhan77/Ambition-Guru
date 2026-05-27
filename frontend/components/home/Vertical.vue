@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-white  overflow-hidden select-none w-full">
+  <section class=" overflow-hidden select-none w-full">
 
     <!-- Title -->
     <div class="text-center mb-12 px-4">
@@ -19,7 +19,7 @@
         <div
           v-for="(partner, index) in [...data.partners, ...data.partners, ...data.partners, ...data.partners]"
           :key="'partner-' + index"
-          class="flex-shrink-0 flex items-center justify-center bg-white border border-[#e5e7eb] rounded-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] px-8 py-5 w-[220px] h-[110px] hover:shadow-[0_4px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300"
+          class="flex-shrink-0 flex items-center justify-center bg-white   rounded-[20px] shadow-[0_2px_16px_rgba(0,0,0,0.04)] px-8 py-5 w-[220px] h-[110px] hover:shadow-[0_4px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300"
         >
           <img
             :src="partner.logoSrc"
@@ -76,22 +76,7 @@ function handleMouseLeave() {
 </script>
 
 <style scoped>
-.mask-marquee {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 15%,
-    black 85%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 15%,
-    black 85%,
-    transparent 100%
-  );
-}
+
 
 .marquee-track {
   animation: marquee 35s linear infinite;
