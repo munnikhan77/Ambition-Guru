@@ -40,7 +40,7 @@
                   : 'text-[#4b5563] hover:text-[#1a202c]'
                 : (route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs')))
                   ? '!text-white font-semibold'
-                  : 'text-white/80 hover:text-white'
+                  : 'text-white/60 hover:text-white'
             ]"
           >
             {{ item.label }}
@@ -64,11 +64,11 @@
             </svg>
 
             <!-- underline effect -->
-            <span
+            <!-- <span
               class="absolute left-0 -bottom-1 h-[2px] rounded-full bg-current
               transition-all duration-300"
               :class="(route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs'))) ? 'w-full' : 'w-0 group-hover:w-full'"
-            />
+            /> -->
           </NuxtLink>
 
           <!-- Dropdown Container Card -->

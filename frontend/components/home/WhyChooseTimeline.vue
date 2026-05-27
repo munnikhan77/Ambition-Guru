@@ -7,90 +7,101 @@
       </p>
 
       <svg width="0" height="0" class="absolute hidden">
-        <defs>
-          <!-- <img src="assets/img/image 589 (1).svg"/> -->
-        </defs>
+        <defs></defs>
       </svg>
 
+      <!-- MOBILE -->
       <div class="md:hidden flex flex-col gap-12">
         <div v-for="(step, i) in steps" :key="'mob-' + i" class="flex flex-col">
-          <img :src="step.featuredImage" class="w-full aspect-[4/3] object-cover rounded-[20px] shadow-lg" />
+          <img
+            :src="step.featuredImage"
+            class="w-full aspect-[4/3] object-cover rounded-[20px] shadow-lg grayscale opacity-25 transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+          />
+
           <div class="bg-white rounded-[20px] shadow-[0_12px_40px_rgba(0,0,0,0.08)] p-6 relative mt-[-40px] z-10 mx-4">
-            <div
-              class="absolute -top-5 right-6 w-10 h-10 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg">
+            <div class="absolute -top-5 right-6 w-10 h-10 bg-[#1a1f3c] rounded-full flex items-center justify-center shadow-lg">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="white">
                 <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
                 <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" />
               </svg>
             </div>
+
             <h3 class="text-[18px] font-bold text-[#111827] mb-3">{{ step.title }}</h3>
             <p class="text-[14px] text-gray-500 leading-[1.7]">{{ step.description }}</p>
           </div>
         </div>
       </div>
 
+      <!-- DESKTOP GRID -->
       <div class="hidden md:grid grid-cols-4 gap-8 lg:gap-[23px] relative">
 
         <!-- COLUMN 1 -->
         <div class="flex flex-col gap-8 lg:gap-[20px]">
           <template v-for="(item, i) in col1Items" :key="'c1-' + i">
-            <img :src="item.src" class="w-full object-cover rounded-[16px]" :class="[
-              item.aspect,
-              item.type === 'bg'
-                ? 'grayscale opacity-[0.25] shadow-sm'
-                : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
-              i === 0 ? 'pl-[50px] border-none' : ''
-            ]" />
+            <img
+              :src="item.src"
+              class="w-full object-cover rounded-[16px] transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+              :class="[
+                item.aspect,
+                item.type === 'bg'
+                  ? 'grayscale opacity-25 shadow-sm'
+                  : 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
+                i === 0 ? 'pl-[50px] border-none' : ''
+              ]"
+            />
           </template>
         </div>
 
         <!-- COLUMN 2 -->
         <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col2Items" :key="'c2-' + i">
-            <img :src="item.src" class="w-full object-cover grayscale opacity-[0.25] rounded-[24px] shadow-sm"
-              :class="item.aspect" />
+            <img
+              :src="item.src"
+              class="w-full object-cover rounded-[24px] grayscale opacity-25 shadow-sm transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+              :class="item.aspect"
+            />
           </template>
         </div>
 
         <!-- COLUMN 3 -->
         <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col3Items" :key="'c3-' + i">
-            <img :src="item.src" class="w-full object-cover rounded-[23px]" :class="[
-              item.aspect,
-              item.type === 'bg'
-                ? 'grayscale opacity-[0.25] shadow-sm'
-                : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
-              i === 0 ? 'mt-[50px]' : ''
-            ]" />
+            <img
+              :src="item.src"
+              class="w-full object-cover rounded-[23px] transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+              :class="[
+                item.aspect,
+                item.type === 'bg'
+                  ? 'grayscale opacity-25 shadow-sm'
+                  : 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
+                i === 0 ? 'mt-[50px]' : ''
+              ]"
+            />
           </template>
         </div>
 
         <!-- COLUMN 4 -->
         <div class="flex flex-col gap-8 lg:gap-12">
           <template v-for="(item, i) in col4Items" :key="'c4-' + i">
-            <img :src="item.src" class="w-full object-cover rounded-[23px]" :class="[
-              item.aspect,
-              item.type === 'bg'
-                ? 'grayscale opacity-[0.25] shadow-sm'
-                : 'shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10'
-            ]" />
+            <img
+              :src="item.src"
+              class="w-full object-cover rounded-[23px] grayscale opacity-25 shadow-sm transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+              :class="item.aspect"
+            />
           </template>
         </div>
 
-        <!-- FLOATING STEP CARDS -->
+        <!-- FLOATING CARDS (unchanged) -->
         <template v-for="(step, i) in steps" :key="'card-' + i">
           <div
             class="absolute z-30"
-            :style="{
-              top: cardPositions[i]?.top,
-              left: cardPositions[i]?.left,
-              width: '32%'
-            }"
+            :style="{ top: cardPositions[i]?.top, left: cardPositions[i]?.left, width: '32%' }"
           >
+
             <div class="absolute inset-x-0 bottom-0 top-4 bg-[#e5e7eb] rounded-[36px] translate-y-[12px] -z-10"></div>
 
             <div class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col w-full h-full">
-              
+
               <div class="absolute -top-6 -right-3 w-14 h-14 flex items-center justify-center z-40">
                 <img src="assets/img/Convocation.png"/>
               </div>
@@ -102,13 +113,14 @@
               <p class="text-[15px] text-gray-500 leading-[1.75]">
                 {{ step.description }}
               </p>
+
             </div>
           </div>
         </template>
 
         <!-- CONNECTING LINES -->
         <template v-for="(step, i) in steps.slice(0, 4)" :key="'line-' + i">
-          
+
           <div v-if="i === 0" class="absolute w-[60%] z-40 pointer-events-none" :style="{
             top: `calc(${10 + i * 20}% + 80px)`,
             height: `calc(20% - 120px)`,
@@ -148,7 +160,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 
 const props = defineProps<{
   title: string
@@ -171,45 +183,45 @@ const cardPositions = [
   { top: '85%', left: '46%' },
 ]
 
-const col1Items = computed(() => {
-  return [
-    { type: 'bg', src: props.steps[0]?.bg1, aspect: 'w-[240px] h-[361px]' },
-    { type: 'featured', src: props.steps[1]?.featuredImage, aspect: 'w-[323px] h-[374px]' },
-    { type: 'bg', src: props.steps[2]?.bg1, aspect: 'w-[323px] h-[310px]' },
-    { type: 'featured', src: props.steps[3]?.featuredImage, aspect: 'w-[323px] h-[451px]' },
-    { type: 'bg', src: props.steps[4]?.bg1, aspect: 'w-[300px] h-[479px]' },
-  ].filter(item => item.src)
-})
+const col1Items = computed(() => [
+  { type: 'bg', src: props.steps[0]?.bg1, aspect: 'w-[240px] h-[361px]' },
+  { type: 'featured', src: props.steps[1]?.featuredImage, aspect: 'w-[323px] h-[374px]' },
+  { type: 'bg', src: props.steps[2]?.bg1, aspect: 'w-[323px] h-[310px]' },
+  { type: 'featured', src: props.steps[3]?.featuredImage, aspect: 'w-[323px] h-[451px]' },
+  { type: 'bg', src: props.steps[4]?.bg1, aspect: 'w-[300px] h-[479px]' },
+].filter(i => i.src))
 
-const col2Items = computed(() => {
-  return [
-    { type: 'bg', src: props.steps[0]?.bg2, aspect: 'w-[240px] h-[398px]' },
-    { type: 'bg', src: props.steps[1]?.bg2, aspect: 'w-[301px] h-[301px]' },
-    { type: 'bg', src: props.steps[2]?.bg2, aspect: 'w-[240px] h-[300px]' },
-    { type: 'bg', src: props.steps[3]?.bg2, aspect: 'w-[240px] h-[300px]' },
-    { type: 'bg', src: props.steps[4]?.bg2, aspect: 'w-[240px] h-[300px]' },
-    { type: 'bg', src: props.steps[4]?.bg2, aspect: 'w-[240px] h-[300px]' },
-  ].filter(item => item.src)
-})
+const col2Items = computed(() => [
+  { type: 'bg', src: props.steps[0]?.bg2, aspect: 'w-[240px] h-[398px]' },
+  { type: 'bg', src: props.steps[1]?.bg2, aspect: 'w-[301px] h-[301px]' },
+  { type: 'bg', src: props.steps[2]?.bg2, aspect: 'w-[240px] h-[300px]' },
+  { type: 'bg', src: props.steps[3]?.bg2, aspect: 'w-[240px] h-[300px]' },
+  { type: 'bg', src: props.steps[4]?.bg2, aspect: 'w-[240px] h-[300px]' },
+  { type: 'bg', src: props.steps[4]?.bg2, aspect: 'w-[240px] h-[300px]' },
+].filter(i => i.src))
 
-const col3Items = computed(() => {
-  return [
-    { type: 'featured', src: props.steps[0]?.featuredImage, aspect: 'w-[160px] h-[331px]' },
-    { type: 'bg', src: props.steps[0]?.bg3, aspect: 'w-[240px] h-[323px]' },
-    { type: 'bg', src: props.steps[1]?.bg3, aspect: 'w-[240px] h-[361px]' },
-    { type: 'bg', src: props.steps[2]?.featuredImage, aspect: 'w-[240px] h-[361px]' },
-    { type: 'bg', src: props.steps[3]?.bg3, aspect: 'aspect-w-[240px] h-[361px]' },
-  ].filter(item => item.src)
-})
+const col3Items = computed(() => [
+  { type: 'featured', src: props.steps[0]?.featuredImage, aspect: 'w-[160px] h-[331px]' },
+  { type: 'bg', src: props.steps[0]?.bg3, aspect: 'w-[240px] h-[323px]' },
+  { type: 'bg', src: props.steps[1]?.bg3, aspect: 'w-[240px] h-[361px]' },
+  { type: 'bg', src: props.steps[2]?.featuredImage, aspect: 'w-[240px] h-[361px]' },
+  { type: 'bg', src: props.steps[3]?.bg3, aspect: 'aspect-[240px] h-[361px]' },
+].filter(i => i.src))
 
-const col4Items = computed(() => {
-  return [
-    { type: 'bg', src: props.steps[0]?.bg3, aspect: 'aspect-[4/5]' },
-    { type: 'featured', src: props.steps[0]?.featuredImage, aspect: 'aspect-[4/5]' },
-    { type: 'bg', src: props.steps[1]?.bg3, aspect: 'aspect-[16/9]' },
-    { type: 'featured', src: props.steps[2]?.featuredImage, aspect: 'aspect-[4/5]' },
-    { type: 'bg', src: props.steps[3]?.bg3, aspect: 'aspect-[16/9]' },
-    { type: 'featured', src: props.steps[4]?.featuredImage, aspect: 'aspect-[4/5]' },
-  ].filter(item => item.src)
+const col4Items = computed(() => [
+  { type: 'bg', src: props.steps[0]?.bg3, aspect: 'aspect-[4/5]' },
+  { type: 'featured', src: props.steps[0]?.featuredImage, aspect: 'aspect-[4/5]' },
+  { type: 'bg', src: props.steps[1]?.bg3, aspect: 'aspect-[16/9]' },
+  { type: 'featured', src: props.steps[2]?.featuredImage, aspect: 'aspect-[4/5]' },
+  { type: 'bg', src: props.steps[3]?.bg3, aspect: 'aspect-[16/9]' },
+  { type: 'featured', src: props.steps[4]?.featuredImage, aspect: 'aspect-[4/5]' },
+].filter(i => i.src))
+
+const loaded = ref(false)
+
+onMounted(() => {
+  setTimeout(() => {
+    loaded.value = true
+  }, 500)
 })
 </script>
