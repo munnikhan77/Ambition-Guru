@@ -1,9 +1,9 @@
 <template>
-  <section class="relative w-full overflow-hidden bg-[#f7f8fc] pt-[80px] pb-12">
-    <div class="w-full px-8  flex flex-col md:flex-row items-center justify-between min-h-[480px]">
+  <section class="relative w-full overflow-hidden bg-[#f7f8fc] pt-[80px] pb-0">
+    <div class="w-full px-8 flex flex-col md:flex-row items-stretch justify-between min-h-[480px]">
       
       <!-- Left Side: Copywriting -->
-      <div class="flex-1 py-8 md:py-16 pr-0 md:pr-12 z-10 text-left animate-fade-in">
+      <div class="flex-1 flex flex-col justify-center py-8 md:py-16 pr-0 md:pr-12 z-10 text-left animate-fade-in">
         <h1 class="text-4xl md:text-[56px] text-[#292B3A] font-normal leading-tight mb-6">
           {{ titlePrefix }} 
           <strong class="font-bold text-[#292B3A]">
@@ -16,7 +16,7 @@
         </p>
       </div>
 
-      <div class="flex-1 w-full flex items-end justify-center relative min-h-[380px] md:min-h-[450px] mt-8 md:mt-0">
+      <div class="flex-1 w-full flex items-end justify-center relative mt-8 md:mt-0">
         <img
           :src="imageSrc"
           :alt="imageAlt"

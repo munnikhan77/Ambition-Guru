@@ -1,23 +1,27 @@
 <template>
-  <section class="bg-white pt-24 pb-0 w-full overflow-hidden animate-fade-in">
-    <div class="w-full  mx-auto px-4 sm:px-8 lg:px-8  flex flex-col md:flex-row items-center justify-between min-h-[480px] gap-8">
+  <section class="relative w-full overflow-hidden bg-[#f7f8fc] pt-[80px] pb-0">
+    <div class="w-full px-8 flex flex-col md:flex-row items-stretch justify-between min-h-[480px]">
 
-      <!-- Left: Title & Subtitle -->
-      <div class="flex-1 flex flex-col justify-center py-8 md:py-12 max-w-[560px]">
-        <h1 class="text-[32px] md:text-[42px] lg:text-[48px] font-extrabold text-[#111827] leading-tight tracking-tight mb-4">
-          {{ title }}
+      <!-- Left Side: Copywriting -->
+      <div class="flex-1 flex flex-col justify-center py-8 md:py-16 pr-0 md:pr-12 z-10 text-left animate-fade-in">
+        <h1 class="text-4xl md:text-[56px] text-[#292B3A] font-normal leading-tight mb-6">
+          {{ titlePrefix }}
+          <strong class="font-bold text-[#292B3A]">
+            {{ titleHighlight }}
+          </strong>
+          <span v-if="titleSuffix" class="font-light"> {{ titleSuffix }}</span>
         </h1>
-        <p class="text-[15px] md:text-[16px] text-[#6b7280] font-medium">
-          {{ subtitle }}
+        <p class="text-[16px] md:text-[24px] font-normal text-[#292B3A] leading-[1.8] max-w-[800px]">
+          {{ description }}
         </p>
       </div>
 
-      <!-- Right: Hero Image -->
-      <div class="flex-shrink-0 flex justify-end items-end w-full md:w-auto md:max-w-[420px]">
+      <!-- Right Side: Hero Image -->
+      <div class="flex-1 w-full flex items-end justify-center relative mt-8 md:mt-0">
         <img
-          src="/BSc Computer Science & Information Technology - Girl Image.png"
-          alt="Student learning at Ambition Guru College"
-          class="w-full max-w-[340px] md:max-w-[400px] h-auto object-contain select-none"
+          :src="imageSrc"
+          :alt="imageAlt"
+          class="relative z-10 max-h-[380px] md:max-h-[460px] w-auto object-contain object-bottom select-none pointer-events-none"
         />
       </div>
 
@@ -28,12 +32,16 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    title: string;
-    subtitle: string;
+    titlePrefix: string;
+    titleHighlight: string;
+    titleSuffix?: string;
+    description: string;
+    imageSrc: string;
+    imageAlt?: string;
   }>(),
   {
-    title: "BSc Computer Science & Information Technology",
-    subtitle: "Bachelors | 4 years"
+    titleSuffix: "",
+    imageAlt: "Student portrait",
   }
 );
 </script>

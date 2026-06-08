@@ -2,8 +2,11 @@
   <div class="bg-white min-h-screen overflow-hidden animate-fade-in" v-if="courseData">
     <!-- Section 1: Compact Navy Hero -->
     <CourseHero 
-      :title="courseData.hero.title" 
-      :subtitle="courseData.hero.subtitle"
+      :titlePrefix="courseData.hero.titlePrefix"
+      :titleHighlight="courseData.hero.titleHighlight"
+      :titleSuffix="courseData.hero.titleSuffix"
+      :description="courseData.hero.description"
+      :imageSrc="courseData.hero.imageSrc"
     />
 
     <!-- Section 2: Overview (Image Left, Copywriting Right) -->
@@ -55,8 +58,11 @@ const slug = computed(() => {
 const coursesMap: Record<string, any> = {
   "bsc-csit": {
     hero: {
-      title: "BSc Computer Science & Information Technology",
-      subtitle: "Bachelors | 4 years"
+      titlePrefix: "BSc Computer Science",
+      titleHighlight: "& Information Technology",
+      titleSuffix: "",
+      description: "Bachelors · 4 Years · Affiliated with Rajarshi Janak University",
+      imageSrc: "/BSc Computer Science & Information Technology - Girl Image.png"
     },
     overview: {
       title: "Why B.Sc.CSIT Course in Nepal?",
@@ -76,8 +82,11 @@ const coursesMap: Record<string, any> = {
   },
   "bca": {
     hero: {
-      title: "Bachelor of Computer Applications",
-      subtitle: "Bachelors | 4 years"
+      titlePrefix: "Bachelor of",
+      titleHighlight: "Computer Applications",
+      titleSuffix: "",
+      description: "Bachelors · 4 Years · Affiliated with Rajarshi Janak University",
+      imageSrc: "/BSc Computer Science & Information Technology - Girl Image.png"
     },
     overview: {
       title: "Why BCA Course in Nepal?",
@@ -95,8 +104,11 @@ const coursesMap: Record<string, any> = {
   },
   "bba": {
     hero: {
-      title: "Bachelor of Business Administration",
-      subtitle: "Bachelors | 4 years"
+      titlePrefix: "Bachelor of",
+      titleHighlight: "Business Administration",
+      titleSuffix: "",
+      description: "Bachelors · 4 Years · Affiliated with Rajarshi Janak University",
+      imageSrc: "/BSc Computer Science & Information Technology - Girl Image.png"
     },
     overview: {
       title: "Why BBA Course in Nepal?",
@@ -114,8 +126,11 @@ const coursesMap: Record<string, any> = {
   },
   "mba": {
     hero: {
-      title: "Master of Business Administration",
-      subtitle: "Masters | 2 years"
+      titlePrefix: "Master of",
+      titleHighlight: "Business Administration",
+      titleSuffix: "",
+      description: "Masters · 2 Years · Affiliated with Rajarshi Janak University",
+      imageSrc: "/BSc Computer Science & Information Technology - Girl Image.png"
     },
     overview: {
       title: "Why MBA Course in Nepal?",
