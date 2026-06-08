@@ -118,7 +118,6 @@
             <button
               class="modal-nav modal-nav--prev"
               @click="prevTestimonial"
-              :disabled="dialogIndex === 0"
               aria-label="Previous testimonial"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -198,7 +197,7 @@
 
                 <!-- Name + Role -->
                 <div class="modal-author">
-                  <h3 class="modal-author-name">{{ activeTestimonial!.name }}</h3>
+                  <p class="modal-author-name">{{ activeTestimonial!.name }}</p>
                   <p class="modal-author-role">{{ activeTestimonial!.role }}</p>
                 </div>
 
@@ -220,7 +219,6 @@
             <button
               class="modal-nav modal-nav--next"
               @click="nextTestimonial"
-              :disabled="dialogIndex === testimonials.length - 1"
               aria-label="Next testimonial"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -278,14 +276,16 @@ function closeDialog() {
 }
 
 function prevTestimonial() {
-  if (dialogIndex.value !== null && dialogIndex.value > 0) {
-    dialogIndex.value--
+  if (dialogIndex.value !== null) {
+    dialogIndex.value =
+      (dialogIndex.value - 1 + props.testimonials.length) % props.testimonials.length
   }
 }
 
 function nextTestimonial() {
-  if (dialogIndex.value !== null && dialogIndex.value < props.testimonials.length - 1) {
-    dialogIndex.value++
+  if (dialogIndex.value !== null) {
+    dialogIndex.value =
+      (dialogIndex.value + 1) % props.testimonials.length
   }
 }
 
@@ -330,6 +330,8 @@ onMounted(() => {
     if (el) observer?.observe(el)
   })
 })
+
+
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
@@ -502,7 +504,7 @@ onBeforeUnmount(() => {
 
 /* ── Author ─────────────────────────────────────────────────────── */
 .modal-author-name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;

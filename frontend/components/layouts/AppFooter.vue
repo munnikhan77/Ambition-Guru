@@ -83,7 +83,7 @@
             >
               <NuxtLink
                 :to="item.to"
-                class="text-[16px] font-normal  text-[#292B3A] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                class="text-[16px] font-normal  text-[#292B3A] hover:text-[#2374e1] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ item.label }}
               </NuxtLink>
@@ -126,7 +126,8 @@
               </span>
 
               <span
-                class="text-[16px] font-normal text-[#292B3A] leading-[1.45]"
+              @click="openMap"
+                class="text-[16px] font-normal hover:text-[#2374e1] text-[#292B3A] leading-[1.45]"
               >
                 {{ contactAddress }}
               </span>
@@ -158,7 +159,7 @@
 
               <NuxtLink
                 :to="`mailto:${contactEmail}`"
-                class="text-[16px] text-[#292B3A] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
               >
                 {{ contactEmail }}
               </NuxtLink>
@@ -189,7 +190,7 @@
 
               <NuxtLink
                 :to="`tel:${contactPhoneDial}`"
-                class="text-[16px] text-[#292B3A] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ contactPhone }}
               </NuxtLink>
@@ -269,6 +270,12 @@ import instagram from "assets/img/insta.png";
 import facebook from "assets/img/facebook.png";
 import youtube from "assets/img/youtube.png";
 import tiktok from "assets/img/tiktok.png";
+
+const openMap = () => {
+  const address = encodeURIComponent(contactAddress.value);
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${address}`;
+  window.open(mapUrl, "_blank");
+};
 
 // ─── Static Content ─────────────────────────────────────
 const siteDescription =

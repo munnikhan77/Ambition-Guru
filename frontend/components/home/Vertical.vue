@@ -53,26 +53,26 @@ defineProps<{
   data: VerticalsData;
 }>();
 
-const trackRef = ref<HTMLElement | null>(null);
-let pauseTimer: ReturnType<typeof setTimeout> | null = null;
+// const trackRef = ref<HTMLElement | null>(null);
+// let pauseTimer: ReturnType<typeof setTimeout> | null = null;
 
-function handleMouseEnter() {
-  if (pauseTimer) {
-    clearTimeout(pauseTimer);
-    pauseTimer = null;
-  }
-  if (trackRef.value) {
-    trackRef.value.style.animationPlayState = 'paused';
-  }
-}
+// function handleMouseEnter() {
+//   if (pauseTimer) {
+//     clearTimeout(pauseTimer);
+//     pauseTimer = null;
+//   }
+//   if (trackRef.value) {
+//     trackRef.value.style.animationPlayState = 'paused';
+//   }
+// }
 
-function handleMouseLeave() {
-  pauseTimer = setTimeout(() => {
-    if (trackRef.value) {
-      trackRef.value.style.animationPlayState = 'running';
-    }
-  }, 800);
-}
+// function handleMouseLeave() {
+//   pauseTimer = setTimeout(() => {
+//     if (trackRef.value) {
+//       trackRef.value.style.animationPlayState = 'running';
+//     }
+//   }, 800);
+// }
 </script>
 
 <style scoped>

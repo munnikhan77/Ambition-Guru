@@ -165,7 +165,7 @@
 
   <!-- Centered Bottom Affiliation Bar -->
   <div class="bg-black py-[15px] px-6 text-center select-none border-t border-white/5">
-    <p class="m-0 text-[13px] md:text-[14.5px] font-bold text-white tracking-[0.5px] uppercase">
+    <p class="m-0 text-[13px] md:text-[14.5px] font-bold text-white tracking-[0.5px]">
       Affiliated to Rajarshi Janak University
     </p>
   </div>
