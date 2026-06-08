@@ -2,7 +2,7 @@
   <footer class="bg-white border-t border-gray-200 relative">
 
     <div
-      class="pt-[40px] px-6 sm:px-10 md:px-16 lg:px-[120px]  grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-12 items-start "
+      class="pt-[40px] px-6 sm:px-10 md:px-16 lg:px-[120px] grid grid-cols-1 md:grid-cols-[1fr_2fr] items-start"
     >
 
       <div class="flex flex-col gap-4">
@@ -13,22 +13,22 @@
           class="inline-flex items-center gap-2.5 no-underline"
         >
           <img
-            src="/assets/svgs/ambitionGuru.svg"
+            src="assets/svgs/AG College Logo.png"
             alt="Ambition Guru College"
-            class="w-[38px] h-[38px] object-contain brightness-0 shrink-0"
+            class="w-[275px] h-[38px] object-contain brightness-0 shrink-0"
             loading="lazy"
           />
 
-          <span
+          <!-- <span
             class="text-[18px] font-bold tracking-[0.04em] uppercase leading-[1.2] text-[#292B3A]"
           >
             Ambition Guru College
-          </span>
+          </span> -->
         </NuxtLink>
 
         <!-- Description -->
         <p
-          class="text-[18px]  leading-[1.65] text-[#646884] max-w-[270px] m-0"
+          class="text-[18px]  leading-[1.65] text-[#646884] max-w-[376px] m-0"
         >
           {{ siteDescription }}
         </p>
@@ -71,7 +71,7 @@
           :key="section.key"
           class="flex flex-col gap-3"
         >
-          <p class="text-[14px] font-bold text-[#1a202c] m-0">
+          <p class="text-[18px] font-bold text-[#292B3A] m-0">
             {{ section.title }}
           </p>
 
@@ -83,7 +83,7 @@
             >
               <NuxtLink
                 :to="item.to"
-                class="text-[16px]  text-[#292B3A] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                class="text-[16px] font-normal  text-[#292B3A] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ item.label }}
               </NuxtLink>
@@ -95,7 +95,7 @@
         <!-- Contact -->
         <div class="flex flex-col gap-3">
 
-          <p class="text-[14px] font-bold text-[#1a202c] m-0">
+          <p class="text-[18px] font-bold text-[#292B3A] m-0">
             Contact Us
           </p>
 
@@ -126,7 +126,7 @@
               </span>
 
               <span
-                class="text-[16px] text-[#292B3A] leading-[1.45]"
+                class="text-[16px] font-normal text-[#292B3A] leading-[1.45]"
               >
                 {{ contactAddress }}
               </span>
@@ -158,7 +158,7 @@
 
               <NuxtLink
                 :to="`mailto:${contactEmail}`"
-                class="text-[16px] text-[#292B3A] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
+                class="text-[16px] text-[#292B3A] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
               >
                 {{ contactEmail }}
               </NuxtLink>
@@ -201,10 +201,10 @@
       </div>
           <div class="col-span-full w-full mt-8">
       <div
-        class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 py-4"
+        class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 pb-4"
       >
 
-        <p class="text-[18px] text-[#292B3A]  m-0">
+        <p class="text-[18px] font-normal text-[#292B3A]  m-0">
           Copyright © 2024 Ambition Guru. All rights Reserved
         </p>
 
@@ -214,7 +214,7 @@
             v-for="link in legalLinks"
             :key="link.label"
             :to="link.to"
-            class="text-[16px] text-[#292B3A] no-underline hover:text-[#2374e1] transition-colors duration-200"
+            class="text-[18px] font-normal text-[#292B3A] no-underline hover:text-[#2374e1] transition-colors duration-200"
           >
             {{ link.label }}
           </NuxtLink>
@@ -327,7 +327,7 @@ const socialMediaItems = computed(() => [
 
 // ─── Static Contact Info ───────────────────────────────
 const contactAddress = computed(() => {
-  return "Ambition Building, Putalisadak, Kathmandu";
+  return "Putalisadak, Kathmandu";
 });
 
 const contactEmail = computed(() => {
@@ -335,7 +335,7 @@ const contactEmail = computed(() => {
 });
 
 const contactPhone = computed(() => {
-  return "01-5970295, +971 4 436 8888";
+  return "01-01-5970287";
 });
 
 const contactPhoneDial = computed(() => {

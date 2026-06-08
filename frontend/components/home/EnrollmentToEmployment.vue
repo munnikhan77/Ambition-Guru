@@ -5,9 +5,9 @@
     <div class="web-container px-4 sm:px-8 lg:px-16 relative z-10">
 
       <!-- Section Title -->
-      <h2 class="text-center text-3xl md:text-[42px] text-[#2c3242] mb-12 md:mb-16 font-light">
-        {{ title }}
-      </h2>
+      <p class="text-center text-3xl md:text-[42px] md:leading-[43.2px] text-[#292B3A] mb-12 md:mb-16 font-light">
+  {{ title }}
+         </p>
 
       <!-- Testimonials Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
@@ -55,7 +55,7 @@
 
             <!-- Testimonial Text (truncated preview) -->
             <div class="overflow-hidden" style="max-height: 120px;">
-              <p class="text-[#374151] text-[14px] lg:text-[15px] leading-[1.8] pr-4">
+              <p class="text-[#212529] text-[14px] font-normal lg:text-[16px] leading-[1.8] pr-4">
                 "{{ testimonial.text }}"
               </p>
             </div>
@@ -65,29 +65,23 @@
 
             <!-- Name and Role -->
             <div class="mt-4 lg:mt-6">
-              <h4 class="font-bold text-[#1a202c] uppercase text-[12px] lg:text-[13px] tracking-wide mb-1 transition-colors duration-300"
+              <h4 class="font-bold text-[#292B3A] uppercase text-[12px] lg:text-[15px] tracking-wide mb-1 transition-colors duration-300"
                   :class="hoveredIndex === index ? 'text-[#00aaff]' : ''">
                 {{ testimonial.name }}
               </h4>
-              <p class="text-[#6b7280] text-[12px] lg:text-[13px]">{{ testimonial.role }}</p>
+              <p class="text-[#646884] text-[12px] lg:text-[13px]">{{ testimonial.role }}</p>
             </div>
           </div>
 
           <!-- Arrow button — opens modal -->
-          <button
+          <div
             class="absolute bottom-6 right-6 transition-all duration-300 z-10"
             :class="hoveredIndex === index ? 'text-[#00aaff]' : 'text-[#9ca3af]'"
             @click.stop="openDialog(index)"
             aria-label="View full testimonial"
           >
-            <svg
-              width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="8 10 12 14 16 10"></polyline>
-            </svg>
-          </button>
+          <img src="assets/svgs/Link.png"/>
+          </div>
         </div>
       </div>
 

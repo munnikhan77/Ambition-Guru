@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import Vertical from "./Vertical.vue";
-import ambitionGuruLogo from "~/assets/img/ambitionguru.png";
+import ambitionGuruLogo from "~/public/ambition.png";
 
 const verticalsData = {
   titlePrefix: "Our",
@@ -13,20 +13,20 @@ const verticalsData = {
     { name: "Ambition Guru", logoSrc: ambitionGuruLogo },
     {
       name: "Rahamat Services Pvt. Ltd.",
-      logoSrc: "/f1 2.png"
+      logoSrc: "/rahamat.png"
     },
     {
       name: "One Window Nepal",
-      logoSrc: "/rahamat-removebg-preview 1.png"
-    },
-    {
-      name: "Rahamat Services Pvt. Ltd.",
-      logoSrc: "/rahamat-removebg-preview 1.png"
+      logoSrc: "/onewindow.png"
     },
     {
       name: "SIN Pvt. Ltd.",
-      logoSrc: "/sttn-removebg-preview 1.png"
+      logoSrc: "/sttn.png"
     },
+      {
+      name: "Yaj Nepal",
+      logoSrc: "/yaj.png"
+    }
   ],
 };
 </script>

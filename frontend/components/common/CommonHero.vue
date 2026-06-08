@@ -4,14 +4,14 @@
       
       <!-- Left Side: Copywriting -->
       <div class="flex-1 py-8 md:py-16 pr-0 md:pr-12 z-10 text-left animate-fade-in">
-        <h1 class="text-4xl md:text-[56px] text-[#2c3242] font-light leading-tight mb-6">
+        <h1 class="text-4xl md:text-[56px] text-[#292B3A] font-normal leading-tight mb-6">
           {{ titlePrefix }} 
-          <strong class="font-bold text-[#1a202c]">
+          <strong class="font-bold text-[#292B3A]">
             {{ titleHighlight }}
           </strong>
           <span v-if="titleSuffix" class="font-light"> {{ titleSuffix }}</span>
         </h1>
-        <p class="text-[16px] md:text-[24px] text-[#292B3A] leading-[1.8] max-w-[460px]">
+        <p class="text-[16px] md:text-[24px] font-normal text-[#292B3A] leading-[1.8] max-w-[800px]">
           {{ description }}
         </p>
       </div>

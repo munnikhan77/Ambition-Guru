@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white pb-20">
+  <div class="bg-white">
     <div class="max-w-[1376px] web-container mx-auto">
       
       <!-- Blog Grid -->

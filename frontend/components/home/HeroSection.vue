@@ -28,20 +28,20 @@
       <!-- Text Block -->
       <div class="flex flex-col items-center gap-[18px] max-w-[800px] w-full ">
         <p
-          class="text-white font-normal text-[56px] leading-[1.2] tracking-[-0.5px]  whitespace-nowrap max-[720px]:whitespace-normal"
+          class="text-[#F5F5F7] font-normal text-[56px] leading-[1.2] tracking-[-0.5px]  whitespace-nowrap max-[720px]:whitespace-normal"
         >
           Empowering our Students to <strong class="font-bold">Learn &amp; Earn</strong>
         </p>
 
         <p
-          class="text-[24px] leading-[1.8] text-white/85 max-w-[620px] font-[400px]"
+          class="text-[24px] leading-[1.8] text-[#ECEDF4] max-w-[620px] font-[400px]"
         >
           Ambition Guru College fosters innovation, collaboration, and growth, empowering students with knowledge and opportunities.
         </p>
 
         <NuxtLink
           to="/about"
-          class="inline-flex items-center justify-center mt-3 px-8 py-3 border border-white/65 rounded-[6px] text-[14px] font-semibold text-white no-underline bg-transparent tracking-[0.2px] transition-all duration-300 hover:bg-white hover:text-[#1c2230] hover:scale-[1.02] active:scale-[0.98] shadow-sm"
+          class="inline-flex items-center justify-center mt-3 px-8 py-3 border border-[#ECEDF4] rounded-[8px] text-[16px] font-bold text-white no-underline bg-transparent tracking-[0.2px] transition-all duration-300 hover:bg-white hover:text-[#1c2230] hover:scale-[1.02] active:scale-[0.98] shadow-sm"
         >
           Explore More
         </NuxtLink>

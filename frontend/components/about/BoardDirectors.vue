@@ -3,7 +3,7 @@
     <div class="web-container max-w-[1376px]">
 
       <!-- Section Heading -->
-      <h2 class="text-center text-3xl md:text-[38px] text-[#1c2230] mb-16 font-medium">
+      <h2 class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-16 font-normal">
         Our <strong class="font-bold text-[#5c6a7c]">Board Directors</strong>
       </h2>
 
@@ -30,19 +30,19 @@
               <!-- Left Text Bubble -->
               <div class="flex-1 bg-[#f4f6fa] rounded-[36px] rounded-tr-[100px] md:rounded-tr-[180px] rounded-bl-[36px] rounded-br-[36px] md:rounded-br-[0px] p-8 md:p-12 pr-8 md:pr-[150px] flex flex-col justify-between relative z-10 border border-white/80 min-h-[380px] h-full shadow-[0_4px_25px_rgba(0,0,0,0.01)]">
                 <div>
-                  <h3 class="text-[20px] font-bold text-[#1c2230] mb-5 leading-snug">
+                  <h3 class="text-[24px] font-bold text-[#292B3A] mb-5 leading-snug">
                     Message From {{ director.role }}
                   </h3>
-                  <p class="text-[14.5px] text-[#5c6a7c] leading-[1.8] mb-6 font-medium P3">
+                  <p class="text-[14.5px] text-[#646884] leading-[1.8] mb-6 font-normal">
                     {{ director.message }}
                   </p>
                 </div>
                 
                 <div class="mt-auto">
-                  <p class="text-[17px] font-bold text-[#1c2230] mb-0.5">
+                  <p class="text-[24px] font-bold text-[#292B3A] mb-0.5">
                     {{ director.name }}
                   </p>
-                  <p class="text-[13px] text-[#8a9eb5] font-semibold tracking-wide">
+                  <p class="text-[16px] text-[#292B3A] font-semibold tracking-wide">
                     {{ director.title }}
                   </p>
                 </div>
@@ -65,7 +65,7 @@
               class="w-full h-full bg-[#f4f6fa]/70 hover:bg-[#f4f6fa] rounded-[36px] p-8 flex flex-col justify-between items-start transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-200/40 min-h-[380px] group shadow-[0_4px_25px_rgba(0,0,0,0.01)]"
             >
               <div class="w-full">
-                <h3 class="text-[18px] font-bold text-[#1c2230] mb-4 leading-snug group-hover:text-[#0088ff] transition-colors duration-300">
+                <h3 class="text-[24px] font-bold text-[#292B3A] mb-4 leading-snug group-hover:text-[#0088ff] transition-colors duration-300">
                   Message From <br/>{{ director.role }}
                 </h3>
                 <div class="w-8 h-8 rounded-full bg-[#eef2f6] flex items-center justify-center text-gray-500 mt-6 group-hover:bg-[#0088ff]/10 group-hover:text-[#0088ff] transition-all duration-300">

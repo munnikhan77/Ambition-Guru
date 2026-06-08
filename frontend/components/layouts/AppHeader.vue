@@ -9,7 +9,7 @@
         <img
           src="/assets/svgs/AG College Logo.png"
           alt="Ambition Guru College"
-          class="h-8 w-auto object-contain transition-all duration-300"
+          class="h-[37px] w-[256px] object-contain transition-all duration-300"
           :class="isDark ? 'brightness-0' : 'brightness-0 invert'"
           loading="lazy"
         />
@@ -49,12 +49,12 @@
             <svg
               v-if="item.hasDropdown"
               xmlns="http://www.w3.org/2000/svg"
-              width="13"
-              height="13"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="2.5"
+              stroke-width="3"
               stroke-linecap="round"
               stroke-linejoin="round"
               class="mt-0.5 opacity-70 transition-transform duration-300"

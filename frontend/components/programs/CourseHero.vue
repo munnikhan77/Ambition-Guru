@@ -1,6 +1,6 @@
 <template>
   <section class="bg-white pt-24 pb-0 w-full overflow-hidden animate-fade-in">
-    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-3  flex flex-col md:flex-row items-center justify-between min-h-[220px] gap-8">
+    <div class="w-full  mx-auto px-4 sm:px-8 lg:px-8  flex flex-col md:flex-row items-center justify-between min-h-[480px] gap-8">
 
       <!-- Left: Title & Subtitle -->
       <div class="flex-1 flex flex-col justify-center py-8 md:py-12 max-w-[560px]">

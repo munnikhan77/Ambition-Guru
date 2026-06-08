@@ -68,7 +68,7 @@
             <!-- Content -->
             <div class="flex flex-col flex-grow">
               <!-- Title -->
-              <h3 class="text-[20px] lg:text-[22px] font-bold text-[#1a202c] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors">
+              <h3 class="text-[20px] lg:text-[24px] font-bold text-[#292B3A] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors">
                 {{ item.title }}
               </h3>
 

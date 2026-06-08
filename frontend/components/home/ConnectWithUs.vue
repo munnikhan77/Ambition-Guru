@@ -14,7 +14,7 @@
               v-for="(btn, index) in buttons" 
               :key="index"
               :href="btn.link"
-              class="border border-[#1a202c] rounded-[12px] px-6 py-3.5 text-[15px] font-bold text-[#1a202c] hover:bg-[#1a202c] hover:text-white transition-all duration-300 flex items-center gap-2 group"
+              class="border border-[#292B3A] rounded-[12px] px-6 py-3.5 text-[15px] font-bold text-[#292B3A] hover:bg-[#1a202c] hover:text-white transition-all duration-300 flex items-center gap-2 group"
             >
               {{ btn.label }}
               <svg 
