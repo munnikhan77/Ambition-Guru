@@ -37,7 +37,7 @@
               isDark
                 ? (route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs')))
                   ? 'text-[#1a202c] font-semibold'
-                  : 'text-[#4b5563] hover:text-[#1a202c]'
+                  : 'text-[#646884] hover:text-[#1a202c]'
                 : (route.path === item.to || (item.hasDropdown && route.path.startsWith('/programs')))
                   ? '!text-white font-semibold'
                   : 'text-white/60 hover:text-white'

@@ -16,6 +16,10 @@
         <source :src="videoSrc" type="video/mp4" />
       </video>
 
+      <!-- Base black overlay -->
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <!-- Gradient overlays for text readability -->
       <div
         class="absolute inset-0"
         style="background: linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.08) 45%, transparent 70%), linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.15) 100%);"
@@ -50,10 +54,13 @@
       <!-- Scrolling double white chevrons -->
       <div
         aria-label="Scroll down"
-        class="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 animate-bounce select-none cursor-pointer"
+        class="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 animate-bounce select-none cursor-pointer group"
         @click="scrollDown"
       >
-        <img src="assets/img/Red down arrows 2.png"/>
+     <img
+  src="assets/img/Red down arrows 2.png"
+  class="transition-all duration-300 group-hover:scale-110 group-hover:[filter:brightness(0)_saturate(100%)_invert(48%)_sepia(99%)_saturate(2316%)_hue-rotate(202deg)_brightness(101%)_contrast(101%)]"
+/>
       </div>
       
     </div>
