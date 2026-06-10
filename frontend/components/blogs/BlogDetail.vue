@@ -1,9 +1,9 @@
 <template>
-  <article class="relative w-full overflow-hidden bg-[#FBFCFE] pt-12 pb-24">
+  <article class="relative w-full overflow-hidden bg-[#FBFCFE] pt-8 pb-16">
     <div class="max-w-[1376px] web-container mx-auto">
       
       <!-- Back Navigation & Quick Share Header -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-10">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <NuxtLink 
           to="/blogs" 
           class="flex items-center gap-2.5 text-[#5C6A7C] hover:text-[#0088ff] font-semibold transition-all duration-300 group"
@@ -30,7 +30,7 @@
       </div>
 
       <!-- Main Blog Header -->
-      <header class="max-w-[1000px] mb-12">
+      <header class="max-w-[1000px] mb-8">
         <h1 class="text-3xl md:text-[44px] lg:text-[52px] text-[#1c2230] font-extrabold leading-[1.2] tracking-tight mb-8">
           {{ blog.title }}
         </h1>
@@ -76,16 +76,16 @@
       </header>
 
       <!-- Featured Image -->
-      <div class="w-full aspect-[4/3] lg:aspect-[3/2] overflow-hidden mb-16 bg-[#E8EEF5]">
+      <div class="w-full h-[300px] lg:h-[450px] overflow-hidden mb-10 bg-[#E8EEF5] rounded-2xl">
         <img 
           :src="blog.imageSrc" 
           :alt="blog.title" 
-          class="w-full h-full object-cover object-center"
+          class="w-full h-full object-contain object-center"
         />
       </div>
 
       <!-- Main Layout: Content Grid with Double Columns -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         
         <!-- Left Side: Article Content Body (Spans 8 columns) -->
         <main class="lg:col-span-8 flex flex-col">
@@ -208,8 +208,8 @@
       </div>
 
       <!-- Related / Recommended Posts Grid -->
-      <section class="mt-20 pt-16 border-t border-gray-100" v-if="relatedBlogs && relatedBlogs.length">
-        <div class="flex justify-between items-end mb-10">
+      <section class="mt-12 pt-10 border-t border-gray-100" v-if="relatedBlogs && relatedBlogs.length">
+        <div class="flex justify-between items-end mb-8">
           <div>
             <span class="text-[12px] font-bold text-[#0088ff] uppercase tracking-widest">Recommended reading</span>
             <h3 class="text-2xl md:text-3xl font-extrabold text-[#1c2230] mt-1.5">Read Next</h3>

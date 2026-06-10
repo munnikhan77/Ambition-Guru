@@ -20,7 +20,7 @@
       </div>
 
       <!-- Course Structure: full-width card below the grid -->
-      <!-- <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
+      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
 
         <div class="flex items-start gap-5 flex-1">
           <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
@@ -41,6 +41,7 @@
           <a
             :href="pdfLink"
             target="_blank"
+            download
             class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition-colors duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap"
           >
             Download PDF
@@ -58,7 +59,7 @@
             class="w-[80px] h-[80px] object-contain"
           />
         </div>
-      </div> -->
+      </div>
 
     </div>
   </section>
