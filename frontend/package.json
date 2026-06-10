@@ -29,6 +29,7 @@
     "libphonenumber-js": "^1.12.41",
     "pinia": "^3.0.3",
     "pusher-js": "^8.4.0",
+    "qrcode": "^1.5.4",
     "swiper": "^11.2.10",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3",
@@ -40,7 +41,6 @@
   "devDependencies": {
     "@nuxt/devtools": "^2.6.2",
     "@types/dompurify": "^3.2.0",
-
     "nuxt": "^4.3.0",
     "sass": "^1.89.2"
   },

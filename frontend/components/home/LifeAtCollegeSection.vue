@@ -10,7 +10,7 @@
 import LifeAtCollege from "./LifeAtCollege.vue";
 import lifeImageOne from "assets/img/AG.png";
 import lifeImageTwo from "assets/img/AGimage.png";
-import lifeImageThree from "assets/img/Ag3.png";
+import lifeImageThree from "assets/img/image1Ag.jpeg";
 import lifeImageFour from "assets/img/AG1.png";
 
 

@@ -33,7 +33,7 @@
           </div>
           <div>
             <span class="text-[15px] font-bold text-[#111827] block leading-snug mb-[5px]">Course Structure</span>
-            <span class="text-[13.5px] text-[#4b6bfb] font-normal underline decoration-[#4b6bfb] underline-offset-2">Scan or download PDF</span>
+            <span class="text-[13.5px]  font-normal  decoration-[#4b6bfb] ">Scan or download PDF</span>
           </div>
         </div>
 
@@ -54,7 +54,8 @@
           <span class="text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">OR</span>
 
           <img
-            src="/qr_code.png"
+            v-if="qrDataUrl"
+            :src="qrDataUrl"
             alt="QR Code to download PDF"
             class="w-[80px] h-[80px] object-contain"
           />
@@ -66,14 +67,15 @@
 </template>
 
 <script setup lang="ts">
-import { h, type Component } from "vue";
+import { h, ref, watch, onMounted, type Component } from "vue";
+import QRCode from "qrcode";
 
 interface SpecItem {
   label: string;
   value: string;
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     items: SpecItem[];
     pdfLink?: string;
@@ -83,6 +85,26 @@ withDefaults(
     pdfLink: "#"
   }
 );
+
+const qrDataUrl = ref('');
+
+const generateQR = async () => {
+  try {
+    // Build full URL from the pdfLink path
+    const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://ambitiongurucollege.edu.np';
+    const fullUrl = props.pdfLink.startsWith('http') ? props.pdfLink : `${baseUrl}${props.pdfLink}`;
+    qrDataUrl.value = await QRCode.toDataURL(fullUrl, {
+      width: 160,
+      margin: 1,
+      color: { dark: '#000000', light: '#ffffff' }
+    });
+  } catch (err) {
+    console.error('QR generation failed:', err);
+  }
+};
+
+onMounted(generateQR);
+watch(() => props.pdfLink, generateQR);
 
 // SVG icon components mapped to labels
 const IconGraduationCap: Component = {

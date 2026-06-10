@@ -1,6 +1,6 @@
 <template>
   <section class="relative w-full overflow-hidden bg-[#f7f8fc] pt-[80px] pb-0">
-    <div class="w-full px-8 flex flex-col md:flex-row items-stretch justify-between min-h-[480px]">
+    <div class="w-full px-12 flex flex-col md:flex-row items-stretch justify-between min-h-[480px]">
       
       <!-- Left Side: Copywriting -->
       <div class="flex-1 flex flex-col justify-center py-8 md:py-16 pr-0 md:pr-12 z-10 text-left animate-fade-in">
