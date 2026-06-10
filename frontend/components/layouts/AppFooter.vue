@@ -1,293 +1,357 @@
 <template>
-    <div class="web-container !pb-8">
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-38">
-        <div class="flex flex-col gap-10">
-          <NuxtLink to="/" class="flex items-center space-x-2">
-            <img
-              src="/assets/svgs/sociair-new-logo.svg"
-              alt="Sociair Logo"
-              class="h-[50.5px]"
-              loading="lazy"
-            />
-          </NuxtLink>
+  <footer class="bg-white border-t border-gray-200 relative">
 
-          <p class="P1 text-[#BDD5F6]">
-            Enrich your business with our innovative tools and services. We will
-            make sure you will yield maximum results.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-y-10">
-          <div v-for="items in footerNavItems" :key="items.title">
-            <h3 class="P1-M text-[#F0F8FE]">{{ items.title }}</h3>
+    <div
+      class="pt-[40px] px-6 sm:px-10 md:px-16 lg:px-[120px] grid grid-cols-1 md:grid-cols-[1fr_2fr] items-start"
+    >
 
-            <ul class="flex flex-col gap-4 pt-6">
-              <li v-for="item in items.modules" :key="item.label">
-                <button
-                  v-if="item.label === 'Delete Account'"
-                  class="P3 text-[#BDD5F6] hover:underline text-left cursor-pointer"
-                  @click="showDeleteModal = true"
-                >
-                  {{ item.label }}
-                </button>
-                <NuxtLink
-                  v-else
-                  :to="item.to"
-                  class="P3 text-[#BDD5F6] hover:underline"
-                >
-                  {{ item.label }}
-                </NuxtLink>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <div class="flex flex-col gap-4">
 
-      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 sm:gap-6 mt-6">
-        <div class="flex gap-2 sm:gap-3 order-1">
-          <NuxtLink
-            to="https://play.google.com/store/apps/details?id=com.onewinme.sociair&pcampaignid=web_share"
-            target="_blank"
-            class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
-          >
-            <img
-              src="/assets/svgs/google-play.svg"
-              alt="Google Play Store"
-              class="h-10 sm:h-12 lg:h-[48px] object-contain"
-            />
-          </NuxtLink>
-          <NuxtLink
-            to="https://apps.apple.com/us/app/sociair/id1637406080"
-            target="_blank"
-            class="flex items-center space-x-2 hover:opacity-80 transition-opacity"
-          >
-            <img
-              src="/assets/svgs/app-store.svg"
-              alt="App Store"
-              class="h-10 sm:h-12 lg:h-[48px] object-contain"
-            />
-          </NuxtLink>
-        </div>
-        <div class="flex gap-4 sm:gap-6 lg:gap-[32px] cursor-pointer order-2">
-          <div v-for="item in socialMediaItems" :key="item.to" class="">
-            <NuxtLink :to="item.to" target="_blank" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
-              <img :src="item.icon" :alt="item.alt" class="h-6 sm:h-7 lg:h-[32px] object-contain" />
-            </NuxtLink>
-          </div>
-        </div>
-
-      </div>
-      <!-- <div class="relative">
-        <img
-          src="/assets/svgs//linked-arrow.svg"
-          alt="Demo Arrow"
-          class="h-[60px] absolute -top-[60px] -right-[5px]"
-        />
-
-        <UButton
-          to="/login"
-          label="Book a Demo"
-          class="bg-[#F0F8FE] px-[32px] py-[12px] text-[#2374E1] rounded-[100px] hidden lg:block"
-        />
-      </div> -->
-      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
-      <div class="flex flex-col lg:flex-row justify-between gap-6 lg:gap-8">
-
-        <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 flex-wrap">
-          <div v-for="item in partnerships" :key="item.alt" class="">
-            <div>
-              <img :src="item.icon" :alt="item.alt" class="h-8 sm:h-10 lg:h-[40px] object-contain" />
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:hidden h-[1px] bg-[#454F5D] w-full my-4 sm:my-6" />
-
-        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4 sm:gap-6 lg:gap-10">
-          <div v-if="contactPhone" class="flex items-center gap-2">
-            <img src="/assets/svgs/phone.svg" alt="phone" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink :to="`tel:${contactPhone}`" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
-              >{{ contactPhone }}</NuxtLink
-            >
-          </div>
-          <div v-if="contactEmail" class="flex items-center gap-2">
-            <img src="/assets/svgs/mail.svg" alt="mail" class="h-5 sm:h-6 lg:h-[24px] flex-shrink-0" />
-            <NuxtLink :to="`mailto:${contactEmail}`" target="_blank" class="text-[#DEEAFB] text-sm sm:text-base hover:text-white transition-colors"
-              >{{ contactEmail }}</NuxtLink
-            >
-          </div>
-        </div>
-      </div>
-      <div class="h-[1px] bg-[#454F5D] w-full my-6" />
-
-
-      <p class="P3 text-[#DEEAFB] text-center">
-        {{ new Date().getFullYear() }} &copy; All Rights Reserved
-      </p>
-      <!-- Floating Go to Top Button -->
-      <transition
-        enter-active-class="transition duration-500 ease-out"
-        enter-from-class="opacity-0 translate-y-10 scale-75"
-        enter-to-class="opacity-100 translate-y-0 scale-100"
-        leave-active-class="transition duration-300 ease-in"
-        leave-from-class="opacity-100 translate-y-0 scale-100"
-        leave-to-class="opacity-0 translate-y-10 scale-75"
-      >
-        <button
-          v-if="showGoToTop"
-          class="w-12 h-12 flex items-center justify-center fixed bottom-20 right-5 bg-[#2374E1] text-white rounded-full shadow-lg hover:bg-[#1e63c0] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-opacity-50 z-50"
-          aria-label="Go to top"
-          @click="goToTop"
+        <!-- Logo -->
+        <NuxtLink
+          to="/"
+          class="inline-flex items-center gap-2.5 no-underline"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            class="text-white"
+          <img
+            src="assets/svgs/AG College Logo.png"
+            alt="Ambition Guru College"
+            class="w-[275px] h-[38px] object-contain brightness-0 shrink-0"
+            loading="lazy"
+          />
+
+          <!-- <span
+            class="text-[18px] font-bold tracking-[0.04em] uppercase leading-[1.2] text-[#292B3A]"
           >
-            <path
-              d="M18 15l-6-6-6 6"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </button>
-      </transition>
+            Ambition Guru College
+          </span> -->
+        </NuxtLink>
+
+        <!-- Description -->
+        <p
+          class="text-[18px]  leading-[1.65] text-[#646884] max-w-[376px] m-0"
+        >
+          {{ siteDescription }}
+        </p>
+
+        <!-- Social -->
+        <div class="mt-6">
+          <p class="text-[18px] font-bold text-[#292B3A] mb-2">
+            Follow us on
+          </p>
+
+          <div class="flex items-center gap-2 flex-wrap">
+
+            <NuxtLink
+              v-for="item in socialMediaItems"
+              :key="item.to"
+              :to="item.to"
+              target="_blank"
+              class="flex items-center justify-center w-9 h-9 rounded-full bg-[#111827] hover:bg-[#374151] hover:-translate-y-0.5 transition-all duration-200"
+              :aria-label="item.alt"
+            >
+              <img
+                :src="item.icon"
+                :alt="item.alt"
+                class="w-[17px] h-[17px] object-contain brightness-0 invert"
+              />
+            </NuxtLink>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"
+      >
+
+        <!-- Dynamic Nav -->
+        <div
+          v-for="section in footerNavItems"
+          :key="section.key"
+          class="flex flex-col gap-3"
+        >
+          <p class="text-[18px] font-bold text-[#292B3A] m-0">
+            {{ section.title }}
+          </p>
+
+          <ul class="list-none flex flex-col gap-2.5 p-0 m-0">
+
+            <li
+              v-for="item in section.modules"
+              :key="item.label"
+            >
+              <NuxtLink
+                :to="item.to"
+                class="text-[16px] font-normal  text-[#292B3A] hover:text-[#2374e1] no-underline hover:text-[#1a202c] transition-colors duration-200"
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="flex flex-col gap-3">
+
+          <p class="text-[18px] font-bold text-[#292B3A] m-0">
+            Contact Us
+          </p>
+
+          <ul class="list-none flex flex-col gap-3 p-0 m-0">
+
+            <!-- Address -->
+            <li
+              v-if="contactAddress"
+              class="flex items-start gap-2"
+            >
+              <span
+                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+
+              <span
+              @click="openMap"
+                class="text-[16px] font-normal hover:text-[#2374e1] text-[#292B3A] leading-[1.45]"
+              >
+                {{ contactAddress }}
+              </span>
+            </li>
+
+            <!-- Email -->
+            <li
+              v-if="contactEmail"
+              class="flex items-start gap-2"
+            >
+              <span
+                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+
+              <NuxtLink
+                :to="`mailto:${contactEmail}`"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
+              >
+                {{ contactEmail }}
+              </NuxtLink>
+            </li>
+
+            <!-- Phone -->
+            <li
+              v-if="contactPhone"
+              class="flex items-start gap-2"
+            >
+              <span
+                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+
+              <NuxtLink
+                :to="`tel:${contactPhoneDial}`"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
+              >
+                {{ contactPhone }}
+              </NuxtLink>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+          <div class="col-span-full w-full mt-8">
+      <div
+        class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 pb-4"
+      >
+
+        <p class="text-[18px] font-normal text-[#292B3A]  m-0">
+          Copyright © 2024 Ambition Guru. All rights Reserved
+        </p>
+
+        <div class="flex items-center gap-5 flex-wrap">
+
+          <NuxtLink
+            v-for="link in legalLinks"
+            :key="link.label"
+            :to="link.to"
+            class="text-[18px] font-normal text-[#292B3A] no-underline hover:text-[#2374e1] transition-colors duration-200"
+          >
+            {{ link.label }}
+          </NuxtLink>
+
+        </div>
+      </div>
     </div>
-    <DeleteAccountModal
-      :show-delete-modal="showDeleteModal"
-      @close="showDeleteModal = false"
-    />
+    </div>
+
+
+
+    <!-- ── Go To Top ───────────────────────────────────── -->
+    <!-- <transition
+      enter-active-class="transition duration-500 ease-out"
+      enter-from-class="opacity-0 translate-y-10 scale-75"
+      enter-to-class="opacity-100 translate-y-0 scale-100"
+      leave-active-class="transition duration-300 ease-in"
+      leave-from-class="opacity-100 translate-y-0 scale-100"
+      leave-to-class="opacity-0 translate-y-10 scale-75"
+    >
+      <button
+        v-if="showGoToTop"
+        class="fixed bottom-6 right-5 w-10 h-10 rounded-full bg-[#2374e1] hover:bg-[#1e63c0] text-white border-none flex items-center justify-center cursor-pointer shadow-[0_4px_12px_rgba(35,116,225,0.35)] hover:-translate-y-0.5 transition-all duration-200 z-50"
+        aria-label="Go to top"
+        @click="goToTop"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+        >
+          <path
+            d="M18 15l-6-6-6 6"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </transition> -->
+
+  </footer>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from "vue";
-import { useWebsiteInfoStore } from "~/stores/websiteinfo";
 
-import facebook from "~/assets/svgs/facebook.svg";
-import instagram from "~/assets/svgs/instagram.svg";
-import twitter from "~/assets/svgs/twitter.svg";
-import linkedin from "~/assets/svgs/linkedin.svg";
-import youtube from "~/assets/svgs/youtube.svg";
-import linkedin_marketing_partner from "~/assets/svgs/linkedin-marketing-partner.svg";
-import meta_business_partner from "~/assets/svgs/meta-business-partner.svg";
-import tiktok_tech_partner from "~/assets/svgs/tiktok-tech-partner.svg";
-import whatsapp_tech_provider from "~/assets/svgs/whatsapp-tech-provider.svg";
-import DeleteAccountModal from "../modals/DeleteAccountModal.vue";
-// import arrowDownIcon from "assets/svgs/arrow-down.svg";
+import instagram from "assets/img/insta.png";
+import facebook from "assets/img/facebook.png";
+import youtube from "assets/img/youtube.png";
+import tiktok from "assets/img/tiktok.png";
 
-// import { HugeiconsIcon } from "@hugeicons/vue";
-//import ArrowUp01Icon from "@hugeicons-pro/core-stroke-rounded";
+const openMap = () => {
+  const address = encodeURIComponent(contactAddress.value);
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${address}`;
+  window.open(mapUrl, "_blank");
+};
 
-const showDeleteModal = ref(false);
-const websiteInfoStore = useWebsiteInfoStore();
+// ─── Static Content ─────────────────────────────────────
+const siteDescription =
+  "Ambition Guru is a learning platform offering courses, exam preparation, books, and resources for personal and academic growth.";
 
 const footerNavItems = [
   {
-    title: "Modules",
-    modules: [
-      { label: "Social Media", to: "/modules/socialmedia" },
-      { label: "Ecommerce", to: "/modules/ecommerce" },
-      { label: "Tickets", to: "/modules/ticket" },
-      { label: "Chats", to: "/modules/chat" },
-      { label: "Calls", to: "/modules/call" },
-
-      // { label: "Chat", to: "/modules/chat" },
-      // { label: "Calls", to: "/modules/call" },
-      // { label: "Deals", to: "" },
-      // { label: "Accounting", to: "" },
-      // { label: "Sales", to: "" },
-      // { label: "Support", to: "" },
-      // { label: "Tickets", to: "" },
-    ],
-  },
-  {
+    key: "company",
     title: "Company",
     modules: [
-      { label: "About", to: "/about" },
-      {
-        label: "Contact",
-        to: "/contact",
-      },
-      { label: "FAQ's", to: "/#faq" },
-    ],
-  },
-  // {
-  //   title: "Resources",
-  //   modules: [
-  //     { label: "FAQ's", to: "/#faq" },
-  //     {
-  //       label: "Help Center",
-  //       to: "/help-center",
-  //     },
-  //   ],
-  // },
-  {
-    title: "Legal",
-    modules: [
-      { label: "Terms and Conditions", to: "/terms-and-conditions" },
-      {
-        label: "Privacy Policy",
-        to: "/privacy-policy",
-      },
-      {
-        label: "Information Security Policy",
-        to: "/information-security-policy",
-      },
-      {
-        label: "Child Safety Standards",
-        to: "/child-safety-standards",
-      },
+      { label: "About Us", to: "/about" },
+      { label: "Blog", to: "/blogs" },
     ],
   },
   {
-    title: "Account",
+    key: "programs",
+    title: "Programs",
     modules: [
-      { label: "Delete Account", to: "" },
-      { label: "Report an Issue", to: "/report-issue" },
+      { label: "B.SC.CSIT", to: "/programs/bsc-csit" },
+      { label: "BCA", to: "/programs/bca" },
+      { label: "BBA", to: "/programs/bba" },
+      { label: "MBA", to: "/programs/mba" },
     ],
   },
-  
 ];
 
-// Define socialInfo first
-const socialInfo = computed(() => {
-  const data = websiteInfoStore.socialInfo as any;
-  if (!data || Object.keys(data).length === 0) return [];
+// ─── Legal Links ────────────────────────────────────────
+const legalLinks = [
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Terms & Conditions", to: "/terms-and-conditions" },
+];
 
-  const items = [];
-  if (data.facebook) items.push({ icon: facebook, alt: "Facebook", to: data.facebook });
-  if (data.instagram) items.push({ icon: instagram, alt: "Instagram", to: data.instagram });
-  if (data.twitter) items.push({ icon: twitter, alt: "X", to: data.twitter });
-  if (data.linkedin) items.push({ icon: linkedin, alt: "LinkedIn", to: data.linkedin });
-  if (data.youtube) items.push({ icon: youtube, alt: "YouTube", to: data.youtube });
+// ─── Static Social Media ────────────────────────────────
+const socialMediaItems = computed(() => [
+  {
+    icon: instagram,
+    alt: "Instagram",
+    to: "https://www.instagram.com",
+  },
+  {
+    icon: tiktok,
+    alt: "TikTok",
+    to: "https://www.tiktok.com",
+  },
+  {
+    icon: facebook,
+    alt: "Facebook",
+    to: "https://www.facebook.com",
+  },
+  {
+    icon: youtube,
+    alt: "YouTube",
+    to: "https://www.youtube.com",
+  },
+]);
 
-  return items;
+// ─── Static Contact Info ───────────────────────────────
+const contactAddress = computed(() => {
+  return "Putalisadak, Kathmandu";
 });
 
-// Use a fallback when API hasn’t loaded yet
-const defaultSocials = [
-  { icon: facebook, alt: "Facebook", to: "https://www.facebook.com/sociair" },
-  { icon: instagram, alt: "Instagram", to: "https://www.instagram.com/sociair_official" },
-  { icon: twitter, alt: "X", to: "https://x.com/sociair" },
-  { icon: linkedin, alt: "LinkedIn", to: "https://www.linkedin.com/company/sociair/" },
-  { icon: youtube, alt: "YouTube", to: "https://www.youtube.com/@sociair1390" },
-];
-
-// Computed that merges API or fallback
-const socialMediaItems = computed(() => {
-  return socialInfo.value.length > 0 ? socialInfo.value : defaultSocials;
+const contactEmail = computed(() => {
+  return "info@ambitiongurucollege.edu.np";
 });
 
-const partnerships = [
-  { icon: meta_business_partner, alt: "Meta Business Partner" },
-  { icon: tiktok_tech_partner, alt: "TikTok Marketing Partner" },
-  { icon: linkedin_marketing_partner, alt: "LinkedIn Marketing Partner" },
-  { icon: whatsapp_tech_provider, alt: "WhatsApp Marketing Partner" },
-];
+const contactPhone = computed(() => {
+  return "01-01-5970287";
+});
+
+const contactPhoneDial = computed(() => {
+  return "01-5970295";
+});
+
+// ─── Go To Top ──────────────────────────────────────────
+const showGoToTop = ref(false);
+
 const goToTop = () => {
   window.scrollTo({
     top: 0,
@@ -295,34 +359,20 @@ const goToTop = () => {
   });
 };
 
-const showGoToTop = ref(false);
-
 const handleScroll = () => {
   const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrolledPercentage = (scrollTop / docHeight) * 100;
 
-  showGoToTop.value = scrolledPercentage >= 35;
+  const docHeight =
+    document.documentElement.scrollHeight -
+    window.innerHeight;
+
+  showGoToTop.value =
+    docHeight > 0 &&
+    (scrollTop / docHeight) * 100 >= 35;
 };
 
-// Contact info from API
-const contactPhone = computed(() => {
-  const data = websiteInfoStore.contactInfo as any;
-  if (data?.contact_numbers && data.contact_numbers.length > 0) {
-    return data.contact_numbers[0];
-  }
-  return "+977-01-5970467"; // Fallback
-});
-
-const contactEmail = computed(() => {
-  const data = websiteInfoStore.contactInfo as any;
-  return data?.email || "info@sociair.com"; // Fallback
-});
-
-onMounted(async () => {
+onMounted(() => {
   window.addEventListener("scroll", handleScroll);
-  await websiteInfoStore.getContactInfo();
-  await websiteInfoStore.getSocialInfo();
 });
 
 onUnmounted(() => {

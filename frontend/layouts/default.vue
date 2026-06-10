@@ -3,15 +3,15 @@
     <UiToaster />
 
     <div class="flex flex-col min-h-screen bg-white max-w-[100vw]">
-      <header class="py-4">
-        <AppHeader />
-      </header>
+      <!-- Header is fixed/overlay — no layout space needed -->
+      <AppHeader />
 
-      <main class="pt-10 flex-grow">
+      <!-- main starts from the very top so hero can be full-viewport -->
+      <main class="flex-grow">
         <slot />
       </main>
 
-      <footer class="bg-[#091D38]">
+      <footer class="bg-white">
         <AppFooter />
       </footer>
     </div>

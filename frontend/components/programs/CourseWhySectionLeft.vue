@@ -1,0 +1,109 @@
+<template>
+  <section class="bg-white py-16 w-full overflow-hidden animate-fade-in">
+    <div class="w-full max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 flex flex-col md:flex-row items-center gap-12 md:gap-20">
+
+      <!-- Left Column: Phone Image -->
+      <div
+        ref="imgCol"
+        class="flex-1 w-full flex justify-center relative slide-wrap"
+        :class="visible ? 'is-visible' : 'is-hidden'"
+      >
+        <div class="relative w-full max-w-[280px] md:max-w-[320px] flex justify-center">
+          <img
+            :src="image"
+            :alt="imageAlt || title || 'Course illustration'"
+            class="w-full h-auto object-contain drop-shadow-2xl"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column: Text Content -->
+      <div class="flex-1 text-left flex flex-col justify-center">
+        <!-- Optional Title Header -->
+        <h2
+          v-if="title"
+          class="text-[26px] md:text-[32px] font-bold text-[#1c2230] leading-snug mb-6"
+        >
+          {{ title }}
+        </h2>
+
+        <!-- Paragraphs array -->
+        <div class="space-y-5">
+          <p
+            v-for="(para, idx) in paragraphs"
+            :key="idx"
+            class="text-[14.5px] md:text-[15px] text-[#5c6a7c] leading-[1.85] text-justify font-medium"
+          >
+            {{ para }}
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from "vue";
+
+const props = withDefaults(
+  defineProps<{
+    title?: string;
+    paragraphs?: string[];
+    image?: string;
+    imageAlt?: string;
+  }>(),
+  {
+    title: "",
+    paragraphs: () => [
+      "The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels with a strong background in science and mathematics and who want to pursue a career in the IT field."
+    ],
+    image: "/phone.png",
+    imageAlt: ""
+  }
+);
+
+const imgCol = ref<HTMLElement | null>(null);
+const visible = ref(false);
+
+let observer: IntersectionObserver | null = null;
+
+onMounted(() => {
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      visible.value = entry.isIntersecting;
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    }
+  );
+
+  if (imgCol.value) observer.observe(imgCol.value);
+});
+
+onUnmounted(() => {
+  observer?.disconnect();
+});
+</script>
+
+<style scoped>
+.slide-wrap {
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1s ease;
+  will-change: transform, opacity, filter;
+}
+
+.is-hidden {
+  opacity: 0;
+  transform: translateX(-40px);
+  filter: blur(4px);
+}
+
+.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+</style>

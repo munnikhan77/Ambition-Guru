@@ -1,95 +1,213 @@
 <template>
-  <div class="py-[16px] px-[20px] sm:py-20 sm:px-10">
-    <div v-if="blog" class="max-w-[788px] mx-auto">
-      <CallToActionText
-        :title="blog.title"
-        :highlight="blog.highlight"
-        :titleSuffix="blog.titleSuffix"
-        :highlightSuffix="blog.highlightSuffix"
-        :titleSuffix2="blog.titleSuffix2"
-        :description="blog.shortDescription"
-        layout="center"
-        wrapper-class="H2 w-full text-center flex flex-col gap-6 break-words"
-      />
-
-      <div class="flex justify-center items-center gap-3 text-sm text-[#5C6A7C]">
-        <span>{{ blog.date }}</span>
-        <div class="w-2 h-2 rounded-full bg-[#DEEAFB]"></div>
-        <span>{{ blog.time }}</span>
+  <div class="bg-[#FBFCFE] min-h-screen">
+    <!-- Shimmer Skeleton Loading for Detail Page -->
+    <div v-if="loading" class="max-w-[1376px] web-container mx-auto py-12">
+      <!-- Back Button Skeleton -->
+      <div class="h-10 bg-slate-100/80 rounded-full w-40 animate-pulse mb-10 relative overflow-hidden">
+        <div class="shimmer-sweep"></div>
       </div>
-
-      <div class="mt-6 mb-10">
-        <img
-          :src="blog.imageSrc"
-          :alt="blog.title"
-          class="w-full h-[300px] rounded-[32px] object-cover"
-        />
+      <!-- Title Skeleton -->
+      <div class="space-y-3 mb-8">
+        <div class="h-12 bg-slate-100/80 rounded-2xl w-full animate-pulse relative overflow-hidden">
+          <div class="shimmer-sweep"></div>
+        </div>
+        <div class="h-12 bg-slate-100/80 rounded-2xl w-3/4 animate-pulse relative overflow-hidden">
+          <div class="shimmer-sweep"></div>
+        </div>
       </div>
-
-      <div
-        class="text-[#5C6A7C] leading-7 flex flex-col gap-4 justify-evenly"
-        v-html="blog.detail"
-      ></div>
+      <!-- Meta Row Skeleton -->
+      <div class="h-14 bg-slate-100/80 rounded-xl w-full animate-pulse mb-12 relative overflow-hidden">
+        <div class="shimmer-sweep"></div>
+      </div>
+      <!-- Featured Image Skeleton -->
+      <div class="w-full h-[400px] md:h-[500px] bg-slate-100/80 rounded-[36px] animate-pulse mb-16 relative overflow-hidden">
+        <div class="shimmer-sweep"></div>
+      </div>
     </div>
 
-    <div v-else class="text-center py-20">
-      <p class="text-[#5C6A7C]">Blog not found.</p>
+    <!-- Loaded State: Custom High-Fidelity Blog Detail -->
+    <div v-else-if="blog" class="animate-fade-in">
+      <BlogDetail 
+        :blog="blog" 
+        :related-blogs="relatedBlogs" 
+      />
+    </div>
+
+    <!-- Error State -->
+    <div v-else class="text-center py-24 flex flex-col items-center justify-center">
+      <div class="w-20 h-20 bg-red-50 text-red-500 rounded-full flex items-center justify-center mb-6">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-[#1c2230] mb-2 H2">Article Not Found</h2>
+      <p class="text-[#5C6A7C] max-w-[360px] mb-8 P3">
+        We could not retrieve the article you're trying to view. It might have been moved or deleted.
+      </p>
+      <NuxtLink 
+        to="/blogs" 
+        class="px-8 py-3 rounded-full bg-[#1c2230] text-white font-bold hover:bg-[#0088ff] transition-all duration-300 shadow-md"
+      >
+        Return to Blogs
+      </NuxtLink>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, computed, watch, onMounted } from "vue";
 import { useRoute } from "vue-router";
+import { storeToRefs } from "pinia";
 import { useBlogsStore } from "@/stores/blogs";
-import CallToActionText from "~/components/CallToActionText.vue";
+import BlogDetail from "~/components/blogs/BlogDetail.vue";
+import { staticBlogs } from "~/data/staticBlogs";
+
+interface Post {
+  id: number;
+  imageSrc: string;
+  title: string;
+  excerpt: string;
+  detail: string;
+  date: string;
+  shares: string;
+  slug: string;
+  tags: string[];
+}
 
 const route = useRoute();
 const store = useBlogsStore();
+const { loading } = storeToRefs(store);
 
 const blogId = Number(route.params.id);
-const blog = ref<any>(null);
+const blog = ref<Post | null>(null);
 
-// const formatDateTime = (isoString: string) => {
-//   const date = new Date(isoString);
-//   const optionsDate = { year: "numeric", month: "long", day: "2-digit" } as any;
-//   const formattedDate = date.toLocaleDateString("en-US", optionsDate);
-//   const optionsTime = { hour: "2-digit", minute: "2-digit", hour12: true } as any;
-//   const formattedTime = date.toLocaleTimeString("en-US", optionsTime);
-//   return {
-//     date: formattedDate,
-//     time: formattedTime,
-//   };
-// };
+const staticBlog = computed(() => {
+  return staticBlogs.find((item) => item.id === blogId) || null;
+});
+
+// Get related blogs from Pinia store, filtering out the current article
+const relatedBlogs = computed(() => {
+  if (store.blogs && store.blogs.length) {
+    return store.blogs
+      .filter((b) => b.id !== blogId)
+      .slice(0, 3)
+      .map((b) => ({
+        id: b.id,
+        imageSrc: b.image || "/assets/img/default-blog.png",
+        title: b.title || "",
+        excerpt: b.short_description || "",
+        date: b.created_at_parsed || "",
+        shares: b.read_time ? `${b.read_time} read` : "1K shares",
+        detail: b.description || "",
+        slug: b.slug || "",
+        tags: b.tags || [],
+      }));
+  }
+
+  return staticBlogs.filter((item) => item.id !== blogId).slice(0, 3);
+});
+
+// Setup Dynamic SEO head configuration
+const updateSeoHead = (newBlog: Post) => {
+  useHead({
+    title: `${newBlog.title} | Ambition Guru College`,
+    meta: [
+      {
+        name: "description",
+        content: newBlog.excerpt || "Read the latest update from Ambition Guru College."
+      },
+      {
+        property: "og:title",
+        content: `${newBlog.title} | Ambition Guru College`
+      },
+      {
+        property: "og:description",
+        content: newBlog.excerpt || ""
+      },
+      {
+        property: "og:image",
+        content: newBlog.imageSrc
+      }
+    ]
+  });
+};
 
 onMounted(async () => {
-  // Check if blog is already in store
-  let foundBlog: any = store.getBlogById(blogId);
-  
-  if (!foundBlog) {
-    // Fetch blogs if not loaded
-    await store.getBlogs();
-    foundBlog = store.getBlogById(blogId);
-  }
-  
-  if (foundBlog) {
-    blog.value = {
-      id: foundBlog.id,
-      imageSrc: foundBlog.image || "/assets/img/default-blog.png",
-      title: foundBlog.title || "",
-      heading: foundBlog.title || "",
-      highlight: "",
-      titleSuffix: "",
-      highlightSuffix: "",
-      titleSuffix2: "",
-      shortDescription: foundBlog.short_description || "",
-      detail: foundBlog.description || "",
-      date: foundBlog.created_at_parsed || "",
-      time: foundBlog.published_time || "",
-      slug: foundBlog.slug || "",
-      readTime: foundBlog.read_time || null,
-      tags: foundBlog.tags || [],
-    };
+  try {
+    // If blogs list is empty in store, pre-load first
+    if (!store.blogs || !store.blogs.length) {
+      await store.getBlogs(1, 100);
+    }
+    
+    const foundBlog = store.getBlogById(blogId);
+    if (foundBlog) {
+      blog.value = {
+        id: foundBlog.id,
+        imageSrc: foundBlog.image || "/assets/img/default-blog.png",
+        title: foundBlog.title || "",
+        excerpt: foundBlog.short_description || "",
+        detail: foundBlog.description || "",
+        date: foundBlog.created_at_parsed || "",
+        shares: foundBlog.read_time ? `${foundBlog.read_time} read` : "1K shares",
+        slug: foundBlog.slug || "",
+        tags: foundBlog.tags || [],
+      };
+      updateSeoHead(blog.value);
+      return;
+    }
+
+    if (staticBlog.value) {
+      blog.value = staticBlog.value;
+      updateSeoHead(blog.value);
+    }
+  } catch (error) {
+    console.error("Failed loading blog detail:", error);
+
+    if (staticBlog.value) {
+      blog.value = staticBlog.value;
+      updateSeoHead(blog.value);
+    }
   }
 });
 </script>
+
+<style scoped>
+.shimmer-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
