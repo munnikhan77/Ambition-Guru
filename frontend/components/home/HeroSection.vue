@@ -57,9 +57,11 @@
         class="absolute bottom-[10px] left-1/2 -translate-x-1/2 flex flex-col items-center z-10 animate-bounce select-none cursor-pointer group"
         @click="scrollDown"
       >
-     <img
+<img
   src="assets/img/Red down arrows 2.png"
-  class="transition-all duration-300 group-hover:scale-110 group-hover:[filter:brightness(0)_saturate(100%)_invert(48%)_sepia(99%)_saturate(2316%)_hue-rotate(202deg)_brightness(101%)_contrast(101%)]"
+  class="transition-transform duration-300 group-hover:scale-110
+         [filter:brightness(0)_invert(1)]
+         group-hover:[filter:brightness(0)_saturate(100%)_invert(34%)_sepia(98%)_saturate(1700%)_hue-rotate(205deg)_brightness(97%)_contrast(101%)]"
 />
       </div>
       
@@ -186,9 +188,12 @@ onMounted(() => {
 
 function scrollDown() {
   if (belowFold.value) {
-    belowFold.value.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+    const top = belowFold.value.getBoundingClientRect().top + window.scrollY;
+
+    window.scrollTo({
+      top: top - 67, 
+      behavior: 'smooth'
+    });
   }
 }
 </script>

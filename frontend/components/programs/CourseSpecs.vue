@@ -13,16 +13,15 @@
             <!-- Label + Value -->
             <div class="flex flex-col min-w-0">
               <span class="text-[24px] font-semibold text-[#111827] leading-snug mb-[5px]">{{ spec.label }}</span>
-              <span class="text-[16px] text-[#1D1D1F] font-medium leading-relaxed underline decoration-[#1D1D1F] underline-offset-2">{{ spec.value }}</span>
+              <span class="text-[16px] text-[#1D1D1F] font-medium leading-relaxed  decoration-[#1D1D1F] ">{{ spec.value }}</span>
             </div>
           </div>
         </template>
       </div>
 
       <!-- Course Structure: full-width card below the grid -->
-      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
+      <!-- <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
 
-        <!-- Icon + label -->
         <div class="flex items-start gap-5 flex-1">
           <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
             <svg class="w-5 h-5 text-[#374151]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -38,7 +37,6 @@
           </div>
         </div>
 
-        <!-- Download PDF button + OR + QR Code -->
         <div class="flex items-center gap-5 ml-0 sm:ml-4 flex-shrink-0">
           <a
             :href="pdfLink"
@@ -60,7 +58,7 @@
             class="w-[80px] h-[80px] object-contain"
           />
         </div>
-      </div>
+      </div> -->
 
     </div>
   </section>

@@ -338,6 +338,8 @@ const totalImages = computed(
 // 'hidden' | 'skeleton' | 'revealed'
 const imageStates = ref<Record<number, string>>({});
 const skeletonTimers = ref<Record<number, ReturnType<typeof setTimeout>>>({});
+// track images that have already revealed once so we never skeleton them again
+const revealedOnce = ref<Record<number, boolean>>({});
 
 onMounted(async () => {
   const states: Record<number, string> = {};
@@ -356,17 +358,25 @@ onMounted(async () => {
         const entry = entries[0];
 
         if (entry.isIntersecting) {
-          // entered viewport → show skeleton then reveal
+          // already revealed before → just show it, no skeleton
+          if (revealedOnce.value[idx]) {
+            imageStates.value[idx] = "revealed";
+            return;
+          }
+
+          // first time entering viewport → show skeleton then reveal
           imageStates.value[idx] = "skeleton";
 
           skeletonTimers.value[idx] = setTimeout(() => {
             imageStates.value[idx] = "revealed";
+            revealedOnce.value[idx] = true;
           }, 800);
-        } else {
-          // left viewport → cancel any pending timer and reset to hidden
+        } else if (!revealedOnce.value[idx]) {
+          // left viewport before revealing → cancel timer and reset to hidden
           clearTimeout(skeletonTimers.value[idx]);
           imageStates.value[idx] = "hidden";
         }
+        // if already revealed, leaving the viewport does nothing
       },
       { threshold: 0.1 },
     );
