@@ -76,7 +76,7 @@
       </header>
 
       <!-- Featured Image -->
-      <div class="w-full h-[300px] lg:h-[450px] overflow-hidden mb-10 bg-[#E8EEF5] rounded-2xl">
+      <div class="w-full h-[300px] lg:h-[450px] overflow-hidden mb-10  rounded-2xl">
         <img 
           :src="blog.imageSrc" 
           :alt="blog.title" 
@@ -90,18 +90,18 @@
         <!-- Left Side: Article Content Body (Spans 8 columns) -->
         <main class="lg:col-span-8 flex flex-col">
           <!-- Short Introduction Excerpt -->
-          <div class="text-[#6b7280] text-[14px] leading-relaxed mb-8">
+          <div class="text-[#6b7280] text-[20px]  leading-relaxed mb-7 ">
             {{ blog.excerpt }}
           </div>
 
           <!-- Main Dynamic Body Content -->
           <div 
-            class="blog-content-body text-[#4A5568] P3 leading-relaxed flex flex-col gap-6"
+            class="blog-content-body text-[#4A5568] P3 leading-relaxed flex flex-col gap-2 "
             v-html="blog.detail"
           ></div>
 
           <!-- Tags & Share Row (Bottom) -->
-          <div class="flex flex-wrap justify-between items-center gap-4 mt-12 pt-8 border-t border-gray-100">
+          <div class="flex flex-wrap justify-between items-center  border-t border-gray-100">
             <div class="flex flex-wrap gap-2">
               <span 
                 v-for="tag in blog.tags" 
@@ -208,7 +208,7 @@
       </div>
 
       <!-- Related / Recommended Posts Grid -->
-      <section class="mt-12 pt-10 border-t border-gray-100" v-if="relatedBlogs && relatedBlogs.length">
+      <section class="mt-9 border-t border-gray-100" v-if="relatedBlogs && relatedBlogs.length">
         <div class="flex justify-between items-end mb-8">
           <div>
             <span class="text-[12px] font-bold text-[#0088ff] uppercase tracking-widest">Recommended reading</span>
@@ -342,7 +342,7 @@ const handleSubscribe = () => {
   font-size: 24px;
   font-weight: 700;
   color: #1c2230;
-  margin-top: 2rem;
+  
   margin-bottom: 1rem;
   line-height: 1.3;
 }

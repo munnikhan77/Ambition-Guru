@@ -1,13 +1,14 @@
 <template>
   <section class="bg-white pb-[20px] w-full overflow-hidden">
-    <div class="web-container  max-w-[1376px]">
-
-      <!-- Section Heading -->
-      <h2 class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-16 font-normal">
+    <!-- Section Heading (Constrained) -->
+    <div class="max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 mb-12 md:mb-16">
+      <h2 class="text-center text-3xl md:text-[42px] text-[#292B3A] font-normal">
         Our <strong class="font-bold text-[#5c6a7c]">Board Directors</strong>
       </h2>
+    </div>
 
-      <!-- Carousel Viewport -->
+    <!-- Carousel Viewport (Full Bleed) -->
+    <div class="w-full relative px-4 sm:px-8 lg:px-16 max-w-[1920px] mx-auto">
       <div class="relative overflow-hidden w-full py-4">
         <div
           ref="track"
