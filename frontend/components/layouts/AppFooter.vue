@@ -206,19 +206,21 @@
       >
 
         <p class="text-[18px] font-normal text-[#292B3A]  m-0">
-          Copyright © 2024 Ambition Guru. All rights Reserved
+          Copyright © 2026 Ambition Guru. All rights Reserved
         </p>
 
-        <div class="flex items-center gap-5 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap text-[18px]">
 
-          <NuxtLink
-            v-for="link in legalLinks"
-            :key="link.label"
-            :to="link.to"
-            class="text-[18px] font-normal text-[#292B3A] no-underline hover:text-[#2374e1] transition-colors duration-200"
+         <span> Designed & Developed By</span>
+          <NuxtLink to="https://sociair.com/" target="_blank">
+          <img
+              src="assets/logos/oneWindow.png"
+              alt="One Window Logo"
+              class="w-[30px] h-auto"
+              loading="lazy"
           >
-            {{ link.label }}
           </NuxtLink>
+          <span>One Window Pvt. Ltd.</span>
 
         </div>
       </div>
@@ -283,11 +285,13 @@ const siteDescription =
 
 const footerNavItems = [
   {
-    key: "company",
-    title: "Company",
+    key: "organization",
+    title: "Organization",
     modules: [
       { label: "About Us", to: "/about" },
       { label: "Blog", to: "/blogs" },
+      { label: "Privacy Policy", to: "/privacy-policy" },
+      { label: "Terms & Conditions", to: "/terms-and-conditions" },
     ],
   },
   {
@@ -303,10 +307,10 @@ const footerNavItems = [
 ];
 
 // ─── Legal Links ────────────────────────────────────────
-const legalLinks = [
-  { label: "Privacy Policy", to: "/privacy-policy" },
-  { label: "Terms & Conditions", to: "/terms-and-conditions" },
-];
+// const legalLinks = [
+//   { label: "Privacy Policy", to: "/privacy-policy" },
+//   { label: "Terms & Conditions", to: "/terms-and-conditions" },
+// ];
 
 // ─── Static Social Media ────────────────────────────────
 const socialMediaItems = computed(() => [
