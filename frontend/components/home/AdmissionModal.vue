@@ -139,7 +139,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { useRouter } from "#imports";
+import { useRouter, useState } from "#imports";
 
 const router = useRouter();
 const isOpen = ref(false);
@@ -153,10 +153,16 @@ const handleApply = () => {
   router.push("/apply");
 };
 
+// useState is preserved during client-side navigation but resets on hard reload
+const hasSeenModal = useState('hasSeenAdmissionModal', () => false);
+
 onMounted(() => {
-  setTimeout(() => {
-    isOpen.value = true;
-  }, 800);
+  if (!hasSeenModal.value) {
+    setTimeout(() => {
+      isOpen.value = true;
+      hasSeenModal.value = true;
+    }, 800);
+  }
 });
 </script>
 

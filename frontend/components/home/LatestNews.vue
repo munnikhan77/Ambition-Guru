@@ -50,9 +50,10 @@
           class="flex transition-transform duration-500 ease-in-out"
           :style="{ transform: `translateX(-${currentIndex * (100 / itemsPerPage)}%)` }"
         >
-          <div
+          <NuxtLink
             v-for="(item, index) in newsItems"
             :key="index"
+            :to="'/blogs/' + item.id"
             class="flex flex-col group cursor-pointer flex-shrink-0 px-4 lg:px-6"
             :style="{ width: `${100 / itemsPerPage}%` }"
           >
@@ -68,7 +69,7 @@
             <!-- Content -->
             <div class="flex flex-col flex-grow">
               <!-- Title -->
-              <h3 class="text-[20px] lg:text-[24px] font-bold text-[#292B3A] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors">
+              <h3 class="line-clamp-2 text-[20px] lg:text-[24px] font-bold text-[#292B3A] leading-snug mb-4 group-hover:text-[#00aaff] transition-colors" :title="item.title">
                 {{ item.title }}
               </h3>
 
@@ -96,11 +97,11 @@
               </div>
 
               <!-- Excerpt -->
-              <p class="text-[#646884] text-[16px] font-normal leading-relaxed">
+              <p class="line-clamp-3 text-[#646884] text-[16px] font-normal leading-relaxed">
                 {{ item.excerpt }}
               </p>
             </div>
-          </div>
+          </NuxtLink>
         </div>
       </div>
 
@@ -116,6 +117,7 @@ const props = defineProps<{
   titleHighlight?: string
   showbutton?: boolean
   newsItems: Array<{
+    id: number
     title: string
     date: string
     shares: string
@@ -137,3 +139,19 @@ function next() {
   if (currentIndex.value < maxIndex.value) currentIndex.value++
 }
 </script>
+
+<style scoped>
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>

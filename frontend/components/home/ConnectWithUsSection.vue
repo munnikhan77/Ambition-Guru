@@ -13,7 +13,7 @@ import ConnectWithUs from "./ConnectWithUs.vue";
 import qrImage from "~/assets/img/qr-code (1).png";
 
 const btnData = [
-  { label: "Contact Us", link: "#" },
-  { label: "Apply Now", link: "#" }
+  { label: "Contact Us", link: "/contact" },
+  { label: "Apply Now", link: "/apply" }
 ];
 </script>

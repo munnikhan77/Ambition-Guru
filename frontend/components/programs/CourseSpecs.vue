@@ -20,7 +20,7 @@
       </div>
 
       <!-- Course Structure: full-width card below the grid -->
-      <!-- <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
+      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
 
         <div class="flex items-start gap-5 flex-1">
           <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
@@ -33,7 +33,7 @@
           </div>
           <div>
             <span class="text-[15px] font-bold text-[#111827] block leading-snug mb-[5px]">Course Structure</span>
-            <span class="text-[13.5px] text-[#4b6bfb] font-normal underline decoration-[#4b6bfb] underline-offset-2">Scan or download PDF</span>
+            <span class="text-[13.5px]  font-normal  decoration-[#4b6bfb] ">Scan or download PDF</span>
           </div>
         </div>
 
@@ -41,6 +41,7 @@
           <a
             :href="pdfLink"
             target="_blank"
+            download
             class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition-colors duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap"
           >
             Download PDF
@@ -53,26 +54,28 @@
           <span class="text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">OR</span>
 
           <img
-            src="/qr_code.png"
+            v-if="qrDataUrl"
+            :src="qrDataUrl"
             alt="QR Code to download PDF"
             class="w-[80px] h-[80px] object-contain"
           />
         </div>
-      </div> -->
+      </div>
 
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { h, type Component } from "vue";
+import { h, ref, watch, onMounted, type Component } from "vue";
+import QRCode from "qrcode";
 
 interface SpecItem {
   label: string;
   value: string;
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     items: SpecItem[];
     pdfLink?: string;
@@ -82,6 +85,26 @@ withDefaults(
     pdfLink: "#"
   }
 );
+
+const qrDataUrl = ref('');
+
+const generateQR = async () => {
+  try {
+    // Build full URL from the pdfLink path
+    const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://ambitiongurucollege.edu.np';
+    const fullUrl = props.pdfLink.startsWith('http') ? props.pdfLink : `${baseUrl}${props.pdfLink}`;
+    qrDataUrl.value = await QRCode.toDataURL(fullUrl, {
+      width: 160,
+      margin: 1,
+      color: { dark: '#000000', light: '#ffffff' }
+    });
+  } catch (err) {
+    console.error('QR generation failed:', err);
+  }
+};
+
+onMounted(generateQR);
+watch(() => props.pdfLink, generateQR);
 
 // SVG icon components mapped to labels
 const IconGraduationCap: Component = {

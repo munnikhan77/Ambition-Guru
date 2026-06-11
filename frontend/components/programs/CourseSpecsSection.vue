@@ -19,18 +19,18 @@ const props = withDefaults(
 const pdfLink = computed(() => {
   const slug = props.programSlug.toLowerCase();
   if (slug.includes("csit")) {
-    return "file:///home/munnikhan/Downloads/Final-CSIT-Curriculum-2025.pdf";
+    return "/documents/BSc-CSIT-Course-Structure.pdf";
   }
   if (slug.includes("bca")) {
-    return "file:///home/munnikhan/Downloads/Final-BCA-Curriculum-2025.pdf";
+    return "/documents/BCA-Course-Structure.pdf";
   }
   if (slug.includes("bba")) {
-    return "file:///home/munnikhan/Downloads/Final-BBA-Curriculum-2025.pdf";
+    return "/documents/BBA-Course-Structure.pdf";
   }
   if (slug.includes("mba")) {
-    return "file:///home/munnikhan/Downloads/Final-MBA-Curriculum-2025%20(6).pdf";
+    return "/documents/MBA-Course-Structure.pdf";
   }
-  return "file:///home/munnikhan/Downloads/Final-MBA-Curriculum-2025%20(6).pdf";
+  return "/documents/BSc-CSIT-Course-Structure.pdf";
 });
 
 // Map course-specific details matching mockups

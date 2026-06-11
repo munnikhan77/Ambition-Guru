@@ -87,8 +87,12 @@ const staticBlog = computed(() => {
   return staticBlogs.find((item) => item.id === blogId) || null;
 });
 
-// Get related blogs from Pinia store, filtering out the current article
+// Get related blogs: if viewing a static blog, show other static blogs. Otherwise, fallback to API.
 const relatedBlogs = computed(() => {
+  if (staticBlog.value) {
+    return staticBlogs.filter((item) => item.id !== blogId).slice(0, 3);
+  }
+
   if (store.blogs && store.blogs.length) {
     return store.blogs
       .filter((b) => b.id !== blogId)

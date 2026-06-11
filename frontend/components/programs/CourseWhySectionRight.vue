@@ -8,18 +8,18 @@
         class="flex-1 w-full flex justify-center relative slide-wrap"
         :class="visible ? 'is-visible' : 'is-hidden'"
       >
-        <div class="relative w-full max-w-[280px] md:max-w-[320px] flex justify-center">
+        <div class="relative w-full max-w-[480px] aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
           <img
             :src="image"
             :alt="imageAlt || title || 'Course why illustration'"
-            class="w-full h-auto object-contain drop-shadow-2xl"
+            class="w-full h-full object-cover"
           />
           <!-- Floating green badge -->
-          <div class="absolute -bottom-2 -right-2 md:-right-6 bg-[#22c55e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
+          <!-- <div class="absolute bottom-4 right-4 bg-[#22c55e] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-          </div>
+          </div> -->
         </div>
       </div>
 

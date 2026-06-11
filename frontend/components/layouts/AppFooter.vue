@@ -313,22 +313,22 @@ const socialMediaItems = computed(() => [
   {
     icon: instagram,
     alt: "Instagram",
-    to: "https://www.instagram.com",
+    to: "https://www.instagram.com/ambitiongurucollege/",
   },
   {
     icon: tiktok,
     alt: "TikTok",
-    to: "https://www.tiktok.com",
+    to: "https://www.tiktok.com/@ambitiongurucollege",
   },
   {
     icon: facebook,
     alt: "Facebook",
-    to: "https://www.facebook.com",
+    to: "https://www.facebook.com/AmbitionGuruCollege/",
   },
   {
     icon: youtube,
     alt: "YouTube",
-    to: "https://www.youtube.com",
+    to: "http://youtube.com/@AmbitionGuruCollege",
   },
 ]);
 

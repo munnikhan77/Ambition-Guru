@@ -8,11 +8,11 @@
         class="flex-1 w-full flex justify-center relative slide-wrap"
         :class="visible ? 'is-visible' : 'is-hidden'"
       >
-        <div class="relative w-full max-w-[280px] md:max-w-[320px] flex justify-center">
+        <div class="relative w-full max-w-[480px] aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
           <img
             :src="image"
             :alt="imageAlt || title || 'Course illustration'"
-            class="w-full h-auto object-contain drop-shadow-2xl"
+            class="w-full h-full object-cover"
           />
         </div>
       </div>
