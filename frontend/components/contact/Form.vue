@@ -68,7 +68,7 @@
 import { useFormStore } from "#imports";
 import { useCustomToast } from "@/composables/useCustomToast";
 import { ref } from "vue";
-import CallToActionText from "~/components/CallToActionText.vue";
+// import CallToActionText from "~/components/CallToActionText.vue";
 import ReCaptcha from "~/components/ReCaptcha.vue";
 
 interface ContactForm {

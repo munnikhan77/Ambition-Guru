@@ -22,11 +22,11 @@
         class="w-full min-h-[160px] sm:min-h-[180px] lg:min-h-[192px] rounded-2xl sm:rounded-3xl lg:rounded-[32px] text-[#73849B] flex flex-col py-4 px-6 sm:py-6 sm:px-8 border border-[#FBEADD] shadow-[2px_2px_10px_0px_#F9CBA81A]"
       >
         <div class="flex gap-2 mb-4">
-          <img
-            src="/assets/img/customer-support-stroke-rounded.png"
-            alt="customer support image"
-            class="w-6 h-6 sm:w-8 sm:h-8 object-cover flex-shrink-0"
-          />
+<!--          <img-->
+<!--            src="/assets/img/customer-support-stroke-rounded.png"-->
+<!--            alt="customer support image"-->
+<!--            class="w-6 h-6 sm:w-8 sm:h-8 object-cover flex-shrink-0"-->
+<!--          />-->
           <h3 class="text-gray-900 font-semibold mb-2 text-lg sm:text-xl">Support</h3>
         </div>
         <div class="text-[#73849B] flex-grow text-sm sm:text-base">

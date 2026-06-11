@@ -62,7 +62,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import CallToActionText from "./CallToActionText.vue";
+// import CallToActionText from "./CallToActionText.vue";
 
 const props = withDefaults(
   defineProps<{
