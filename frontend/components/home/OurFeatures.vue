@@ -15,15 +15,15 @@
       <!-- Carousel Viewport -->
       <div class="overflow-hidden w-full" ref="viewportRef">
         <div
-          class="carousel-track flex gap-6 md:gap-6 py-[20px] bg-white"
-          :class="isTransitioning ? 'transition-transform duration-500 ease-in-out' : ''"
-          :style="{ transform: `translateX(${translateX})` }"
+            class="carousel-track flex gap-6 md:gap-6 py-[20px] bg-white"
+            :class="isTransitioning ? 'transition-transform duration-500 ease-in-out' : ''"
+            :style="{ transform: `translateX(${translateX})` }"
         >
           <!-- Cloned last N cards before (for loop) -->
           <div
-            v-for="(feature, index) in clonedBefore"
-            :key="'clone-before-' + index"
-            class="feature-card bg-white rounded-[24px] shadow overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              v-for="(feature, index) in clonedBefore"
+              :key="'clone-before-' + index"
+              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
             <div class="p-8 md:p-10 pb-0">
               <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
@@ -37,9 +37,9 @@
 
           <!-- Real cards -->
           <div
-            v-for="(feature, index) in features"
-            :key="'real-' + index"
-            class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5  flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              v-for="(feature, index) in features"
+              :key="'real-' + index"
+              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
             <div class="p-8 md:p-10 pb-0">
               <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
@@ -53,9 +53,9 @@
 
           <!-- Cloned first N cards after (for loop) -->
           <div
-            v-for="(feature, index) in clonedAfter"
-            :key="'clone-after-' + index"
-            class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(0,0,0,0.13)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              v-for="(feature, index) in clonedAfter"
+              :key="'clone-after-' + index"
+              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
             <div class="p-8 md:p-10 pb-0">
               <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
@@ -72,12 +72,12 @@
       <!-- Dot Indicators -->
       <div class="flex justify-center items-center gap-2 mt-12" v-if="features.length > 1">
         <button
-          v-for="(_, i) in features"
-          :key="'dot-' + i"
-          @click="goTo(i)"
-          class="dot-btn transition-all duration-300 rounded-full"
-          :class="i === realIndex ? 'dot-active' : 'dot-inactive'"
-          :aria-label="`Go to slide ${i + 1}`"
+            v-for="(_, i) in features"
+            :key="'dot-' + i"
+            @click="goTo(i)"
+            class="dot-btn transition-all duration-300 rounded-full"
+            :class="i === realIndex ? 'dot-active' : 'dot-inactive'"
+            :aria-label="`Go to slide ${i + 1}`"
         ></button>
       </div>
     </div>
@@ -100,7 +100,7 @@ const props = defineProps<{
 // ─── Carousel logic ────────────────────────────────────────────────────────────
 
 // We need enough clones to fill any massive ultrawide screen.
-const numClones = 5 
+const numClones = 5
 
 const clonedBefore = computed(() => {
   if (!props.features || props.features.length === 0) return []
@@ -141,7 +141,7 @@ function computeCardWidth() {
     const track = viewportRef.value.querySelector('.carousel-track')
     if (track && track.children.length > 0) {
       cardWidthPx.value = (track.children[0] as HTMLElement).offsetWidth
-      
+
       // Determine gap dynamically based on screen size classes (gap-6 is 24px, gap-8 is 32px)
       const isMd = window.innerWidth >= 768;
       gapPx.value = isMd ? 32 : 24;
