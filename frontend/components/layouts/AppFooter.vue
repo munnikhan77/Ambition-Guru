@@ -15,7 +15,7 @@
           <img
             src="assets/svgs/AG College Logo.png"
             alt="Ambition Guru College"
-            class="w-[275px] h-[38px] object-contain brightness-0 shrink-0"
+            class="w-[300px] h-[50px] object-contain brightness-0 shrink-0"
             loading="lazy"
           />
 
@@ -52,7 +52,7 @@
               <img
                 :src="item.icon"
                 :alt="item.alt"
-                class="w-[17px] h-[17px] object-contain brightness-0 invert"
+                class="w-[22px] h-[22px] object-contain brightness-0 invert"
               />
             </NuxtLink>
 
@@ -104,30 +104,21 @@
             <!-- Address -->
             <li
               v-if="contactAddress"
-              class="flex items-start gap-2"
+              class="flex items-center gap-2 group"
             >
               <span
-                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+                class="shrink-0 text-[#5c6a7c] group-hover:text-[#2374e1] transition-colors duration-200 flex items-center mt-0.5"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-inherit">
+              <path d="M14.5 9C14.5 10.3807 13.3807 11.5 12 11.5C10.6193 11.5 9.5 10.3807 9.5 9C9.5 7.61929 10.6193 6.5 12 6.5C13.3807 6.5 14.5 7.61929 14.5 9Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M18.2222 17C19.6167 18.9885 20.2838 20.0475 19.8865 20.8999C19.8466 20.9854 19.7999 21.0679 19.7469 21.1467C19.1724 22 17.6875 22 14.7178 22H9.28223C6.31251 22 4.82765 22 4.25311 21.1467C4.20005 21.0679 4.15339 20.9854 4.11355 20.8999C3.71619 20.0475 4.38326 18.9885 5.77778 17" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M13.2574 17.4936C12.9201 17.8184 12.4693 18 12.0002 18C11.531 18 11.0802 17.8184 10.7429 17.4936C7.6543 14.5008 3.51519 11.1575 5.53371 6.30373C6.6251 3.67932 9.24494 2 12.0002 2C14.7554 2 17.3752 3.67933 18.4666 6.30373C20.4826 11.1514 16.3536 14.5111 13.2574 17.4936Z" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
               </span>
 
               <span
               @click="openMap"
-                class="text-[16px] font-normal hover:text-[#2374e1] text-[#292B3A] leading-[1.45]"
+                class="text-[16px] font-normal hover:text-[#2374e1] group-hover:text-[#2374e1] text-[#292B3A] leading-[1.45]"
               >
                 {{ contactAddress }}
               </span>
@@ -136,30 +127,20 @@
             <!-- Email -->
             <li
               v-if="contactEmail"
-              class="flex items-start gap-2"
+              class="flex items-center gap-2 group"
             >
               <span
-                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+                class="shrink-0 text-[#5c6a7c] group-hover:text-[#2374e1] transition-colors duration-200 flex items-center mt-0.5"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="2" y="4" width="20" height="16" rx="2"/>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-inherit">
+                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </span>
 
               <NuxtLink
                 :to="`mailto:${contactEmail}`"
-                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] group-hover:text-[#2374e1] font-normal leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200 break-all"
               >
                 {{ contactEmail }}
               </NuxtLink>
@@ -168,29 +149,26 @@
             <!-- Phone -->
             <li
               v-if="contactPhone"
-              class="flex items-start gap-2"
+              class="flex items-end gap-2 group"
             >
               <span
-                class="shrink-0 text-[#5c6a7c] flex items-center mt-0.5"
+                class="shrink-0 text-[#5c6a7c] group-hover:text-[#2374e1] transition-colors duration-200 flex items-center mt-0.5"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-inherit">
+              <g clip-path="url(#clip0_320_1274)">
+              <path d="M4 3.44434H7.5C7.80454 3.44434 8.05566 3.69546 8.05566 4C8.05566 5.29508 8.2632 6.53946 8.64648 7.70215V7.70312C8.70901 7.90208 8.66346 8.11762 8.50586 8.27539L6.07715 10.7041L6.22363 10.9912C7.70663 13.9057 10.0956 16.2833 13.0078 17.7754L13.2949 17.9229L13.5244 17.6943L15.7246 15.4941C15.875 15.3439 16.0973 15.2956 16.2861 15.3604L16.291 15.3623C17.4558 15.747 18.7127 15.9541 20 15.9541C20.3045 15.9541 20.5555 16.2053 20.5557 16.5098V20C20.5557 20.3045 20.3045 20.5557 20 20.5557C10.8555 20.5557 3.44434 13.1445 3.44434 4C3.44434 3.69546 3.69546 3.44434 4 3.44434Z" fill="currentColor" stroke="currentColor" stroke-width="0.888889"/>
+              </g>
+              <defs>
+              <clipPath id="clip0_320_1274">
+              <rect width="24" height="24" fill="white"/>
+              </clipPath>
+              </defs>
+              </svg>
               </span>
 
               <NuxtLink
                 :to="`tel:${contactPhoneDial}`"
-                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
+                class="text-[16px] text-[#292B3A] hover:text-[#2374e1] group-hover:text-[#2374e1] leading-[1.45] no-underline hover:text-[#1a202c] transition-colors duration-200"
               >
                 {{ contactPhone }}
               </NuxtLink>
@@ -200,9 +178,11 @@
         </div>
 
       </div>
-          <div class="col-span-full w-full mt-8">
+          <div class="col-span-full w-full">
+            <div class="w-full h-[1px] bg-[#dadbe2] mt-8 mb-6"></div>
+
       <div
-        class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 pb-4"
+        class=" flex flex-col sm:flex-row items-start sm:items-center justify-between flex-wrap gap-3 pb-6"
       >
 
         <p class="text-[18px] font-normal text-[#292B3A]  m-0">
@@ -356,7 +336,7 @@ const contactPhoneDial = computed(() => {
 // ─── Go To Top ──────────────────────────────────────────
 const showGoToTop = ref(false);
 
-const goToTop = () => {
+const _goToTop = () => {
   window.scrollTo({
     top: 0,
     behavior: "smooth",

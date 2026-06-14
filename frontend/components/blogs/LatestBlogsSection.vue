@@ -34,7 +34,7 @@ import { staticBlogs, type StaticBlogPost } from "~/data/staticBlogs";
 const allPosts = ref<StaticBlogPost[]>(staticBlogs);
 
 const currentPage = ref(1);
-const itemsPerPage = 3;
+const itemsPerPage = 6;
 
 /* Pagination Object */
 const pagination = computed(() => ({

@@ -1,12 +1,12 @@
 <template>
-  <section class="bg-[#f8f9fa] overflow-hidden w-full">
+  <section class="overflow-hidden w-full -mt-16">
     <div class="max-w-[1376px] web-container">
-      <div class="bg-white rounded-[10px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] px-4 sm:px-6 relative pt-10 md:pt-14 border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6 md:gap-12 overflow-hidden">
+      <div class="bg-white rounded-[10px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] px-4 sm:px-16 relative pt-10 md:pt-12 border border-gray-100 flex flex-col md:flex-row items-stretch justify-between gap-6 md:gap-16 overflow-hidden">
 
         <!-- Left: Text content -->
-        <div class="flex-1 relative pb-6 md:pb-14 z-10 mt-4 md:mt-6 px-2 sm:px-4">
-          <div class="absolute -top-6 -left-2 sm:-top-8 sm:-left-4 select-none pointer-events-none z-0">
-            <img src="/entypo_quote.png" class="w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 object-contain" alt="Quote" />
+        <div class="flex-1 relative pb-6 md:pb-14 z-10 px-2 sm:px-4">
+          <div class="absolute -top-6 -left-2 sm:-top-10 sm:-left-16 select-none pointer-events-none z-0">
+            <img src="/entypo_quote.png" class="w-20 h-20 sm:w-28 sm:h-28 md:w-44 md:h-44 object-contain" alt="Quote" />
           </div>
 
           <div class="relative z-10">
@@ -18,7 +18,7 @@
               <p 
                 v-for="(paragraph, i) in messageParagraphs" 
                 :key="i"
-                class="text-[#292B3A] font-normal text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] xl:text-[24px] leading-[1.8] text-justify"
+                class="text-[#292B3A] font-normal text-[14px] sm:text-[16px] md:text-[18px] lg:text-[20px] leading-[1.8] text-justify"
               >
                 {{ paragraph }}
               </p>

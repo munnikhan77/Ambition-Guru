@@ -5,12 +5,12 @@
     <div class="web-container px-4 sm:px-8 lg:px-16 relative z-10">
 
       <!-- Section Title -->
-      <p class="text-center text-3xl md:text-[42px] md:leading-[43.2px] text-[#292B3A] mb-12 md:mb-16 font-light">
+      <p class="text-center text-3xl md:text-[42px] md:leading-[43.2px] text-[#292B3A] mb-8 font-light">
   {{ title }}
          </p>
 
       <!-- Testimonials Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
         <div
           v-for="(testimonial, index) in testimonials"
           :key="index"

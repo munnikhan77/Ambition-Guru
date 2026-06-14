@@ -104,4 +104,57 @@ export const staticBlogs: StaticBlogPost[] = [
     slug: "annual-tech-fest",
     tags: ["Tech", "Event"],
   },
+    {
+    id: 1006,
+    imageSrc: eventThreeImage,
+    title: "AGC's Commitment to Holistic Student Development",
+    excerpt:
+      "AGC focuses on nurturing well-rounded individuals through academics and extracurriculars.",
+    date: "Apr 01, 2026, 9:00 AM",
+    shares: "4 min read",
+    detail: `
+      <p>At Ambition Guru College, we believe that education is not just about academics. Our commitment to holistic student development means that we focus on nurturing well-rounded individuals who are prepared for both professional success and personal growth.</p>
+      <p>Through a combination of rigorous academic programs, mentorship, and a wide range of extracurricular activities, we create an environment where students can explore their interests, develop new skills, and build meaningful connections.</p>
+      <h2>Beyond the Classroom</h2>
+      <p>From sports and cultural events to leadership opportunities and community service, AGC encourages students to engage in activities that foster teamwork, creativity, and social responsibility. We believe that these experiences are essential for developing the confidence and resilience needed to navigate the complexities of the modern world.</p>
+      <p>Our holistic approach to education ensures that our graduates are not only academically proficient but also equipped with the skills and mindset to thrive in their careers and contribute positively to society.</p>
+    `,
+    slug: "holistic-student-development",
+    tags: ["Education", "Development"],
+    },
+    {
+    id: 1007,
+    imageSrc: eventOneImage,
+    title: "The Role of Mentorship at AGC",
+    excerpt:
+      "Mentorship is a cornerstone of the AGC experience, guiding students towards success.",
+    date: "May 15, 2026, 11:30 AM",
+    shares: "3 min read",
+    detail: `
+      <p>Mentorship plays a crucial role in the Ambition Guru College experience. We believe that personalized guidance and support are essential for helping students navigate their academic and career journeys successfully.</p>
+      <p>Our mentorship program connects students with experienced faculty members and industry professionals who provide insights, advice, and encouragement. This one-on-one support helps students set goals, overcome challenges, and make informed decisions about their futures.</p>
+      <h2>Building Strong Connections</h2>
+      <p>Through mentorship, students at AGC have the opportunity to build strong connections with mentors who understand their aspirations and can offer valuable perspectives. This relationship fosters a sense of belonging and confidence, empowering students to take ownership of their learning and career paths.</p>
+      <p>At AGC, we are committed to ensuring that every student has access to mentorship that can help them unlock their full potential and achieve their goals.</p>
+    `,
+    slug: "mentorship-at-agc",
+    tags: ["Mentorship", "Education"],
+    },
+    {
+    id: 1008,
+    imageSrc: eventTwoImage,
+    title: "AGC's Approach to Career Readiness",
+    excerpt:
+      "AGC prepares students for the workforce with practical skills and industry connections.",
+    date: "June 10, 2026, 2:00 PM",
+    shares: "4 min read",
+    detail: `
+      <p>At Ambition Guru College, we understand that career readiness is a critical aspect of our students' success. Our approach to career preparation focuses on equipping students with practical skills, industry knowledge, and valuable connections that can help them thrive in the workforce.</p>
+      <p>Through internships, workshops, and networking events, we provide students with opportunities to gain real-world experience and build relationships with professionals in their fields of interest. Our career services team works closely with students to help them develop resumes, practice interview skills, and explore various career paths.</p>
+      <h2>Preparing for the Future</h2>
+        <p>Our commitment to career readiness ensures that our graduates are not only academically prepared but also equipped with the tools and confidence they need to succeed in their chosen careers. At AGC, we strive to create a supportive environment where students can explore their passions and prepare for a successful future.</p>   
+    `,
+    slug: "career-readiness-at-agc",
+    tags: ["Career", "Education"],
+    }
 ];

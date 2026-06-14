@@ -2,7 +2,7 @@
   <section class="py-16 md:pt-28 overflow-hidden w-full">
     <div class="w-full max-w-[1206px] mx-auto px-4 sm:px-8 lg:px-16 relative">
       <p
-        class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-16 md:mb-24 font-light"
+        class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-16 font-light"
       >
         {{ title }} <strong class="font-bold">{{ highlight }}</strong>
       </p>
@@ -149,10 +149,10 @@
             }"
           >
             <div
-              class="absolute inset-x-0 bottom-0 top-4 bg-[#e5e7eb] rounded-[36px] translate-y-[12px] -z-10"
+              class="absolute inset-x-0 bottom-0 top-4 bg-[#e7e7ec] rounded-[36px] translate-y-[6px] -z-10"
             ></div>
             <div
-              class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_10px_30px_rgba(0,0,0,0.02)] flex flex-col w-full h-full"
+              class="relative bg-white p-8 lg:p-[24px] rounded-b-[36px] rounded-tr-[16px] shadow-[0_3px_64px_rgba(0,0,0,0.2)] flex flex-col w-full h-full"
             >
               <div
                 class="absolute -top-6 -right-3 w-14 h-14 flex items-center justify-center z-40"

@@ -1,15 +1,15 @@
 <template>
-  <section class=" overflow-hidden select-none w-full">
+  <section class=" overflow-hidden select-none w-full mt-6">
 
     <!-- Title -->
-    <div class="text-center mb-12 px-4">
+    <div class="text-center  px-4">
       <h2 class="text-3xl md:text-[42px] text-[#2c3242] font-light">
         {{ data.titlePrefix }} <strong class="font-bold text-[#1a202c]">{{ data.titleHighlight }}</strong>
       </h2>
     </div>
 
     <!-- Marquee Strip -->
-    <div class="relative w-full overflow-hidden py-4 mask-marquee">
+    <div class="relative w-full overflow-hidden py-16 mask-marquee">
       <div
         ref="trackRef"
         class="marquee-track flex items-center gap-6"

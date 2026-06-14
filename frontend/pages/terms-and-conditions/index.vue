@@ -1,26 +1,11 @@
 <template>
   <div
-    style="
-      background: linear-gradient(
-        180.42deg,
-        rgba(240, 248, 254, 0.04) -20.35%,
-        rgba(240, 248, 254, 0.25) -4.93%,
-        rgba(240, 248, 254, 0.35) 5.97%,
-        rgba(254, 248, 243, 0.8) 70.36%,
-        rgba(254, 248, 243, 0.6) 100.34%
-      );
-    "
   >
     <div v-if="termsAndConditions" class="items-center web-container">
       <div class="mx-auto w-full flex flex-col rounded-md">
-        <CallToActionText
-          title="Terms of"
-          highlight="Service"
-          title-class="w-full mx-auto"
-          descriptionClass=" mb-4 text-[#73849B] P3"
-          layout="center"
-          class="mb-4"
-        />
+        <span class="text-[28px] font-semibold leading-tight text-[#2E353E] md:text-[40px] mb-3 text-center">
+          Terms and Conditions
+        </span>
 
         <div
           class="mb-10 flex justify-center items-center gap-3 text-sm text-gray-500"

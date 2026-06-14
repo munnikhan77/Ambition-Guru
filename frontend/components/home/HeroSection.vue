@@ -38,14 +38,14 @@
         </p>
 
         <p
-          class="text-[24px] leading-[1.8] text-[#ECEDF4] max-w-[620px] font-[400px]"
+          class="text-[24px] leading[1.5] text-[#ECEDF4] max-w-[800px] font-[400px]"
         >
           Ambition Guru College fosters innovation, collaboration, and growth, empowering students with knowledge and opportunities.
         </p>
 
         <NuxtLink
           to="/about"
-          class="inline-flex items-center justify-center mt-3 px-8 py-3 border border-[#ECEDF4] rounded-[8px] text-[16px] font-bold text-white no-underline bg-transparent tracking-[0.2px] transition-all duration-300 hover:bg-white hover:text-[#1c2230] hover:scale-[1.02] active:scale-[0.98] shadow-sm"
+          class="inline-flex items-center justify-center mt-6 px-8 py-3 border border-[#ECEDF4] rounded-[8px] text-[16px] font-bold text-white no-underline bg-transparent tracking-[0.2px] transition-all duration-300 hover:bg-white hover:text-[#1c2230] hover:scale-[1.02] active:scale-[0.98] shadow-sm"
         >
           Explore More
         </NuxtLink>
@@ -96,19 +96,19 @@
         </p>
       </div>
 
-      <NuxtLink 
-        to="/programs/bsc-csit" 
-        class="shrink-0 flex items-center text-[#111111] hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
+      <NuxtLink
+        to="/programs/bsc-csit"
+        class="text-[#111111] hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
         aria-label="View IT courses details"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="28"
-          height="28"
+          width="40"
+          height="40"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.5"
+          stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
@@ -119,7 +119,7 @@
 
     <!-- Column 2: Management (BBA | MBA) -->
     <div 
-      class="flex pt-[24px] justify-between gap-4 px-8  bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
+      class="flex pt-[24px] justify-between gap-4 px-5  bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
     >
       <div class="flex flex-col gap-[6px]">
         <p class="m-0 leading-none text-[20px] text-gray-400 font-medium tracking-wider uppercase">
@@ -144,17 +144,17 @@
 
       <NuxtLink 
         to="/programs/bba" 
-        class="shrink-0 flex items-center text-white/80 hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
+        class="text-white/80 hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
         aria-label="View Management courses details"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          width="28"
-          height="28"
+          width="40"
+          height="40"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.5"
+          stroke-width="1.5"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
@@ -166,8 +166,8 @@
   </div>
 
   <!-- Centered Bottom Affiliation Bar -->
-  <div class="bg-black py-[15px] px-6 text-center select-none border-t border-white/5">
-    <p class="m-0 text-[13px] md:text-[14.5px] font-bold text-white tracking-[0.5px]">
+  <div class="bg-black py-[8px] px-6 text-center select-none border-t border-white/5">
+    <p class="m-0 text-[13px] md:text-[24px] font-bold text-white tracking-[0.5px]">
       Affiliated to Rajarshi Janak University
     </p>
   </div>

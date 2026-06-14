@@ -20,48 +20,49 @@
       </div>
 
       <!-- Course Structure: full-width card below the grid -->
-      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row items-start sm:items-center gap-4 px-6 py-6 w-full">
-
-        <div class="flex items-start gap-5 flex-1">
-          <div class="flex-shrink-0 mt-[2px] w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
-            <svg class="w-5 h-5 text-[#374151]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row justify-between items-start gap-6 px-6 py-4 w-full">
+        <!-- LEFT SIDE -->
+        <div class="flex items-center gap-5 flex-1">
+          <div class="flex-shrink-0 w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
+            <svg class="w-5 h-5 text-[#374151]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
               <line x1="16" y1="13" x2="8" y2="13"/>
               <line x1="16" y1="17" x2="8" y2="17"/>
             </svg>
           </div>
-          <div>
-            <span class="text-[15px] font-bold text-[#111827] block leading-snug mb-[5px]">Course Structure</span>
-            <span class="text-[13.5px]  font-normal  decoration-[#4b6bfb] ">Scan or download PDF</span>
+          <div class="flex flex-col">
+            <span class="text-[15px] font-bold text-[#111827] leading-snug mb-1">Course Structure</span>
+            <span class="text-[13.5px] text-[#6b7280]">Scan or download PDF</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-5 ml-0 sm:ml-4 flex-shrink-0">
+        <div class="flex items-start gap-4 flex-shrink-0">
           <a
-            :href="pdfLink"
-            target="_blank"
-            download
-            class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition-colors duration-150 shadow-sm active:scale-[0.98] whitespace-nowrap"
+          :href="pdfLink"
+          target="_blank"
+          download
+          class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition active:scale-[0.98] whitespace-nowrap shadow-sm"
           >
-            Download PDF
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
+          Download PDF
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
           </a>
 
-          <span class="text-[13px] font-semibold text-[#9ca3af] tracking-wider select-none">OR</span>
+          <span class="text-[13px] font-semibold text-gray-500 mt-[10px]">OR</span>
 
           <img
-            v-if="qrDataUrl"
-            :src="qrDataUrl"
-            alt="QR Code to download PDF"
-            class="w-[80px] h-[80px] object-contain"
+              v-if="qrDataUrl"
+              :src="qrDataUrl"
+              alt="QR Code to download PDF"
+              class="w-[110px] h-[110px] object-contain"
           />
-        </div>
-      </div>
 
+        </div>
+
+      </div>
     </div>
   </section>
 </template>

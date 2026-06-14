@@ -2,9 +2,9 @@
   <div class="flex items-center justify-center gap-2 sm:gap-3 my-8 flex-wrap">
     <!-- Previous Button -->
     <button
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
-      :disabled="currentPage === 1"
-      @click="previousPage"
+        class="px-4 sm:px-6 py-2.5 rounded-full bg-black text-white border border-gray-800 font-semibold hover:bg-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
+        :disabled="currentPage === 1"
+        @click="previousPage"
     >
       Previous
     </button>
@@ -15,11 +15,11 @@
         v-for="page in visiblePages"
         :key="page"
         :class="[
-          'min-w-[40px] sm:min-w-[44px] h-[40px] sm:h-[44px] rounded-full font-semibold transition-all duration-200 text-sm sm:text-base cursor-pointer',
-          currentPage === page
-            ? 'bg-[#2374E1] text-[#F0F8FE] shadow-md'
-            : 'border border-[#DEEAFB] text-[#2374E1] hover:bg-[#F0F8FE] hover:border-[#2374E1]',
-        ]"
+  'min-w-[40px] sm:min-w-[44px] h-[40px] sm:h-[44px] rounded-full font-semibold transition-all duration-200 text-sm sm:text-base cursor-pointer',
+  currentPage === page
+    ? 'bg-black text-white border border-black shadow-md'
+    : 'bg-white text-black border border-gray-300 hover:bg-gray-100',
+]"
         @click="goToPage(page)"
       >
         {{ page }}
@@ -31,15 +31,15 @@
 
     <!-- Next Button -->
     <button
-      :disabled="currentPage === totalPages"
-      class="px-4 sm:px-6 py-2.5 rounded-full border border-[#DEEAFB] text-[#2374E1] font-semibold hover:bg-[#F0F8FE] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
-      @click="nextPage"
+        :disabled="currentPage === totalPages"
+        class="px-4 sm:px-6 py-2.5 rounded-full bg-black text-white border border-gray-800 font-semibold hover:bg-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 text-sm sm:text-base cursor-pointer"
+        @click="nextPage"
     >
       Next
     </button>
 
     <!-- Info -->
-    <div class="ml-2 sm:ml-4 text-sm sm:text-base text-[#73849B] font-medium">
+    <div class="ml-2 sm:ml-4 text-sm sm:text-base text-gray-400 font-medium">
       Page {{ currentPage }} of {{ totalPages }}
     </div>
   </div>

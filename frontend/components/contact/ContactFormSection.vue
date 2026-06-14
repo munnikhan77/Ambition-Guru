@@ -50,7 +50,7 @@
           
           <!-- Full Name (Row 1 - Full Width) -->
           <div>
-            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 uppercase tracking-wider">
+            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
               Full Name <span class="text-red-500">*</span>
             </label>
             <input
@@ -66,7 +66,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- Email Address -->
             <div>
-              <label class="block text-[13px] font-bold text-[#1c2230] mb-2 uppercase tracking-wider">
+              <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
                 Email Address <span class="text-red-500">*</span>
               </label>
               <input
@@ -79,7 +79,7 @@
             </div>
             <!-- Mobile Number -->
             <div>
-              <label class="block text-[13px] font-bold text-[#1c2230] mb-2 uppercase tracking-wider">
+              <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
                 Mobile Number <span class="text-red-500">*</span>
               </label>
               <input
@@ -94,7 +94,7 @@
 
           <!-- Interested Course (Row 3 - Full Width with Custom Dropdown Arrow) -->
           <div>
-            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 uppercase tracking-wider">
+            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
               Interested Course <span class="text-red-500">*</span>
             </label>
             <div class="relative">
@@ -123,7 +123,7 @@
 
           <!-- Message (Row 4 - Full Width Textarea) -->
           <div>
-            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 uppercase tracking-wider">
+            <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
               Message <span class="text-red-500">*</span>
             </label>
             <textarea

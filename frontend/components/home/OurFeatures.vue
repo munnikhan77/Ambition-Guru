@@ -15,7 +15,7 @@
       <!-- Carousel Viewport -->
       <div class="overflow-hidden w-full" ref="viewportRef">
         <div
-          class="carousel-track flex gap-6 md:gap-6"
+          class="carousel-track flex gap-6 md:gap-6 py-[20px] bg-white"
           :class="isTransitioning ? 'transition-transform duration-500 ease-in-out' : ''"
           :style="{ transform: `translateX(${translateX})` }"
         >
@@ -23,7 +23,7 @@
           <div
             v-for="(feature, index) in clonedBefore"
             :key="'clone-before-' + index"
-            class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(0,0,0,0.13)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+            class="feature-card bg-white rounded-[24px] shadow overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
             <div class="p-8 md:p-10 pb-0">
               <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
@@ -39,7 +39,7 @@
           <div
             v-for="(feature, index) in features"
             :key="'real-' + index"
-            class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(0,0,0,0.13)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+            class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5  flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
             <div class="p-8 md:p-10 pb-0">
               <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>

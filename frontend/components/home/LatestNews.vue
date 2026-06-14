@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-white overflow-hidden w-full">
+  <section class="bg-white overflow-hidden w-full mb-6">
     <div class="max-w-[1376px] web-container mx-auto px-4 sm:px-8 relative">
 
       <!-- Section Header -->
@@ -17,8 +17,8 @@
             :class="[
               'w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
               currentIndex === 0
-                ? 'border-[#292B3A] bg-[#292B3A] text-white cursor-not-allowed'
-                : 'border-[#292B3A] text-[#292B3A] hover:bg-[#292B3A] hover:text-white'
+                ? 'border-[#292B3A1A] text-[#d1d5db] cursor-not-allowed'
+                : 'border-[#292B3A] text-[#292B3A] hover:bg-[#292B3A] hover:text-[#d1d5db] cursor-pointer'
             ]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -33,8 +33,8 @@
             :class="[
               'w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
               currentIndex >= maxIndex
-                ? 'border-[#292B3A] bg-[#292B3A] text-white cursor-not-allowed'
-                : 'border-[#292B3A1A] text-[#d1d5db] hover:border-[#292B3A] hover:text-[#292B3A]'
+                ? 'border-[#292B3A1A] text-[#d1d5db] cursor-not-allowed'
+                : 'border-[#292B3A] text-[#292B3A] hover:bg-[#292B3A] hover:text-white cursor-pointer'
             ]"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -47,14 +47,14 @@
       <!-- Carousel Viewport -->
       <div class="overflow-hidden">
         <div
-          class="flex transition-transform duration-500 ease-in-out"
+          class="flex transition-transform duration-500 ease-in-out -mx-4"
           :style="{ transform: `translateX(-${currentIndex * (100 / itemsPerPage)}%)` }"
         >
           <NuxtLink
             v-for="(item, index) in newsItems"
             :key="index"
             :to="'/blogs/' + item.id"
-            class="flex flex-col group cursor-pointer flex-shrink-0 px-4 lg:px-6"
+            class="flex flex-col group cursor-pointer flex-shrink-0 px-4 lg:px-4"
             :style="{ width: `${100 / itemsPerPage}%` }"
           >
             <!-- Image -->

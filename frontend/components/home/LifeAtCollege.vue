@@ -1,5 +1,5 @@
 <template>
-  <section class="overflow-hidden w-full ">
+  <section class="overflow-hidden w-full">
     <!-- Title -->
     <div class="w-full px-4 sm:px-8 lg:px-16 max-w-[1376px] mx-auto mb-12 mt-[20px]">
       <p class="text-center text-3xl md:text-[42px] text-[#292B3A] mb-12 md:mb-16 mt-16 font-[300px]">
@@ -232,7 +232,6 @@ onUnmounted(() => {
   flex: 0 0 auto;
   /* width bound via :style */
   overflow: hidden;
-  border-radius: 6px;
   position: relative;
 }
 
