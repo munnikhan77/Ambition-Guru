@@ -12,7 +12,7 @@
       >
         <!-- Icon -->
         <div
-          class="w-12 h-12 rounded-full bg-[#f4f6f8] flex items-center justify-center text-gray-700 mb-4"
+          class="w-12 h-12 rounded-[8px] bg-[#f4f6f8] flex items-center justify-center text-gray-700 mb-4"
         >
           <svg
             v-if="card.type === 'phone'"
