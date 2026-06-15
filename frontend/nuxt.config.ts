@@ -84,11 +84,11 @@ export default defineNuxtConfig({
         },
       ],
       script: [
-          {
-          src: "https://rybbit.sociair.xyz/api/script.js",
-          "data-site-id": "3",
-          defer: true,
-        },
+        //   {
+        //   src: "https://rybbit.sociair.xyz/api/script.js",
+        //   "data-site-id": "3",
+        //   defer: true,
+        // },
         {
           src: "https://www.google.com/recaptcha/api.js",
           async: true,
