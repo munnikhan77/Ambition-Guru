@@ -52,12 +52,14 @@ export default defineNuxtConfig({
         {
           hid: "og:image",
           property: "og:image",
-          content: "https://sociair.com/thumbnail.png",
+          content: "https://ag-college.sociair.xyz/thumbnail.png",
+          // content: "http://127.0.0.1:3000/thumbnail.png",
+
         },
         {
           hid: "og:url",
           property: "og:url",
-           content: "https://sociair.com",
+          content: "https://ag-college.sociair.xyz",
         },
         {
           hid: "twitter:card",
@@ -78,7 +80,7 @@ export default defineNuxtConfig({
         {
           hid: "twitter:image",
           name: "twitter:image",
-           content: "https://sociair.com/sociair-thumbnail.jpg",
+          content: "https://ag-college.sociair.xyz/thumbnail.png",
         },
       ],
       script: [
@@ -108,11 +110,11 @@ export default defineNuxtConfig({
      public: {
       API_URL:
         process.env.NUXT_PUBLIC_API_BASE_URL ||
-        "https://new-central-api.sociair.com/api",
-      script: [{
-        src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
-        "data-domain": "30"
-      }],
+        "https://ag-college.sociair.xyz/api",
+      // script: [{
+      //   src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
+      //   "data-domain": "30"
+      // }],
     },
   },
 });

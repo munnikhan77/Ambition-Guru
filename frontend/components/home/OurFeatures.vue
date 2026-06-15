@@ -1,8 +1,8 @@
 <template>
   <section class="overflow-hidden w-full relative py-12">
     <!-- Section Title (Constrained to container) -->
-    <div class="max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 relative mb-12 md:mb-16">
-      <h2 class="text-center text-3xl md:text-[42px] text-[#292B3A] font-light relative">
+    <div class="max-w-[1376px] mx-auto px-4 sm:px-8 lg:px-16 relative mb-8 sm:mb-12 md:mb-16">
+      <h2 class="text-center text-[28px] sm:text-[32px] md:text-[42px] lg:text-[48px] text-[#292B3A] font-light relative leading-tight">
         {{ titlePrefix }}
         <strong class="font-bold text-[#292B3A]">
           {{ titleHighlight }}
@@ -15,7 +15,7 @@
       <!-- Carousel Viewport -->
       <div class="overflow-hidden w-full" ref="viewportRef">
         <div
-            class="carousel-track flex gap-6 md:gap-6 py-[20px] bg-white"
+            class="carousel-track flex gap-4 sm:gap-6 md:gap-8 py-[20px] bg-white"
             :class="isTransitioning ? 'transition-transform duration-500 ease-in-out' : ''"
             :style="{ transform: `translateX(${translateX})` }"
         >
@@ -23,14 +23,14 @@
           <div
               v-for="(feature, index) in clonedBefore"
               :key="'clone-before-' + index"
-              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              class="feature-card bg-white rounded-[20px] sm:rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
-            <div class="p-8 md:p-10 pb-0">
-              <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
-              <p class="text-[15px] lg:text-[16px] font-normal text-[#646884] leading-[1.75]">{{ feature.description }}</p>
+            <div class="p-6 sm:p-8 lg:p-10 pb-0">
+              <h3 class="text-[20px] lg:text-[24px] font-bold text-[#292B3A] mb-3 lg:mb-4">{{ feature.title }}</h3>
+              <p class="text-[14px] lg:text-[16px] font-normal text-[#646884] leading-[1.6] lg:leading-[1.75]">{{ feature.description }}</p>
             </div>
-            <div class="flex-grow min-h-[40px]"></div>
-            <div class="relative w-full h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
+            <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
+            <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
               <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
@@ -39,14 +39,14 @@
           <div
               v-for="(feature, index) in features"
               :key="'real-' + index"
-              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              class="feature-card bg-white rounded-[20px] sm:rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
-            <div class="p-8 md:p-10 pb-0">
-              <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
-              <p class="text-[15px] lg:text-[16px] font-normal text-[#646884] leading-[1.75]">{{ feature.description }}</p>
+            <div class="p-6 sm:p-8 lg:p-10 pb-0">
+              <h3 class="text-[20px] lg:text-[24px] font-bold text-[#292B3A] mb-3 lg:mb-4">{{ feature.title }}</h3>
+              <p class="text-[14px] lg:text-[16px] font-normal text-[#646884] leading-[1.6] lg:leading-[1.75]">{{ feature.description }}</p>
             </div>
-            <div class="flex-grow min-h-[40px]"></div>
-            <div class="relative w-full h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
+            <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
+            <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
               <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
@@ -55,14 +55,14 @@
           <div
               v-for="(feature, index) in clonedAfter"
               :key="'clone-after-' + index"
-              class="feature-card bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
+              class="feature-card bg-white rounded-[20px] sm:rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.10)] flex-shrink-0 w-[85vw] sm:w-[400px] md:w-[460px] lg:w-[500px] xl:w-[540px]"
           >
-            <div class="p-8 md:p-10 pb-0">
-              <h3 class="text-[22px] lg:text-[24px] font-bold text-[#292B3A] mb-4">{{ feature.title }}</h3>
-              <p class="text-[15px] lg:text-[16px] font-normal text-[#646884] leading-[1.75]">{{ feature.description }}</p>
+            <div class="p-6 sm:p-8 lg:p-10 pb-0">
+              <h3 class="text-[20px] lg:text-[24px] font-bold text-[#292B3A] mb-3 lg:mb-4">{{ feature.title }}</h3>
+              <p class="text-[14px] lg:text-[16px] font-normal text-[#646884] leading-[1.6] lg:leading-[1.75]">{{ feature.description }}</p>
             </div>
-            <div class="flex-grow min-h-[40px]"></div>
-            <div class="relative w-full h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
+            <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
+            <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
               <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
@@ -142,9 +142,10 @@ function computeCardWidth() {
     if (track && track.children.length > 0) {
       cardWidthPx.value = (track.children[0] as HTMLElement).offsetWidth
 
-      // Determine gap dynamically based on screen size classes (gap-6 is 24px, gap-8 is 32px)
+      // Determine gap dynamically based on screen size classes (gap-4 is 16px, gap-6 is 24px, gap-8 is 32px)
       const isMd = window.innerWidth >= 768;
-      gapPx.value = isMd ? 32 : 24;
+      const isSm = window.innerWidth >= 640;
+      gapPx.value = isMd ? 32 : (isSm ? 24 : 16);
     }
   }
 }

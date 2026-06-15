@@ -1,15 +1,15 @@
 <template>
   <div>
     <nav
-      class="fixed top-0 left-0 right-0 z-50 h-[60px] flex items-center px-5 sm:px-8 lg:px-12 transition-colors duration-300"
-      :class="isDark ? 'bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)]' : 'bg-transparent'"
+      class="fixed top-0 left-0 right-0 z-50 flex items-center px-4 sm:px-8 lg:px-12 transition-all duration-300"
+      :class="isDark ? 'bg-white shadow-[0_2px_20px_rgba(0,0,0,0.06)] h-[60px] lg:h-[70px]' : 'bg-transparent h-[70px] lg:h-[80px]'"
     >
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <img
           src="/assets/svgs/AG College Logo.png"
           alt="Ambition Guru College"
-          class="h-[37px] w-[256px] object-contain transition-all duration-300"
+          class="h-[32px] sm:h-[34px] lg:h-[38px] w-auto max-w-[200px] sm:max-w-[220px] lg:max-w-[260px] object-contain transition-all duration-300"
           :class="isDark ? 'brightness-0' : 'brightness-0 invert'"
           loading="lazy"
         />
@@ -130,16 +130,17 @@
 
     <!-- Mobile Menu -->
     <transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="opacity-0 -translate-y-2"
+      enter-active-class="transition-all duration-300 ease-out"
+      enter-from-class="opacity-0 -translate-y-4"
       enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-150 ease-in"
+      leave-active-class="transition-all duration-200 ease-in"
       leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-2"
+      leave-to-class="opacity-0 -translate-y-4"
     >
       <div
         v-if="showMobileMenu"
-        class="lg:hidden fixed top-[60px] left-0 right-0 z-40 bg-[#111827] border-t border-white/10"
+        class="lg:hidden fixed left-0 right-0 z-40 bg-[#111827] border-t border-white/10 shadow-2xl transition-all duration-300"
+        :style="{ top: isDark ? '60px' : '70px' }"
       >
         <ul class="flex flex-col px-5 py-4 gap-1">
           <li v-for="item in navItems" :key="item.to">
@@ -155,20 +156,46 @@
             </template>
             <template v-else>
               <!-- Collapsible courses item for mobile -->
-              <div class="px-3 py-2.5">
-                <span class="block text-[13px] font-bold text-white/50 mb-2 uppercase tracking-wider">
+              <div class="px-3 py-0.5">
+                <button
+                  class="flex items-center justify-between w-full text-left px-3 py-2.5 text-[14px] font-medium rounded-lg transition-colors"
+                  :class="expandedMobileDropdown === item.label ? 'text-white bg-white/10' : 'text-white/80 hover:text-white hover:bg-white/10'"
+                  @click="expandedMobileDropdown = expandedMobileDropdown === item.label ? null : item.label"
+                >
                   {{ item.label }}
-                </span>
-                <div class="flex flex-col gap-1 pl-3 border-l border-white/10">
-                  <NuxtLink
-                    v-for="sub in coursesDropdownItems"
-                    :key="sub.to"
-                    :to="sub.to"
-                    class="block py-2.5 text-[14px] font-semibold text-white/80 hover:text-white"
-                    @click="showMobileMenu = false"
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="transition-transform duration-300"
+                    :class="expandedMobileDropdown === item.label ? 'rotate-180 text-white' : 'text-white/50'"
                   >
-                    {{ sub.label }}
-                  </NuxtLink>
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+                <div
+                  class="grid transition-all duration-300 ease-in-out"
+                  :class="expandedMobileDropdown === item.label ? 'grid-rows-[1fr] opacity-100 mt-1' : 'grid-rows-[0fr] opacity-0'"
+                >
+                  <div class="overflow-hidden">
+                    <div class="flex flex-col gap-1 pl-4 ml-4 mb-2 border-l border-white/10">
+                      <NuxtLink
+                        v-for="sub in coursesDropdownItems"
+                        :key="sub.to"
+                        :to="sub.to"
+                        class="block py-2 text-[14px] font-normal text-white/60 hover:text-white transition-colors"
+                        @click="showMobileMenu = false"
+                      >
+                        {{ sub.label }}
+                      </NuxtLink>
+                    </div>
+                  </div>
                 </div>
               </div>
             </template>
@@ -198,6 +225,7 @@ const route = useRoute();
 const showMobileMenu = ref(false);
 const scrolled = ref(false);
 const showCoursesDropdown = ref(false);
+const expandedMobileDropdown = ref<string | null>(null);
 
 // scroll handler
 const handleScroll = () => {
@@ -228,6 +256,7 @@ watch(
   () => {
     showMobileMenu.value = false;
     showCoursesDropdown.value = false;
+    expandedMobileDropdown.value = null;
     setupNavbar();
   }
 );
