@@ -34,7 +34,7 @@
         </p>
 
         <!-- Social -->
-        <div class="mt-6">
+        <div class="mt-6 pb-5 sm:pb-0">
           <p class="text-[18px] font-bold text-[#292B3A] mb-2">
             Follow us on
           </p>
@@ -46,7 +46,7 @@
               :key="item.to"
               :to="item.to"
               target="_blank"
-              class="flex items-center justify-center w-9 h-9 rounded-full bg-[#111827] hover:bg-[#374151] hover:-translate-y-0.5 transition-all duration-200"
+              class="flex items-center justify-center w-9 h-9 rounded-full bg-[#111827]  hover:bg-[#374151] hover:-translate-y-0.5 transition-all duration-200"
               :aria-label="item.alt"
             >
               <img

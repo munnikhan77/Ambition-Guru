@@ -3,25 +3,25 @@
     <div class="max-w-[1376px] web-container mx-auto px-4 sm:px-8 relative">
 
       <!-- Section Header -->
-      <div class="flex justify-between items-end mb-12 md:mb-16">
-        <h2 class="text-3xl md:text-[38px] text-[#2c3242] font-light">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-16 gap-6 sm:gap-0">
+        <h2 class="text-[28px] sm:text-3xl md:text-[38px] text-[#2c3242] font-light leading-tight">
           {{ titlePrefix }} <strong class="font-bold text-[#1a202c]">{{ titleHighlight }}</strong>
         </h2>
 
         <!-- Carousel Controls -->
-        <div class="hidden md:flex gap-4" v-if="showbutton">
+        <div class="flex gap-3 md:gap-4" v-if="showbutton">
           <!-- Prev -->
           <button
             @click="prev"
             :disabled="currentIndex === 0"
             :class="[
-              'w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
+              'w-10 h-10 md:w-12 md:h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
               currentIndex === 0
                 ? 'border-[#292B3A1A] text-[#d1d5db] cursor-not-allowed'
                 : 'border-[#292B3A] text-[#292B3A] hover:bg-[#292B3A] hover:text-[#d1d5db] cursor-pointer'
             ]"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 md:w-[18px] md:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>
           </button>
@@ -31,13 +31,13 @@
             @click="next"
             :disabled="currentIndex >= maxIndex"
             :class="[
-              'w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
+              'w-10 h-10 md:w-12 md:h-12 rounded-full border-2 flex items-center justify-center transition-colors duration-200',
               currentIndex >= maxIndex
                 ? 'border-[#292B3A1A] text-[#d1d5db] cursor-not-allowed'
                 : 'border-[#292B3A] text-[#292B3A] hover:bg-[#292B3A] hover:text-white cursor-pointer'
             ]"
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 md:w-[18px] md:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </button>
@@ -110,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{
   titlePrefix?: string
@@ -126,10 +126,17 @@ const props = defineProps<{
   }>
 }>()
 
-const itemsPerPage = 3
+const windowWidth = ref(1024)
+
+const itemsPerPage = computed(() => {
+  if (windowWidth.value < 640) return 1
+  if (windowWidth.value < 1024) return 2
+  return 3
+})
+
 const currentIndex = ref(0)
 
-const maxIndex = computed(() => Math.max(0, props.newsItems.length - itemsPerPage))
+const maxIndex = computed(() => Math.max(0, props.newsItems.length - itemsPerPage.value))
 
 function prev() {
   if (currentIndex.value > 0) currentIndex.value--
@@ -138,6 +145,22 @@ function prev() {
 function next() {
   if (currentIndex.value < maxIndex.value) currentIndex.value++
 }
+
+const handleResize = () => {
+  windowWidth.value = window.innerWidth
+  if (currentIndex.value > maxIndex.value) {
+    currentIndex.value = Math.max(0, maxIndex.value)
+  }
+}
+
+onMounted(() => {
+  handleResize()
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+})
 </script>
 
 <style scoped>
