@@ -53,7 +53,6 @@ pipeline {
 
                             echo "🚀 Restarting app with PM2..."
                             pm2 restart ${APP_NAME} || pm2 start .output/server/index.mjs --name "${APP_NAME}"
-                            pm2 restart all
                             pm2 save
                             '
                             """
