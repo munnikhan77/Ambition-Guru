@@ -1,0 +1,76 @@
+pipeline {
+    agent any
+    environment {
+        DEV_HOST = '172.16.16.145'
+        DEV_PORT = 22
+
+        REMOTE_USER = 'root'
+        REMOTE_PROJECT_PATH = '/var/www/html/sociair-collab-docs-node'
+        SSH_CREDENTIALS_ID = 'jenkins-ssh-private-key'
+
+        NODE_VERSION = '22'
+        APP_NAME = 'ag_website_v2'
+    }
+
+    stages {
+        stage('Deploy') {
+            steps {
+                script {
+                    echo 'Pulling...' + env.BRANCH_NAME
+                    echo 'Pulling...' + env.GIT_BRANCH
+
+                    def branch = env.BRANCH_NAME
+                    def sshPort = 22
+
+                    targetHost = env.DEV_HOST
+                    sshPort = env.DEV_PORT
+
+                    if (branch != "main") {
+                        error "❌ Unsupported branch: ${branch}"
+                    }
+
+                    sshagent(credentials: [env.SSH_CREDENTIALS_ID]) {
+                        sh """
+                            ssh -o StrictHostKeyChecking=no -p ${sshPort} ${REMOTE_USER}@${targetHost} '
+                            echo "🔄 Pulling latest code from ${branch} branch..."
+                            cd ${REMOTE_PROJECT_PATH}
+                            git fetch --all
+                            git reset --hard origin/${branch}
+                            git pull origin ${branch}
+
+                            echo "⚙️ Switching Node version..."
+                            export NVM_DIR="\$HOME/.nvm"
+                            [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh"
+                            nvm use ${NODE_VERSION}
+                            node -v
+                            npm -v
+
+                            echo "📦 Installing dependencies..."
+                            npm install
+
+                            echo "🏗️ Building Nest project..."
+                            npm run build
+
+                            echo "🚀 Restarting app with PM2..."
+                            pm2 restart ${APP_NAME} || pm2 start .output/server/index.mjs --name "${APP_NAME}"
+                            pm2 restart all
+                            pm2 save
+                            '
+                            """
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "✅ Nest frontend deployed successfully to (${env.BRANCH_NAME} environment)"
+        }
+        failure {
+            echo "❌ Deployment failed to ${env.BRANCH_NAME}"
+        }
+    }
+}
+
+
