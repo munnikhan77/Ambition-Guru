@@ -87,13 +87,15 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/',
     show: true,
   },
-  {
-    title: 'Donations',
-    hugeIcon: 'MoneyBag02Icon',
-    routeName: 'DonationList',
-    routePath: '/donation',
-    show: checkIfHasPermissions(['view-donations']),
-  },
+ 
+  // {
+  //   title: 'Donations',
+  //   hugeIcon: 'MoneyBag02Icon',
+  //   routeName: 'DonationList',
+  //   routePath: '/donation',
+  //   show: checkIfHasPermissions(['view-donations']),
+  // },
+
   {
     title: 'Contact',
     hugeIcon: 'Note01Icon',
@@ -101,12 +103,26 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/contact',
     show: checkIfHasPermissions(['view-contact-forms']),
   },
-  {
-    title: 'Website',
-    hugeIcon: 'WebDesign02Icon',
-    routeName: 'Website',
-    routePath: '/website',
-    show: checkIfHasPermissions(['view-website']),
+    {
+    title: 'Courses',
+    hugeIcon: 'Note01Icon',
+    routeName: 'CourseList',
+    routePath: '/admin/courses',
+    show: true,
+  },
+  // {
+  //   title: 'Website',
+  //   hugeIcon: 'WebDesign02Icon',
+  //   routeName: 'Website',
+  //   routePath: '/website',
+  //   show: checkIfHasPermissions(['view-website']),
+  // },
+       {
+    title: 'Inquiry',
+    hugeIcon: 'NewsIcon',
+    routeName: 'InquiryList',
+    routePath: '/admin/inquiries',
+    show: true,
   },
 ]);
 </script>
