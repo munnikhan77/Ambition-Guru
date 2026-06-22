@@ -54,7 +54,7 @@
               Full Name <span class="text-red-500">*</span>
             </label>
             <input
-              v-model="form.name"
+              v-model="form.full_name"
               type="text"
               required
               placeholder="Enter your full name"
@@ -83,7 +83,7 @@
                 Mobile Number <span class="text-red-500">*</span>
               </label>
               <input
-                v-model="form.phone"
+                v-model="form.phone_number"
                 type="tel"
                 required
                 placeholder="Enter your phone number"
@@ -99,17 +99,17 @@
             </label>
             <div class="relative">
               <select
-                v-model="form.course"
+                v-model="form.course_id"
                 required
                 class="w-full border border-gray-200/80 focus:border-[#0088ff] focus:ring-2 focus:ring-blue-100 bg-white rounded-[12px] pl-4 pr-10 py-3.5 text-[14.5px] text-gray-800 appearance-none cursor-pointer outline-none transition-all"
               >
                 <option value="" disabled>Select Course</option>
                 <option
                   v-for="course in courses"
-                  :key="course.value"
-                  :value="course.value"
+                  :key="course.id"
+                  :value="course.id"
                 >
-                  {{ course.label }}
+                  {{ course.title }}
                 </option>
               </select>
               <!-- Custom Dropdown Down Chevron -->
@@ -124,7 +124,7 @@
           <!-- Message (Row 4 - Full Width Textarea) -->
           <div>
             <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
-              Message <span class="text-red-500">*</span>
+              Message <span class="text-red-500"></span>
             </label>
             <textarea
               v-model="form.message"
@@ -139,6 +139,7 @@
           <div class="pt-2">
             <button
               type="submit"
+              @click="handleSubmit"
               :disabled="submitting"
               class="w-full bg-[#0088ff] hover:bg-[#0066cc] active:scale-[0.995] text-white text-[15px] font-bold py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-blue-500/10 flex items-center justify-center gap-2 outline-none disabled:opacity-60 disabled:cursor-not-allowed"
             >
@@ -182,14 +183,33 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from "vue";
+import { reactive, ref, onMounted } from "vue";
 import { useNuxtApp } from "#app";
+
+const {$api} = useNuxtApp()
+const courses = ref([])
 
 const content = {
   title: "Get in Touch with Us",
   description: "Discover engaging e-learning courses designed to fit your schedule and enhance your skills.",
-  supportEmail: "support@ambition.guru",
+  supportEmail: "info@ambitiongurucollege.edu.np",
 };
+
+const fetchCourses = async () => {
+  try {
+    const response = await $api.get('site/courses', {
+      params: {
+        filters: JSON.stringify({ activeCourses: true })
+      }
+    })
+
+    console.log('API Response:', response)
+
+    courses.value = response.data.data || response.data
+  } catch (err) {
+    console.error('Fetch courses error:', err)
+  }
+}
 
 const formContent = {
   title: "For further enquiry fill this form",
@@ -197,30 +217,13 @@ const formContent = {
   buttonText: "Submit Enquiry",
 };
 
-const courses = [
-  {
-    label: "BSc Computer Science & Information Technology",
-    value: "bsc-csit",
-  },
-  {
-    label: "Bachelor of Computer Application (BCA)",
-    value: "bca",
-  },
-  {
-    label: "Bachelor of Business Administration (BBA)",
-    value: "bba",
-  },
-  {
-    label: "Master of Business Administration (MBA)",
-    value: "mba",
-  },
-];
+
 
 const form = reactive({
-  name: "",
+  full_name: "",
   email: "",
-  phone: "",
-  course: "",
+  phone_number: "",
+  course_id: "",
   message: "",
 });
 
@@ -230,8 +233,9 @@ const handleSubmit = async () => {
   submitting.value = true;
 
   try {
-    // Simulate dynamic API response
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const resp = await $api.post('site/inquiries',form)
+    console.log('resp',resp)
+    
 
     const { $toaster } = useNuxtApp() as any;
     if ($toaster) {
@@ -240,11 +244,10 @@ const handleSubmit = async () => {
       alert("Thank you! Your enquiry has been submitted successfully.");
     }
 
-    // Reset Form Fields
-    form.name = "";
+    form.full_name = "";
     form.email = "";
-    form.phone = "";
-    form.course = "";
+    form.phone_number = "";
+    form.course_id = "";
     form.message = "";
   } catch (error) {
     console.error("Form Submission Error:", error);
@@ -252,4 +255,7 @@ const handleSubmit = async () => {
     submitting.value = false;
   }
 };
+onMounted(async()=>{
+ await fetchCourses()
+})
 </script>
