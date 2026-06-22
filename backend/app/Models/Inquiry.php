@@ -44,7 +44,7 @@ class  Inquiry extends Model
             'sortable' => true,
         ],
         [
-            'name' => 'course',
+            'name' => 'course_title',
             'label' => 'Course',
             'align' => 'left',
             'type' => 'text',
@@ -94,7 +94,7 @@ class  Inquiry extends Model
         ],       
         ],
         [
-        'name' => 'course',
+        'name' => 'course_id',
         'label' => 'Course',
         'type' => 'text',
         'wrapper' => [  
@@ -153,9 +153,14 @@ class  Inquiry extends Model
 ;
     }
 
-    protected $fillable = [ 'extra', 'full_name', 'email', 'phone_number', 'course', 'message', 'status' ];
+    protected $fillable = [ 'extra', 'full_name', 'email', 'phone_number', 'course_id', 'message', 'status' ];
 
     protected $casts = [
-        'extra' => 'array'
+        'extra' => 'array',
+        'status' => 'boolean'
     ];
+
+    public function course(){
+        return $this->hasOne(Course::class, 'id');
+    }
 }

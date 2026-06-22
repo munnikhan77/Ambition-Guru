@@ -99,6 +99,13 @@ class  Course extends Model
                 'type' => 'text',
                 'sortable' => false,
 
+            ],
+            [
+                'name' => 'status',
+                'label' => 'Status',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,  
             ]
         ];
     }
@@ -286,17 +293,30 @@ class  Course extends Model
         'abbreviation',
         'university',
         'degree_level',
-        'duration',
+        'duration_year',
+        'semesters_count',
         'field',
         'skills_gained',
         'career_opportunities',
         'learning_approach',
         'industry_demand',
         'contents',
-        'extra'
+        'extra',
+        'status'
     ];
 
     protected $casts = [
-        'extra' => 'array'
+        'extra' => 'array',
+        'skills_gained' => 'json',
+        'career_opportunities' => 'json',
+        'learning_approach' => 'json',
+        'industry_demand' => 'json',
+        'contents' => 'json',
+        'status' => 'boolean',
     ];
+
+    public function scopeActiveCourses($query)
+    {
+        return $query->where('status', 1);
+    }
 }

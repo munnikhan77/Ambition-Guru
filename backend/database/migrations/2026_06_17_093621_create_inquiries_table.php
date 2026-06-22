@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Course;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -21,7 +22,7 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('email');
             $table->string('phone_number');
-            $table->string('course');
+            $table->foreignIdFor(Course::class)->constrained()->cascadeOnDelete();
             $table->tinyInteger('status')->default(1);
             $table->longText('message')->nullable();
             
