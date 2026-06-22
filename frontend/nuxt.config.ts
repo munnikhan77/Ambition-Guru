@@ -109,7 +109,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
      public: {
       API_URL:
-        process.env.NUXT_PUBLIC_API_BASE_URL ||
+        process.env.API_BASE_URL ||
         "https://ag-college.sociair.xyz/api",
       // script: [{
       //   src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
