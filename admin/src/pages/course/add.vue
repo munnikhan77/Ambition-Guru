@@ -33,8 +33,8 @@ const route = useRoute();
 const router = useRouter();
 const $q = useQuasar();
 
-const routePath = 'course';
-const apiUrlPath = 'course';
+const routePath = 'admin/course';
+const apiUrlPath = 'admin/courses';
 const title = 'Course';
 const storeName = 'course';
 

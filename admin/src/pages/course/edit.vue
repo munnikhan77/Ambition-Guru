@@ -21,49 +21,46 @@
   ></CreateForm>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { useRoute, useRouter } from "vue-router";
-import { useQuasar } from "quasar";
+import { onMounted } from "vue";
+import { api } from 'boot/axios'
+
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue';
-import {api} from "boot/axios";
-import { useCourseStore } from 'stores/courseStore';
-import {createDynamicStore} from "src/stores/dynamicCrudStore";
-import {onMounted} from "vue";
+import { createDynamicStore } from "src/stores/dynamicCrudStore";
 
 const route = useRoute();
 const router = useRouter();
-const $q = useQuasar();
 
-const routePath = 'course';
-const apiUrlPath = 'course';
+const routePath = 'admin/courses';
+const apiUrlPath = 'admin/courses';
 const title = 'Course';
 const storeName = 'course';
 
-const dynamicStore = createDynamicStore(storeName,apiUrlPath);
-const dStore = dynamicStore()
-const store = useCourseStore();
+const dynamicStore = createDynamicStore(storeName, apiUrlPath);
+const dStore = dynamicStore();
 
-onMounted(()=>{
+const getDetail = () => {
+  api.get(`/${apiUrlPath}/${route.params.id}`).then((res: any) => {
+    if (res?.data?.data) {
+      processEdit(res?.data?.data)
+    } else {
+      console.log('Invalid response format')
+    }
+  })
+}
+
+const processEdit = (data: any) => {
+  dStore.formData = data
+}
+
+onMounted(() => {
   dStore.formData = {}
   getDetail()
 })
 
-
-const getDetail = () =>{
-  api.get(`/${apiUrlPath}/${route.params.id}`).then((res) => {
-    console.log('edit',res.data.data)
-    if (res?.data?.data){
-      processEdit(res?.data?.data)
-    }else{
-      console.log('Invalid response format')
-    }
-  });
-}
-
-const processEdit = (data) =>{
-  dStore.formData = data;
-}
-const goBack = () =>{
+const goBack = () => {
   router.back()
 }
 </script>
+

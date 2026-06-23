@@ -96,13 +96,13 @@ const menuList = computed<Menu[]>(() => [
   //   show: checkIfHasPermissions(['view-donations']),
   // },
 
-  {
-    title: 'Contact',
-    hugeIcon: 'Note01Icon',
-    routeName: 'ContactList',
-    routePath: '/contact',
-    show: checkIfHasPermissions(['view-contact-forms']),
-  },
+  // {
+  //   title: 'Contact',
+  //   hugeIcon: 'Note01Icon',
+  //   routeName: 'ContactList',
+  //   routePath: '/contact',
+  //   show: checkIfHasPermissions(['view-contact-forms']),
+  // },
     {
     title: 'Courses',
     hugeIcon: 'Note01Icon',

@@ -2,10 +2,6 @@
   <div class="tw-flex tw-flex-col tw-gap-4 tw-mt-4">
     <div class="P2-M tw-text-primary-700">Comment</div>
 
-    <div class="tw-h-[80px]" v-if="medias?.length">
-      <FilePickerPreview />
-    </div>
-
     <div class="tw-flex tw-gap-3 tw-items-center">
       <UiAvatar :name="user.name" :size="40" :image="user.photo" class="P3-M tw-text-primary" />
       <div class="tw-w-full tw-min-h-[50px]">
@@ -47,7 +43,6 @@ import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import UiAvatar from 'src/components/common/UiAvatar.vue'
 import UiButton from 'sociair-quasar-crud/src/templates/UiButton.vue'
-import FilePickerPreview from 'src/pages/chat/FilePickerPreview.vue'
 import { useActivityStore } from 'src/stores/activityStore'
 import { useGlobalStore } from 'src/stores/globalStore'
 import { useAuthStore } from 'src/stores/auth/authStore'

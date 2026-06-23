@@ -23,18 +23,18 @@ const course_routes: RouteRecordRaw[] = [
         name: 'CourseEdit',
         component: () => import('pages/course/edit.vue'),
       },
-    //   {
-    //     path: ':id',
-    //     name: 'InquiryDetail',
-    //     component: () => import('pages/inquiry/detail.vue'),
-    //     children: [
-    //       {
-    //         name: 'InquiryOverview',
-    //         path: '',
-    //         component: () => import('pages/inquiry/common/inquiryOverview.vue'),
-    //       },
-    //     ],
-    //   },
+      {
+        path: ':id',
+        name: 'CourseDetail',
+        component: () => import('pages/course/detail.vue'),
+        children: [
+          {
+            name: 'CourseOverview',
+            path: '',
+            component: () => import('pages/course/common/courseOverview.vue'),
+          },
+        ],
+      },
     ],
   },
 ]
