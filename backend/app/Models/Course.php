@@ -104,7 +104,7 @@ class  Course extends Model
                 'name' => 'status',
                 'label' => 'Status',
                 'align' => 'left',
-                'type' => 'text',
+                'type' => 'boolean',
                 'sortable' => false,  
             ]
         ];
