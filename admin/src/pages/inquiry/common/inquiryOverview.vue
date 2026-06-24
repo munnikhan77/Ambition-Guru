@@ -1,79 +1,41 @@
 <template>
-  <div :class="field?.field_type === 'textarea' ?  'tw-col-span-12' : 'tw-col-span-3'" v-for="field in fields" :key="field?.id" >
-    <UiLabelValueCard  :label="field?.name" :value="field?.value" v-if="!field?.field_type?.includes('upload')"/>
-<!--    <div v-else>-->
-<!--      <div >{{field?.name}}</div>-->
-<!--      <UiImage src="field" />-->
-<!--    </div>-->
+  <div class="tw-flex tw-flex-col tw-gap-6">
+    <div class="tw-grid tw-grid-cols-12 tw-gap-4 tw-mt-4">
+      <UiLabelValueCard class="tw-col-span-4" label="Full Name" :value="detail.full_name ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-4" label="Phone Number" :value="detail.phone_number ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-4" label="Course" :value="detail.course?.title ?? detail.course_title ?? '-'" />
+
+      <div class="tw-col-span-4 tw-flex tw-flex-col tw-py-3 tw-gap-1">
+        <p class="tw-text-gray-500">Status</p>
+        <q-badge
+          :color="detail.status ? 'positive' : 'negative'"
+          :label="detail.status ? 'Active' : 'Inactive'"
+          class="tw-w-fit tw-px-2 tw-py-1"
+        />
+      </div>
+
+      <div v-if="detail.message" class="tw-col-span-12 tw-flex tw-flex-col tw-py-3 tw-gap-1">
+        <p class="tw-text-gray-500">Message</p>
+        <p class="tw-text-gray-800 tw-text-sm tw-whitespace-pre-wrap">{{ detail.message }}</p>
+      </div>
+    </div>
   </div>
 </template>
+
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { api } from 'boot/axios'
-
+import { computed } from 'vue'
 import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard.vue'
+import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
-import type { DynamicFormField } from 'src/interfaces/setup/dynamic-form.interface'
-// import UiImage from 'components/common/UiImage.vue'
+const storeName = 'inquiry'
+const apiUrlPath = 'admin/inquiries'
 
-interface ExtendedDynamicFormField extends DynamicFormField {
-  value: any
-}
+const dynamicStore = createDynamicStore(storeName, apiUrlPath)
+const store = dynamicStore()
 
-const props = defineProps({
-  data: {
-    type: Object,
-    required: true,
-  },
-  moduleName: {
-    type: String,
-    required: true,
-  },
-})
-
-const apiUrl = 'admin/module-form-fields'
-
-
-const fields = ref<ExtendedDynamicFormField[]>()
-
-const getFields = async () => {
-  const filters = JSON.stringify({ module: props.moduleName })
-  const queryParams = new URLSearchParams()
-  queryParams.set('filters', filters)
-  queryParams.set('descending', 'false')
-
-  queryParams.set('sortBy', 'display_order')
-  try {
-    const res = await api.get(`${apiUrl}?${queryParams}`)
-
-    console.log('Fetched fields from API:', res.data.data)
-    console.log('Props data:', props.data)
-
-    if (res.data.data) {
-      const updatedFields = res.data.data.map((field: DynamicFormField) => {
-        const slug = field?.slug
-        const value = props.data?.[slug]
-
-        return {
-          ...field,
-          value,
-        }
-      })
-
-      fields.value = updatedFields.filter(
-        (field: ExtendedDynamicFormField) => field.value !== undefined && field.value !== null,
-      )
-
-      console.log('Mapped fields:', fields.value)
-    }
-  } catch (err) {
-    console.error('API error:', err)
-  }
-}
-onMounted(()=>{
-  getFields();
-})
+const detail: any = computed(() => store.detailData)
 </script>
-<style scoped lang="scss">
 
+<style scoped lang="scss">
 </style>

@@ -7,23 +7,17 @@
         delete_button: detail.delete_button ?? false,
         back_button: true,
       }"
-      backRoute="CourseList"
+      backRoute="InquiryList"
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
-      :title="$t(`${detail.title}`)"
+      :title="$t(`${detail.full_name}`)"
     />
 
     <UiDetailLayout :loading="isloading">
       <template #left>
         <div class="col-12">
-          <div class="tw-text-gray-500">Created By</div>
-          <div class="tw-flex tw-gap-2 q-mt-xs tw-items-center">
-            <UiAvatar
-              :name="detail?.created_by?.name || detail?.createdBy?.name"
-              :image="detail?.created_by?.photo || detail?.createdBy?.photo"
-              :size="20"
-            />
+          <div class="tw-flex   tw-items-center">
             <UserLabel :user="detail?.created_by || detail?.createdBy" />
           </div>
         </div>
@@ -32,7 +26,6 @@
           label="Created At"
           :value="detail?.created_at_parsed || detail?.created_at || '-'"
         />
-        <AddTagCard add-btn :model-type="detail?.module_name" />
       </template>
       <template #right>
         <div class="tw-flex tw-flex-col tw-gap-[16px]">
