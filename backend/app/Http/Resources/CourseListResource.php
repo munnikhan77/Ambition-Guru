@@ -12,6 +12,9 @@ class CourseListResource extends JsonResource
     {
         $model = new Course();
 
-        return ResourceHelper::makeResource($model, $this);
+        return array_merge(
+            ['id' => $this->id, 'slug' => $this->slug],
+            ResourceHelper::makeResource($model, $this)
+        );
     }
 }

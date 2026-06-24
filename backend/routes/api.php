@@ -28,4 +28,6 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
 Route::prefix('site')->group(function () {
     Route::post('inquiries', [InquiryController::class, 'store']);
     Route::get('courses',[CourseController::class,'index']);
+    Route::get('course/{slug}',[CourseController::class, 'getDetails']);
+
 });
