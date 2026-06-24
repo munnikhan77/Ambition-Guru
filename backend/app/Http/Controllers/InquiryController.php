@@ -13,6 +13,8 @@ use YajTech\Crud\Helper\ApiResponse;
 
 class InquiryController extends CrudController
 {
+    public array $withAll = ['course'];
+
     public function __construct()
     {
         parent::__construct(

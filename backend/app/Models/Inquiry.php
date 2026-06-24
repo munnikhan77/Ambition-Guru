@@ -161,6 +161,6 @@ class  Inquiry extends Model
     ];
 
     public function course(){
-        return $this->hasOne(Course::class, 'id');
+        return $this->belongsTo(Course::class, 'course_id');
     }
 }

@@ -195,56 +195,41 @@ class  Course extends Model
             [
                 'name' => 'skills_gained',
                 'label' => 'Skills Gained',
-                'type' => 'text',
+                'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-6',
-                ],
-                'rules' => [
-                    'required' => false,
                 ],
             ],
             [
                 'name' => 'career_opportunities',
                 'label' => 'Career Opportunities',
-                'type' => 'text',
+                'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-6',
-                ],
-                'rules' => [
-                    'required' => false,
                 ],
             ],
             [
                 'name' => 'learning_approach',
-                'label' => 'Learning Approach ',
-                'type' => 'text',
+                'label' => 'Learning Approach',
+                'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-6',
-                ],
-                'rules' => [
-                    'required' => false,
                 ],
             ],
             [
                 'name' => 'industry_demand',
                 'label' => 'Industry Demand',
-                'type' => 'text',
+                'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-6',
-                ],
-                'rules' => [
-                    'required' => false,
                 ],
             ],
             [
                 'name' => 'contents',
-                'label' => 'contents',
-                'type' => 'text',
+                'label' => 'Contents',
+                'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-6',
-                ],
-                'rules' => [
-                    'required' => false,
                 ],
             ],
             [
