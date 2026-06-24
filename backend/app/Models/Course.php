@@ -19,11 +19,11 @@ class  Course extends Model
         parent::boot();
 
         static::creating(function ($course) {
-            $course->slug = Str::slug($course->title);
+            $course->slug = Str::slug($course->abbreviation);
         });
 
         static::updating(function ($course) {
-            $course->slug = Str::slug($course->title);
+            $course->slug = Str::slug($course->abbreviation);
         });
     }
 
@@ -149,7 +149,7 @@ class  Course extends Model
             [
                 'name' => 'degree_level',
                 'label' => 'Degree Level',
-                'type' => 'number',
+                'type' => 'text',
                 'wrapper' => [
                     'class' => 'col-6',
                 ],
@@ -296,7 +296,7 @@ class  Course extends Model
         'career_opportunities' => 'json',
         'learning_approach' => 'json',
         'industry_demand' => 'json',
-        'contents' => 'json',
+        'contents' => 'array',
         'status' => 'boolean',
     ];
 

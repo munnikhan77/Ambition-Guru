@@ -20,7 +20,7 @@ class InquiryListResource extends JsonResource
             'email'=>$this->email,
             'phone_number'=>$this->phone_number,
             // 'course'=> $this->course,
-            'course_title'=>$this->course?->title,
+            'course_title'=>$this->course?->abbreviation,
         ];
 
     }
