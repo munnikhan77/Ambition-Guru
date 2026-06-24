@@ -4,7 +4,7 @@
       <UiLabelValueCard class="tw-col-span-4" label="Full Name" :value="detail.full_name ?? '-'" />
       <UiLabelValueCard class="tw-col-span-4" label="Email" :value="detail.email ?? '-'" />
       <UiLabelValueCard class="tw-col-span-4" label="Phone Number" :value="detail.phone_number ?? '-'" />
-      <UiLabelValueCard class="tw-col-span-4" label="Course" :value="detail.course?.title ?? detail.course_title ?? '-'" />
+      <UiLabelValueCard class="tw-col-span-4" label="Course" :value="detail.course?.abbreviation ?? detail.abbreviation ?? '-'" />
 
       <div class="tw-col-span-4 tw-flex tw-flex-col tw-py-3 tw-gap-1">
         <p class="tw-text-gray-500">Status</p>

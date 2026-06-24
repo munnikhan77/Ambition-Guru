@@ -1,4 +1,6 @@
 <template>
+  <div>
+
   <div class="flex q-pa-md tw-gap-3 tw-items-center tw-justify-between">
     <div class="flex tw-gap-3 tw-items-center">
       <q-btn
@@ -56,14 +58,32 @@
     </template>
 
     <template #contents>
-      <UiChipInput
-        label="Contents (press Enter or click + to add)"
-        :model-value="Array.isArray(dStore.formData.contents) ? dStore.formData.contents : []"
-        @update:model-value="dStore.formData.contents = $event"
-        outlined
-      />
+
+
+   <UiChipInput
+  label="Contents (press Enter or click + to add)"
+  :model-value="
+    Array.isArray(dStore.formData.contents)
+      ? dStore.formData.contents.map(item =>
+          typeof item === 'string'
+            ? item
+            : item.description
+        )
+      : []
+  "
+  @update:model-value="
+    dStore.formData.contents = $event.map(item => ({
+      title: '',
+      image: '',
+      description: item
+    }))
+  "
+  outlined
+/>
     </template>
   </CreateForm>
+  </div>
+
 </template>
 
 <script setup>
