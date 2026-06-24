@@ -219,12 +219,14 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "#imports";
+import { useNuxtApp } from "#app";
 
 const route = useRoute();
 
 const showMobileMenu = ref(false);
 const scrolled = ref(false);
 const showCoursesDropdown = ref(false);
+const {$api} = useNuxtApp()
 const expandedMobileDropdown = ref<string | null>(null);
 
 // scroll handler
@@ -278,10 +280,32 @@ const navItems = [
   { label: "Blog", to: "/blogs" },
 ];
 
-const coursesDropdownItems = [
-  { label: "B.Sc.CSIT", to: "/programs/bsc-csit" },
-  { label: "BCA", to: "/programs/bca" },
-  { label: "BBA", to: "/programs/bba" },
-  { label: "MBA", to: "/programs/mba" }
-];
+const coursesDropdownItems = ref([]);
+
+// const coursesDropdownItems = ref([
+//   { label: "B.Sc.CSIT", to: "/programs/bsc-csit" },
+//   { label: "BCA", to: "/programs/bca" },
+//   { label: "BBA", to: "/programs/bba" },
+//   { label: "MBA", to: "/programs/mba" }
+// ];
+
+const fetchCoursesDropdown = async() =>{
+  try{
+    const res = await $api.get('site/courses')
+    console.log('res',res)
+    coursesDropdownItems.value = res.data.data.map(course => ({
+      label: course.abbreviation,
+      to: `/programs/${course.slug}`
+    }))
+    console.log('console',coursesDropdownItems)
+  }
+  catch(err){
+    console.error("Fetch ")
+
+  }
+}
+onMounted(async() =>{
+await fetchCoursesDropdown()
+
+})
 </script>

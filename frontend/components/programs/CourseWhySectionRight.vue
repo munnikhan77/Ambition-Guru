@@ -62,7 +62,7 @@ const props = withDefaults(
   {
     title: "Why B.Sc.CSIT Course in Nepal?",
     paragraphs: () => [
-      "The B.Sc.CSIT program in Nepal is designed for students who have completed their +2 levels or A-levels with a strong background in science and mathematics and who want to pursue a career in the IT field."
+      ""
     ],
     image: "/phone.png",
     imageAlt: ""

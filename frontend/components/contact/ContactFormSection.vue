@@ -109,7 +109,8 @@
                   :key="course.id"
                   :value="course.id"
                 >
-                  {{ course.title }}
+                {{ course.abbreviation }}
+                  <!-- {{ course.title }} -->
                 </option>
               </select>
               <!-- Custom Dropdown Down Chevron -->
