@@ -18,23 +18,23 @@ const inquiry_routes: RouteRecordRaw[] = [
         name: 'InquiryAdd',
         component: () => import('pages/inquiry/add.vue'),
       },
+      // {
+      //   path: ':id/edit',
+      //   name: 'InquiryEdit',
+      //   component: () => import('pages/inquiry/edit.vue'),
+      // },
       {
-        path: ':id/edit',
-        name: 'InquiryEdit',
-        component: () => import('pages/inquiry/edit.vue'),
+        path: ':id',
+        name: 'InquiryDetail',
+        component: () => import('pages/inquiry/detail.vue'),
+        children: [
+          {
+            name: 'InquiryOverview',
+            path: '',
+            component: () => import('pages/inquiry/common/inquiryOverview.vue'),
+          },
+        ],
       },
-    //   {
-    //     path: ':id',
-    //     name: 'InquiryDetail',
-    //     component: () => import('pages/inquiry/detail.vue'),
-    //     children: [
-    //       {
-    //         name: 'InquiryOverview',
-    //         path: '',
-    //         component: () => import('pages/inquiry/common/inquiryOverview.vue'),
-    //       },
-    //     ],
-    //   },
     ],
   },
 ]

@@ -2,7 +2,7 @@
   <div class="tw-w-screen tw-h-screen">
     <header class="tw-h-[77px] tw-flex tw-items-center tw-justify-between tw-px-2 tw-mx-2">
       <a href="/">
-        <img :src="SociairLogo" alt="Sociair Logo" class="tw-h-10 tw-w-[158.4px]" />
+        <img :src="Logo" alt="Logo" class="tw-h-10" />
       </a>
     </header>
 
@@ -10,12 +10,6 @@
       class="tw-flex tw-flex-col tw-items-center tw-justify-center tw-w-full tw-mx-auto tw-px-4 tw-bg-white tw-mt-2"
       style="height: calc(100vh - 85px); max-width: 672px"
     >
-      <img
-        :src="UfoImage"
-        alt="UFO Graphic"
-        class="tw-object-contain tw-w-[200px] sm:tw-w-[280px] md:tw-w-[360px] tw-h-auto"
-      />
-
       <div class="tw-flex tw-flex-col tw-items-center tw-gap-4 tw-w-full tw-mt-6">
         <h1 class="H2 tw-text-primary-700 tw-text-center">Looks like you're lost</h1>
         <p
@@ -37,6 +31,5 @@
 </template>
 
 <script setup lang="ts">
-import SociairLogo from 'src/assets/svgs/sociair.svg'
-import UfoImage from 'src/assets/svgs/ufo.svg'
+import Logo from 'src/assets/images/ag-college.png'
 </script>

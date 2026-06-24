@@ -34,8 +34,8 @@ const route = useRoute();
 const router = useRouter();
 const $q = useQuasar();
 
-const routePath = 'inquiry';
-const apiUrlPath = 'inquiry';
+const routePath = 'admin/inquiries';
+const apiUrlPath = 'admin/inquiries';
 const title = 'Inquiry';
 const storeName = 'inquiry';
 
