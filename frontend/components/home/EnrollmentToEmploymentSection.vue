@@ -22,7 +22,7 @@ const testimonialsData = [
     location: "Kathmandu, Nepal",
     course: "B.Ed. — English Education",
     year: "Batch of 2022",
-    text: "My experience at Ambition Guru is great and memorable. The mentors at Ambition Guru helped us enhance my academic and interpersonal skills. I am thankful to the Training & Placement Cell for connecting us with the right opportunities and guiding us throughout the journey. The campus culture, faculty support, and practical exposure truly shaped my career path.",
+    text: "Ambition Guru provided me with an excellent learning environment where I was able to strengthen both my teaching skills and confidence. The mentors were always supportive and encouraged continuous growth. The practical training sessions and guidance from experienced faculty played a significant role in shaping my career as an English mentor.",
     avatar: nancyAvatar
   },
   {
@@ -32,7 +32,7 @@ const testimonialsData = [
     location: "Kathmandu, Nepal",
     course: "B.Tech — Computer Science & Engineering",
     year: "Batch of 2023",
-    text: "My experience at Ambition Guru is great and memorable. The mentors at Ambition Guru helped us enhance my academic and interpersonal skills. I am thankful to the Training & Placement Cell for providing me with real-world projects and internship opportunities. The diverse learning environment and hands-on labs prepared me well for the tech industry.",
+    text: "My journey at Ambition Guru was truly rewarding. The institution offered hands-on learning experiences, real-world projects, and continuous mentorship. The technical workshops and collaborative environment helped me develop the practical skills required to succeed in the software industry.",
     avatar: sonitAvatar
   },
   {
@@ -42,7 +42,7 @@ const testimonialsData = [
     location: "Kathmandu, Nepal",
     course: "M.A. — Mass Communication",
     year: "Batch of 2021",
-    text: "My experience at Ambition Guru is great and memorable. The mentors at Ambition Guru helped us enhance my academic and interpersonal skills. I am thankful to the Training & Placement Cell for the structured career guidance and industry exposure. The workshops, guest lectures, and internship placements gave me a competitive edge in content creation.",
+    text: "Studying at Ambition Guru was an inspiring experience. The faculty members encouraged creativity, critical thinking, and effective communication. Through workshops, presentations, and industry interactions, I gained valuable insights that have greatly contributed to my career in academic content creation.",
     avatar: mabinaAvatar
   }
 ];

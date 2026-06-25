@@ -85,18 +85,54 @@
             </p>
           </div>
 
+          <!-- Success State -->
+          <div
+            v-if="submitted"
+            class="flex flex-col items-center justify-center gap-5 py-10 animate-fade-in"
+          >
+            <div class="w-16 h-16 rounded-full bg-[#e6f7ee] flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div class="text-center flex flex-col gap-2">
+              <h3 class="text-[20px] font-black text-[#1c2230]">Application Submitted!</h3>
+              <p class="text-[13.5px] font-medium text-gray-400 leading-relaxed max-w-[320px]">
+                Thank you! Our team will reach out to you shortly to discuss the next steps.
+              </p>
+            </div>
+            <button
+              @click="submitted = false; form = { full_name: '', email: '', phone_number: '', course_id: '' }"
+              class="mt-2 text-[13px] font-bold text-[#0088ff] hover:underline"
+            >
+              Submit another application
+            </button>
+          </div>
+
           <!-- Application Form -->
-          <form @submit.prevent="handleSubmit" class="flex flex-col gap-5">
+          <form v-else @submit.prevent="handleSubmit" class="flex flex-col gap-5">
             <!-- Full Name -->
             <div class="flex flex-col gap-2">
               <label class="text-[13px] font-bold text-[#1c2230] uppercase tracking-wide select-none">
                 Full Name
               </label>
-              <input 
-                type="text" 
-                v-model="form.name" 
+              <input
+                type="text"
+                v-model="form.full_name"
                 required
                 placeholder="Enter your full name"
+                class="w-full border border-gray-200 rounded-[8px] px-4 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors"
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label class="text-[13px] font-bold text-[#1c2230] uppercase tracking-wide select-none">
+                Email
+              </label>
+              <input
+                type="email"
+                v-model="form.email"
+                required
+                placeholder="Enter your email"
                 class="w-full border border-gray-200 rounded-[8px] px-4 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors"
               />
             </div>
@@ -106,9 +142,9 @@
               <label class="text-[13px] font-bold text-[#1c2230] uppercase tracking-wide select-none">
                 Mobile Number
               </label>
-              <input 
-                type="tel" 
-                v-model="form.phone" 
+              <input
+                type="tel"
+                v-model="form.phone_number"
                 required
                 placeholder="Enter your mobile number"
                 class="w-full border border-gray-200 rounded-[8px] px-4 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors"
@@ -121,16 +157,15 @@
                 Interested Course
               </label>
               <div class="relative w-full">
-                <select 
-                  v-model="form.course" 
+                <select
+                  v-model="form.course_id"
                   required
                   class="w-full border border-gray-200 rounded-[8px] pl-4 pr-10 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors appearance-none"
                 >
                   <option value="" disabled>Select Interested Course</option>
-                  <option value="bsc-csit">B.Sc.CSIT (Information Technology)</option>
-                  <option value="bca">BCA (Computer Applications)</option>
-                  <option value="bba">BBA (Business Administration)</option>
-                  <option value="mba">MBA (Master of Business Administration)</option>
+                  <option v-for="course in courseDetail" :key="course.id" :value="course.id">
+                    {{ course.abbreviation }}
+                  </option>
                 </select>
                 <div class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -140,13 +175,16 @@
               </div>
             </div>
 
-            <!-- Submit Inquiry Button -->
-            <button 
+            <!-- Error message -->
+            <p v-if="errorMsg" class="text-[12.5px] font-semibold text-red-500">{{ errorMsg }}</p>
+
+            <!-- Submit Button -->
+            <button
               type="submit"
               :disabled="loading"
               class="w-full bg-[#374151] hover:bg-[#1f2937] text-white text-[13.5px] font-bold py-3.5 rounded-[8px] active:scale-[0.98] transition-all duration-200 shadow-sm flex items-center justify-center gap-2 mt-2 disabled:opacity-50 disabled:pointer-events-none"
             >
-              <span v-if="!loading">Submit</span>
+              <span v-if="!loading">Submit Application</span>
               <span v-else class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
             </button>
           </form>
@@ -160,38 +198,48 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref,onMounted } from "vue";
 import { useHead, useRouter } from "#imports";
+import { useNuxtApp } from "#imports";
+const {$api} = useNuxtApp()
 
 const router = useRouter();
+const courseDetail = ref()
 
 const form = ref({
-  name: "",
-  phone: "",
-  course: ""
+  full_name: "",
+  email: "",
+  phone_number: "",
+  course_id: ""
 });
 
 const loading = ref(false);
+const submitted = ref(false);
+const errorMsg = ref('');
 
 const handleSubmit = async () => {
   loading.value = true;
-  
-  // Dynamic local storage save or mock backend trigger
-  setTimeout(() => {
+  errorMsg.value = '';
+  try {
+    await $api.post('site/form', form.value)
+    submitted.value = true;
+  } catch (err) {
+    errorMsg.value = 'Something went wrong. Please try again.';
+  } finally {
     loading.value = false;
-    
-    // Reset form
-    form.value = {
-      name: "",
-      phone: "",
-      course: ""
-    };
-    
-    // Elegant routing feedback
-    alert("Application successfully submitted! We will contact you soon.");
-    router.push("/");
-  }, 1000);
-};
+  }
+}
+
+const fetchCourse = async () =>{
+try{
+  const res = await $api.get('site/courses')
+  courseDetail.value = res.data.data
+  console.log('loggg',courseDetail.value)
+
+}catch(err){
+  console.log('lof=g')
+}
+}
 
 useHead({
   title: "Apply Now | Ambition Guru College",
@@ -202,4 +250,8 @@ useHead({
     }
   ]
 });
+
+onMounted(() => {
+  fetchCourse()
+})
 </script>
