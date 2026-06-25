@@ -110,6 +110,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/courses',
     show: true,
   },
+      {
+    title: 'Form',
+    hugeIcon: 'Note01Icon',
+    routeName: 'ApplicationFormList',
+    routePath: '/admin/application',
+    show: true,
+  },
   // {
   //   title: 'Website',
   //   hugeIcon: 'WebDesign02Icon',

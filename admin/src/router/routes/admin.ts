@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router'
 import blog_routes from './blog-routes'
 import inquiry_routes from './inquiry-routes'
 import course_routes from './course-routes'
+import application_routes from './application-form-routes'
 
 
 const admin_routes: RouteRecordRaw[] = [
@@ -14,6 +15,7 @@ const admin_routes: RouteRecordRaw[] = [
     children: [
       ...blog_routes,
       ...course_routes,
+      ...application_routes,
       ...inquiry_routes,
     ],
   },
