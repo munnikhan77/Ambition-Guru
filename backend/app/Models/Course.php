@@ -50,7 +50,6 @@ class  Course extends Model
                 'align' => 'left',
                 'type' => 'text',
                 'sortable' => false,
-
             ],
             [
                 'name' => 'university',
@@ -58,23 +57,6 @@ class  Course extends Model
                 'align' => 'left',
                 'type' => 'text',
                 'sortable' => false,
-
-            ],
-            [
-                'name' => 'degree_level',
-                'label' => 'Degree Level',
-                'align' => 'left',
-                'type' => 'number',
-                'sortable' => false,
-
-            ],
-            [
-                'name' => 'semesters_count',
-                'label' => 'Semesters Count',
-                'align' => 'left',
-                'type' => 'text',
-                'sortable' => false,
-
             ],
             [
                 'name' => 'field',
@@ -82,31 +64,14 @@ class  Course extends Model
                 'align' => 'left',
                 'type' => 'text',
                 'sortable' => false,
-
-            ],
-            [
-                'name' => 'duration_year',
-                'label' => 'Duration Year',
-                'align' => 'left',
-                'type' => 'number',
-                'sortable' => false,
-
-            ],
-            [
-                'name' => 'duration_year',
-                'label' => 'Duration Year',
-                'align' => 'left',
-                'type' => 'text',
-                'sortable' => false,
-
             ],
             [
                 'name' => 'status',
                 'label' => 'Status',
                 'align' => 'left',
                 'type' => 'boolean',
-                'sortable' => false,  
-            ]
+                'sortable' => false,
+            ],
         ];
     }
 
@@ -121,7 +86,7 @@ class  Course extends Model
                     'class' => 'col-6',
                 ],
                 'rules' => [
-                    'required' => false,
+                    'required' => true,
                 ],
             ],
             [
@@ -132,7 +97,7 @@ class  Course extends Model
                     'class' => 'col-6',
                 ],
                 'rules' => [
-                    'required' => false,
+                    'required' => true,
                 ],
             ],
             [
@@ -143,7 +108,7 @@ class  Course extends Model
                     'class' => 'col-6',
                 ],
                 'rules' => [
-                    'required' => false,
+                    'required' => true,
                 ],
             ],
             [
@@ -189,7 +154,7 @@ class  Course extends Model
                     'class' => 'col-6',
                 ],
                 'rules' => [
-                    'required' => false,
+                    'required' => true,
                 ],
             ],
             [
