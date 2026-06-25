@@ -11,6 +11,17 @@ class CourseUpdateRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            // Cast string "true"/"false" from the frontend toggle to real booleans
+            'status'          => filter_var($this->status, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+            // Treat empty string as null for integer fields
+            'duration_year'   => $this->duration_year   !== '' ? $this->duration_year   : null,
+            'semesters_count' => $this->semesters_count !== '' ? $this->semesters_count : null,
+        ]);
+    }
+
     public function rules(): array
     {
         return [

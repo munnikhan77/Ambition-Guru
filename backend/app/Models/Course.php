@@ -194,7 +194,7 @@ class  Course extends Model
                 'label' => 'Contents',
                 'type' => 'slot',
                 'wrapper' => [
-                    'class' => 'col-6',
+                    'class' => 'col-12',
                 ],
             ],
             [

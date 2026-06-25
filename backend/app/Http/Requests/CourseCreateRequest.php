@@ -13,6 +13,15 @@ class CourseCreateRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'status'          => filter_var($this->status, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+            'duration_year'   => $this->duration_year   !== '' ? $this->duration_year   : null,
+            'semesters_count' => $this->semesters_count !== '' ? $this->semesters_count : null,
+        ]);
+    }
+
     public function rules(): array
     {
         return [
