@@ -59,13 +59,12 @@
 
       <template #contents>
         <div class="tw-flex tw-flex-col tw-gap-3">
-          <q-input
+          <!-- <q-input
             v-if="contentsList.length === 0"
             label="Contents"
             outlined
             readonly
-            placeholder="No contents added yet"
-          />
+          /> -->
 
           <div
             v-for="(item, index) in contentsList"

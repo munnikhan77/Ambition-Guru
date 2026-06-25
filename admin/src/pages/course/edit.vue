@@ -1,7 +1,8 @@
 <template>
-  <div class="flex q-pa-md tw-gap-3 tw-items-center tw-justify-between">
-    <div class="flex tw-gap-3 tw-items-center">
-      <q-btn
+  <div>
+    <div class="flex q-pa-md tw-gap-3 tw-items-center tw-justify-between">
+      <div class="flex tw-gap-3 tw-items-center">
+        <q-btn
         @click="goBack()"
         color="grey-3"
         unelevated
@@ -9,7 +10,7 @@
         round
         icon="mdi-arrow-left"
       ></q-btn>
-      <h6 class="tw-text-2xl">Edit {{ title }}</h6>
+      <h6 class="tw-text-2xl"> {{ dStore.formData.title }}</h6>
     </div>
   </div>
   <CreateForm
@@ -55,20 +56,66 @@
       />
     </template>
 
-    <template #contents>
-      <UiChipInput
-        label="Contents (press Enter or click + to add)"
-        :model-value="Array.isArray(dStore.formData.contents) ? dStore.formData.contents : []"
-        @update:model-value="dStore.formData.contents = $event"
-        outlined
-      />
-    </template>
+
+      <template #contents>
+        <div class="tw-flex tw-flex-col tw-gap-3">
+          <!-- <q-input
+            v-if="contentsList.length === 0"
+            label="Contents"
+            outlined
+            readonly
+          /> -->
+
+          <div
+            v-for="(item, index) in contentsList"
+            :key="index"
+            class="tw-flex tw-gap-3 tw-items-start"
+          >
+            <q-input
+              v-model="item.title"
+              label="Title"
+              outlined
+              dense
+              class="tw-flex-1"
+            />
+            <q-input
+              v-model="item.description"
+              label="Description"
+              outlined
+              dense
+              type="textarea"
+              autogrow
+              class="tw-flex-1"
+            />
+            <q-btn
+              @click="removeContent(index)"
+              color="negative"
+              unelevated
+              round
+              dense
+              icon="mdi-delete"
+              class="tw-mt-1"
+            />
+          </div>
+
+          <div v-if="contentsList.length < 2">
+            <q-btn
+              @click="addContent"
+              color="primary"
+              unelevated
+              icon="mdi-plus"
+              label="Add Content"
+            />
+          </div>
+        </div>
+      </template>
   </CreateForm>
+</div>
 </template>
 
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import { onMounted } from 'vue'
+import { onMounted , computed } from 'vue'
 import { api } from 'boot/axios'
 
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
@@ -108,15 +155,29 @@ const processEdit = (data: any) => {
       }
     }
   })
-  dStore.formData = data
+  dStore.formData = { status: 1, ...data }
 }
 
 onMounted(() => {
-  dStore.formData = {}
+  dStore.formData = { status: 1 }
   getDetail()
 })
 
 const goBack = () => {
   router.back()
+}
+
+const contentsList = computed(() =>
+  Array.isArray(dStore.formData.contents) ? dStore.formData.contents : []
+)
+const removeContent = (index) => {
+  dStore.formData.contents.splice(index, 1)
+}
+
+const addContent = () => {
+  if (!Array.isArray(dStore.formData.contents)) {
+    dStore.formData.contents = []
+  }
+  dStore.formData.contents.push({ title: null, description: null })
 }
 </script>

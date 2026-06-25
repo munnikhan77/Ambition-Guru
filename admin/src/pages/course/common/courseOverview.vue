@@ -59,11 +59,16 @@
       </ul>
     </div>
 
-    <div v-if="jsonList(detail.contents).length" class="tw-flex tw-flex-col tw-gap-2">
+    <div v-if="contentsList.length" class="tw-flex tw-flex-col tw-gap-3">
       <p class="tw-text-gray-500 tw-font-medium">Contents</p>
-      <ul class="tw-list-disc tw-pl-5 tw-text-gray-700 tw-text-sm tw-space-y-1">
-        <li v-for="(item, i) in jsonList(detail.contents)" :key="i">{{ item }}</li>
-      </ul>
+      <div
+        v-for="(item, i) in contentsList"
+        :key="i"
+        class="tw-flex tw-flex-col tw-gap-1 tw-border tw-border-gray-200 tw-rounded tw-p-3"
+      >
+        <p class="tw-font-medium tw-text-gray-800 tw-text-sm">{{ item.title }}</p>
+        <p class="tw-text-gray-600 tw-text-sm">{{ item.description }}</p>
+      </div>
     </div>
   </div>
 </template>
@@ -81,6 +86,10 @@ const store = dynamicStore()
 
 const detail: any = computed(() => store.detailData)
 
+
+const contentsList = computed(() =>
+  Array.isArray(detail.value?.contents) ? detail.value.contents : []
+)
 
 const jsonList = (value: any): string[] => {
   if (!value) return []
