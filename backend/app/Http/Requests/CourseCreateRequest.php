@@ -13,10 +13,32 @@ class CourseCreateRequest extends FormRequest
         return true;
     }
 
-    public function rules()
+    protected function prepareForValidation(): void
     {
-         $model = new Course();
+        $this->merge([
+            'status'          => filter_var($this->status, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE),
+            'duration_year'   => $this->duration_year   !== '' ? $this->duration_year   : null,
+            'semesters_count' => $this->semesters_count !== '' ? $this->semesters_count : null,
+        ]);
+    }
 
-         return RequestValidationHelper::makeRules($model, 'create');
+    public function rules(): array
+    {
+        return [
+            'title'               => 'required|string|max:255',
+            'abbreviation'        => 'required|string|max:255',
+            'university'          => 'required|string|max:255',
+            'field'               => 'required|string|max:255',
+            // optional fields
+            'degree_level'        => 'nullable|string|max:50',
+            'duration_year'       => 'nullable|integer',
+            'semesters_count'     => 'nullable|integer',
+            'skills_gained'       => 'nullable|array',
+            'career_opportunities'=> 'nullable|array',
+            'learning_approach'   => 'nullable|array',
+            'industry_demand'     => 'nullable|array',
+            'contents'            => 'nullable|array',
+            'status'              => 'nullable|boolean',
+        ];
     }
 }

@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\ApplicationFormController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\InquiryController;
+use App\Models\ApplicationForm;
 use Illuminate\Support\Facades\Route;
 use YajTech\Crud\Helper\CrudRoute;
 
@@ -23,11 +25,14 @@ Route::prefix('auth')->group(function () {
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
     CrudRoute::generateRoutes('courses', CourseController:: class);
+    CrudRoute::generateRoutes('form', ApplicationFormController::class);
 });
 
 Route::prefix('site')->group(function () {
     Route::post('inquiries', [InquiryController::class, 'store']);
     Route::get('courses',[CourseController::class,'index']);
     Route::get('course/{slug}',[CourseController::class, 'getDetails']);
+    Route::post('form',[ApplicationFormController::class, 'store']);
+
 
 });
