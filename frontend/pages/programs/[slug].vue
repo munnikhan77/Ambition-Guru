@@ -9,20 +9,10 @@
     :description="courseData.hero.description"
     :imageSrc="courseData.hero.imageSrc"
     />
-    
-    <!-- Section 2: Overview (Image Left, Copywriting Right) -->
-    <CourseWhySectionLeft 
-    :title="courseData.overview.title"
-    :paragraphs="courseData.overview.paragraphs"
-      :image="courseData.overview.image"
-    />
-    
-    <!-- Section 3: Why Course In Nepal (Copywriting Left, Image Right) -->
-    <CourseWhySectionRight 
-    :title="courseData.why.title"
-    :paragraphs="courseData.why.paragraphs"
-    :image="courseData.why.image"
-    />
+
+    <!-- Content sections: even index = image left, odd index = image right -->
+    <CourseContentSections :sections="courseData.sections" />
+
     <CourseSpecsSection :program-slug="slug" />
   </div>
 
@@ -32,8 +22,7 @@
 import { computed, onMounted, onUnmounted } from "vue";
 import { useRoute } from "#imports";
 import CourseHero from "~/components/programs/CourseHero.vue";
-import CourseWhySectionLeft from "~/components/programs/CourseWhySectionLeft.vue";
-import CourseWhySectionRight from "~/components/programs/CourseWhySectionRight.vue";
+import CourseContentSections from "~/components/programs/CourseContentSections.vue";
 import CourseSpecsSection from "~/components/programs/CourseSpecsSection.vue";
 import lifeImageOne from "~/assets/img/AG.png";
 import lifeImageTwo from "~/assets/img/AGimage.png";
@@ -44,9 +33,14 @@ const courseStore = useCourseStore();
 
 const slug = computed(() => route.params.slug as string);
 
+// Fallback images per index for when a content item has no image
+const fallbackImages = [lifeImageOne, lifeImageTwo, lifeImageOne, lifeImageTwo];
+
 const courseData = computed(() => {
   const c = courseStore.raw;
   if (!c) return null;
+
+  const contents: any[] = Array.isArray(c.contents) ? c.contents : [];
 
   return {
     raw: c,
@@ -61,20 +55,12 @@ const courseData = computed(() => {
       ].filter(Boolean).join(" · "),
       imageSrc: c.image ?? "/BSc Computer Science & Information Technology - Girl Image.png",
     },
-    overview: {
-      title: `Why ${c.abbreviation ?? c.title} Course in Nepal?`,
-      paragraphs: c.contents?.[0]
-        ? [typeof c.contents[0] === "string" ? c.contents[0] : c.contents[0].description]
-        : [],
-      image: c.overview_image ?? lifeImageOne,
-    },
-    why: {
-      title: `Why Choose ${c.abbreviation ?? c.title} in Nepal?`,
-      paragraphs: c.contents?.[1]
-        ? [typeof c.contents[1] === "string" ? c.contents[1] : c.contents[1].description]
-        : [],
-      image: c.why_image ?? lifeImageTwo,
-    },
+    // Build sections array from c.contents — each item becomes one alternating section
+    sections: contents.map((item: any, i: number) => ({
+      title: typeof item === "string" ? "" : (item.title ?? ""),
+      paragraphs: [typeof item === "string" ? item : (item.description ?? "")].filter(Boolean),
+      image: (typeof item === "object" && item.image) ? item.image : fallbackImages[i % fallbackImages.length],
+    })),
   };
 });
 
