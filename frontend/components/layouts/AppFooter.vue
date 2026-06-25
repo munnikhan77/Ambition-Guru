@@ -247,6 +247,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from "vue";
+import { useNuxtApp } from "#app";
 
 import instagram from "assets/img/insta.png";
 import facebook from "assets/img/facebook.png";
@@ -263,7 +264,23 @@ const openMap = () => {
 const siteDescription =
   "Ambition Guru is a learning platform offering courses, exam preparation, books, and resources for personal and academic growth.";
 
-const footerNavItems = [
+const programs = ref<{ label: string; to: string }[]>([])
+
+const { $api } = useNuxtApp() as any
+
+const fetchPrograms = async () => {
+  try {
+    const res = await $api.get('site/courses')
+    programs.value = res.data.data.map((course: any) => ({
+      label: course.abbreviation,
+      to: `/programs/${course.slug}`,
+    }))
+  } catch (err) {
+    console.error('Footer courses fetch error:', err)
+  }
+}
+
+const footerNavItems = computed(() => [
   {
     key: "organization",
     title: "Organization",
@@ -277,14 +294,9 @@ const footerNavItems = [
   {
     key: "programs",
     title: "Programs",
-    modules: [
-      { label: "B.SC.CSIT", to: "/programs/bsc-csit" },
-      { label: "BCA", to: "/programs/bca" },
-      { label: "BBA", to: "/programs/bba" },
-      { label: "MBA", to: "/programs/mba" },
-    ],
+    modules: programs.value,
   },
-];
+]);
 
 // ─── Legal Links ────────────────────────────────────────
 // const legalLinks = [
@@ -357,6 +369,7 @@ const handleScroll = () => {
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll);
+  fetchPrograms();
 });
 
 onUnmounted(() => {
