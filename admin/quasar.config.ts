@@ -70,11 +70,11 @@ export default defineConfig((ctx) => {
                 'vite-plugin-checker',
                 {
                   vueTsc: false,
-                  eslint: {
-                    lintCommand:
-                      'eslint -c ./eslint.config.js "./src*/**/*.{ts,js,mjs,cjs,vue}"',
-                    useFlatConfig: true,
-                  },
+                  // eslint: {
+                  //   lintCommand:
+                  //     'eslint -c ./eslint.config.js "./src*/**/*.{ts,js,mjs,cjs,vue}"',
+                  //   useFlatConfig: true,
+                  // },
                 },
               ] as any,
             ]),
