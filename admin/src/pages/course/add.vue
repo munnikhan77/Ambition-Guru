@@ -87,7 +87,7 @@
               autogrow
               class="tw-flex-1"
             />
-            <!-- <UiFilePicker v-model="item.media" api-path="master/medias" :multipleSelection="false" /> -->
+            <UiFilePicker v-model="item.media" api-path="master/medias" :multipleSelection="false" />
             <q-btn
               @click="removeContent(index)"
               color="negative"
