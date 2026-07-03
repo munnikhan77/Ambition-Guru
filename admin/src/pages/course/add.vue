@@ -75,6 +75,8 @@
               v-model="item.title"
               label="Title"
               outlined
+              :rules="['required']"
+              required
               dense
               class="tw-flex-1"
             />
@@ -83,11 +85,14 @@
               label="Description"
               outlined
               dense
+              required
               type="textarea"
               autogrow
               class="tw-flex-1"
             />
+            <div>
             <UiFilePicker v-model="item.media" api-path="master/medias" :multipleSelection="false" />
+            </div>
             <q-btn
               @click="removeContent(index)"
               color="negative"
