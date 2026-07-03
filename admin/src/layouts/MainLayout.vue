@@ -131,6 +131,20 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/inquiries',
     show: true,
   },
+      {
+    title: 'Features',
+    hugeIcon: 'Note01Icon',
+    routeName: 'OurFeaturesList',
+    routePath: '/admin/features',
+    show: true,
+  },
+        {
+    title: 'Testimonials',
+    hugeIcon: 'Note01Icon',
+    routeName: 'TestimonialList',
+    routePath: '/admin/testimonials',
+    show: true,
+  },
 ]);
 </script>
 <style scoped>

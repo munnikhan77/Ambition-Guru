@@ -87,6 +87,9 @@
               autogrow
               class="tw-flex-1"
             />
+            <div>
+            <UiFilePicker v-model="item.media" api-path="master/medias" :multipleSelection="false" />
+            </div>
             <q-btn
               @click="removeContent(index)"
               color="negative"
@@ -121,6 +124,7 @@ import { api } from 'boot/axios'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiChipInput from 'src/components/common/UiChipInput.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
+import UiFilePicker from 'sociair-quasar-crud/src/templates/UiFilePicker.vue'
 
 const route = useRoute()
 const router = useRouter()
