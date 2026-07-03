@@ -12,7 +12,7 @@
       <!-- Testimonials Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
         <div
-          v-for="(testimonial, index) in testimonials"
+          v-for="(testimonial, index) in testimonials.slice(0, 3)"
           :key="index"
           class="testimonial-card bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-6 lg:p-8 relative flex gap-6 lg:gap-8 transition-all duration-500 cursor-pointer"
           :class="{ 'is-expanded': expandedIndex === index, 'is-visible': visibleCards.has(index) }"
@@ -251,10 +251,6 @@ function toggleExpand(index: number) {
   expandedIndex.value = expandedIndex.value === index ? null : index
 }
 
-function setCardRef(el: Element | ComponentPublicInstance | null, index: number) {
-  cardRefs.value[index] = el as Element | null
-}
-
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
@@ -275,10 +271,22 @@ onMounted(() => {
     { threshold: 0.15 }
   )
 
+  // Observe any cards that already exist at mount time (rare, but safe)
   cardRefs.value.forEach((el) => {
     if (el) observer?.observe(el)
   })
 })
+
+function setCardRef(el: Element | ComponentPublicInstance | null, index: number) {
+  const domEl = el as Element | null
+  cardRefs.value[index] = domEl
+
+  // NEW: observe as soon as the element actually mounts,
+  // regardless of whether testimonials arrived before or after this component mounted
+  if (domEl && observer) {
+    observer.observe(domEl)
+  }
+}
 
 
 
