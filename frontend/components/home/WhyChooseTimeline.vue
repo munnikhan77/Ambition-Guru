@@ -60,9 +60,8 @@
                 class="w-full object-cover rounded-[16px] transition-all duration-500 hover:grayscale-0 hover:opacity-100"
                 :class="[
                   item.aspect,
-                  item.type === 'bg'
-                    ? 'grayscale opacity-25 shadow-sm'
-                    : 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
+                  item.type === 'bg' ? 'grayscale opacity-25 shadow-sm' : '',
+                  item.type === 'featured' ? 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10' : '',
                   i === 0 ? 'pl-[50px] border-none' : '',
                   imageStates[col1Offset + i] === 'hidden' ? 'opacity-0' : '',
                 ]"
@@ -108,9 +107,8 @@
                 class="w-full object-cover rounded-[23px] transition-all duration-500 hover:grayscale-0 hover:opacity-100"
                 :class="[
                   item.aspect,
-                  item.type === 'bg'
-                    ? 'grayscale opacity-25 shadow-sm'
-                    : 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10',
+                  item.type === 'bg' ? 'grayscale opacity-25 shadow-sm' : '',
+                  item.type === 'featured' ? 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10' : '',
                   imageStates[col3Offset + i] === 'hidden' ? 'opacity-0' : '',
                 ]"
               />
@@ -126,12 +124,14 @@
                 v-if="imageStates[col4Offset + i] === 'skeleton'"
                 class="absolute inset-0 z-20 bg-[#efefef] rounded-[23px]"
               />
-              <img
+                  <img
                 :src="item.src"
-                class="w-full object-cover rounded-[23px] grayscale opacity-25 shadow-sm transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+                class="w-full object-cover rounded-[23px] transition-all duration-500 hover:grayscale-0 hover:opacity-100"
                 :class="[
                   item.aspect,
-                  imageStates[col4Offset + i] === 'hidden' ? 'opacity-0' : '',
+                  item.type === 'bg' ? 'grayscale opacity-25 shadow-sm' : '',
+                  item.type === 'featured' ? 'grayscale opacity-25 shadow-[0_12px_40px_rgba(0,0,0,0.15)] relative z-10' : '',
+                  imageStates[col3Offset + i] === 'hidden' ? 'opacity-0' : '',
                 ]"
               />
             </div>
@@ -230,10 +230,8 @@ const props = defineProps<{
     title: string;
     description: string;
     featuredImage: string;
-    bg1?: string;
-    bg2?: string;
-    bg3?: string;
   }>;
+  images: string[];
 }>();
 
 const cardPositions = [
@@ -246,75 +244,43 @@ const cardPositions = [
 
 const col1Items = computed(() =>
   [
-    { type: "bg", src: props.steps[0]?.bg1, aspect: "w-[240px] h-[361px]" },
-    {
-      type: "featured",
-      src: props.steps[1]?.featuredImage,
-      aspect: "w-[323px] h-[374px]",
-    },
-    { type: "bg", src: props.steps[2]?.bg1, aspect: "w-[323px] h-[310px]" },
-    {
-      type: "featured",
-      src: props.steps[3]?.featuredImage,
-      aspect: "w-[323px] h-[451px]",
-    },
-    { type: "bg", src: props.steps[4]?.bg1, aspect: "w-[300px] h-[479px]" },
+    { type: "bg", src: props.images[0], aspect: "w-[240px] h-[361px]" },
+    { type: "highlighted", src: props.images[4], aspect: "w-[323px] h-[374px]" },
+    { type: "bg", src: props.images[8], aspect: "w-[323px] h-[310px]" },
+    { type: "highlighted", src: props.images[13], aspect: "w-[323px] h-[451px]" },
+    { type: "bg", src: props.images[17], aspect: "w-[300px] h-[479px]" },
   ].filter((i) => i.src),
 );
 
 const col2Items = computed(() =>
   [
-    { type: "bg", src: props.steps[0]?.bg2, aspect: "w-[240px] h-[398px]" },
-    { type: "bg", src: props.steps[1]?.bg2, aspect: "w-[301px] h-[301px]" },
-    { type: "bg", src: props.steps[2]?.bg2, aspect: "w-[240px] h-[300px]" },
-    { type: "bg", src: props.steps[3]?.bg2, aspect: "w-[240px] h-[300px]" },
-    { type: "bg", src: props.steps[4]?.bg2, aspect: "w-[240px] h-[300px]" },
-    { type: "bg", src: props.steps[4]?.bg2, aspect: "w-[240px] h-[300px]" },
+    { type: "bg", src: props.images[1], aspect: "w-[240px] h-[398px]" },
+    { type: "bg", src: props.images[5], aspect: "w-[301px] h-[301px]" },
+    { type: "bg", src: props.images[9], aspect: "w-[240px] h-[300px]" },
+    { type: "bg", src: props.images[14], aspect: "w-[240px] h-[300px]" },
+    { type: "bg", src: props.images[18], aspect: "w-[240px] h-[300px]" },
+    { type: "bg", src: props.images[21], aspect: "w-[240px] h-[300px]" },
   ].filter((i) => i.src),
 );
 
 const col3Items = computed(() =>
   [
-    {
-      type: "featured",
-      src: props.steps[0]?.featuredImage,
-      aspect: "w-[160px] h-[331px]",
-    },
-    { type: "bg", src: props.steps[0]?.bg3, aspect: "w-[240px] h-[323px]" },
-    { type: "bg", src: props.steps[1]?.bg3, aspect: "w-[240px] h-[361px]" },
-    {
-      type: "bg",
-      src: props.steps[2]?.featuredImage,
-      aspect: "w-[240px] h-[361px]",
-    },
-    {
-      type: "bg",
-      src: props.steps[3]?.bg3,
-      aspect: "aspect-[240px] h-[361px]",
-    },
+    { type: "highlighted", src: props.images[2], aspect: "w-[160px] h-[331px]" },
+    { type: "bg", src: props.images[6], aspect: "w-[240px] h-[323px]" },
+    { type: "bg", src: props.images[10], aspect: "w-[240px] h-[361px]" },
+    { type: "bg", src: props.images[15], aspect: "w-[240px] h-[361px]" },
+    { type: "bg", src: props.images[19], aspect: "aspect-[240px] h-[361px]" },
   ].filter((i) => i.src),
 );
 
 const col4Items = computed(() =>
   [
-    { type: "bg", src: props.steps[0]?.bg3, aspect: "aspect-[4/5]" },
-    {
-      type: "featured",
-      src: props.steps[0]?.featuredImage,
-      aspect: "aspect-[4/5]",
-    },
-    { type: "bg", src: props.steps[1]?.bg3, aspect: "aspect-[16/9]" },
-    {
-      type: "featured",
-      src: props.steps[2]?.featuredImage,
-      aspect: "aspect-[4/5]",
-    },
-    { type: "bg", src: props.steps[3]?.bg3, aspect: "aspect-[16/9]" },
-    {
-      type: "featured",
-      src: props.steps[4]?.featuredImage,
-      aspect: "aspect-[4/5]",
-    },
+    { type: "bg", src: props.images[3], aspect: "aspect-[4/5]" },
+    { type: "featured", src: props.images[7], aspect: "aspect-[4/5]" },
+    { type: "bg", src: props.images[11], aspect: "aspect-[16/9]" },
+    { type: "highlighted", src: props.images[12], aspect: "aspect-[4/5]" },
+    { type: "bg", src: props.images[16], aspect: "aspect-[16/9]" },
+    { type: "highlighted", src: props.images[20], aspect: "aspect-[4/5]" },
   ].filter((i) => i.src),
 );
 

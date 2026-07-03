@@ -43,13 +43,13 @@ const missionVisionItems = [
     icon: "mission" as const,
     title: "Our Mission",
     quote: '"Affordability & Accessibility"',
-    description: "Opening the doors to learning, where every skill can be learned and every learner can grow. Our goal is to empower individuals worldwide to tackle significant challenges."
+    description: "Empowering students to become skilled, workplace-ready leaders by integrating academics with real-world experience, ensuring they learn, earn, and grow from Day 1."
   },
   {
     icon: "vision" as const,
     title: "Our Vision",
     quote: '"पढ़न र सिक्न" - To learn and grow',
-    description: "Breaking barriers with learning that is accessible and affordable, ensuring every ambition becomes achievable."
+    description: "Learn Today , Earn Today , Lead Tomorrow"
   }
 ];
 </script>

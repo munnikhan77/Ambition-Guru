@@ -30,8 +30,8 @@
           <div class="shrink-0 pt-2">
             <div class="avatar-wrapper relative">
               <img
-                :src="testimonial.avatar"
-                :alt="testimonial.name"
+                :src="testimonial.image"
+                :alt="testimonial.student_name"
                 class="w-20 h-20 lg:w-28 lg:h-28 rounded-full object-cover bg-gray-100 transition-transform duration-500"
                 :class="hoveredIndex === index ? 'scale-105' : 'scale-100'"
               />
@@ -56,7 +56,7 @@
             <!-- Testimonial Text (truncated preview) -->
             <div class="overflow-hidden" style="max-height: 120px;">
               <p class="text-[#212529] text-[14px] font-normal lg:text-[16px] leading-[1.8] pr-4">
-                "{{ testimonial.text }}"
+                "{{ testimonial.testimonial }}"
               </p>
             </div>
 
@@ -67,9 +67,9 @@
             <div class="mt-4 lg:mt-6">
               <h4 class="font-bold text-[#292B3A] uppercase text-[12px] lg:text-[15px] tracking-wide mb-1 transition-colors duration-300"
                   :class="hoveredIndex === index ? 'text-[#00aaff]' : ''">
-                {{ testimonial.name }}
+                {{ testimonial.name }} {{ testimonial.student_name }}
               </h4>
-              <p class="text-[#646884] text-[12px] lg:text-[13px]">{{ testimonial.role }}</p>
+              <p class="text-[#646884] text-[12px] lg:text-[13px]">{{ testimonial.role }} {{ testimonial.student_designation }}</p>
             </div>
           </div>
 
@@ -138,7 +138,7 @@
                 <!-- Avatar -->
                 <div class="modal-avatar-wrap">
                   <img
-                    :src="activeTestimonial!.avatar"
+                    :src="activeTestimonial!.image"
                     :alt="activeTestimonial!.name"
                     class="modal-avatar"
                   />
@@ -147,58 +147,16 @@
 
                 <!-- Full testimonial text -->
                 <p class="modal-text">
-                  "{{ activeTestimonial!.text }}"
+                  "{{ activeTestimonial!.testimonial }}"
                 </p>
-
-                <!-- Detail badges -->
-                <div class="modal-details" v-if="activeTestimonial!.company || activeTestimonial!.course || activeTestimonial!.location || activeTestimonial!.year">
-                  <div class="modal-detail-item" v-if="activeTestimonial!.company">
-                    <span class="modal-detail-icon">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-                      </svg>
-                    </span>
-                    <span>{{ activeTestimonial!.company }}</span>
-                  </div>
-                  <div class="modal-detail-item" v-if="activeTestimonial!.course">
-                    <span class="modal-detail-icon">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                      </svg>
-                    </span>
-                    <span>{{ activeTestimonial!.course }}</span>
-                  </div>
-                  <div class="modal-detail-item" v-if="activeTestimonial!.location">
-                    <span class="modal-detail-icon">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                      </svg>
-                    </span>
-                    <span>{{ activeTestimonial!.location }}</span>
-                  </div>
-                  <div class="modal-detail-item" v-if="activeTestimonial!.year">
-                    <span class="modal-detail-icon">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                      </svg>
-                    </span>
-                    <span>{{ activeTestimonial!.year }}</span>
-                  </div>
-                </div>
 
                 <!-- Divider -->
                 <div class="modal-divider"></div>
 
                 <!-- Name + Role -->
                 <div class="modal-author">
-                  <p class="modal-author-name">{{ activeTestimonial!.name }}</p>
-                  <p class="modal-author-role">{{ activeTestimonial!.role }}</p>
+                  <p class="modal-author-name">{{ activeTestimonial!.student_name }}</p>
+                  <p class="modal-author-role">{{ activeTestimonial!.student_designation }}</p>
                 </div>
 
                 <!-- Dot indicators -->
@@ -241,16 +199,7 @@ const props = defineProps<{
   backgroundImage: string
   actionText?: string
   actionLink: string
-  testimonials: Array<{
-    name: string
-    role: string
-    text: string
-    avatar: string
-    company?: string
-    location?: string
-    course?: string
-    year?: string
-  }>
+  testimonials: Array
 }>()
 
 const hoveredIndex = ref<number | null>(null)

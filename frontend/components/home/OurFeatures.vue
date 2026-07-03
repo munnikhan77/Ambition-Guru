@@ -31,7 +31,7 @@
             </div>
             <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
             <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
-              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
+              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-cover object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
 
@@ -47,7 +47,7 @@
             </div>
             <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
             <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
-              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
+              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-cover object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
 
@@ -63,7 +63,7 @@
             </div>
             <div class="flex-grow min-h-[30px] lg:min-h-[40px]"></div>
             <div class="relative w-full h-[200px] sm:h-[240px] lg:h-[300px] overflow-hidden bg-[#fafbfc] mt-auto">
-              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-contain object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
+              <img :src="feature.image" :alt="feature.title" class="w-full h-full object-cover object-bottom absolute bottom-0 left-0 right-0 mx-auto" draggable="false" />
             </div>
           </div>
         </div>

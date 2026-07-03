@@ -59,7 +59,7 @@ const courseData = computed(() => {
     sections: contents.map((item: any, i: number) => ({
       title: typeof item === "string" ? "" : (item.title ?? ""),
       paragraphs: [typeof item === "string" ? item : (item.description ?? "")].filter(Boolean),
-      image: (typeof item === "object" && item.image) ? item.image : fallbackImages[i % fallbackImages.length],
+      image: contents[i]?.media?.path ?? fallbackImages[i % fallbackImages.length] ?? "",
     })),
   };
 });
