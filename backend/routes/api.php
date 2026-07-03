@@ -44,3 +44,4 @@ Route::prefix('site')->group(function () {
 
 
 });
+YajTech\Crud\Helper\CrudRoute::generateRoutes('setting', App\Http\Controllers\SettingController::class);
