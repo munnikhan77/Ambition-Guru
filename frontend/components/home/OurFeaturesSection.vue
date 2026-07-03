@@ -1,5 +1,6 @@
 <template>
   <OurFeatures 
+  v-if="features.length > 0"
     titlePrefix="Our" 
     titleHighlight="Features" 
     :features="features" 

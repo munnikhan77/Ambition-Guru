@@ -1,5 +1,6 @@
 <template>
   <EnrollmentToEmployment
+   v-if="testimonialsData.length > 0"
     title="Enrollment to Employment"
     :backgroundImage="backgroundImage"
     actionLink="#"
