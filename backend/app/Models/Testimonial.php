@@ -144,4 +144,9 @@ class  Testimonial extends Model
         'image' => 'array',
         'status' => 'integer',
     ];
+
+    public function setStatusAttribute($value): void
+{
+    $this->attributes['status'] = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+}
 }

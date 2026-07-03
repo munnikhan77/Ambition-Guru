@@ -46,5 +46,6 @@ Route::prefix('site')->group(function () {
     Route::get('course/{slug}',[CourseController::class, 'getDetails']);
     Route::post('form',[ApplicationFormController::class, 'store']);
     Route::get('features',[OurFeaturesController::class, 'index']);
+    Route::get('testimonials',[TestimonialController::class, 'index']);
 
 });
