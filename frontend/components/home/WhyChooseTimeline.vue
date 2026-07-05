@@ -15,8 +15,8 @@
       <div class="md:hidden flex flex-col gap-12">
         <div v-for="(step, i) in steps" :key="'mob-' + i" class="flex flex-col">
           <img
-            :src="step.featuredImage"
-            class="w-full aspect-[4/3] object-cover rounded-[20px] shadow-lg grayscale opacity-25 transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+            :src="step.highlighted"
+            class="w-full aspect-[4/3] object-cover rounded-[20px]"
           />
           <div
             class="bg-white rounded-[20px] shadow-[0_12px_40px_rgba(0,0,0,0.08)] p-6 relative mt-[-40px] z-10 mx-4"
@@ -229,7 +229,8 @@ const props = defineProps<{
   steps: Array<{
     title: string;
     description: string;
-    featuredImage: string;
+    highlighted?: string;
+   
   }>;
   images: string[];
 }>();

@@ -15,27 +15,27 @@ const whyChooseSteps = [
   {
     title: "Admission",
     description: "Join a future-focused college where education goes beyond the classroom. Build practical skills, gain industry exposure, and prepare for a successful career from your very first semester.",
-    featuredImage: "/journey-admission.png",
+    highlighted: "/1.jpg",
   },
   {
     title: "Study & Assignments",
     description: "Our practical learning approach combines classroom knowledge with assignments, projects, and presentations to build industry-ready skills. ",
-    featuredImage: "/journey-study.png",
+    highlighted: "/3.png",
   },
   {
     title: "Training & Workshop",
     description: "Participate in bootcamps, workshops, and hands-on training conducted by college and our allied companies, including Ambition Guru, Sociair and YajTech, to build industry-ready skills. ",
-    featuredImage: "/journey-training.png",
+    highlighted: "/5.jpg",
   },
   {
     title: "Learn & Earn",
     description: "Students who demonstrate the required skills and performance can access paid job opportunities with our allied companies while continuing their studies. ",
-    featuredImage: "/journey-learn.png",
+    highlighted: "/9.JPG",
   },
   {
     title: "Graduate from AG",
     description: "Leave college with more than a degree. Graduate with practical experience, industry-ready skills, and the confidence to succeed in your career or build your own startup.",
-    featuredImage: "/journey-graduate.png",
+    highlighted: "/13.png",
   },
 ];
 
