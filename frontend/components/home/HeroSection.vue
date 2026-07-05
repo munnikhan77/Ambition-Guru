@@ -78,17 +78,17 @@
       <div class="flex flex-col gap-[6px]">
         <p class="m-0 leading-none font-medium text-[28px]  text-[#292B3A] flex items-center select-none">
           <NuxtLink 
-            to="/programs/bsc-csit" 
+            :to="`/programs/${findCourse('bsc-csit')?.slug || 'bsc-csit'}`"
             class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
           >
-            BSc.CSIT
+            {{ findCourse('bsc-csit')?.abbreviation || 'BSc.CSIT' }}
           </NuxtLink>
           <span class="mx-2 text-[##292B3A] font-medium text-[40px] font-sans ">|</span>
-          <NuxtLink 
-            to="/programs/bca" 
+          <NuxtLink
+            :to="`/programs/${findCourse('bca')?.slug || 'bca'}`"
             class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
           >
-            BCA
+            {{ findCourse('bca')?.abbreviation || 'BCA' }}
           </NuxtLink>
         </p>
         <p class="m-0 text-[24px] text-[#292B3A] font-normal tracking-wide  mt-1">
@@ -96,8 +96,8 @@
         </p>
       </div>
 
-      <NuxtLink
-        to="/programs/bsc-csit"
+      <!-- <NuxtLink
+        :to="`/programs/${findCourse('bsc-csit')?.slug || 'bsc-csit'}`"
         class="text-[#111111] hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
         aria-label="View IT courses details"
       >
@@ -114,7 +114,7 @@
         >
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
-      </NuxtLink>
+      </NuxtLink> -->
     </div>
 
     <!-- Column 2: Management (BBA | MBA) -->
@@ -123,27 +123,27 @@
     >
       <div class="flex flex-col gap-[6px]">
         <p class="m-0 leading-none text-[20px] text-gray-400 font-medium tracking-wider uppercase">
-          <NuxtLink 
-            to="/programs/bba" 
+          <NuxtLink
+            :to="`/programs/${findCourse('bba')?.slug || 'bba'}`"
             class="hover:text-[#0088ff] text-[40px] font-[500px] text-[#FFFFFF] transition-colors duration-200"
           >
-            BBA
+            {{ findCourse('bba')?.abbreviation || 'BBA' }}
           </NuxtLink>
           <span class="mx-2 text-white font-mediun text-[40px]">|</span>
-          <NuxtLink 
-            to="/programs/mba" 
+          <NuxtLink
+            :to="`/programs/${findCourse('mba')?.slug || 'mba'}`"
             class="hover:text-[#0088ff] text-[#FFFFFF] text-[40px] font-[500px] transition-colors duration-200"
           >
-            MBA
+            {{ findCourse('mba')?.abbreviation || 'MBA' }}
           </NuxtLink>
         </p>
         <h2 class="m-0 leading-none font-normal text-[24px]  text-white tracking-wide select-none mt-1">
           Management
         </h2>
       </div>
-
-      <NuxtLink 
-        to="/programs/bba" 
+<!-- 
+      <NuxtLink
+        :to="`/programs/${findCourse('bba')?.slug || 'bba'}`"
         class="text-white/80 hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
         aria-label="View Management courses details"
       >
@@ -160,7 +160,7 @@
         >
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
-      </NuxtLink>
+      </NuxtLink> -->
     </div>
 
   </div>
@@ -175,6 +175,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+const { $api } = useNuxtApp();
 
 const videoSrc = "/AGVideo.mp4";
 const videoRef = ref<HTMLVideoElement | null>(null);
@@ -196,4 +197,25 @@ function scrollDown() {
     });
   }
 }
+
+const courses = ref([])
+
+const findCourse = (slug: string) => courses.value.find((c: any) => c.slug === slug);
+
+const fetchCourses = async () =>{
+  try{
+
+    const res = await $api.get('/site/courses');
+    courses.value = res.data.data
+    console.log('Courses fetched successfully:', courses.value);
+  }
+catch(error){
+    console.error('Error fetching courses:', error);
+
+}
+}
+
+onMounted(() => {
+  fetchCourses();
+});
 </script>

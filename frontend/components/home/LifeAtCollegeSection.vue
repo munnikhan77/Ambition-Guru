@@ -12,6 +12,14 @@ import lifeImageOne from "assets/img/AG.png";
 import lifeImageTwo from "assets/img/AGimage.png";
 import lifeImageThree from "assets/img/image1Ag.jpeg";
 import lifeImageFour from "assets/img/AG1.png";
+import lifeImageFive from "/public/3.png";
+import lifeImageSix from "/public/7.png";
+import lifeImageSeven from "/public/19.jpg";
+import lifeImageEight from "/public/12.jpg";
+import lifeImageNine from "/public/22.jpg";
+import lifeImageTen from "/public/18.jpg";
+import lifeImageEleven from "/public/8.jpg";
+import lifeImageTwelve from "/public/5.jpg";
 
 
 
@@ -40,38 +48,38 @@ const collegeImageSets = [
   // Set 2
   [
     {
-      url: lifeImageThree,
+      url: lifeImageFive,
       alt: "Students coding in a tech workshop"
     },
     {
-      url: lifeImageTwo,
+      url: lifeImageSix,
       alt: "Diverse students posing on campus"
     },
     {
-      url: lifeImageOne,
+      url: lifeImageSeven,
       alt: "Team collaboration on project"
     },
     {
-      url: lifeImageFour,
+      url: lifeImageEight,
       alt: "Student holding graduation cap"
     }
   ],
   // Set 3
   [
     {
-      url: lifeImageThree,
+      url: lifeImageNine,
       alt: "Students coding in a tech workshop"
     },
     {
-      url: lifeImageTwo,
+      url: lifeImageTen,
       alt: "Diverse students posing on campus"
     },
     {
-      url: lifeImageOne,
+      url: lifeImageEleven,
       alt: "Team collaboration on project"
     },
     {
-      url: lifeImageFour,
+      url: lifeImageTwelve,
       alt: "Student holding graduation cap"
     }
   ]
