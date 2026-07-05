@@ -3,6 +3,7 @@ stages:
   - deploy
 
 variables:
+  SSH_PORT: 41447
   IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
   PROJECT_DIRECTORY: "/home/web/website"
 
@@ -39,7 +40,7 @@ deploy_to_ec2:
     - ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
   script:
     - |
-      ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new "${EC2_SSH_USER}@${EC2_HOST}" bash -s <<EOF
+      ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new -p "${SSH_PORT}" "${EC2_SSH_USER}@${EC2_HOST}" bash -s <<EOF
       set -euo pipefail
       docker login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
       docker pull $CI_REGISTRY_IMAGE:latest
