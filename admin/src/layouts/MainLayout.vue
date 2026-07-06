@@ -87,6 +87,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/',
     show: true,
   },
+  {
+    title: 'Settings',
+    hugeIcon: 'DashboardSquare01Icon',
+    routeName: 'SettingsLayout',
+    routePath: '/admin/settings',
+    show: true,
+  },
  
   // {
   //   title: 'Donations',
