@@ -18,11 +18,11 @@
       <template #left>
         <div class="row q-row">
           <div class="col-12">
-            <div class="tw-text-gray-500">Created By</div>
+            <!-- <div class="tw-text-gray-500">Created By</div>
             <div class="tw-flex tw-gap-2 q-mt-xs tw-items-center">
               <UiAvatar :image="detail?.created_by?.photo" :size="20" />
               <UserLabel :user="detail.created_by" />
-            </div>
+            </div> -->
             <UiLabelValueCard
               class="tw-col-span-4"
               label="Created At"
@@ -30,9 +30,9 @@
             />
           </div>
         </div>
-        <div class="tw-col-span-12">
+        <!-- <div class="tw-col-span-12">
           <AddTagCard add-btn :model-type="detail?.module_name" />
-        </div>
+        </div> -->
       </template>
       <template #right>
         <div>
@@ -52,21 +52,21 @@ import { useRoute, useRouter } from 'vue-router'
 import { api } from 'boot/axios'
 
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
-import UiAvatar from 'sociair-quasar-crud/src/templates/UiAvatar.vue'
+// import UiAvatar from 'sociair-quasar-crud/src/templates/UiAvatar.vue'
 import UiDetailLayout from 'sociair-quasar-crud/src/templates/UiDetailLayout.vue'
 import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard.vue'
 import UiTabs from 'sociair-quasar-crud/src/templates/UiTabs.vue'
-import UserLabel from 'src/components/common/UserLabel.vue'
+// import UserLabel from 'src/components/common/UserLabel.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
-import AddTagCard from 'src/components/common/AddTagCard.vue'
+// import AddTagCard from 'src/components/common/AddTagCard.vue'
 
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const isloading = ref(false)
 
-const routePath = 'website/testimonials'
-const apiUrlPath = 'testimonials'
+const routePath = 'admin/testimonials';
+const apiUrlPath = 'admin/testimonials';
 const storeName = 'testimonial'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
