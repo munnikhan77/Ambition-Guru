@@ -3,8 +3,7 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Models\OurFeature;
-use YajTech\Crud\Helper\ResourceHelper;
+use Carbon\Carbon;
 
 class OurFeaturesListResource extends JsonResource
 {
@@ -14,8 +13,7 @@ class OurFeaturesListResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'description' => $this->description,
-            'image' => $this->getMedia('upload_ourfeature')->first()?->getUrl(),
-
+            'image' => $this->getMedia('upload_ourfeature')->first()?->getTemporaryUrl(Carbon::now()->addDays(7)),
         ];
     }
 }

@@ -37,7 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('master/medias', [MediaController::class, 'index']);
     Route::post('master/medias/upload', [MediaController::class, 'upload']);
     Route::post('master/medias/{media}', [MediaController::class, 'update']);
-    Route::post('master/medias/delete/{media}', [MediaController::class, 'destroy']);
+    Route::post('master/media/delete/{media}', [MediaController::class, 'destroy']);
 });
 
 Route::prefix('site')->group(function () {

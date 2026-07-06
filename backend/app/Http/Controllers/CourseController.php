@@ -6,6 +6,7 @@ use YajTech\Crud\Controllers\CrudController;
 use App\Models\Course;
 use App\Http\Resources\CourseListResource;
 use App\Http\Resources\CourseDetailResource;
+use App\Http\Resources\CourseSiteDetailResource;
 use App\Http\Requests\CourseCreateRequest;
 use App\Http\Requests\CourseUpdateRequest;
 use YajTech\Crud\Helper\ApiResponse;
@@ -25,10 +26,10 @@ class CourseController extends CrudController
 
     public function getDetails($slug){
 
-    $course = Course::query()->where('slug',$slug)->first();
+    $course = Course::query()->where('slug', $slug)->firstOrFail();
 
     return response()->json([
-        'data' => $course
+        'data' => new CourseSiteDetailResource($course)
     ]);
 
 

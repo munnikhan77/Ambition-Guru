@@ -7,6 +7,7 @@ use App\Http\Resources\MediaResource;
 use App\Models\Media;
 use App\Services\MediaUploadService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MediaController extends Controller
 {
@@ -58,6 +59,12 @@ class MediaController extends Controller
 
     public function destroy(Media $media)
     {
+        $isUsed = DB::table('mediables')->where('media_id', $media->id)->exists();
+
+        if ($isUsed) {
+            return response()->json(['message' => 'This media is in use and cannot be deleted.'], 422);
+        }
+
         $media->delete();
 
         return response()->json(['message' => 'Media deleted.']);
