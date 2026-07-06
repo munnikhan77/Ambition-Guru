@@ -1,16 +1,40 @@
-FROM composer:2 AS builder
+FROM php:8.4-cli AS builder
 
 WORKDIR /var/www/html
 
-COPY composer.json composer.lock* ./
-RUN composer install --no-interaction --no-progress --prefer-dist --no-scripts
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+RUN apt-get update && apt-get install -y \
+    git \
+    unzip  zip libssl-dev pkg-config libzstd-dev 
+
+COPY composer.json composer.lock ./
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --no-scripts \
+    --prefer-dist \
+    --optimize-autoloader
 
 COPY . .
-RUN composer dump-autoload --optimize
+RUN composer dump-autoload --optimize 
 
-FROM php:8.3-fpm
+#FROM composer:2 AS builder
+#
+#WORKDIR /var/www/html
+#
+#COPY composer.json composer.lock* ./
+#RUN composer install --no-interaction --no-progress --prefer-dist --no-scripts --optimize-autoloader
+#
+#COPY . .
+#RUN composer dump-autoload --optimize
+
+FROM php:8.4-fpm
 
 WORKDIR /var/www/html
+
+# COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -38,9 +62,15 @@ COPY . .
 
 COPY docker/default.conf /etc/nginx/conf.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-RUN chown -R www-data:www-data /var/www/html \
+# COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod +x /usr/local/bin/entrypoint.sh \
+    && chown -R www-data:www-data /var/www/html \
     && mkdir -p /var/log/supervisor /var/run/php /var/run/nginx
+
+RUN rm -f /etc/nginx/sites-enabled/default
 
 EXPOSE 80
 
+# ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
