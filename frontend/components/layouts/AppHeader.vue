@@ -110,7 +110,20 @@
               v-if="item.hasDropdown && showCoursesDropdown"
               class="absolute top-[32px] left-1/2 -translate-x-1/2 bg-white border border-gray-100 rounded-[16px] shadow-[0_15px_40px_rgba(0,0,0,0.08)] py-2 w-[160px] z-50 text-left"
             >
+              <span
+                v-if="coursesDropdownLoading"
+                class="block px-5 py-2.5 text-[14.5px] font-medium text-[#646884]"
+              >
+                Loading...
+              </span>
+              <span
+                v-else-if="!coursesDropdownItems.length"
+                class="block px-5 py-2.5 text-[14.5px] font-medium text-[#646884]"
+              >
+                Coming soon
+              </span>
               <NuxtLink
+                v-else
                 v-for="sub in coursesDropdownItems"
                 :key="sub.to"
                 :to="sub.to"
@@ -260,7 +273,20 @@
                     <div
                       class="flex flex-col gap-1 pl-4 ml-4 mb-2 border-l border-white/10"
                     >
+                      <span
+                        v-if="coursesDropdownLoading"
+                        class="block py-2 text-[14px] font-normal text-white/60"
+                      >
+                        Loading...
+                      </span>
+                      <span
+                        v-else-if="!coursesDropdownItems.length"
+                        class="block py-2 text-[14px] font-normal text-white/60"
+                      >
+                        Coming soon
+                      </span>
                       <NuxtLink
+                        v-else
                         v-for="sub in coursesDropdownItems"
                         :key="sub.to"
                         :to="sub.to"
@@ -356,6 +382,7 @@ const navItems = [
 ];
 
 const coursesDropdownItems = ref([]);
+const coursesDropdownLoading = ref(true);
 
 // const coursesDropdownItems = ref([
 //   { label: "B.Sc.CSIT", to: "/programs/bsc-csit" },
@@ -365,16 +392,18 @@ const coursesDropdownItems = ref([]);
 // ];
 
 const fetchCoursesDropdown = async () => {
+  coursesDropdownLoading.value = true;
+
   try {
     const res = await $api.get("site/courses");
-    console.log("res", res);
     coursesDropdownItems.value = res.data.data.map((course) => ({
       label: course.abbreviation,
       to: `/programs/${course.slug}`,
     }));
-    console.log("console", coursesDropdownItems);
   } catch (err) {
     console.error("Fetch ");
+  } finally {
+    coursesDropdownLoading.value = false;
   }
 };
 onMounted(async () => {
