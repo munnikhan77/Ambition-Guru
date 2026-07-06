@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y \
     git \
     unzip  zip libssl-dev pkg-config libzstd-dev 
 
-COPY composer.json composer.lock ./
+COPY composer.json ./
 RUN composer install \
     --no-dev \
     --no-interaction \
@@ -34,7 +34,7 @@ FROM php:8.4-fpm
 
 WORKDIR /var/www/html
 
-# COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
