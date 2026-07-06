@@ -12,7 +12,7 @@
       <!-- Testimonials Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
         <div
-          v-for="(testimonial, index) in testimonials.slice(0, 3)"
+          v-for="(testimonial, index) in testimonials"
           :key="index"
           class="testimonial-card bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-6 lg:p-8 relative flex gap-6 lg:gap-8 transition-all duration-500 cursor-pointer"
           :class="{ 'is-expanded': expandedIndex === index, 'is-visible': visibleCards.has(index) }"
