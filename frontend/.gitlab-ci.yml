@@ -16,9 +16,9 @@ build_docker_image:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
     - echo "${ENV_UAT}" | base64 -d > .env
-    - cat .env
     - source .env
-    - docker build -f Dockerfile --build-arg NUXT_PUBLIC_API_BASE_URL="${NUXT_PUBLIC_API_BASE_URL}" -t $IMAGE_NAME .
+    - docker build -t $IMAGE_NAME .
+      #- docker build -f Dockerfile --build-arg NUXT_PUBLIC_API_BASE_URL="${NUXT_PUBLIC_API_BASE_URL}" -t $IMAGE_NAME .
     - docker push $IMAGE_NAME
     - docker tag $IMAGE_NAME $CI_REGISTRY_IMAGE:latest
     - docker push $CI_REGISTRY_IMAGE:latest
