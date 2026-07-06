@@ -2,7 +2,9 @@ FROM node:22-alpine AS build
 
 WORKDIR /app
 ARG NUXT_PUBLIC_API_BASE_URL
+ARG NUXT_PUBLIC_API_URL
 ENV NUXT_PUBLIC_API_BASE_URL=$NUXT_PUBLIC_API_BASE_URL
+ENV NUXT_PUBLIC_API_URL=$NUXT_PUBLIC_API_URL
 
 COPY package.json yarn.lock* .npmrc ./
 RUN yarn install --ignore-scripts --frozen-lockfile
