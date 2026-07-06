@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SettingController;
 use App\Models\ApplicationForm;
 use Illuminate\Support\Facades\Route;
 use YajTech\Crud\Helper\CrudRoute;
@@ -25,8 +26,9 @@ Route::prefix('auth')->group(function () {
 
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
-    CrudRoute::generateRoutes('courses', CourseController:: class);
+    CrudRoute::generateRoutes('courses', CourseController::class);
     CrudRoute::generateRoutes('form', ApplicationFormController::class);
+    CrudRoute::generateRoutes('settings', SettingController::class);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -38,10 +40,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::prefix('site')->group(function () {
     Route::post('inquiries', [InquiryController::class, 'store']);
-    Route::get('courses',[CourseController::class,'index']);
-    Route::get('course/{slug}',[CourseController::class, 'getDetails']);
-    Route::post('form',[ApplicationFormController::class, 'store']);
+    Route::get('courses', [CourseController::class, 'index']);
+    Route::get('course/{slug}', [CourseController::class, 'getDetails']);
+    Route::post('form', [ApplicationFormController::class, 'store']);
 
-
+    Route::get('settings', [SettingController::class, 'index']);
+    Route::get('settings/{setting:key}', [SettingController::class, 'show']);
+    Route::get('settings/all', [SettingController::class, 'all']);
 });
-YajTech\Crud\Helper\CrudRoute::generateRoutes('setting', App\Http\Controllers\SettingController::class);

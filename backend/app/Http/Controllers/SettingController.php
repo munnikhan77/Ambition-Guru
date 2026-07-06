@@ -2,23 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use YajTech\Crud\Controllers\CrudController;
 use App\Models\Setting;
-use App\Http\Resources\SettingListResource;
-use App\Http\Resources\SettingDetailResource;
-use App\Http\Requests\SettingCreateRequest;
-use App\Http\Requests\SettingUpdateRequest;
 
-class SettingController extends CrudController
+
+class SettingController extends Controller
 {
-    public function __construct()
+
+    //Getting all categories (parent only) 
+    public function index()
     {
-        parent::__construct(
-            Setting::class,
-            SettingDetailResource::class,
-            SettingListResource::class,
-            SettingCreateRequest::class,
-            SettingUpdateRequest::class
-        );
+        $categories = Setting::whereNull('parent_id')->where('type', 'category')->orderBy('sort_order')->get();
+        return response()->json($categories);
+    }
+
+    //getting children of a specific category
+    public function show(Setting $setting)
+    {
+        $children = $setting->children()->where('type', '!=', 'category')->get();
+        return response()->json($children);
+    }
+
+    //Get everything grouped (categories and their children)
+
+    public function all()
+    { {
+            $settings = Setting::whereNull('parent_id')->where('type', 'category')->with('childrenRecursive')->orderBy('sort_order')->get();
+            return response()->json($settings);
+        }
     }
 }
