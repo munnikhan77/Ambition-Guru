@@ -1,10 +1,17 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
 
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || "http://127.0.0.1:3000";
+
+const siteImage =
+  process.env.NUXT_PUBLIC_SITE_IMAGE || `${siteUrl}/thumbnail.png`;
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-05-15",
   devtools: { enabled: true },
+
   css: ["~/assets/css/main.css"],
+
   vite: {
     plugins: [tailwindcss()],
     server: {
@@ -13,6 +20,7 @@ export default defineNuxtConfig({
       },
     },
   },
+
   modules: [
     "@nuxt/eslint",
     "@nuxt/image",
@@ -23,12 +31,15 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@vueuse/motion/nuxt",
   ],
+
   app: {
     head: {
       title: "Ambition Guru College - Where every Ambition finds its Path",
+
       htmlAttrs: {
         lang: "en",
       },
+
       link: [
         {
           rel: "icon",
@@ -41,7 +52,8 @@ export default defineNuxtConfig({
         {
           hid: "og:title",
           property: "og:title",
-          content: "Ambition Guru College - Where every Ambition finds its Path",
+          content:
+            "Ambition Guru College - Where every Ambition finds its Path",
         },
         {
           hid: "og:description",
@@ -52,14 +64,12 @@ export default defineNuxtConfig({
         {
           hid: "og:image",
           property: "og:image",
-          content: "https://ag-college.sociair.xyz/thumbnail.png",
-          // content: "http://127.0.0.1:3000/thumbnail.png",
-
+          content: siteImage,
         },
         {
           hid: "og:url",
           property: "og:url",
-          content: "https://ag-college.sociair.xyz",
+          content: siteUrl,
         },
         {
           hid: "twitter:card",
@@ -69,7 +79,8 @@ export default defineNuxtConfig({
         {
           hid: "twitter:title",
           name: "twitter:title",
-          content: "Ambition Guru College - Where every Ambition finds its Path",
+          content:
+            "Ambition Guru College - Where every Ambition finds its Path",
         },
         {
           hid: "twitter:description",
@@ -80,15 +91,11 @@ export default defineNuxtConfig({
         {
           hid: "twitter:image",
           name: "twitter:image",
-          content: "https://ag-college.sociair.xyz/thumbnail.png",
+          content: siteImage,
         },
       ],
+
       script: [
-        //   {
-        //   src: "https://rybbit.sociair.xyz/api/script.js",
-        //   "data-site-id": "3",
-        //   defer: true,
-        // },
         {
           src: "https://www.google.com/recaptcha/api.js",
           async: true,
@@ -102,19 +109,17 @@ export default defineNuxtConfig({
       ],
     },
   },
+
   devServer: {
     host: "127.0.0.1",
     port: 3000,
   },
+
   runtimeConfig: {
-     public: {
-      API_URL:
-        process.env.API_BASE_URL ||
-        "https://ag-college.sociair.xyz/api",
-      // script: [{
-      //   src: "https://chat-website.sociair.io/profile/inject.js?host=https://onewindow.sociair.io",
-      //   "data-domain": "30"
-      // }],
+    public: {
+      API_URL: process.env.NUXT_PUBLIC_API_URL,
+      SITE_URL: process.env.NUXT_PUBLIC_SITE_URL,
+      SITE_IMAGE: process.env.NUXT_PUBLIC_SITE_IMAGE,
     },
   },
 });
