@@ -18,7 +18,7 @@ build_docker_image:
     - echo "${ENV_PROD}" | base64 -d > .env
     - cat .env
     - source .env
-    - docker build -f Dockerfile --build-arg VITE_LOCAL_STORAGE_ENCRYPTION_KEY="${VITE_LOCAL_STORAGE_ENCRYPTION_KEY}"  -t $IMAGE_NAME .
+    - docker build -f Dockerfile --build-arg VITE_API_URL="${VITE_API_URL}" --build-arg VITE_LOCAL_STORAGE_ENCRYPTION_KEY="${VITE_LOCAL_STORAGE_ENCRYPTION_KEY}"  -t $IMAGE_NAME .
     - docker push $IMAGE_NAME
     - docker tag $IMAGE_NAME $CI_REGISTRY_IMAGE:latest
     - docker push $CI_REGISTRY_IMAGE:latest
