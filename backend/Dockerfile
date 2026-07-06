@@ -64,8 +64,7 @@ COPY docker/default.conf /etc/nginx/conf.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 # COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 
-RUN chmod +x /usr/local/bin/entrypoint.sh \
-    && chown -R www-data:www-data /var/www/html \
+RUN chown -R www-data:www-data /var/www/html \
     && mkdir -p /var/log/supervisor /var/run/php /var/run/nginx
 
 RUN rm -f /etc/nginx/sites-enabled/default
