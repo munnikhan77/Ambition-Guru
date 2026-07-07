@@ -9,10 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use YajTech\Crud\Traits\CrudModel;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Plank\Mediable\Mediable;
 
 class Setting extends Model
 {
-    use HasFactory, CrudModel, SoftDeletes, CrudEventListener;
+    use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
     public static function getColumns(): array
     {
@@ -196,6 +197,17 @@ class Setting extends Model
         'extra'      => 'array',
         'sort_order' => 'integer',
     ];
+
+    protected $appends = ['media_path'];
+
+    public function getMediaPathAttribute()
+    {
+        if ($this->type === 'image') {
+            $media = $this->firstMedia('image');
+            return $media ? $media->getUrl() : null;
+        }
+        return null;
+    }
 
     public function parent(): BelongsTo
     {

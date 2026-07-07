@@ -25,9 +25,36 @@ class SettingController extends Controller
     //Get everything grouped (categories and their children)
 
     public function all()
-    { {
-            $settings = Setting::whereNull('parent_id')->where('type', 'category')->with('childrenRecursive')->orderBy('sort_order')->get();
-            return response()->json($settings);
+    {
+        $settings = Setting::whereNull('parent_id')->where('type', 'category')->with('childrenRecursive')->orderBy('sort_order')->get();
+        return response()->json($settings);
+    }
+
+    public function bulkUpdate(\Illuminate\Http\Request $request)
+    {
+        $settings = $request->input('settings', []);
+        foreach ($settings as $settingData) {
+            if (isset($settingData['key'])) {
+                $setting = Setting::firstOrNew(['key' => $settingData['key']]);
+                if (isset($settingData['value'])) {
+                    $setting->value = $settingData['value'];
+                }
+                if (isset($settingData['extra'])) {
+                    $setting->extra = $settingData['extra'];
+                }
+                if (isset($settingData['type'])) {
+                    $setting->type = $settingData['type'];
+                }
+                if (isset($settingData['group_name'])) {
+                    $setting->group_name = $settingData['group_name'];
+                }
+                $setting->save();
+
+                if ($setting->type === 'image' && !empty($setting->value)) {
+                    $setting->syncMedia($setting->value, 'image');
+                }
+            }
         }
+        return response()->json(['message' => 'Settings updated successfully.']);
     }
 }

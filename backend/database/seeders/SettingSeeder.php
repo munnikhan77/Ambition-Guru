@@ -21,7 +21,6 @@ class SettingSeeder extends Seeder
             'label' => 'General Settings',
             'type' => 'category',
             'sort_order' => 1,
-
         ]);
 
         $social = Setting::create([
@@ -33,68 +32,90 @@ class SettingSeeder extends Seeder
             'sort_order' => 2,
         ]);
 
+        $popup = Setting::create([
+            'parent_id' => null,
+            'group_name' => 'popup',
+            'key' => 'popup_category',
+            'label' => 'Popup Settings',
+            'type' => 'category',
+            'sort_order' => 3,
+        ]);
+
         // 2. Create Child Settings for General Category
 
         Setting::create([
-            'parent_id' => $general->id,
-            'group_name' => 'general',
+            'parent_id' => $popup->id,
+            'group_name' => 'popup',
             'key' => 'popup_image',
             'label' => 'Popup Image',
             'type' => 'image',
             'sort_order' => 1,
         ]);
-        Setting::create([
-            'parent_id' => $social->id,
-            'group_name' => 'social',
-            'key' => 'facebook_link',
-            'label' => 'Facebook Link',
-            'type' => 'text',
-            'sort_order' => 1,
-        ]);
 
         Setting::create([
-            'parent_id' => $social->id,
-            'group_name' => 'social',
-            'key' => 'instagram_link',
-            'label' => 'Instagram Link',
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'sitename',
+            'label' => 'Site Name',
             'type' => 'text',
             'sort_order' => 2,
         ]);
 
         Setting::create([
-            'parent_id' => $social->id,
-            'group_name' => 'social',
-            'key' => 'youtube_link',
-            'label' => 'YouTube Link',
-            'type' => 'text',
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'sitelogo',
+            'label' => 'Site Logo',
+            'type' => 'image',
             'sort_order' => 3,
         ]);
 
         Setting::create([
-            'parent_id' => $social->id,
-            'group_name' => 'social',
-            'key' => 'linkedin_link',
-            'label' => 'LinkedIn Link',
-            'type' => 'text',
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'favicon',
+            'label' => 'Favicon',
+            'type' => 'image',
             'sort_order' => 4,
         ]);
 
         Setting::create([
-            'parent_id' => $social->id,
-            'group_name' => 'social',
-            'key' => 'tiktok_link',
-            'label' => 'TikTok Link',
-            'type' => 'text',
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'footer_logo',
+            'label' => 'Footer Logo',
+            'type' => 'image',
             'sort_order' => 5,
         ]);
 
         Setting::create([
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'footer_description',
+            'label' => 'Footer Description',
+            'type' => 'textarea',
+            'sort_order' => 6,
+        ]);
+
+        Setting::create([
+            'parent_id' => $general->id,
+            'group_name' => 'general',
+            'key' => 'contact_us',
+            'label' => 'Contact Us',
+            'type' => 'textarea',
+            'value' => "Putalisadak, Kathmandu\ninfo@ambitiongurucollege.edu.np\n01-5970287",
+            'sort_order' => 7,
+        ]);
+
+        // 3. Create Child Settings for Social Category
+        Setting::create([
             'parent_id' => $social->id,
             'group_name' => 'social',
-            'key' => 'whatsapp_number',
-            'label' => 'WhatsApp Number',
-            'type' => 'text',
-            'sort_order' => 6,
+            'key' => 'social_links',
+            'label' => 'Social Links',
+            'type' => 'social_links', // Custom type
+            'extra' => [],
+            'sort_order' => 1,
         ]);
     }
 }

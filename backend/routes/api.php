@@ -28,6 +28,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
     CrudRoute::generateRoutes('courses', CourseController::class);
     CrudRoute::generateRoutes('form', ApplicationFormController::class);
+    Route::post('settings/bulk-update', [SettingController::class, 'bulkUpdate']);
     CrudRoute::generateRoutes('settings', SettingController::class);
 });
 
@@ -45,6 +46,6 @@ Route::prefix('site')->group(function () {
     Route::post('form', [ApplicationFormController::class, 'store']);
 
     Route::get('settings', [SettingController::class, 'index']);
-    Route::get('settings/{setting:key}', [SettingController::class, 'show']);
     Route::get('settings/all', [SettingController::class, 'all']);
+    Route::get('settings/{setting:key}', [SettingController::class, 'show']);
 });
