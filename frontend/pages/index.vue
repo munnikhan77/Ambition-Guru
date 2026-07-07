@@ -13,11 +13,12 @@
 
     <VerticalSection />
     
-    <CampusChiefMessageSection />
 
     <EnrollmentToEmploymentSection />
 
     <LatestNewsSection />
+    
+    <CampusChiefMessageSection />
 
 
     <ConnectWithUsSection />
