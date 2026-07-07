@@ -21,6 +21,22 @@
       form-type="add"
       :api-url="apiUrlPath"
     >
+      <template #category_id>
+        <q-select
+          v-model="dStore.formData.category_id"
+          :options="categoryOptions"
+          option-value="id"
+          option-label="name"
+          emit-value
+          map-options
+          label="Category"
+          outlined
+          dense
+          clearable
+          class="tw-w-full"
+        />
+      </template>
+
       <template #skills_gained>
         <UiChipInput
           label="Skills Gained (press Enter or click + to add)"
@@ -121,7 +137,8 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { onMounted, computed } from 'vue'
+import { onMounted, computed, ref } from 'vue'
+import { api } from 'boot/axios'
 
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiChipInput from 'src/components/common/UiChipInput.vue'
@@ -138,8 +155,20 @@ const storeName = 'course'
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
 
+const categoryOptions = ref([])
+
+const fetchCategories = async () => {
+  try {
+    const res = await api.get('/admin/course-categories')
+    categoryOptions.value = res?.data?.data ?? []
+  } catch (e) {
+    categoryOptions.value = []
+  }
+}
+
 onMounted(() => {
   dStore.formData = { contents: [], status: 1 }
+  fetchCategories()
 })
 
 // Always returns the contents array (guards against undefined)
