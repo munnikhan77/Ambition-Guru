@@ -7,14 +7,11 @@ interface Blog {
   title: string;
   short_description: string;
   description: string;
-  image: string;
+  image: string | null;
   created_at_parsed: string;
   slug: string;
   read_time: string | null;
   tags: string[];
-  link: string | null;
-  published_date: string | null;
-  published_time: string | null;
 }
 
 interface PaginationMeta {
@@ -38,17 +35,11 @@ export const useBlogsStore = defineStore("blogs", () => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.get("/central/website/blogs", {
+      const response = await $api.get("site/blogs", {
         params: {
           page,
           rowsPerPage: perPage,
         },
-      });
-      console.log('API Response:', {
-        dataLength: response.data.data?.length,
-        meta: response.data.meta,
-        requestedPage: page,
-        requestedPerPage: perPage
       });
       blogs.value = response.data.data || [];
       

@@ -1,11 +1,11 @@
 <template>
   <div class="bg-white">
     <div class="max-w-[1376px] web-container mx-auto">
-      
+
       <!-- Blog Grid -->
-      <BlogGrid 
-        :blogs="posts" 
-        :loading="false"
+      <BlogGrid
+        :blogs="posts"
+        :loading="blogsStore.loading"
       />
 
       <!-- Pagination -->
@@ -25,35 +25,42 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 
 import BlogGrid from "~/components/blogs/BlogGrid.vue";
 import UiPagination from "~/components/common/UiPagination.vue";
-import { staticBlogs, type StaticBlogPost } from "~/data/staticBlogs";
+import { useBlogsStore } from "~/stores/blogs";
 
-const allPosts = ref<StaticBlogPost[]>(staticBlogs);
+const blogsStore = useBlogsStore();
 
 const currentPage = ref(1);
 const itemsPerPage = 6;
 
-/* Pagination Object */
-const pagination = computed(() => ({
-  current_page: currentPage.value,
-  last_page: Math.ceil(allPosts.value.length / itemsPerPage),
-  per_page: itemsPerPage,
-  total: allPosts.value.length,
-}));
+const pagination = computed(() => blogsStore.pagination);
 
-/* Paginated Posts */
-const posts = computed(() => {
-  const startIndex = (currentPage.value - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
+/* Map backend Blog shape to the Post shape BlogGrid/BlogCard expect */
+const posts = computed(() =>
+  blogsStore.blogs.map((blog) => ({
+    id: blog.id,
+    imageSrc: blog.image || "/assets/img/default-blog.png",
+    title: blog.title,
+    excerpt: blog.short_description,
+    date: blog.created_at_parsed,
+    shares: blog.read_time ? `${blog.read_time} min read` : "",
+    detail: blog.description,
+    slug: blog.slug,
+    tags: blog.tags || [],
+  }))
+);
 
-  return allPosts.value.slice(startIndex, endIndex);
-});
+const fetchPage = (page: number) => {
+  blogsStore.getBlogs(page, itemsPerPage);
+};
 
 /* Scroll Top on Pagination */
-watch(currentPage, () => {
+watch(currentPage, (page) => {
+  fetchPage(page);
+
   const element = document.getElementById("featured-posts");
 
   if (element) {
@@ -67,5 +74,9 @@ watch(currentPage, () => {
       behavior: "smooth",
     });
   }
+});
+
+onMounted(() => {
+  fetchPage(currentPage.value);
 });
 </script>
