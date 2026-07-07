@@ -24,9 +24,16 @@ class CourseController extends CrudController
         );
     }
 
+    public function siteIndex()
+    {
+        return CourseListResource::collection(
+            Course::query()->activeCourses()->latest()->paginates()
+        );
+    }
+
     public function getDetails($slug){
 
-    $course = Course::query()->where('slug', $slug)->firstOrFail();
+    $course = Course::query()->where('slug', $slug)->activeCourses()->firstOrFail();
 
     return response()->json([
         'data' => new CourseSiteDetailResource($course)

@@ -21,4 +21,11 @@ class TestimonialController extends CrudController
             TestimonialUpdateRequest::class
         );
     }
+
+    public function siteIndex()
+    {
+        return TestimonialListResource::collection(
+            Testimonial::query()->activeTestimonials()->latest()->paginates()
+        );
+    }
 }

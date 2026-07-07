@@ -248,6 +248,10 @@ class  Course extends Model
                 'wrapper' => [
                     'class' => 'col-6',
                 ],
+                'rules'      => [
+                    'boolean',
+                    'required' => true,
+                ],
             ],
         ];
     }
