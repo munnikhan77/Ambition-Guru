@@ -86,7 +86,7 @@
       </div>
 
       <!-- See More Button -->
-      <div v-if="testimonials.length > 6" class="flex justify-center mb-8">
+      <div v-if="isSmallScreen && testimonials.length > 6" class="flex justify-center mb-8">
         <button
           @click="toggleShowAll"
           class="flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#0088FF]/30 text-[#0088FF] font-semibold text-sm shadow-[0_4px_12px_rgba(0,136,255,0.08)] hover:shadow-[0_6px_20px_rgba(0,136,255,0.15)] hover:border-[#0088FF] hover:bg-[#0088FF] hover:text-white transition-all duration-300 transform active:scale-95 cursor-pointer"
@@ -228,10 +228,15 @@ const expandedIndex = ref<number | null>(null)
 const visibleCards = ref<Set<number>>(new Set())
 const cardRefs = ref<(Element | null)[]>([])
 
+const isSmallScreen = ref(false)
 const showAll = ref(false)
 
+const handleResize = () => {
+  isSmallScreen.value = window.innerWidth < 768
+}
+
 const displayedTestimonials = computed(() => {
-  if (!showAll.value) {
+  if (isSmallScreen.value && !showAll.value) {
     return props.testimonials.slice(0, 6)
   }
   return props.testimonials
@@ -301,6 +306,9 @@ let observer: IntersectionObserver | null = null
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  
+  handleResize()
+  window.addEventListener('resize', handleResize)
 
   observer = new IntersectionObserver(
     (entries) => {
@@ -336,6 +344,7 @@ function setCardRef(el: Element | ComponentPublicInstance | null, index: number)
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('resize', handleResize)
   observer?.disconnect()
   document.body.style.overflow = ''
 })
