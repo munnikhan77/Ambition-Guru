@@ -11,7 +11,8 @@
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <div :class="isDark ? 'brightness-0' : 'brightness-0 invert'">
-          <svg
+          <img v-if="websiteInfoStore.generalSettings?.site_logo" :src="websiteInfoStore.generalSettings.site_logo" alt="Ambition Guru College" class="h-[38px] object-contain shrink-0" loading="lazy" />
+          <svg v-else
             width="257"
             height="38"
             viewBox="0 0 257 38"
@@ -295,7 +296,9 @@
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { useRoute } from "#imports";
 import { useNuxtApp } from "#app";
+import { useWebsiteInfoStore } from '~/stores/websiteinfo';
 
+const websiteInfoStore = useWebsiteInfoStore();
 const route = useRoute();
 
 const showMobileMenu = ref(false);
