@@ -11,11 +11,13 @@ class CourseDetailResource extends JsonResource
     {
         return [
             ...parent::toArray($request),
-            'contents' => $this->resolveContents(),
-            'edit_button' => true,
-            'delete_button'=> true,
-            'created_at' => Carbon::parse($this->created_at)->toFormattedDayDateString(),
-            'updated_at' => Carbon::parse($this->updated_at)->toFormattedDayDateString(),
+            'category_id'   => $this->category_id,
+            'category_name' => $this->category?->name,
+            'contents'      => $this->resolveContents(),
+            'edit_button'   => true,
+            'delete_button' => true,
+            'created_at'    => Carbon::parse($this->created_at)->toFormattedDayDateString(),
+            'updated_at'    => Carbon::parse($this->updated_at)->toFormattedDayDateString(),
 
         ];
     }
