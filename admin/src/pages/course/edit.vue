@@ -10,7 +10,7 @@
         round
         icon="mdi-arrow-left"
       ></q-btn>
-      <h6 class="tw-text-2xl"> {{ dStore.formData.title }}</h6>
+      <h6 class="tw-text-2xl">Courses</h6>
     </div>
   </div>
   <CreateForm
@@ -159,11 +159,12 @@ const processEdit = (data: any) => {
       }
     }
   })
-  dStore.formData = { status: 1, ...data }
+  dStore.formData = {  ...data }
+  dStore.formData.status = data.status ? 1 : 0
 }
 
 onMounted(() => {
-  dStore.formData = { status: 1 }
+  dStore.formData = {}
   getDetail()
 })
 
