@@ -12,8 +12,8 @@
       <!-- Testimonials Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
         <div
-          v-for="(testimonial, index) in testimonials"
-          :key="index"
+          v-for="(testimonial, index) in displayedTestimonials"
+          :key="testimonial.id || index"
           class="testimonial-card bg-white rounded-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-6 lg:p-8 relative flex gap-6 lg:gap-8 transition-all duration-500 cursor-pointer"
           :class="{ 'is-expanded': expandedIndex === index, 'is-visible': visibleCards.has(index) }"
           :style="{ '--delay': `${index * 120}ms` }"
@@ -85,6 +85,27 @@
         </div>
       </div>
 
+      <!-- See More Button -->
+      <div v-if="testimonials.length > 6" class="flex justify-center mb-8">
+        <button
+          @click="toggleShowAll"
+          class="flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#0088FF]/30 text-[#0088FF] font-semibold text-sm shadow-[0_4px_12px_rgba(0,136,255,0.08)] hover:shadow-[0_6px_20px_rgba(0,136,255,0.15)] hover:border-[#0088FF] hover:bg-[#0088FF] hover:text-white transition-all duration-300 transform active:scale-95 cursor-pointer"
+        >
+          <span>{{ showAll ? 'See Less' : 'See More' }}</span>
+          <svg
+            class="w-4 h-4 transition-transform duration-300"
+            :class="{ 'rotate-180': showAll }"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
       <!-- Footer Link -->
       <div class="flex justify-center mt-8">
         <a :href="actionLink" class="group text-[#0088FF] hover:text-[#0088cc] text-[15px] font-medium transition-colors flex items-center gap-2">
@@ -192,20 +213,45 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 
 const props = defineProps<{
   title: string
   backgroundImage: string
   actionText?: string
   actionLink: string
-  testimonials: Array
+  testimonials: Array<any>
 }>()
 
 const hoveredIndex = ref<number | null>(null)
 const expandedIndex = ref<number | null>(null)
 const visibleCards = ref<Set<number>>(new Set())
 const cardRefs = ref<(Element | null)[]>([])
+
+const showAll = ref(false)
+
+const displayedTestimonials = computed(() => {
+  if (!showAll.value) {
+    return props.testimonials.slice(0, 6)
+  }
+  return props.testimonials
+})
+
+const toggleShowAll = () => {
+  showAll.value = !showAll.value
+}
+
+watch(showAll, (newVal) => {
+  if (!newVal) {
+    const nextSet = new Set<number>()
+    visibleCards.value.forEach((index) => {
+      if (index < 6) {
+        nextSet.add(index)
+      }
+    })
+    visibleCards.value = nextSet
+  }
+})
 
 // ── Modal state ──────────────────────────────────────────────────────
 const dialogIndex = ref<number | null>(null)
@@ -287,8 +333,6 @@ function setCardRef(el: Element | ComponentPublicInstance | null, index: number)
     observer.observe(domEl)
   }
 }
-
-
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
