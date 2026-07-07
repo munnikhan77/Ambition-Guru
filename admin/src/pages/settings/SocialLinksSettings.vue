@@ -1,5 +1,5 @@
 <template>
-  <SettingsGroupPage title="Social Links" group-key="social_links" />
+  <SettingsGroupPage title="Social Links" group-key="social" />
 </template>
 
 <script setup lang="ts">

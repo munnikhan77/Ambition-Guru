@@ -27,6 +27,11 @@ const settings_routes: RouteRecordRaw[] = [
         name: 'SettingsSocialLinks',
         component: () => import('pages/settings/SocialLinksSettings.vue'),
       },
+      {
+        path: 'popup',
+        name: 'SettingsPopup',
+        component: () => import('pages/settings/PopupSettings.vue'),
+      },
     ],
   },
 ]
