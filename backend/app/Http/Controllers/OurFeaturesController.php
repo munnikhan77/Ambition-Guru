@@ -21,4 +21,11 @@ class OurFeaturesController extends CrudController
             OurFeaturesUpdateRequest::class
         );
     }
+
+    public function siteIndex()
+    {
+        return OurFeaturesListResource::collection(
+            OurFeature::query()->activeFeatures()->latest()->paginates()
+        );
+    }
 }

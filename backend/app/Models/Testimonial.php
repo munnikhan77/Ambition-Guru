@@ -98,11 +98,13 @@ class  Testimonial extends Model
                 'name' => 'status',
                 'label' => 'Status',
                 'type' => 'switch',
-                            'field' => 'status',
+                'true_value' => 1,
+                'false_value' => 0,
                 'wrapper' => [
                     'class' => 'col-6',
                 ],
-                'rules' => [
+                'rules'      => [
+                    'boolean',
                     'required' => true,
                 ],
             ]
@@ -146,7 +148,12 @@ class  Testimonial extends Model
     ];
 
     public function setStatusAttribute($value): void
-{
-    $this->attributes['status'] = filter_var($value, FILTER_VALIDATE_BOOLEAN);
-}
+    {
+        $this->attributes['status'] = filter_var($value, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    public function scopeActiveTestimonials($query)
+    {
+        return $query->where('status', 1);
+    }
 }

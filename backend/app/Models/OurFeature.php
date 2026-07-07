@@ -13,44 +13,44 @@ class  OurFeature extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
-  public static function getColumns(): array
-{
-    return [
-        [
-            'name' => 'sn',
-            'label' => 'SN',
-            'align' => 'left',
-            'type' => 'text',
-            'sortable' => false,
-        ],
-        [
-            'name' => 'title',
-            'label' => 'Title',
-            'align' => 'left',
-            'field' => 'title',
-            'type' => 'text',
-            'sortable' => true,
-        ],
-        [
-            'name' => 'description',
-            'label' => 'Description',
-            'align' => 'left',
-            'field' => 'description',
-            'type' => 'text',
-            'sortable' => false,
-        ],
-        [
-            'name' => 'status',
-            'label' => 'Status',
-            'align' => 'left',
-            'field' => 'status',
-            'type' => 'switch',
-            'true_value' => 1,
-            'false_value' => 0,
-            'sortable' => false,
-        ],
-    ];
-}
+    public static function getColumns(): array
+    {
+        return [
+            [
+                'name' => 'sn',
+                'label' => 'SN',
+                'align' => 'left',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
+                'name' => 'title',
+                'label' => 'Title',
+                'align' => 'left',
+                'field' => 'title',
+                'type' => 'text',
+                'sortable' => true,
+            ],
+            [
+                'name' => 'description',
+                'label' => 'Description',
+                'align' => 'left',
+                'field' => 'description',
+                'type' => 'text',
+                'sortable' => false,
+            ],
+            [
+                'name' => 'status',
+                'label' => 'Status',
+                'align' => 'left',
+                'field' => 'status',
+                'type' => 'switch',
+                'true_value' => 1,
+                'false_value' => 0,
+                'sortable' => false,
+            ],
+        ];
+    }
 
     public static function getFields(): array
     {
@@ -77,7 +77,7 @@ class  OurFeature extends Model
                     'required' => true,
                 ],
             ],
-               [
+            [
                 'name' => 'upload',
                 'label' => 'Upload',
                 'type' => 'upload',
@@ -98,6 +98,7 @@ class  OurFeature extends Model
                 'visible'    => 'both',
                 'rules'      => [
                     'boolean',
+                    'required' => true,
                 ],
                 'show_label' => true,
             ],
@@ -131,7 +132,7 @@ class  OurFeature extends Model
         ];
     }
 
-    protected $fillable = ['extra','title','description','status'];
+    protected $fillable = ['extra', 'title', 'description', 'status'];
 
     protected $casts = [
         'extra' => 'array',
@@ -144,5 +145,8 @@ class  OurFeature extends Model
         // post-create hook
     }
 
-
+    public function scopeActiveFeatures($query)
+    {
+        return $query->where('status', 1);
+    }
 }
