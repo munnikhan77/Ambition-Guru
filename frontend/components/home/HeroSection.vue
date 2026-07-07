@@ -68,101 +68,86 @@
     </div>
   </section>
 
-  <!-- Double Columns — below the fold -->
-  <div ref="belowFold" class="grid grid-cols-2 max-[640px]:grid-cols-1 shadow-lg">
-    
-    <!-- Column 1: IT (BSc.CSIT | BCA) -->
-    <div 
-      class="flex  justify-between gap-4 px-[20px] pt-[24px]  bg-[#e6edf8] text-[#292B3A] transition duration-300 relative group min-h-[140px]"
+  <!-- Dynamic Category Columns — below the fold -->
+  <div
+    ref="belowFold"
+    class="grid shadow-lg"
+    :style="`grid-template-columns: repeat(${categories.length || 2}, minmax(0, 1fr));`"
+  >
+    <div
+      v-for="(cat, catIndex) in categories"
+      :key="cat.id"
+      class="flex justify-between gap-4 px-[20px] pt-[24px] transition duration-300 relative group min-h-[140px]"
+      :class="catIndex % 2 === 0 ? 'bg-[#e6edf8] text-[#292B3A]' : 'bg-[#2d3243] text-white'"
     >
       <div class="flex flex-col gap-[6px]">
-        <p class="m-0 leading-none font-medium text-[28px]  text-[#292B3A] flex items-center select-none">
-          <NuxtLink 
-            :to="`/programs/${findCourse('bsc-csit')?.slug || 'bsc-csit'}`"
-            class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
-          >
-            {{ findCourse('bsc-csit')?.abbreviation || 'BSc.CSIT' }}
-          </NuxtLink>
-          <span class="mx-2 text-[##292B3A] font-medium text-[40px] font-sans ">|</span>
-          <NuxtLink
-            :to="`/programs/${findCourse('bca')?.slug || 'bca'}`"
-            class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
-          >
-            {{ findCourse('bca')?.abbreviation || 'BCA' }}
-          </NuxtLink>
+        <!-- Abbreviations row with clickable links separated by | -->
+        <p class="m-0 leading-none font-medium text-[28px] flex items-center select-none flex-wrap gap-x-1">
+          <template v-for="(course, idx) in cat.courses" :key="course.id">
+            <NuxtLink
+              :to="`/programs/${course.slug}`"
+              class="text-[40px] transition-colors duration-200 hover:text-[#0088FF]"
+              :class="catIndex % 2 === 0 ? 'text-[#292B3A]' : 'text-[#FFFFFF]'"
+            >
+              {{ course.abbreviation }}
+            </NuxtLink>
+            <!-- Separator — not a link -->
+            <span
+              v-if="idx < cat.courses.length - 1"
+              class="mx-2 font-medium text-[40px] font-sans select-none pointer-events-none"
+              :class="catIndex % 2 === 0 ? 'text-[#292B3A]' : 'text-white'"
+            >|</span>
+          </template>
         </p>
-        <p class="m-0 text-[24px] text-[#292B3A] font-normal tracking-wide  mt-1">
-          Information Technology
+        <!-- Category name below -->
+        <p
+          class="m-0 text-[24px] font-normal tracking-wide mt-1"
+          :class="catIndex % 2 === 0 ? 'text-[#292B3A]' : 'text-white'"
+        >
+          {{ cat.name }}
         </p>
       </div>
-
-      <!-- <NuxtLink
-        :to="`/programs/${findCourse('bsc-csit')?.slug || 'bsc-csit'}`"
-        class="text-[#111111] hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
-        aria-label="View IT courses details"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </NuxtLink> -->
     </div>
 
-    <!-- Column 2: Management (BBA | MBA) -->
-    <div 
-      class="flex pt-[24px] justify-between gap-4 px-5  bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
-    >
-      <div class="flex flex-col gap-[6px]">
-        <p class="m-0 leading-none text-[20px] text-gray-400 font-medium tracking-wider uppercase">
-          <NuxtLink
-            :to="`/programs/${findCourse('bba')?.slug || 'bba'}`"
-            class="hover:text-[#0088ff] text-[40px] font-[500px] text-[#FFFFFF] transition-colors duration-200"
-          >
-            {{ findCourse('bba')?.abbreviation || 'BBA' }}
-          </NuxtLink>
-          <span class="mx-2 text-white font-mediun text-[40px]">|</span>
-          <NuxtLink
-            :to="`/programs/${findCourse('mba')?.slug || 'mba'}`"
-            class="hover:text-[#0088ff] text-[#FFFFFF] text-[40px] font-[500px] transition-colors duration-200"
-          >
-            {{ findCourse('mba')?.abbreviation || 'MBA' }}
-          </NuxtLink>
-        </p>
-        <h2 class="m-0 leading-none font-normal text-[24px]  text-white tracking-wide select-none mt-1">
-          Management
-        </h2>
+    <!-- Fallback when no categories yet (keeps layout intact) -->
+    <template v-if="categories.length === 0">
+      <!-- Column 1: IT (BSc.CSIT | BCA) -->
+      <div
+        class="flex justify-between gap-4 px-[20px] pt-[24px] bg-[#e6edf8] text-[#292B3A] transition duration-300 relative group min-h-[140px]"
+      >
+        <div class="flex flex-col gap-[6px]">
+          <p class="m-0 leading-none font-medium text-[28px] text-[#292B3A] flex items-center select-none">
+            <NuxtLink
+              to="/programs/bsc-csit"
+              class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
+            >BSc.CSIT</NuxtLink>
+            <span class="mx-2 text-[#292B3A] font-medium text-[40px] font-sans">|</span>
+            <NuxtLink
+              to="/programs/bca"
+              class="text-[#292B3A] text-[40px] hover:text-[#0088FF] transition-colors duration-200"
+            >BCA</NuxtLink>
+          </p>
+          <p class="m-0 text-[24px] text-[#292B3A] font-normal tracking-wide mt-1">
+            Information Technology
+          </p>
+        </div>
       </div>
-<!-- 
-      <NuxtLink
-        :to="`/programs/${findCourse('bba')?.slug || 'bba'}`"
-        class="text-white/80 hover:text-[#0088ff] transition-all duration-300 transform group-hover:translate-x-2"
-        aria-label="View Management courses details"
+      <!-- Column 2: Management (BBA | MBA) -->
+      <div
+        class="flex pt-[24px] justify-between gap-4 px-5 bg-[#2d3243] text-white transition duration-300 relative group min-h-[140px]"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="40"
-          height="40"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </NuxtLink> -->
-    </div>
-
+        <div class="flex flex-col gap-[6px]">
+          <p class="m-0 leading-none text-[20px] text-gray-400 font-medium tracking-wider uppercase">
+            <NuxtLink to="/programs/bba" class="hover:text-[#0088ff] text-[40px] font-[500px] text-[#FFFFFF] transition-colors duration-200">BBA</NuxtLink>
+            <span class="mx-2 text-white font-medium text-[40px]">|</span>
+            <NuxtLink to="/programs/mba" class="hover:text-[#0088ff] text-[#FFFFFF] text-[40px] font-[500px] transition-colors duration-200">MBA</NuxtLink>
+          </p>
+          <h2 class="m-0 leading-none font-normal text-[24px] text-white tracking-wide select-none mt-1">
+            Management
+          </h2>
+        </div>
+      </div>
+    </template>
   </div>
 
   <!-- Centered Bottom Affiliation Bar -->
@@ -198,24 +183,23 @@ function scrollDown() {
   }
 }
 
-const courses = ref([])
+/** Categories with their courses, fetched from /site/course-categories */
+const categories = ref<Array<{
+  id: number
+  name: string
+  courses: Array<{ id: number; abbreviation: string; slug: string }>
+}>>([])
 
-const findCourse = (slug: string) => courses.value.find((c: any) => c.slug === slug);
-
-const fetchCourses = async () =>{
-  try{
-
-    const res = await $api.get('/site/courses');
-    courses.value = res.data.data
-    console.log('Courses fetched successfully:', courses.value);
+const fetchCategories = async () => {
+  try {
+    const res = await $api.get('/site/course-categories')
+    categories.value = res.data.data ?? []
+  } catch (error) {
+    console.error('Error fetching course categories:', error)
   }
-catch(error){
-    console.error('Error fetching courses:', error);
-
-}
 }
 
 onMounted(() => {
-  fetchCourses();
-});
+  fetchCategories()
+})
 </script>
