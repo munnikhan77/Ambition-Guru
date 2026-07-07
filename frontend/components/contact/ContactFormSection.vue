@@ -181,17 +181,22 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref, onMounted } from "vue";
+import { reactive, ref, onMounted, computed } from "vue";
 import { useNuxtApp } from "#app";
+import { useWebsiteInfoStore } from '~/stores/websiteinfo';
 
-const {$api} = useNuxtApp()
-const courses = ref([])
+const websiteInfoStore = useWebsiteInfoStore();
+const {$api} = useNuxtApp();
+const courses = ref([]);
 
-const content = {
-  title: "Get in Touch with Us",
-  description: "Discover engaging e-learning courses designed to fit your schedule and enhance your skills.",
-  supportEmail: "info@ambitiongurucollege.edu.np",
-};
+const content = computed(() => {
+  const parts = websiteInfoStore.generalSettings?.contact_us?.split('\n') || [];
+  return {
+    title: "Get in Touch with Us",
+    description: "Discover engaging e-learning courses designed to fit your schedule and enhance your skills.",
+    supportEmail: parts[1] || "info@ambitiongurucollege.edu.np",
+  };
+});
 
 const fetchCourses = async () => {
   try {

@@ -81,24 +81,36 @@
 </template>
 
 <script setup lang="ts">
-const contactCards = [
-  {
-    type: "phone",
-    title: "Phone",
-    value: "01-5970287",
-    link: "tel:01-5970287",
-  },
-  {
-    type: "location",
-    title: "Location",
-    value: "Putalisadak, Kathmandu",
-    link: "",
-  },
-  {
-    type: "email",
-    title: "Email",
-    value: "info@ambitiongurucollege.edu.np",
-    link: "mailto:info@ambitiongurucollege.edu.np",
-  },
-]
+import { computed } from "vue";
+import { useWebsiteInfoStore } from '~/stores/websiteinfo';
+
+const websiteInfoStore = useWebsiteInfoStore();
+
+const contactCards = computed(() => {
+  const parts = websiteInfoStore.generalSettings?.contact_us?.split('\n') || [];
+  const address = parts[0] || "Putalisadak, Kathmandu";
+  const email = parts[1] || "info@ambitiongurucollege.edu.np";
+  const phone = parts[2] || "01-5970287";
+
+  return [
+    {
+      type: "phone",
+      title: "Phone",
+      value: phone,
+      link: `tel:${phone}`,
+    },
+    {
+      type: "location",
+      title: "Location",
+      value: address,
+      link: "",
+    },
+    {
+      type: "email",
+      title: "Email",
+      value: email,
+      link: `mailto:${email}`,
+    },
+  ]
+});
 </script>

@@ -257,7 +257,7 @@
 
   </footer>
 </template>
-
+<script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { useNuxtApp } from "#app";
 import { useWebsiteInfoStore } from "@/stores/websiteinfo";
