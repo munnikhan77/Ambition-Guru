@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApplicationFormController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CourseCategoryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MediaController;
@@ -29,6 +30,7 @@ Route::prefix('auth')->group(function () {
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
     CrudRoute::generateRoutes('courses', CourseController:: class);
+    CrudRoute::generateRoutes('course-categories', CourseCategoryController::class);
     CrudRoute::generateRoutes('form', ApplicationFormController::class);
     CrudRoute::generateRoutes('features', OurFeaturesController::class);
     CrudRoute::generateRoutes('testimonials',TestimonialController::class);
@@ -46,6 +48,7 @@ Route::prefix('site')->group(function () {
     Route::post('inquiries', [InquiryController::class, 'store']);
     Route::get('courses',[CourseController::class,'siteIndex']);
     Route::get('course/{slug}',[CourseController::class, 'getDetails']);
+    Route::get('course-categories', [CourseCategoryController::class, 'siteIndex']);
     Route::post('form',[ApplicationFormController::class, 'store']);
     Route::get('features',[OurFeaturesController::class, 'siteIndex']);
     Route::get('testimonials',[TestimonialController::class, 'siteIndex']);

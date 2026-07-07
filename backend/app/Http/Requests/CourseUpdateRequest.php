@@ -25,6 +25,7 @@ class CourseUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'category_id'         => 'nullable|integer|exists:course_categories,id',
             'title'               => 'required|string|max:255',
             'abbreviation'        => 'required|string|max:255',
             'university'          => 'required|string|max:255',

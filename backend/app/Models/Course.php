@@ -9,6 +9,7 @@ use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 use Plank\Mediable\Mediable;
+use App\Models\CourseCategory;
 
 class  Course extends Model
 {
@@ -120,6 +121,12 @@ class  Course extends Model
     public static function getFields(): array
     {
         return [
+            [
+                'name'    => 'category_id',
+                'label'   => 'Category',
+                'type'    => 'slot',
+                'wrapper' => ['class' => 'col-6'],
+            ],
             [
                 'name' => 'title',
                 'label' => 'Title',
@@ -284,6 +291,7 @@ class  Course extends Model
     }
 
     protected $fillable = [
+        'category_id',
         'title',
         'slug',
         'abbreviation',
@@ -314,5 +322,11 @@ class  Course extends Model
     public function scopeActiveCourses($query)
     {
         return $query->where('status', 1);
+    }
+
+    /** A course belongs to one category. */
+    public function category()
+    {
+        return $this->belongsTo(CourseCategory::class, 'category_id');
     }
 }
