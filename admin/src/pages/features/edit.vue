@@ -46,7 +46,7 @@ const router = useRouter()
 
 const routePath = 'admin/features'
 const apiUrlPath = 'admin/features'
-const title = 'Feature'
+const title = 'Features'
 const storeName = 'feature'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)

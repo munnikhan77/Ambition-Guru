@@ -14,13 +14,12 @@
     form-type="edit"
     :api-url="apiUrlPath"
   >
-    <template #seo_keywords>
+    <template #tags>
       <UiChipInput
-        v-model="dStore.formData.seo_keywords"
-        label="SEO Keywords"
-        :add-button="false"
-        :type="'add-unique'"
-        :readonly="false"
+        label="Tags (press Enter or click + to add)"
+        :model-value="Array.isArray(dStore.formData.tags) ? dStore.formData.tags : []"
+        @update:model-value="dStore.formData.tags = $event"
+        outlined
       />
     </template>
   </CreateForm>
@@ -31,7 +30,7 @@ import { onMounted } from 'vue'
 import { api } from 'boot/axios'
 import { useRoute, useRouter } from 'vue-router'
 
-import UiChipInput from 'components/common/UiChipInput.vue'
+import UiChipInput from 'src/components/common/UiChipInput.vue'
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
 import UiAccountPageNavbar from 'sociair-quasar-crud/src/templates/UiAccountPageNavbar.vue'
 
@@ -40,9 +39,9 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 const route = useRoute()
 const router = useRouter()
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'blogs'
-const title = 'Blog'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
+const title = 'Blogs'
 const storeName = 'blog'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
@@ -60,6 +59,7 @@ const getDetail = () => {
 
 const processEdit = (data: any) => {
   dStore.formData = data
+  dStore.formData.status = data.status ? 1 : 0
 }
 
 const goBack = () => {
@@ -71,4 +71,3 @@ onMounted(() => {
   getDetail()
 })
 </script>
-

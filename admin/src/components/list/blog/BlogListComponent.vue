@@ -6,12 +6,7 @@
       :api-url="apiUrlPath"
       :route-path="routePath"
       title="Blogs"
-      :customSlots="['description']"
-    >
-      <template #description="{ row }">
-        <div v-html="row.description" class="tw-line-clamp-2"></div>
-      </template>
-    </UiTable>
+    />
   </div>
 </template>
 
@@ -19,8 +14,8 @@
 import UiTable from 'sociair-quasar-crud/src/templates/UiTable.vue'
 
 
-const routePath = 'website/blogs'
-const apiUrlPath = 'blogs'
+const routePath = 'admin/blogs'
+const apiUrlPath = 'admin/blogs'
 const storeName = 'blog'
 
 defineProps({

@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      title="Testimonial"
+      title="Testimonials"
     />
   </div>
   <CreateForm
@@ -45,6 +45,7 @@ const getDetail = () => {
 
 const processEdit = (data: any) => {
   dStore.formData = data
+  dStore.formData.status = data.status ? 1 : 0
 }
 
 const goBack = () => {

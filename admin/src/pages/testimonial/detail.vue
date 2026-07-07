@@ -11,7 +11,7 @@
       @edit="edit"
       @delete="remove"
       @refresh="getDetail"
-      title="Testimonials"
+      :title="$t(`${detail.student_name}`)"
     />
 
     <UiDetailLayout :loading="isloading">
