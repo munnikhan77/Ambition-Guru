@@ -4,19 +4,19 @@ import { onMounted } from "vue";
 
 const websiteInfoStore = useWebsiteInfoStore();
 
+const faviconHref = computed(() => websiteInfoStore.generalSettings?.favicon || "/favicon.ico");
+
 useHead({
   link: [
     {
       key: "favicon",
       rel: "icon",
-      href: () => websiteInfoStore.generalSettings?.favicon || "/favicon.ico",
+      href: faviconHref,
     },
   ],
 });
 
-onMounted(() => {
-  websiteInfoStore.fetchSettings();
-});
+await useAsyncData('website-settings', () => websiteInfoStore.fetchSettings());
 </script>
 
 <template>

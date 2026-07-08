@@ -303,7 +303,6 @@ const footerNavItems = computed(() => [
       { label: "About Us", to: "/about" },
       { label: "Blog", to: "/blogs" },
       { label: "Privacy Policy", to: "/privacy-policy" },
-      { label: "Terms & Conditions", to: "/terms-and-conditions" },
     ],
   },
   {

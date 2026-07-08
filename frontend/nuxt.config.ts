@@ -42,6 +42,7 @@ export default defineNuxtConfig({
 
       link: [
         {
+          key: "favicon",
           rel: "icon",
           type: "image/x-icon",
           href: "/favicon.ico",

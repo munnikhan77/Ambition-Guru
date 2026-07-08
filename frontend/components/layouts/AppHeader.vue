@@ -10,9 +10,9 @@
     >
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
-        <div :class="isDark ? 'brightness-0' : 'brightness-0 invert'">
-          <img v-if="websiteInfoStore.generalSettings?.sitelogo" :src="websiteInfoStore.generalSettings.sitelogo" alt="Ambition Guru College" class="h-[38px] object-contain shrink-0" loading="lazy" />
-          <svg v-else
+        <img v-if="websiteInfoStore.generalSettings?.sitelogo" :src="websiteInfoStore.generalSettings.sitelogo" alt="Ambition Guru College" class="h-[38px] object-contain shrink-0" loading="lazy" />
+        <div v-else :class="isDark ? 'brightness-0' : 'brightness-0 invert'">
+          <svg
             width="257"
             height="38"
             viewBox="0 0 257 38"
