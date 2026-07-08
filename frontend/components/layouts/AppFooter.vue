@@ -12,7 +12,8 @@
           to="/"
           class="inline-flex items-center gap-2.5 no-underline"
         >
-        <svg width="257" height="38" viewBox="0 0 257 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <img v-if="websiteInfoStore.generalSettings?.sitelogo" :src="websiteInfoStore.generalSettings.sitelogo" alt="Ambition Guru College" class="h-[50px] object-contain shrink-0" loading="lazy" />
+        <svg v-else width="257" height="38" viewBox="0 0 257 38" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M5.91797 19.742L9.9338 21.971V25.5392L20.8112 32.4485L31.1975 25.6504V21.7824L34.7992 19.7227V28.0293L20.7727 37.3609L5.91797 28.1405V19.742Z" fill="#292B3A"/>
 <path d="M20.4403 0L24.2009 2.45137L8.29167 12.6581L20.9025 21.1726L32.9019 13.4946L28.9872 10.9272L21.4707 15.7236L17.1467 13.0498L28.679 5.2992L40.8854 13.4366L21.2637 26.5975L0.996734 13.5768L0 12.9386L20.4403 0Z" fill="#292B3A"/>
 <path d="M1.18485 13.417V20.8001H0.371094V26.5925H0.987434V27.1147H2.66792V26.6747H3.28907V20.9016H2.45605V13.4992" fill="#292B3A"/>
@@ -190,7 +191,7 @@
             <div class="w-full h-[1px] bg-[#dadbe2] mt-8 mb-6"></div>
 
           <p class="text-[18px] font-normal text-[#292B3A]  mb-2">
-          Copyright © 2026 Ambition Guru College. All rights Reserved
+          Copyright © 2026 {{ websiteInfoStore.generalSettings?.sitename || 'Ambition Guru College' }}. All rights Reserved
         </p>
 
       <!-- <div
@@ -256,15 +257,17 @@
 
   </footer>
 </template>
-
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { useNuxtApp } from "#app";
+import { useWebsiteInfoStore } from "@/stores/websiteinfo";
 
 import instagram from "assets/img/insta.png";
 import facebook from "assets/img/facebook.png";
 import youtube from "assets/img/youtube.png";
 import tiktok from "assets/img/tiktok.png";
+
+const websiteInfoStore = useWebsiteInfoStore();
 
 const openMap = () => {
   const address = encodeURIComponent(contactAddress.value);
@@ -272,9 +275,9 @@ const openMap = () => {
   window.open(mapUrl, "_blank");
 };
 
-// ─── Static Content ─────────────────────────────────────
-const siteDescription =
-  "Ambition Guru College is a career-focused institution offering BSc CSIT, BCA, BBA, and MBA programs with industry-oriented learning, practical training, internships, paid job opportunities, and online classes to help students build successful careers.";
+const siteDescription = computed(() => {
+  return websiteInfoStore.generalSettings?.footer_description || "Ambition Guru College is a career-focused institution offering BSc CSIT, BCA, BBA, and MBA programs with industry-oriented learning, practical training, internships, paid job opportunities, and online classes to help students build successful careers.";
+});
 
 const programs = ref<{ label: string; to: string }[]>([])
 
@@ -300,7 +303,6 @@ const footerNavItems = computed(() => [
       { label: "About Us", to: "/about" },
       { label: "Blog", to: "/blogs" },
       { label: "Privacy Policy", to: "/privacy-policy" },
-      { label: "Terms & Conditions", to: "/terms-and-conditions" },
     ],
   },
   {
@@ -317,45 +319,62 @@ const footerNavItems = computed(() => [
 // ];
 
 // ─── Static Social Media ────────────────────────────────
-const socialMediaItems = computed(() => [
-  {
-    icon: instagram,
-    alt: "Instagram",
-    to: "https://www.instagram.com/ambitiongurucollege/",
-  },
-  {
-    icon: tiktok,
-    alt: "TikTok",
-    to: "https://www.tiktok.com/@ambitiongurucollege",
-  },
-  {
-    icon: facebook,
-    alt: "Facebook",
-    to: "https://www.facebook.com/AmbitionGuruCollege/",
-  },
-  // {
-  //   icon: youtube,
-  //   alt: "YouTube",
-  //   to: "http://youtube.com/@AmbitionGuruCollege",
-  // },
-]);
+const socialIconMap: Record<string, string> = {
+  facebook,
+  instagram,
+  tiktok,
+  youtube,
+};
 
-// ─── Static Contact Info ───────────────────────────────
+const socialMediaItems = computed(() => {
+  if (websiteInfoStore.socialLinks && websiteInfoStore.socialLinks.length > 0) {
+    return websiteInfoStore.socialLinks.map(link => {
+      let icon = socialIconMap[link.platform.toLowerCase()] || facebook;
+      return {
+        icon,
+        alt: link.platform,
+        to: link.url,
+      }
+    });
+  }
+  return [
+    {
+      icon: instagram,
+      alt: "Instagram",
+      to: "https://www.instagram.com/ambitiongurucollege/",
+    },
+    {
+      icon: tiktok,
+      alt: "TikTok",
+      to: "https://www.tiktok.com/@ambitiongurucollege",
+    },
+    {
+      icon: facebook,
+      alt: "Facebook",
+      to: "https://www.facebook.com/AmbitionGuruCollege/",
+    },
+  ];
+});
+
 const contactAddress = computed(() => {
-  return "Putalisadak, Kathmandu";
+  const parts = websiteInfoStore.generalSettings?.address || [];
+  return parts || "Putalisadak, Kathmandu"
+  
 });
 
 const contactEmail = computed(() => {
-  return "info@ambitiongurucollege.edu.np";
+  const parts = websiteInfoStore.generalSettings?.email || [];
+  return parts || "info@ambitiongurucollege.edu.np";
 });
 
 const contactPhone = computed(() => {
-  return "01-5970287";
+  const parts = websiteInfoStore.generalSettings?.phone || [];
+  return parts || "01-5970287";
 });
 
-const contactPhoneDial = computed(() => {
-  return "01-5970295";
-});
+// const contactPhoneDial = computed(() => {
+//   return contactPhone.value.replace(/[^0-9+]/g, '');
+// });
 
 // ─── Go To Top ──────────────────────────────────────────
 const showGoToTop = ref(false);

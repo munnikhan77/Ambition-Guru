@@ -32,7 +32,7 @@
                 </svg>
               </div>
               <div>
-                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1 select-all">01-5970287</h4>
+                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1 select-all">{{ contactPhone }}</h4>
                 <p class="text-[12px] font-medium text-gray-400">Reach out to us at the numbers provided above.</p>
               </div>
             </div>
@@ -46,7 +46,7 @@
                 </svg>
               </div>
               <div>
-                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1">Putalisadak, Kathmandu</h4>
+                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1">{{ contactAddress }}</h4>
                 <p class="text-[12px] font-medium text-gray-400">Drop by the location listed above.</p>
               </div>
             </div>
@@ -60,7 +60,7 @@
                 </svg>
               </div>
               <div>
-                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1 select-all">info@ambitiongurucollege.edu.np</h4>
+                <h4 class="text-[14.5px] font-extrabold text-[#1c2230] leading-none mb-1 select-all">{{ contactEmail }}</h4>
                 <p class="text-[12px] font-medium text-gray-400">Send us an email at the address provided above.</p>
               </div>
             </div>
@@ -198,13 +198,31 @@
 </template>
 
 <script setup lang="ts">
-import { ref,onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import { useHead, useRouter } from "#imports";
 import { useNuxtApp } from "#imports";
+import { useWebsiteInfoStore } from '~/stores/websiteinfo';
+
+const websiteInfoStore = useWebsiteInfoStore();
 const {$api} = useNuxtApp()
 
 const router = useRouter();
 const courseDetail = ref()
+
+const contactAddress = computed(() => {
+  const parts = websiteInfoStore.generalSettings?.contact_us?.split('\n') || [];
+  return parts[0] || "Putalisadak, Kathmandu";
+});
+
+const contactEmail = computed(() => {
+  const parts = websiteInfoStore.generalSettings?.contact_us?.split('\n') || [];
+  return parts[1] || "info@ambitiongurucollege.edu.np";
+});
+
+const contactPhone = computed(() => {
+  const parts = websiteInfoStore.generalSettings?.contact_us?.split('\n') || [];
+  return parts[2] || "01-5970287";
+});
 
 const form = ref({
   full_name: "",

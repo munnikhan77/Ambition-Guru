@@ -23,7 +23,10 @@
         leave-to-class="opacity-0 scale-95 translate-y-4"
       >
         <div class="bg-white rounded-[8px] p-6 max-w-[530px] w-full shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-100 flex flex-col gap-4 animate-scale-up">
-              <img src="/public/popupimage.jpg" class="h-full w-auto" alt="Ambition Guru Logo"/>
+  
+
+            <img v-if="websiteInforStore.popupSettings.popup_image" :src="websiteInforStore.popupSettings.popup_image" class="h-full w-auto" alt="Ambition Guru Logo"/>
+              <img v-else src="/popupimage.jpg" class="h-full w-auto" alt="Ambition Guru Logo"/>
         
           
           <div class="flex items-center justify-end gap-3 w-full mt-2">
@@ -51,6 +54,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useRouter, useState } from "#imports";
+import { useWebsiteInfoStore } from '~/stores/websiteinfo';
+const websiteInforStore = useWebsiteInfoStore()
 
 const router = useRouter();
 const isOpen = ref(false);
