@@ -11,7 +11,7 @@
       <!-- Logo -->
       <NuxtLink to="/" class="flex items-center gap-2.5 flex-shrink-0">
         <div :class="isDark ? 'brightness-0' : 'brightness-0 invert'">
-          <img v-if="websiteInfoStore.generalSettings?.site_logo" :src="websiteInfoStore.generalSettings.site_logo" alt="Ambition Guru College" class="h-[38px] object-contain shrink-0" loading="lazy" />
+          <img v-if="websiteInfoStore.generalSettings?.sitelogo" :src="websiteInfoStore.generalSettings.sitelogo" alt="Ambition Guru College" class="h-[38px] object-contain shrink-0" loading="lazy" />
           <svg v-else
             width="257"
             height="38"

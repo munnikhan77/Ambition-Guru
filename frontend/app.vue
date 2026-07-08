@@ -1,4 +1,23 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useWebsiteInfoStore } from "@/stores/websiteinfo";
+import { onMounted } from "vue";
+
+const websiteInfoStore = useWebsiteInfoStore();
+
+useHead({
+  link: [
+    {
+      key: "favicon",
+      rel: "icon",
+      href: () => websiteInfoStore.generalSettings?.favicon || "/favicon.ico",
+    },
+  ],
+});
+
+onMounted(() => {
+  websiteInfoStore.fetchSettings();
+});
+</script>
 
 <template>
   <div>

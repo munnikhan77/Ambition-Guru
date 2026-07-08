@@ -49,6 +49,10 @@ export const useWebsiteInfoStore = defineStore("websiteinfo", () => {
     }
   };
 
+  onMounted(() => {
+    fetchSettings();
+  });
+
   return {
     loading,
     settings,
