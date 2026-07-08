@@ -1,0 +1,9 @@
+vendor
+node_modules
+storage/logs/*
+storage/framework/*
+public/storage
+.env
+.env.*
+.git
+.gitignore
