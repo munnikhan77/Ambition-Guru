@@ -60,13 +60,6 @@ class Setting extends Model
                 'type' => 'text',
                 'sortable' => false,
             ],
-            [
-                'name' => 'sort_order',
-                'label' => 'Order',
-                'align' => 'left',
-                'type' => 'text',
-                'sortable' => true,
-            ],
         ];
     }
 
@@ -125,13 +118,6 @@ class Setting extends Model
                 'wrapper' => ['class' => 'col-6'],
                 'rules' => ['required' => false],
             ],
-            [
-                'name' => 'sort_order',
-                'label' => 'Sort Order',
-                'type' => 'number',
-                'wrapper' => ['class' => 'col-6'],
-                'rules' => ['required' => false],
-            ],
         ];
     }
 
@@ -186,7 +172,6 @@ class Setting extends Model
         'label',
         'type',
         'options',
-        'sort_order',
         'extra',
         'created_by',
         'updated_by',
@@ -195,7 +180,6 @@ class Setting extends Model
     protected $casts = [
         'options'    => 'array',
         'extra'      => 'array',
-        'sort_order' => 'integer',
     ];
 
     protected $appends = ['media_path'];
@@ -216,7 +200,7 @@ class Setting extends Model
 
     public function children(): HasMany
     {
-        return $this->hasMany(Setting::class, 'parent_id')->orderBy('sort_order');
+        return $this->hasMany(Setting::class, 'parent_id');
     }
 
     public function childrenRecursive(): HasMany

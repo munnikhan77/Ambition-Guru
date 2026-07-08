@@ -11,7 +11,7 @@ class SettingController extends Controller
     //Getting all categories (parent only) 
     public function index()
     {
-        $categories = Setting::whereNull('parent_id')->where('type', 'category')->orderBy('sort_order')->get();
+        $categories = Setting::whereNull('parent_id')->where('type', 'category')->get();
         return response()->json($categories);
     }
 
@@ -26,7 +26,7 @@ class SettingController extends Controller
 
     public function all()
     {
-        $settings = Setting::whereNull('parent_id')->where('type', 'category')->with('childrenRecursive')->orderBy('sort_order')->get();
+        $settings = Setting::whereNull('parent_id')->where('type', 'category')->with('childrenRecursive')->get();
         return response()->json($settings);
     }
 
