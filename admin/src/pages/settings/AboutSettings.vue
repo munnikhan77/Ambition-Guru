@@ -1,7 +1,7 @@
 <template>
-  <SettingsGroupPage title="About" group-key="about" />
+  <SettingsListComponent title="About" group-key="about" />
 </template>
 
 <script setup lang="ts">
-import SettingsGroupPage from './common/SettingsListComponent.vue'
+import SettingsListComponent from './common/SettingsListComponent.vue'
 </script>

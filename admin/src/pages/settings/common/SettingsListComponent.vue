@@ -123,7 +123,6 @@ interface SettingNode {
   type: string
   value: string | null
   group_name: string | null
-  sort_order: number
   extra?: any
   media_path?: string | null
   children_recursive?: SettingNode[]

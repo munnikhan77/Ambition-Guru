@@ -1,7 +1,7 @@
 <template>
-  <SettingsGroupPage title="Social Links" group-key="social" />
+  <SettingsListComponent title="Social Links" group-key="social" />
 </template>
 
 <script setup lang="ts">
-import SettingsGroupPage from './common/SettingsListComponent.vue'
+import SettingsListComponent from './common/SettingsListComponent.vue'
 </script>

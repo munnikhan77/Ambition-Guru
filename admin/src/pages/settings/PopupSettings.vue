@@ -1,7 +1,7 @@
 <template>
-  <SettingsGroupPage title="Popup" group-key="popup" />
+  <SettingsListComponent title="Popup" group-key="popup" />
 </template>
 
 <script setup lang="ts">
-import SettingsGroupPage from './common/SettingsListComponent.vue'
+import SettingsListComponent from './common/SettingsListComponent.vue'
 </script>

@@ -118,7 +118,6 @@ interface SettingNode {
   type: string
   value: string | null
   group_name: string | null
-  sort_order: number
   children_recursive?: SettingNode[]
 }
 
