@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import ConnectWithUs from "./ConnectWithUs.vue";
-import qrImage from "~/assets/img/qr-code (1).png";
+import qrImage from "~/assets/img/qr-code.png";
 
 const btnData = [
   { label: "Contact Us", link: "/contact" },
