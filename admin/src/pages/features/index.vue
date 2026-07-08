@@ -2,6 +2,6 @@
   <FeaturesListComponent />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import FeaturesListComponent from 'src/components/list/features/FeaturesListComponent.vue';
 </script>

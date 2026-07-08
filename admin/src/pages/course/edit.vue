@@ -10,7 +10,7 @@
         round
         icon="mdi-arrow-left"
       ></q-btn>
-      <h6 class="tw-text-2xl"> {{ dStore.formData.title }}</h6>
+      <h6 class="tw-text-2xl">Courses</h6>
     </div>
   </div>
   <CreateForm
@@ -20,6 +20,22 @@
     form-type="edit"
     :api-url="apiUrlPath"
   >
+    <template #category_id>
+      <q-select
+        v-model="dStore.formData.category_id"
+        :options="categoryOptions"
+        option-value="id"
+        option-label="name"
+        emit-value
+        map-options
+        label="Category"
+        outlined
+        dense
+        clearable
+        class="tw-w-full"
+      />
+    </template>
+
     <template #skills_gained>
       <UiChipInput
         label="Skills Gained (press Enter or click + to add)"
@@ -118,7 +134,7 @@
 
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import { onMounted , computed } from 'vue'
+import { onMounted , computed, ref } from 'vue'
 import { api } from 'boot/axios'
 
 import CreateForm from 'sociair-quasar-crud/src/templates/CreateForm.vue'
@@ -136,6 +152,17 @@ const storeName = 'course'
 
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
+
+const categoryOptions = ref([])
+
+const fetchCategories = async () => {
+  try {
+    const res = await api.get('/admin/course-categories')
+    categoryOptions.value = res?.data?.data ?? []
+  } catch (e) {
+    categoryOptions.value = []
+  }
+}
 
 const getDetail = () => {
   api.get(`/${apiUrlPath}/${route.params.id}`).then((res: any) => {
@@ -159,12 +186,14 @@ const processEdit = (data: any) => {
       }
     }
   })
-  dStore.formData = { status: 1, ...data }
+  dStore.formData = {  ...data }
+  dStore.formData.status = data.status ? 1 : 0
 }
 
 onMounted(() => {
-  dStore.formData = { status: 1 }
+  dStore.formData = {}
   getDetail()
+  fetchCategories()
 })
 
 const goBack = () => {

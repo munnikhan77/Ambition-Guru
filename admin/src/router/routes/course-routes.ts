@@ -1,11 +1,12 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { RouterView } from 'vue-router'
+
+import course_category_routes from './course-category-routes'
 
 const course_routes: RouteRecordRaw[] = [
   {
     path: 'courses',
     name: 'Courses',
-    component: RouterView,
+    component: () => import('pages/course/CourseLayout.vue'),
     redirect: { name: 'CourseList' },
     children: [
       {
@@ -35,6 +36,7 @@ const course_routes: RouteRecordRaw[] = [
           },
         ],
       },
+      ...course_category_routes,
     ],
   },
 ]

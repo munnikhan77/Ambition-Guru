@@ -152,6 +152,13 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/testimonials',
     show: true,
   },
+      {
+    title: 'Blogs',
+    hugeIcon: 'NewsIcon',
+    routeName: 'BlogsList',
+    routePath: '/admin/blogs',
+    show: true,
+  },
 ]);
 </script>
 <style scoped>

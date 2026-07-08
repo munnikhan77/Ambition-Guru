@@ -64,18 +64,31 @@
       <div
         v-for="(item, i) in contentsList"
         :key="i"
-        class="tw-flex tw-flex-col tw-gap-1 tw-border tw-border-gray-200 tw-rounded tw-p-3"
+        class="tw-flex tw-gap-3 tw-items-start tw-border tw-border-gray-200 tw-rounded tw-p-3"
       >
-        <p class="tw-font-medium tw-text-gray-800 tw-text-sm">{{ item.title }}</p>
-        <p class="tw-text-gray-600 tw-text-sm">{{ item.description }}</p>
+        <div v-if="item.media?.path" @click="openContentLightbox(i)">
+          <UiImage :src="item.media.path" class="tw-w-[62px] tw-rounded-sm tw-cursor-pointer" :ratio="1 / 1" />
+        </div>
+        <div class="tw-flex tw-flex-col tw-gap-1">
+          <p class="tw-font-medium tw-text-gray-800 tw-text-sm">{{ item.title }}</p>
+          <p class="tw-text-gray-600 tw-text-sm">{{ item.description }}</p>
+        </div>
       </div>
     </div>
+
+    <UiLightBox
+      v-if="activeContentIndex !== null"
+      v-model="isContentLightboxOpen"
+      :medias="[{ path: contentsList[activeContentIndex]?.media?.path, aggregate_type: 'image' }]"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import UiLabelValueCard from 'sociair-quasar-crud/src/templates/UiLabelValueCard.vue'
+import UiImage from 'sociair-quasar-crud/src/templates/UiImage.vue'
+import UiLightBox from 'src/components/common/UiLightBox.vue'
 import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
 const storeName = 'course'
@@ -86,6 +99,13 @@ const store = dynamicStore()
 
 const detail: any = computed(() => store.detailData)
 
+const isContentLightboxOpen = ref(false)
+const activeContentIndex = ref<number | null>(null)
+
+const openContentLightbox = (index: number | string) => {
+  activeContentIndex.value = Number(index)
+  isContentLightboxOpen.value = true
+}
 
 const contentsList = computed(() =>
   Array.isArray(detail.value?.contents) ? detail.value.contents : []

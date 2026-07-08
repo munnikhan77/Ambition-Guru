@@ -4,7 +4,7 @@
       :tablePermission="{
         back_button: true,
       }"
-      title="Testimonial"
+      title="Testimonials"
     />
   </div>
   <CreateForm
@@ -26,9 +26,9 @@ import { createDynamicStore } from 'src/stores/dynamicCrudStore'
 
 const route = useRoute()
 const router = useRouter()
-const routePath = 'website/testimonials'
-const apiUrlPath = 'testimonials'
-const storeName = 'testimonial'
+const routePath = 'admin/testimonials';
+const apiUrlPath = 'admin/testimonials';
+const storeName = 'testimonial';
 const dynamicStore = createDynamicStore(storeName, apiUrlPath)
 const dStore = dynamicStore()
 
@@ -45,6 +45,7 @@ const getDetail = () => {
 
 const processEdit = (data: any) => {
   dStore.formData = data
+  dStore.formData.status = data.status ? 1 : 0
 }
 
 const goBack = () => {

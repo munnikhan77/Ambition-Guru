@@ -5,7 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
-      :title="Feature"
+      :title="'Features'"
       :customSlots="['description']"
       :showTableFilter="false"
     >
