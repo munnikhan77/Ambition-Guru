@@ -7,6 +7,7 @@ use App\Http\Controllers\CourseCategoryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\OurFeaturesController;
 use App\Http\Controllers\TestimonialController;
 use App\Models\ApplicationForm;
@@ -29,12 +30,14 @@ Route::prefix('auth')->group(function () {
 
 Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('inquiries', InquiryController::class);
-    CrudRoute::generateRoutes('courses', CourseController:: class);
+  CrudRoute::generateRoutes('courses', CourseController::class);
     CrudRoute::generateRoutes('course-categories', CourseCategoryController::class);
     CrudRoute::generateRoutes('form', ApplicationFormController::class);
     CrudRoute::generateRoutes('features', OurFeaturesController::class);
-    CrudRoute::generateRoutes('testimonials',TestimonialController::class);
+    CrudRoute::generateRoutes('testimonials', TestimonialController::class);
     CrudRoute::generateRoutes('blogs', BlogController::class);
+    Route::post('settings/bulk-update', [SettingController::class, 'bulkUpdate']);
+    CrudRoute::generateRoutes('settings', SettingController::class);
 });
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -46,13 +49,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::prefix('site')->group(function () {
     Route::post('inquiries', [InquiryController::class, 'store']);
-    Route::get('courses',[CourseController::class,'siteIndex']);
-    Route::get('course/{slug}',[CourseController::class, 'getDetails']);
-    Route::get('course-categories', [CourseCategoryController::class, 'siteIndex']);
-    Route::post('form',[ApplicationFormController::class, 'store']);
-    Route::get('features',[OurFeaturesController::class, 'siteIndex']);
-    Route::get('testimonials',[TestimonialController::class, 'siteIndex']);
-    Route::get('blogs', [BlogController::class, 'siteIndex']);
-    Route::get('blog/{slug}', [BlogController::class, 'getDetails']);
+Route::get('courses', [CourseController::class, 'siteIndex']);
+Route::get('course/{slug}', [CourseController::class, 'getDetails']);
+Route::get('course-categories', [CourseCategoryController::class, 'siteIndex']);
+Route::post('form', [ApplicationFormController::class, 'store']);
+Route::get('features', [OurFeaturesController::class, 'siteIndex']);
+Route::get('testimonials', [TestimonialController::class, 'siteIndex']);
+Route::get('blogs', [BlogController::class, 'siteIndex']);
+Route::get('blog/{slug}', [BlogController::class, 'getDetails']);
 
+Route::get('settings', [SettingController::class, 'index']);
+Route::get('settings/all', [SettingController::class, 'all']);
+Route::get('settings/{setting:key}', [SettingController::class, 'show']);
 });
