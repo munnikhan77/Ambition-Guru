@@ -6,6 +6,7 @@ import course_routes from './course-routes'
 import application_routes from './application-form-routes'
 import feature_routes from './feature-routes'
 import testimonial_routes from './testimonial-routes'
+import settings_routes from './settings-routes'
 
 
 const admin_routes: RouteRecordRaw[] = [
@@ -21,6 +22,7 @@ const admin_routes: RouteRecordRaw[] = [
       ...inquiry_routes,
       ...feature_routes,
       ...testimonial_routes,
+      ...settings_routes,
     ],
   },
 ]
