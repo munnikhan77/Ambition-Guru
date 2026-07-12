@@ -39,6 +39,7 @@ class CourseCreateRequest extends FormRequest
             'learning_approach'   => 'nullable|array',
             'industry_demand'     => 'nullable|array',
             'contents'            => 'nullable|array',
+            'course_structure_pdf'=> 'nullable',
             'status'              => 'nullable|boolean',
         ];
     }

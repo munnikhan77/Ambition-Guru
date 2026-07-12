@@ -8,9 +8,12 @@ class CourseSiteDetailResource extends JsonResource
 {
     public function toArray($request)
     {
+        $structurePdf = $this->getMedia('course_structure_pdf')->first();
+
         return [
             ...parent::toArray($request),
             'contents' => $this->resolveContents($request),
+            'course_structure_pdf' => $structurePdf ? (new MediaResource($structurePdf))->toArray($request)['path'] : null,
         ];
     }
 

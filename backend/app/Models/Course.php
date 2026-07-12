@@ -15,26 +15,57 @@ class  Course extends Model
 {
     use HasFactory, CrudModel, SoftDeletes, CrudEventListener, Mediable;
 
-    /** Media ids keyed by content-block tag, resolved during save and applied in the `saved` event. */
+    /** Media ids keyed by content-block tag, resolved during save and applied in afterCreateProcess()/afterUpdateProcess(). */
     private array $pendingContentMedia = [];
 
     protected static function boot()
     {
         parent::boot();
 
-        static::creating(function ($course) {
+        static::saving(function ($course) {
             $course->slug = Str::slug($course->abbreviation);
             $course->contents = $course->prepareContents($course->contents);
         });
+    }
 
-        static::updating(function ($course) {
-            $course->slug = Str::slug($course->abbreviation);
-            $course->contents = $course->prepareContents($course->contents);
-        });
+    /**
+     * CrudController::store() calls this on the newly created model, inside its DB
+     * transaction, once the row (and its id) already exists.
+     */
+    public function afterCreateProcess(): void
+    {
+        $this->syncPendingMedia();
+    }
 
-        static::saved(function ($course) {
-            $course->syncContentMedia();
-        });
+    /**
+     * CrudController::update() calls this on the updated model, inside its DB
+     * transaction — mirrors afterCreateProcess() for the edit endpoint.
+     */
+    public function afterUpdateProcess(): void
+    {
+        $this->syncPendingMedia();
+    }
+
+    private function syncPendingMedia(): void
+    {
+        $this->syncStructurePdf();
+        $this->syncContentMedia();
+    }
+
+    /**
+     * `course_structure_pdf` has no DB column — it's only ever stored via the
+     * media pivot, so it must be read from the request rather than a fillable attribute.
+     */
+    private function syncStructurePdf(): void
+    {
+        if (!request()->has('course_structure_pdf')) {
+            return;
+        }
+
+        $value = request()->input('course_structure_pdf');
+        $mediaId = data_get($value, 'id') ?? (is_scalar($value) ? $value : null);
+
+        $this->syncMedia($mediaId ? [$mediaId] : [], 'course_structure_pdf');
     }
 
     /**
@@ -46,11 +77,15 @@ class  Course extends Model
     {
         $this->pendingContentMedia = [];
 
-        return collect($contents ?? [])->map(function ($block) {
+        $requestHasContents = request()->has('contents');
+
+        return collect($contents ?? [])->map(function ($block) use ($requestHasContents) {
             $id = $block['id'] ?? (string) Str::uuid();
             $mediaTag = "course_content_{$id}";
 
-            $this->pendingContentMedia[$mediaTag] = data_get($block, 'media.id') ?? $block['media_id'] ?? null;
+            if ($requestHasContents) {
+                $this->pendingContentMedia[$mediaTag] = data_get($block, 'media.id') ?? $block['media_id'] ?? null;
+            }
 
             return [
                 'id' => $id,
@@ -244,6 +279,17 @@ class  Course extends Model
                 'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-12',
+                ],
+            ],
+             [
+                'name' => 'course_structure_pdf',
+                'label' => 'Course Structure PDF',
+                'type' => 'upload',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'required' => false,
                 ],
             ],
             [
