@@ -28,7 +28,7 @@
             <!-- Image field -->
             <div v-else-if="field.type === 'image'" class="tw-flex tw-flex-col tw-gap-1">
               <label class="tw-text-[12px] tw-text-gray-500">{{ field.label }}</label>
-              <UiFilePicker v-model="formValues[field.key]" api-path="medias" :multipleSelection="false" aggregateType="image" />
+              <UiFilePicker v-model="formValues[field.key]" api-path="master/medias" :multipleSelection="false" aggregateType="image" />
             </div>
 
             <!-- Textarea field -->
