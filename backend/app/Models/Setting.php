@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use YajTech\Crud\Traits\CrudModel;
+use Carbon\Carbon;
 use YajTech\Crud\Traits\CrudEventListener;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Plank\Mediable\Mediable;
@@ -188,7 +189,7 @@ class Setting extends Model
     {
         if ($this->type === 'image') {
             $media = $this->firstMedia('image');
-            return $media ? $media->getUrl() : null;
+           return $media ? $media->getTemporaryUrl(Carbon::now()->addDays(7)) : null;
         }
         return null;
     }
