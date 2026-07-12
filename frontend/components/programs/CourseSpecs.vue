@@ -242,7 +242,9 @@ const downloadPdf = async () => {
   } catch (err) {
     // Cross-origin or blocked fetch: fall back to a same-tab navigation,
     // which still triggers a browser download for PDF Content-Disposition headers.
-    window.location.href = props.pdfLink;
+    console.error('[download-pdf] proxy failed, falling back to direct URL:', err);
+    // window.location.href = props.pdfLink;
+    window.open(props.pdfLink, '_blank', 'noopener');
   } finally {
     isDownloading.value = false;
   }
