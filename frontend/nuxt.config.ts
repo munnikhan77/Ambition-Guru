@@ -121,6 +121,7 @@ export default defineNuxtConfig({
       API_URL: process.env.NUXT_PUBLIC_API_URL,
       SITE_URL: process.env.NUXT_PUBLIC_SITE_URL,
       SITE_IMAGE: process.env.NUXT_PUBLIC_SITE_IMAGE,
+      MEDIA_HOSTS: process.env.NUXT_PUBLIC_MEDIA_HOSTS || "",
     },
   },
 });

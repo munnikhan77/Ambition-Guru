@@ -15,8 +15,23 @@ export default defineEventHandler(async (event) => {
   }
 
   const config = useRuntimeConfig();
-  const allowedHost = new URL(config.public.API_URL).host;
-  if (target.host !== allowedHost) {
+
+  const allowedHosts = (config.public.MEDIA_HOSTS as string)
+    .split(",")
+    .map((h) => h.trim())
+    .filter(Boolean);
+
+  if (allowedHosts.length === 0) {
+    console.error("[download-pdf] NUXT_PUBLIC_MEDIA_HOSTS is not set");
+  }
+
+  allowedHosts.push(new URL(config.public.API_URL).host);
+
+  if (target.protocol !== "https:") {
+    throw createError({ statusCode: 403, statusMessage: "Protocol not allowed" });
+  }
+
+  if (!allowedHosts.includes(target.host)) {
     throw createError({ statusCode: 403, statusMessage: "URL host not allowed" });
   }
 
