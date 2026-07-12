@@ -4,16 +4,20 @@ namespace App\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\MediaResource;
 
 class CourseDetailResource extends JsonResource
 {
     public function toArray($request)
     {
+        $structurePdf = $this->getMedia('course_structure_pdf')->first();
+
         return [
             ...parent::toArray($request),
             'category_id'   => $this->category_id,
             'category_name' => $this->category?->name,
             'contents'      => $this->resolveContents(),
+            'course_structure_pdf' => $structurePdf ? new MediaResource($structurePdf) : null,
             'edit_button'   => true,
             'delete_button' => true,
             'created_at'    => Carbon::parse($this->created_at)->toFormattedDayDateString(),

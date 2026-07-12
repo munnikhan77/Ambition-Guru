@@ -18,23 +18,51 @@ class  Course extends Model
     /** Media ids keyed by content-block tag, resolved during save and applied in the `saved` event. */
     private array $pendingContentMedia = [];
 
+    /** Media id for the structure PDF, captured from the request and applied in the `saved` event. */
+    private ?int $pendingStructurePdfId = null;
+    private bool $structurePdfTouched = false;
+
     protected static function boot()
     {
         parent::boot();
 
-        static::creating(function ($course) {
-            $course->slug = Str::slug($course->abbreviation);
-            $course->contents = $course->prepareContents($course->contents);
-        });
-
-        static::updating(function ($course) {
-            $course->slug = Str::slug($course->abbreviation);
-            $course->contents = $course->prepareContents($course->contents);
-        });
-
+     static::saving(function ($course) {
+    $course->slug = Str::slug($course->abbreviation);
+    $course->contents = $course->prepareContents($course->contents);
+    $course->captureStructurePdfInput();
+});
         static::saved(function ($course) {
             $course->syncContentMedia();
+            $course->syncStructurePdf();
         });
+    }
+
+    /**
+     * `course_structure_pdf` has no DB column — it's only ever stored via the
+     * media pivot, so it must be read from the request rather than a fillable attribute.
+     */
+    private function captureStructurePdfInput(): void
+    {
+        if (!request()->has('course_structure_pdf')) {
+            return;
+        }
+
+        $this->structurePdfTouched = true;
+
+        $value = request()->input('course_structure_pdf');
+        $this->pendingStructurePdfId = data_get($value, 'id') ?? (is_scalar($value) ? $value : null);
+    }
+
+    private function syncStructurePdf(): void
+    {
+        if (!$this->structurePdfTouched) {
+            return;
+        }
+
+        $this->syncMedia($this->pendingStructurePdfId ? [$this->pendingStructurePdfId] : [], 'course_structure_pdf');
+
+        $this->structurePdfTouched = false;
+        $this->pendingStructurePdfId = null;
     }
 
     /**
@@ -42,24 +70,28 @@ class  Course extends Model
      * content block before it is persisted, keeping only a stable id/media_tag pair.
      * The actual attachment is recorded via the `mediables` pivot in syncContentMedia().
      */
-    private function prepareContents(?array $contents): array
-    {
-        $this->pendingContentMedia = [];
+  private function prepareContents(?array $contents): array
+{
+    $this->pendingContentMedia = [];
 
-        return collect($contents ?? [])->map(function ($block) {
-            $id = $block['id'] ?? (string) Str::uuid();
-            $mediaTag = "course_content_{$id}";
+    $requestHasContents = request()->has('contents');
 
+    return collect($contents ?? [])->map(function ($block) use ($requestHasContents) {
+        $id = $block['id'] ?? (string) Str::uuid();
+        $mediaTag = "course_content_{$id}";
+
+        if ($requestHasContents) {
             $this->pendingContentMedia[$mediaTag] = data_get($block, 'media.id') ?? $block['media_id'] ?? null;
+        }
 
-            return [
-                'id' => $id,
-                'title' => $block['title'] ?? null,
-                'description' => $block['description'] ?? null,
-                'media_tag' => $mediaTag,
-            ];
-        })->values()->all();
-    }
+        return [
+            'id' => $id,
+            'title' => $block['title'] ?? null,
+            'description' => $block['description'] ?? null,
+            'media_tag' => $mediaTag,
+        ];
+    })->values()->all();
+}
 
     private function syncContentMedia(): void
     {
@@ -244,6 +276,17 @@ class  Course extends Model
                 'type' => 'slot',
                 'wrapper' => [
                     'class' => 'col-12',
+                ],
+            ],
+             [
+                'name' => 'course_structure_pdf',
+                'label' => 'Course Structure PDF',
+                'type' => 'upload',
+                'wrapper' => [
+                    'class' => 'col-12',
+                ],
+                'rules' => [
+                    'required' => false,
                 ],
             ],
             [
