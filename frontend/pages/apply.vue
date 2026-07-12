@@ -124,7 +124,7 @@
                 class="w-full border border-gray-200 rounded-[8px] px-4 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors"
               />
             </div>
-            <div class="flex flex-col gap-2">
+            <!-- <div class="flex flex-col gap-2">
               <label class="text-[13px] font-bold text-[#1c2230] uppercase tracking-wide select-none">
                 Email
               </label>
@@ -135,7 +135,7 @@
                 placeholder="Enter your email"
                 class="w-full border border-gray-200 rounded-[8px] px-4 py-3.5 text-[13.5px] font-medium text-[#1c2230] bg-white focus:outline-none focus:border-[#0088ff] transition-colors"
               />
-            </div>
+            </div> -->
 
             <!-- Mobile Number -->
             <div class="flex flex-col gap-2">

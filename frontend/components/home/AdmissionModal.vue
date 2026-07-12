@@ -40,7 +40,7 @@
               class="bg-[#0088ff] hover:bg-[#0077ee] text-white text-[13px] font-bold px-5 py-2.5 rounded-[6px] active:scale-[0.97] transition-all duration-150 cursor-pointer shadow-md"
               @click="handleApply"
             >
-              Apply Now
+             Send Inquiry
             </button>
           </div>
 
@@ -66,7 +66,7 @@ const closeModal = () => {
 
 const handleApply = () => {
   closeModal();
-  router.push("/apply");
+  router.push("/contact");
 };
 
 // useState is preserved during client-side navigation but resets on hard reload

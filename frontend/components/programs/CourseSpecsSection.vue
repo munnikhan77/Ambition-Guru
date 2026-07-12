@@ -19,13 +19,7 @@ const join = (arr: any) =>
 
 const pdfLink = computed(() => {
   const c = courseStore.raw;
-  if (c?.pdf_link) return c.pdf_link;
-  const slug = (c?.slug ?? "").toLowerCase();
-  if (slug.includes("csit")) return "/documents/BSc-CSIT-Course-Structure.pdf";
-  if (slug.includes("bca")) return "/documents/BCA-Course-Structure.pdf";
-  if (slug.includes("bba")) return "/documents/BBA-Course-Structure.pdf";
-  if (slug.includes("mba")) return "/documents/MBA-Course-Structure.pdf";
-  return "/documents/BSc-CSIT-Course-Structure.pdf";
+  return c?.course_structure_pdf ?? "";
 });
 
 const courseSpecs = computed(() => {
