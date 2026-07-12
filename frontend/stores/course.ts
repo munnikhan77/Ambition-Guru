@@ -12,6 +12,7 @@ export const useCourseStore = defineStore("course", () => {
     try {
       const res = await $api.get(`site/course/${slug}`);
       raw.value = res.data?.data ?? null;
+      console.log('show', raw.value)
     } catch (err) {
       console.error("Failed to fetch course:", err);
       raw.value = null;

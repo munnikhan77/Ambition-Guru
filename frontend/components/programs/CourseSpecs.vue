@@ -20,7 +20,7 @@
       </div>
 
       <!-- Course Structure: full-width card below the grid -->
-      <!-- <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row justify-between items-start gap-6 px-6 py-4 w-full">
+      <div class="mt-4 border border-[#e5e7eb] rounded-[14px] bg-white shadow-[0_2px_12px_0_rgba(0,0,0,0.07)] flex flex-col sm:flex-row justify-between items-start gap-6 px-6 py-4 w-full" v-if="props.pdfLink">
         <div class="flex items-center gap-5 flex-1">
           <div class="flex-shrink-0 w-10 h-10 rounded-[10px] bg-[#f3f4f6] flex items-center justify-center">
             <svg class="w-5 h-5 text-[#374151]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -36,14 +36,16 @@
           </div>
         </div>
 
+
         <div class="flex items-start gap-4 flex-shrink-0">
           <a
           :href="pdfLink"
-          target="_blank"
-          download
+          :download="pdfFileName"
+          :aria-busy="isDownloading"
+          @click.prevent="downloadPdf"
           class="inline-flex items-center gap-2 border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-[#111827] text-[13px] font-medium px-4 py-[9px] rounded-[8px] transition active:scale-[0.98] whitespace-nowrap shadow-sm"
           >
-          Download PDF
+          {{ isDownloading ? 'Downloading...' : 'Download PDF' }}
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <polyline points="19 12 12 19 5 12"></polyline>
@@ -61,13 +63,13 @@
 
         </div>
 
-      </div> -->
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { h, ref, watch, onMounted, type Component } from "vue";
+import { h, ref, computed, watch, onMounted, type Component } from "vue";
 import QRCode from "qrcode";
 
 interface SpecItem {
@@ -211,5 +213,38 @@ const iconMap: Record<string, Component> = {
   "Career Opportunities": IconBriefcase,
   "Learning Approach": IconBook,
   "Industry Demand": IconTrendingUp
+};
+
+const isDownloading = ref(false);
+
+const pdfFileName = computed(() => {
+  const last = props.pdfLink.split('/').pop() || 'brochure.pdf';
+  const name = last.split('?')[0].split('#')[0];
+  return name.toLowerCase().endsWith('.pdf') ? name : `${name || 'brochure'}.pdf`;
+});
+
+const downloadPdf = async () => {
+  if (isDownloading.value) return;
+  isDownloading.value = true;
+  try {
+    const res = await fetch(`/api/download-pdf?url=${encodeURIComponent(props.pdfLink)}`);
+    if (!res.ok) throw new Error('Failed to fetch PDF');
+    const blob = await res.blob();
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = pdfFileName.value;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    // Cross-origin or blocked fetch: fall back to a same-tab navigation,
+    // which still triggers a browser download for PDF Content-Disposition headers.
+    window.location.href = props.pdfLink;
+  } finally {
+    isDownloading.value = false;
+  }
 };
 </script>

@@ -87,9 +87,9 @@
           </div>
 
           <!-- Email & Mobile (Row 2 - Side-by-Side on Desktop/Tablet) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
             <!-- Email Address -->
-            <div>
+            <!-- <div>
               <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
                 Email Address <span class="text-red-500">*</span>
               </label>
@@ -100,7 +100,7 @@
                 placeholder="email@address.com"
                 class="w-full border border-gray-200/80 focus:border-[#0088ff] focus:ring-2 focus:ring-blue-100 rounded-[12px] px-4 py-3.5 text-[14.5px] text-gray-800 placeholder-gray-400 focus:outline-none transition-all outline-none"
               />
-            </div>
+            </div> -->
             <!-- Mobile Number -->
             <div>
               <label class="block text-[13px] font-bold text-[#1c2230] mb-2 tracking-wider">
