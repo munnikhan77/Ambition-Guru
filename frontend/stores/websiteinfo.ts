@@ -14,7 +14,8 @@ export const useWebsiteInfoStore = defineStore("websiteinfo", () => {
     loading.value = true;
     try {
       const response = await $api.get("/site/settings/all");
-      const data = response.data || [];
+      const raw = response.data;
+      const data = Array.isArray(raw) ? raw : (Array.isArray(raw?.data) ? raw.data : []);
       settings.value = data;
 
       // Parse general settings

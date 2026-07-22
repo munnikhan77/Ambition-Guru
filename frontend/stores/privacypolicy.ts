@@ -24,7 +24,7 @@ export const usePrivacyPolicyStore = defineStore("privacypolicy", () => {
     const { $api } = useNuxtApp();
     loading.value = true;
     try {
-      const response = await $api.get("/central/website/privacy-policy");
+      const response = await $api.get("/site/privacy-policy");
       privacyPolicy.value = response.data.data || null;
       return privacyPolicy.value;
     } catch (err) {

@@ -1,113 +1,19 @@
 <template>
   <div class="min-h-screen bg-background relative selection:bg-primary-100 selection:text-primary-900">
-    <!-- Premium Hero Section -->
-    <section class="relative overflow-hidden bg-white border-b border-gray-100 pb-16 pt-32 md:pb-24 md:pt-40 z-10">
-      <!-- Decorative Background Elements -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-full opacity-40">
-          <div class="absolute -top-24 -right-12 w-96 h-96 bg-primary-200/40 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
-          <div class="absolute top-12 -left-12 w-96 h-96 bg-secondary-200/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
-          <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-96 h-96 bg-tertiary-200/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
-        </div>
-      </div>
-
-      <div class="web-container relative z-10 !py-0 text-center flex flex-col items-center">
-        <!-- Icon -->
-        <div 
-          v-motion
-          :initial="{ opacity: 0, y: 20, scale: 0.9 }"
-          :enter="{ opacity: 1, y: 0, scale: 1, transition: { duration: 600, ease: 'easeOut' } }"
-          class="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-50 to-primary-100 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white"
-        >
-          <svg class="h-10 w-10 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-        </div>
-
-        <!-- Title -->
-        <h1 
-          v-motion
-          :initial="{ opacity: 0, y: 20 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 600, delay: 100, ease: 'easeOut' } }"
-          class="text-[36px] font-extrabold tracking-tight text-gray-900 md:text-[56px] leading-[1.1]"
-        >
-          Privacy Policy
-        </h1>
-        
-        <!-- Description -->
-        <p 
-          v-motion
-          :initial="{ opacity: 0, y: 20 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 600, delay: 200, ease: 'easeOut' } }"
-          class="mx-auto mt-6 max-w-[680px] text-[18px] leading-relaxed text-gray-500 md:text-[20px]"
-        >
-          Your trust matters to us. Here's how Ambition Guru College collects, uses, and protects your personal information.
-        </p>
-
-        <!-- Last Updated Pill -->
-        <div
-          v-motion
-          :initial="{ opacity: 0, y: 20 }"
-          :enter="{ opacity: 1, y: 0, transition: { duration: 600, delay: 300, ease: 'easeOut' } }"
-        >
-          <div
-            v-if="privacyPolicy?.updated_at"
-            class="mt-10 inline-flex items-center gap-3 rounded-full border border-gray-200 bg-white/80 backdrop-blur-md px-5 py-2.5 text-sm font-medium text-gray-600 shadow-sm"
-          >
-            <div class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-success-500"></span>
-            </div>
-            <span>Last updated {{ formatDate(privacyPolicy.updated_at) }}</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Hero -->
+    <CommonHero
+      titlePrefix="Privacy"
+      titleHighlight="Policy"
+      description="Our Privacy Policy explains how we collect, use, and protect your personal information securely."
+      imageSrc="/Our College - Girl Image_1.png"
+      imageAlt="Ambition Guru College student holding books"
+    />
 
     <div class="relative z-20 -mt-8 md:-mt-12">
-      <!-- Loading skeleton -->
-      <div v-if="(loading || !hasFetched) && !privacyPolicy" class="web-container">
-        <div class="mx-auto max-w-[900px] rounded-3xl border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] md:p-14 animate-pulse">
-          <div class="h-8 w-1/3 rounded-lg bg-gray-100 mb-8" />
-          <div class="space-y-4">
-            <div class="h-4 w-full rounded bg-gray-50" />
-            <div class="h-4 w-full rounded bg-gray-50" />
-            <div class="h-4 w-5/6 rounded bg-gray-50" />
-          </div>
-          <div class="h-8 w-1/4 rounded-lg bg-gray-100 mt-12 mb-6" />
-          <div class="space-y-4">
-            <div class="h-4 w-full rounded bg-gray-50" />
-            <div class="h-4 w-full rounded bg-gray-50" />
-            <div class="h-4 w-4/6 rounded bg-gray-50" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Error state -->
-      <div v-else-if="hasError && !privacyPolicy" class="web-container pb-24 text-center">
-        <div class="mx-auto max-w-[500px] rounded-3xl border border-gray-100 bg-white p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-          <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-error-50">
-            <svg class="h-8 w-8 text-error-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-8.18 14.18A1.5 1.5 0 003.4 20.5h17.2a1.5 1.5 0 001.29-2.46L13.71 3.86a1.5 1.5 0 00-2.42 0z" />
-            </svg>
-          </div>
-          <h2 class="text-xl font-bold text-gray-900">Couldn't load the privacy policy</h2>
-          <p class="mt-3 text-[16px] text-gray-500">
-            Something went wrong while fetching this page. Please try again.
-          </p>
-          <button
-            class="mt-8 inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 text-[15px] font-semibold text-white transition-all hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-500/30 hover:-translate-y-0.5"
-            @click="loadPolicy"
-          >
-            Try again
-          </button>
-        </div>
-      </div>
-
       <!-- Content -->
-      <section v-else-if="privacyPolicy" class="web-container">
-        <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 pb-24 lg:grid-cols-[280px_1fr] items-start">
-          
+      <section class="web-container">
+        <div class="mx-auto grid max-w-[1300px] grid-cols-1 gap-8 pb-24 lg:grid-cols-[1fr_280px] lg:items-stretch">
+
           <!-- Mobile TOC -->
           <div v-if="toc.length" class="lg:hidden">
             <details class="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300">
@@ -117,66 +23,223 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <ul class="mt-4 space-y-1.5 border-t border-gray-100 pt-4">
-                <li v-for="item in toc" :key="item.id">
-                  <button
-                    class="w-full rounded-xl px-4 py-2.5 text-left text-[14.5px] transition-colors"
-                    :class="activeId === item.id ? 'bg-primary-50 text-primary-600 font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
-                    @click="scrollToSection(item.id)"
-                  >
-                    {{ item.text }}
-                  </button>
-                </li>
+              <ul class="mt-4 space-y-1 border-t border-gray-100 pt-4">
+                <template v-for="item in toc" :key="item.id">
+                  <li>
+                    <button
+                      class="w-full rounded-xl px-4 py-2 text-left text-[14px] transition-colors"
+                      :class="[
+                        item.level === 'h3' ? 'pl-8' : '',
+                        activeId === item.id ? 'bg-primary-50 text-primary-600 font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ]"
+                      @click="scrollToSection(item.id)"
+                    >
+                      {{ item.text }}
+                    </button>
+                  </li>
+                </template>
               </ul>
             </details>
           </div>
 
-          <!-- Desktop TOC -->
-          <aside v-if="toc.length" class="hidden lg:block relative">
-            <nav class="sticky top-32 rounded-3xl border border-gray-100 bg-white/60 backdrop-blur-xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
-              <h3 class="mb-5 text-[12px] font-bold uppercase tracking-widest text-gray-400">
-                On this page
-              </h3>
-              <ul class="space-y-1 relative border-l-2 border-gray-100 ml-1">
-                <li v-for="item in toc" :key="item.id">
-                  <button
-                    class="group w-full text-left flex items-center gap-4 px-4 py-2 text-[14px] transition-all duration-300 relative -ml-[2px]"
-                    :class="activeId === item.id ? 'text-primary-600 font-semibold' : 'text-gray-500 font-medium hover:text-gray-900'"
-                    @click="scrollToSection(item.id)"
-                  >
-                    <span 
-                      class="absolute left-0 top-0 bottom-0 w-[2px] rounded-r-full transition-all duration-300"
-                      :class="activeId === item.id ? 'bg-primary-500 scale-y-100' : 'bg-transparent scale-y-0 group-hover:scale-y-100 group-hover:bg-gray-300'"
-                    ></span>
-                    <span class="truncate block w-full">{{ item.text }}</span>
-                  </button>
-                </li>
-              </ul>
-            </nav>
-          </aside>
-
-          <!-- Document -->
+          <!-- Document (LEFT side now) -->
           <div 
             v-motion
             :initial="{ opacity: 0, y: 30 }"
             :enter="{ opacity: 1, y: 0, transition: { duration: 700, delay: 400, ease: 'easeOut' } }"
-            class="min-w-0 rounded-3xl border border-gray-100 bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] md:p-14"
+            class="min-w-0 rounded-3xl  p-8  md:p-14 order-2 lg:order-1"
           >
-            <div
-              ref="contentRef"
-              class="privacy-content P5-S"
-              v-html="privacyPolicy.value"
-            />
+            <div ref="contentRef" class="privacy-content P1">
+              <h2>Introduction</h2>
+              <p>
+                Ambition Guru College ("the College", "we", "our", or "us") values the privacy of every student, applicant, parent, visitor, employee, and partner. This Privacy Policy explains how we collect, use, store, protect, and disclose your personal information when you interact with our college, visit our website, apply for admission, enroll in academic programs, attend events, or use any of our online or offline services.
+              </p>
+              <p>
+                By using our website or services, you agree to the practices described in this Privacy Policy.
+              </p>
+
+              <h2>Information We Collect</h2>
+              <p>We may collect the following categories of information:</p>
+
+              <h3>Personal Information</h3>
+              <ul>
+                <li>Full name</li>
+                <li>Date of birth</li>
+                <li>Gender</li>
+                <li>Permanent and temporary address</li>
+                <li>Phone number</li>
+                <li>Email address</li>
+                <li>Parent or guardian information</li>
+                <li>Emergency contact details</li>
+              </ul>
+
+              <h3>Academic Information</h3>
+              <ul>
+                <li>Previous educational qualifications</li>
+                <li>Academic transcripts and certificates</li>
+                <li>Entrance examination results</li>
+                <li>Academic progress reports</li>
+              </ul>
+
+              <h3>Financial Information</h3>
+              <ul>
+                <li>Tuition fee records</li>
+                <li>Scholarship information</li>
+                <li>Payment history</li>
+              </ul>
+
+              <h3>Technical Information</h3>
+              <p>When you visit our website, we may automatically collect:</p>
+              <ul>
+                <li>IP address</li>
+                <li>Browser type</li>
+                <li>Device information</li>
+                <li>Operating system</li>
+                <li>Pages visited</li>
+                <li>Time spent on pages</li>
+                <li>Cookies and similar technologies</li>
+              </ul>
+
+              <h3>Marketing and Communication Information</h3>
+              <ul>
+                <li>Inquiry forms</li>
+                <li>Event registrations</li>
+                <li>Feedback forms</li>
+                <li>Surveys</li>
+              </ul>
+
+              <h2>How We Use Your Information</h2>
+              <p>We use your information to:</p>
+              <ul>
+                <li>Process admission applications</li>
+                <li>Verify student identity and eligibility</li>
+                <li>Manage enrollment and academic records</li>
+                <li>Communicate important academic and administrative notices</li>
+                <li>Process fee payments and scholarships</li>
+                <li>Provide career services, internships, and placement support</li>
+                <li>Respond to inquiries and support requests</li>
+                <li>Maintain campus safety and security</li>
+                <li>Comply with legal and regulatory obligations</li>
+              </ul>
+
+              <h2>Sharing of Personal Information</h2>
+              <p>Ambition Guru College does not sell or rent personal information.</p>
+              <p>We may share information only when necessary with:</p>
+              <ul>
+                <li>Affiliated universities and academic partners</li>
+                <li>Government authorities and regulatory bodies</li>
+                <li>Examination boards and Scholarship providers</li>
+                <li>Internship and placement partners (with appropriate consent where applicable)</li>
+                <li>Technology service providers supporting our academic and administrative systems</li>
+                <li>Payment processing partners</li>
+                <li>Law enforcement agencies when required by law</li>
+              </ul>
+              <p>All third parties receiving personal information are expected to maintain appropriate confidentiality and security standards.</p>
+
+              <h2>Data Security</h2>
+              <p>
+                We implement reasonable administrative, technical, and physical safeguards to protect personal information against unauthorized access, alteration, disclosure, loss, or misuse.
+              </p>
+              <p>These measures include:</p>
+              <ul>
+                <li>Secure servers</li>
+                <li>Access controls / Password protection</li>
+                <li>Data backup procedures</li>
+                <li>Staff confidentiality obligations</li>
+                <li>Regular system monitoring</li>
+              </ul>
+              <p>While we strive to protect your information, no method of electronic storage or internet transmission can be guaranteed to be completely secure.</p>
+
+              <h2>Data Security</h2>
+              <p>
+                We implement reasonable administrative, technical, and physical safeguards to protect personal information against unauthorized access, alteration, disclosure, loss, or misuse.
+              </p>
+              <p>These measures include:</p>
+              <ul>
+                <li>Secure servers</li>
+                <li>Access controls / Password protection</li>
+                <li>Data backup procedures</li>
+                <li>Staff confidentiality obligations</li>
+                <li>Regular system monitoring</li>
+              </ul>
+              <p>While we strive to protect your information, no method of electronic storage or internet transmission can be guaranteed to be completely secure.</p>
+
+              <h2>Data Retention</h2>
+              <p>We retain personal information only for as long as necessary to:</p>
+              <ul>
+                <li>Provide educational services</li>
+                <li>Maintain academic records</li>
+                <li>Meet legal and regulatory requirements</li>
+                <li>Resolve disputes</li>
+                <li>Enforce institutional policies</li>
+              </ul>
+              <p>Certain academic records may be retained permanently as part of official educational archives.</p>
+
+              <h2>Student Rights</h2>
+              <p>Subject to applicable laws and institutional policies, students may request to:</p>
+              <ul>
+                <li>Access their personal information</li>
+                <li>Correct inaccurate information</li>
+                <li>Update contact details</li>
+                <li>Request correction of administrative records</li>
+                <li>Withdraw consent for optional communications</li>
+                <li>Ask questions regarding the handling of their personal information</li>
+              </ul>
+              <p>Certain requests may be limited where the College is legally required to retain records.</p>
+
+              <h2>Communication</h2>
+              <p>We may contact students and applicants through:</p>
+              <ul>
+                <li>Email</li>
+                <li>Telephone</li>
+                <li>SMS</li>
+                <li>Official college website</li>
+                <li>Student portal</li>
+                <li>Mobile applications</li>
+                <li>Official social media channels</li>
+              </ul>
+              <p>These communications may include admissions updates, academic notices, examination schedules, payment reminders, event announcements, and emergency notifications.</p>
+
+              <h2>Third-Party Links</h2>
+              <p>Our website may contain links to third-party websites. Ambition Guru College is not responsible for the privacy practices or content of external websites. Users should review the privacy policies of those websites before providing personal information.</p>
+
+              <h2>Changes to this Privacy Policy</h2>
+              <p>Ambition Guru College may update this Privacy Policy from time to time to reflect changes in legal requirements, technology, or institutional practices. The updated version will be published on the official website, and the revised effective date will be displayed accordingly.</p>
+            </div>
           </div>
+
+          <!-- Desktop TOC (RIGHT side now, sticky) -->
+          <aside v-if="toc.length" class="hidden lg:block relative order-1 lg:order-2">
+            <nav class="sticky top-28  p-6  max-h-[calc(100vh-140px)] overflow-y-auto toc-scrollbar">
+              <h3 class="mb-5 text-[12px] font-bold uppercase tracking-widest text-gray-400">
+                On this page
+              </h3>
+              <ul class="space-y-0.5 relative ml-1">
+                <template v-for="item in toc" :key="item.id">
+                  <li>
+                    <button
+                      class="group w-full text-left flex items-center gap-3 py-[6px] text-[13.5px] transition-all duration-300 relative -ml-[2px]"
+                      :class="[
+                        item.level === 'h3' ? 'pl-8' : 'pl-4',
+                        activeId === item.id 
+                          ? 'text-primary-600 font-semibold' 
+                          : 'text-gray-500 font-medium hover:text-gray-900'
+                      ]"
+                      @click="scrollToSection(item.id)"
+                    >
+                      <span 
+                        class="absolute left-0 top-0 bottom-0 w-[2px] rounded-r-full transition-all duration-300"
+                        :class="activeId === item.id ? 'bg-primary-500 scale-y-100' : 'bg-transparent scale-y-0 group-hover:scale-y-100 group-hover:bg-gray-300'"
+                      ></span>
+                      <span class="truncate block w-full leading-snug text-[#646884] ">{{ item.text }}</span>
+                    </button>
+                  </li>
+                </template>
+              </ul>
+            </nav>
+          </aside>
         </div>
       </section>
-
-      <!-- Empty state -->
-      <div v-else class="web-container pb-24 text-center">
-        <div class="mx-auto max-w-[500px] rounded-3xl border border-gray-100 bg-white p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-          <p class="text-gray-500 text-[16px]">Privacy policy content is not available right now.</p>
-        </div>
-      </div>
     </div>
 
     <!-- Back to top -->
@@ -196,31 +259,12 @@
 </template>
 
 <script setup lang="ts">
-import { storeToRefs } from "pinia";
-import { usePrivacyPolicyStore } from "~/stores/privacypolicy";
-
-const privacyStore = usePrivacyPolicyStore();
-const { privacyPolicy, loading } = storeToRefs(privacyStore);
-
 const contentRef = ref<HTMLElement | null>(null);
-const toc = ref<{ id: string; text: string }[]>([]);
+const toc = ref<{ id: string; text: string; level: string }[]>([]);
 const activeId = ref("");
-const hasError = ref(false);
-const hasFetched = ref(false);
 const showBackToTop = ref(false);
 
 let observer: IntersectionObserver | null = null;
-
-const formatDate = (dateString?: string) => {
-  if (!dateString) return "";
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return dateString;
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-};
 
 const slugify = (text: string) =>
   text
@@ -237,18 +281,38 @@ const buildToc = async () => {
   toc.value = headings.map((heading, index) => {
     const id = heading.id || `section-${index}-${slugify(heading.textContent || "")}`;
     heading.id = id;
-    return { id, text: heading.textContent || "" };
+    return { 
+      id, 
+      text: heading.textContent || "",
+      level: heading.tagName.toLowerCase()
+    };
   });
 
   observer?.disconnect();
   if (!headings.length) return;
 
+  // Track all visible headings and pick the topmost one
+  const visibleIds = new Set<string>();
+
   observer = new IntersectionObserver(
     (entries) => {
-      const visible = entries.find((entry) => entry.isIntersecting);
-      if (visible) activeId.value = visible.target.id;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleIds.add(entry.target.id);
+        } else {
+          visibleIds.delete(entry.target.id);
+        }
+      });
+
+      // Find the topmost visible heading based on TOC order
+      if (visibleIds.size > 0) {
+        const firstVisible = toc.value.find((item) => visibleIds.has(item.id));
+        if (firstVisible) {
+          activeId.value = firstVisible.id;
+        }
+      }
     },
-    { rootMargin: "-110px 0px -70% 0px" }
+    { rootMargin: "-100px 0px -65% 0px" }
   );
   headings.forEach((heading) => observer?.observe(heading));
 };
@@ -258,6 +322,8 @@ const scrollToSection = (id: string) => {
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - 96;
   window.scrollTo({ top, behavior: "smooth" });
+  // Immediately set active for snappy feedback
+  activeId.value = id;
 };
 
 const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -266,21 +332,8 @@ const handleScroll = () => {
   showBackToTop.value = window.scrollY > 480;
 };
 
-const loadPolicy = async () => {
-  hasError.value = false;
-  try {
-    await privacyStore.getPrivacyPolicy();
-    await buildToc();
-  } catch (error) {
-    console.error("Failed to load privacy policy:", error);
-    hasError.value = true;
-  } finally {
-    hasFetched.value = true;
-  }
-};
-
 onMounted(() => {
-  loadPolicy();
+  buildToc();
   window.addEventListener("scroll", handleScroll, { passive: true });
 });
 
@@ -362,7 +415,7 @@ useHead({
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #2374e1; /* primary color */
+  background-color: #646884; /* primary color */
 }
 
 .privacy-content :deep(ol) {
@@ -445,6 +498,21 @@ useHead({
   margin: 3rem 0;
   border: none;
   border-top: 1px solid #eaedf0;
+}
+
+/* TOC custom scrollbar */
+.toc-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+.toc-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.toc-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+.toc-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }
 
 /* Animations */

@@ -381,6 +381,8 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "Our College", to: "/about" },
   { label: "Courses", to: "/programs", hasDropdown: true },
+  { label: "Student Speaks", to: "/student-speaks" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Blog", to: "/blogs" },
 ];
 

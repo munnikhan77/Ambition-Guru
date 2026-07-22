@@ -17,6 +17,14 @@
       </div>
 
       <div class="flex-1 w-full flex items-end justify-center relative mt-8 md:mt-0">
+        <!-- Graduation Cap Graphic -->
+        <div
+          v-if="showGradCap"
+          class="absolute top-[15%] md:top-[20%] right-0 md:-right-[5%] z-20 w-[70px] md:w-[100px] hover:scale-105 transition-transform duration-300 select-none cursor-pointer"
+        >
+          <img src="/ConvocationCap.png" alt="Graduation Cap" class="w-full h-auto object-contain"/>
+        </div>
+
         <img
           :src="imageSrc"
           :alt="imageAlt"
@@ -37,13 +45,11 @@ withDefaults(
     description: string;
     imageSrc: string;
     imageAlt?: string;
-    showLearnEarn?: boolean;
     showGradCap?: boolean;
   }>(),
   {
     titleSuffix: "",
     imageAlt: "Student portrait",
-    showLearnEarn: true,
     showGradCap: true
   }
 );
