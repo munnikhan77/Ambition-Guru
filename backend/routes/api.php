@@ -4,6 +4,7 @@ use App\Http\Controllers\ApplicationFormController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CourseCategoryController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\MediaController;
@@ -37,6 +38,7 @@ Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
     CrudRoute::generateRoutes('features', OurFeaturesController::class);
     CrudRoute::generateRoutes('testimonials', TestimonialController::class);
     CrudRoute::generateRoutes('blogs', BlogController::class);
+    CrudRoute::generateRoutes('galleries', GalleryController::class);
     Route::post('settings/bulk-update', [SettingController::class, 'bulkUpdate']);
     CrudRoute::generateRoutes('settings', SettingController::class);
     CrudRoute::generateRoutes('student-speaks',StudentSpeakController::class);
@@ -60,6 +62,8 @@ Route::get('testimonials', [TestimonialController::class, 'siteIndex']);
 Route::get('student-speaks', [StudentSpeakController::class, 'siteIndex']);
 Route::get('blogs', [BlogController::class, 'siteIndex']);
 Route::get('blog/{slug}', [BlogController::class, 'getDetails']);
+Route::get('galleries', [GalleryController::class, 'siteIndex']);
+Route::get('gallery/{slug}', [GalleryController::class, 'getDetails']);
 
 Route::get('settings', [SettingController::class, 'index']);
 Route::get('settings/all', [SettingController::class, 'all']);
