@@ -1,77 +1,82 @@
 <template>
   <section class=" bg-white">
     <div class="web-container">
-      <h2 class="text-center text-[28px] md:text-[36px] font-bold text-gray-900 mb-10 md:mb-12">
+      <h2 class="text-center text-[28px] md:text-[36px] font-[42px]  mb-10 md:mb-12 text-[#292B3A]">
         {{ title }}
       </h2>
 
       <!-- Loading -->
-      <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="n in 4" :key="n" class="animate-pulse">
-          <div class="aspect-[3/4] w-full rounded-2xl bg-gray-100" />
-          <div class="mt-4 h-3 w-2/3 rounded bg-gray-100" />
-          <div class="mt-2 h-3 w-5/6 rounded bg-gray-100" />
-        </div>
+      <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          v-for="n in 6"
+          :key="n"
+          class="w-full aspect-[332/591.55] rounded-2xl bg-gray-100 animate-pulse"
+        />
       </div>
 
       <!-- Empty -->
-      <div v-else-if="!stories.length" class="py-10 text-center text-[15px] text-gray-500">
+      <div v-else-if="!stories.length" class="py-[40px] text-center text-[15px] text-gray-500">
         No stories available yet.
       </div>
 
       <!-- Grid -->
-      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="story in stories" :key="story.id" class="group">
-          <div class="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-black">
-            <!-- Playing: embed for hosted platforms (YouTube/Vimeo), native player for direct files -->
-            <template v-if="playingId === story.id && story.videoUrl">
-              <iframe
-                v-if="isEmbedUrl(story.videoUrl)"
-                :src="toEmbedUrl(story.videoUrl)"
-                class="h-full w-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen
-                frameborder="0"
-              />
-              <video
-                v-else
-                :src="story.videoUrl"
-                class="h-full w-full object-cover"
-                controls
-                autoplay
-                playsinline
-              />
-            </template>
-
-            <!-- Idle: video preview frame -->
-            <button
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          v-for="story in stories"
+          :key="story.id"
+          class="group relative aspect-[332/591.55] w-full overflow-hidden rounded-2xl bg-black"
+        >
+          <!-- Playing: embed for hosted platforms (YouTube/Vimeo), native player for direct files -->
+          <template v-if="playingId === story.id && story.videoUrl">
+            <iframe
+              v-if="isEmbedUrl(story.videoUrl)"
+              :src="toEmbedUrl(story.videoUrl)"
+              class="h-full w-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              frameborder="0"
+            />
+            <video
               v-else
-              type="button"
-              class="absolute inset-0 h-full w-full cursor-pointer"
-              :disabled="!story.videoUrl"
-              @click="playingId = story.id"
+              :src="story.videoUrl"
+              class="h-full w-full object-cover"
+              controls
+              autoplay
+              playsinline
+            />
+          </template>
+
+          <!-- Idle: video preview frame -->
+          <button
+            v-else
+            type="button"
+            class="absolute inset-0 h-full w-full cursor-pointer"
+            :disabled="!story.videoUrl"
+            @click="playingId = story.id"
+          >
+            <video
+              v-if="story.videoUrl && !isEmbedUrl(story.videoUrl)"
+              :src="story.videoUrl"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              preload="metadata"
+              muted
+              playsinline
+            />
+            <div v-else class="h-full w-full bg-gray-800" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <span
+              v-if="story.date"
+              class="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-sm"
             >
-              <video
-                v-if="story.videoUrl && !isEmbedUrl(story.videoUrl)"
-                :src="story.videoUrl"
-                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                preload="metadata"
-                muted
-                playsinline
-              />
-              <div v-else class="h-full w-full bg-gray-800" />
-              <div class="absolute inset-0 bg-black/10 transition-colors duration-300 group-hover:bg-black/20" />
-            </button>
-          </div>
-          <div class="mt-4 flex items-center gap-1.5 text-[13px] text-gray-400">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <span>{{ story.date }}</span>
-          </div>
-          <p class="mt-1 text-[15px] font-bold text-gray-900 leading-snug">
-            {{ story.name }}
-          </p>
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              {{ story.date }}
+            </span>
+            <p class="absolute bottom-4 left-4 right-4 text-[15px] font-bold text-white leading-snug">
+              {{ story.name }}
+            </p>
+          </button>
         </div>
       </div>
 

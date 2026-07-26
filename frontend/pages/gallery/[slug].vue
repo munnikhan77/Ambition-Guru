@@ -1,38 +1,54 @@
 <template>
   <div class="bg-white min-h-screen pt-32 pb-20 md:pt-40">
-    <div class="web-container" v-if="album">
+    <div class="web-container" v-if="galleryStore.detailLoading">
+      <div class="h-8 w-2/3 bg-slate-100/80 animate-pulse rounded-lg mb-10"></div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div
+          v-for="n in 8"
+          :key="n"
+          class="aspect-square rounded-xl bg-slate-100/80 animate-pulse"
+        ></div>
+      </div>
+    </div>
+
+    <div class="web-container" v-else-if="album">
       <!-- Breadcrumb -->
       <nav class="mb-6 flex items-center gap-2 text-[13px] text-gray-400">
         <NuxtLink to="/" class="hover:text-gray-600 transition-colors">Home</NuxtLink>
         <span>/</span>
         <NuxtLink to="/gallery" class="hover:text-gray-600 transition-colors">Gallery</NuxtLink>
         <span>/</span>
-        <span class="text-primary-500">{{ album.titlePrefix }} {{ album.titleHighlight }}</span>
+        <span class="text-primary-500">{{ album.title }}</span>
       </nav>
 
       <!-- Heading -->
-      <h1 class="text-[28px] md:text-[36px] font-normal text-gray-900 leading-tight">
-        {{ album.titlePrefix }} <strong class="font-bold">{{ album.titleHighlight }}</strong>
+      <h1 class="text-[28px] md:text-[36px] font-bold text-gray-900 leading-tight">
+        {{ album.title }}
       </h1>
-      <p class="mt-2 text-[14px] text-gray-500">Event Day: {{ album.eventDay }}</p>
 
       <!-- Photo grid -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-        <button
-          v-for="(image, index) in album.images"
-          :key="index"
-          type="button"
-          class="group aspect-square overflow-hidden rounded-xl bg-gray-100 cursor-pointer"
-          @click="openLightbox(index)"
-        >
-          <img
-            :src="image"
-            :alt="`${album.caption} photo ${index + 1}`"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-        </button>
-      </div>
+<div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  <button
+    v-for="(image, index) in album.images"
+    :key="image.id"
+    type="button"
+    class="group relative w-full aspect-[448/280] min-w-0 overflow-hidden rounded-xl bg-gray-100 cursor-pointer"
+    @click="openLightbox(index)"
+  >
+    <div
+      v-if="!loadedImages.has(image.id)"
+      class="absolute inset-0 animate-pulse bg-slate-100/80"
+    ></div>
+    <img
+      :src="image.path"
+      :alt="`${album.title} photo ${index + 1}`"
+      class="absolute inset-0 h-full w-full object-cover transition-all duration-300 group-hover:scale-105"
+      :class="loadedImages.has(image.id) ? 'opacity-100' : 'opacity-0'"
+      loading="lazy"
+      @load="loadedImages.add(image.id)"
+    />
+  </button>
+</div>
     </div>
 
     <!-- Not found -->
@@ -76,8 +92,8 @@
               <Transition name="lightbox-slide" mode="out-in">
                 <img
                   :key="lightboxIndex"
-                  :src="album.images[lightboxIndex]"
-                  :alt="album.caption"
+                  :src="album.images[lightboxIndex].path"
+                  :alt="album.title"
                   class="lightbox-image"
                 />
               </Transition>
@@ -104,13 +120,17 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { useGalleryStore } from "~/stores/gallery";
+
 const route = useRoute();
-const { getAlbumBySlug } = useGalleryAlbums();
+const galleryStore = useGalleryStore();
 
 const slug = computed(() => route.params.slug as string);
-const album = computed(() => getAlbumBySlug(slug.value));
+const album = computed(() => galleryStore.currentGallery);
 
 const lightboxIndex = ref<number | null>(null);
+const loadedImages = reactive(new Set<number>());
 
 function openLightbox(index: number) {
   lightboxIndex.value = index;
@@ -140,6 +160,7 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  galleryStore.getGalleryBySlug(slug.value);
   window.addEventListener("keydown", onKeydown);
 });
 
@@ -149,12 +170,12 @@ onBeforeUnmount(() => {
 });
 
 useHead(() => ({
-  title: album.value ? `${album.value.caption} | Ambition Guru College` : "Gallery | Ambition Guru College",
+  title: album.value ? `${album.value.title} | Ambition Guru College` : "Gallery | Ambition Guru College",
   meta: [
     {
       name: "description",
       content: album.value
-        ? `Photos from ${album.value.caption} at Ambition Guru College.`
+        ? `Photos from ${album.value.title} at Ambition Guru College.`
         : "Browse photos from Ambition Guru College events, labs, classrooms, and student life.",
     },
   ],
