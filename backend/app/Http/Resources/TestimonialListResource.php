@@ -17,23 +17,8 @@ class TestimonialListResource extends JsonResource
             'student_name' => $this->student_name,
             'student_designation' => $this->student_designation,
             'testimonial'=> $this->testimonial,
-            'image' => $this->resolveImageUrl(),
+             'image' => $this->getMedia('upload_testimonial')->first()?->getTemporaryUrl(Carbon::now()->addDays(7)),
             'status' => $this->status,
         ];
-    }
-
-    private function resolveImageUrl(): ?string
-    {
-        $media = $this->getMedia('upload_testimonial')->first();
-
-        if (!$media) {
-            return null;
-        }
-
-        try {
-            return $media->getTemporaryUrl(Carbon::now()->addDays(7));
-        } catch (MediaUrlException) {
-            return $media->getUrl();
-        }
     }
 }
