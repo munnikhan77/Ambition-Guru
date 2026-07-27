@@ -138,13 +138,6 @@ const menuList = computed<Menu[]>(() => [
     routePath: '/admin/inquiries',
     show: true,
   },
-    {
-    title: 'Student Speaks',
-    hugeIcon: 'NewsIcon',
-    routeName: 'studentSpeaksList',
-    routePath: '/admin/studentSpeaks',
-    show: true,
-  },
       {
     title: 'Features',
     hugeIcon: 'Note01Icon',
@@ -164,6 +157,13 @@ const menuList = computed<Menu[]>(() => [
     hugeIcon: 'NewsIcon',
     routeName: 'BlogsList',
     routePath: '/admin/blogs',
+    show: true,
+  },
+      {
+    title: 'Galleries',
+    hugeIcon: 'NewsIcon',
+    routeName: 'GalleriesList',
+    routePath: '/admin/galleries',
     show: true,
   },
 ]);

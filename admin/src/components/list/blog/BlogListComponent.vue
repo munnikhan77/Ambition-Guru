@@ -5,6 +5,7 @@
       :filter="filters"
       :api-url="apiUrlPath"
       :route-path="routePath"
+      :showTableFilter="false"
       title="Blogs"
     />
   </div>
