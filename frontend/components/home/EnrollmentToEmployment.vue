@@ -85,16 +85,15 @@
         </div>
       </div>
 
-      <!-- See More Button -->
+      <!-- Read More Link -->
       <div v-if="testimonials.length > 6" class="flex justify-center mb-8">
-        <button
-          @click="toggleShowAll"
+        <NuxtLink
+          to="/student-speaks"
           class="flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#0088FF]/30 text-[#0088FF] font-semibold text-sm shadow-[0_4px_12px_rgba(0,136,255,0.08)] hover:shadow-[0_6px_20px_rgba(0,136,255,0.15)] hover:border-[#0088FF] hover:bg-[#0088FF] hover:text-white transition-all duration-300 transform active:scale-95 cursor-pointer"
         >
-          <span>{{ showAll ? 'See Less' : 'See More' }}</span>
+          <span>Read more success stories</span>
           <svg
-            class="w-4 h-4 transition-transform duration-300"
-            :class="{ 'rotate-180': showAll }"
+            class="w-4 h-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -102,9 +101,9 @@
             stroke-linecap="round"
             stroke-linejoin="round"
           >
-            <polyline points="6 9 12 15 18 9"></polyline>
+            <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-        </button>
+        </NuxtLink>
       </div>
       <!-- Footer Link -->
       <div class="flex justify-center mt-8">
@@ -213,7 +212,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps<{
   title: string
@@ -229,34 +228,12 @@ const visibleCards = ref<Set<number>>(new Set())
 const cardRefs = ref<(Element | null)[]>([])
 
 const isSmallScreen = ref(false)
-const showAll = ref(false)
 
 const handleResize = () => {
   isSmallScreen.value = window.innerWidth < 768
 }
 
-const displayedTestimonials = computed(() => {
-  if (!showAll.value) {
-    return props.testimonials.slice(0, 6)
-  }
-  return props.testimonials
-})
-
-const toggleShowAll = () => {
-  showAll.value = !showAll.value
-}
-
-watch(showAll, (newVal) => {
-  if (!newVal) {
-    const nextSet = new Set<number>()
-    visibleCards.value.forEach((index) => {
-      if (index < 6) {
-        nextSet.add(index)
-      }
-    })
-    visibleCards.value = nextSet
-  }
-})
+const displayedTestimonials = computed(() => props.testimonials.slice(0, 6))
 
 // ── Modal state ──────────────────────────────────────────────────────
 const dialogIndex = ref<number | null>(null)
