@@ -1,51 +1,118 @@
 <template>
-  <section class="bg-white py-16 md:py-20">
+  <section class="bg-white py-16 md:py-0">
     <div class="web-container">
       <!-- Loading State -->
-      <div
-        v-if="galleryStore.loading"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-      >
-        <div
-          v-for="n in 6"
-          :key="n"
-          class="w-full aspect-[84/73] rounded-2xl bg-slate-100/80 animate-pulse relative overflow-hidden"
-        >
-          <div class="shimmer-sweep"></div>
+      <div v-if="galleryStore.loading" class="w-full">
+        <!-- Desktop Loader -->
+        <div class="hidden lg:grid grid-cols-3 gap-4">
+          <div v-for="col in 3" :key="'ld-col-'+col" class="flex flex-col gap-4">
+            <div
+              v-for="row in 2"
+              :key="'ld-row-'+row"
+              class="w-full rounded-2xl bg-slate-100/80 animate-pulse relative overflow-hidden"
+              :class="((col - 1) + (row - 1)) % 2 === 0 ? 'aspect-[1.4]' : 'aspect-[0.85]'"
+            >
+              <div class="shimmer-sweep"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Tablet Loader -->
+        <div class="hidden sm:grid lg:hidden grid-cols-2 gap-4">
+          <div v-for="col in 2" :key="'lt-col-'+col" class="flex flex-col gap-4">
+            <div
+              v-for="row in 3"
+              :key="'lt-row-'+row"
+              class="w-full rounded-2xl bg-slate-100/80 animate-pulse relative overflow-hidden"
+              :class="((col - 1) + (row - 1)) % 2 === 0 ? 'aspect-[1.4]' : 'aspect-[0.85]'"
+            >
+              <div class="shimmer-sweep"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Mobile Loader -->
+        <div class="grid sm:hidden grid-cols-1 gap-4">
+          <div
+            v-for="row in 4"
+            :key="'lm-row-'+row"
+            class="w-full rounded-2xl bg-slate-100/80 animate-pulse relative overflow-hidden"
+            :class="(row - 1) % 2 === 0 ? 'aspect-[1.4]' : 'aspect-[0.85]'"
+          >
+            <div class="shimmer-sweep"></div>
+          </div>
         </div>
       </div>
 
       <!-- Active State: Grid -->
-      <div
-        v-else-if="albums.length"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-      >
-        <NuxtLink
-          v-for="album in albums"
-          :key="album.id"
-          :to="`/gallery/${album.slug}`"
-          class="group relative block w-full overflow-hidden rounded-2xl bg-gray-100 cursor-pointer aspect-[84/73]"
-        >
-          <img
-            :src="album.image || '/assets/img/default-blog.png'"
-            :alt="album.title"
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <span
-            v-if="album.images_count > 1"
-            class="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-sm"
+      <div v-else-if="albums.length" class="w-full">
+        <!-- Mobile: 1 column -->
+        <div class="flex sm:hidden flex-col gap-4">
+          <NuxtLink
+            v-for="(album, itemIndex) in albums"
+            :key="album.id"
+            :to="`/gallery/${album.slug}`"
+            class="group relative block w-full overflow-hidden rounded-2xl bg-gray-100 cursor-pointer"
+            :class="(0 + itemIndex) % 2 === 0 ? 'aspect-[1.4]' : 'aspect-[0.85]'"
           >
-            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 6h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z" />
-            </svg>
-            {{ album.images_count }}
-          </span>
-          <p class="absolute bottom-4 left-4 right-4 text-[15px] font-bold text-white leading-snug">
-            {{ album.title }}
-          </p>
-        </NuxtLink>
+            <img
+              :src="album.image || '/assets/img/default-blog.png'"
+              :alt="album.title"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+            <p class="absolute bottom-5 left-5 right-5 text-[16px] font-bold text-white leading-snug">
+              {{ album.title }}
+            </p>
+          </NuxtLink>
+        </div>
+
+        <!-- Tablet: 2 columns -->
+        <div class="hidden sm:grid lg:hidden grid-cols-2 gap-4">
+          <div v-for="(col, colIndex) in cols2" :key="'col2-'+colIndex" class="flex flex-col gap-4">
+            <NuxtLink
+              v-for="(item, itemIndex) in col"
+              :key="item.album.id"
+              :to="`/gallery/${item.album.slug}`"
+              class="group relative block w-full overflow-hidden rounded-2xl bg-gray-100 cursor-pointer"
+              :class="(colIndex + itemIndex) % 2 === 0 ? 'aspect-[1.4]' : 'aspect-[0.85]'"
+            >
+              <img
+                :src="item.album.image || '/assets/img/default-blog.png'"
+                :alt="item.album.title"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <p class="absolute bottom-5 left-5 right-5 text-[16px] font-bold text-white leading-snug">
+                {{ item.album.title }}
+              </p>
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- Desktop: 3 columns -->
+        <div class="hidden lg:grid grid-cols-3 gap-4">
+          <div v-for="(col, colIndex) in cols3" :key="'col3-'+colIndex" class="flex flex-col gap-4">
+            <NuxtLink
+              v-for="(item, itemIndex) in col"
+              :key="item.album.id"
+              :to="`/gallery/${item.album.slug}`"
+              class="group relative block w-full overflow-hidden rounded-[16px] bg-gray-100 cursor-pointer"
+              :class="(colIndex + itemIndex) % 2 === 0 ? 'aspect-[1.5]' : 'aspect-[1.1]'"
+            >
+              <img
+                :src="item.album.image || '/assets/img/default-blog.png'"
+                :alt="item.album.title"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <p class="absolute bottom-5 left-5 right-5 text-[16px] font-bold text-white leading-snug">
+                {{ item.album.title }}
+              </p>
+            </NuxtLink>
+          </div>
+        </div>
       </div>
 
       <!-- Empty State -->
@@ -84,6 +151,24 @@ const itemsPerPage = 9;
 
 const pagination = computed(() => galleryStore.pagination);
 const albums = computed(() => galleryStore.galleries);
+
+// Split albums for 3 columns layout (Desktop)
+const cols3 = computed(() => {
+  const cols = [[], [], []] as { album: any; originalIndex: number }[][];
+  albums.value.forEach((album: any, i: number) => {
+    cols[i % 3].push({ album, originalIndex: i });
+  });
+  return cols;
+});
+
+// Split albums for 2 columns layout (Tablet)
+const cols2 = computed(() => {
+  const cols = [[], []] as { album: any; originalIndex: number }[][];
+  albums.value.forEach((album: any, i: number) => {
+    cols[i % 2].push({ album, originalIndex: i });
+  });
+  return cols;
+});
 
 const fetchPage = (page: number) => {
   galleryStore.getGalleries(page, itemsPerPage);

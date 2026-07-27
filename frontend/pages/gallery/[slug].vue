@@ -1,13 +1,17 @@
 <template>
   <div class="bg-white min-h-screen pt-32 pb-20 md:pt-40">
     <div class="web-container" v-if="galleryStore.detailLoading">
-      <div class="h-8 w-2/3 bg-slate-100/80 animate-pulse rounded-lg mb-10"></div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="h-8 w-1/3 bg-slate-100/80 relative overflow-hidden rounded-lg mb-10">
+        <div class="shimmer-sweep"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div
-          v-for="n in 8"
+          v-for="n in 6"
           :key="n"
-          class="aspect-square rounded-xl bg-slate-100/80 animate-pulse"
-        ></div>
+          class="aspect-[448/280] rounded-xl bg-slate-100/80 relative overflow-hidden"
+        >
+          <div class="shimmer-sweep"></div>
+        </div>
       </div>
     </div>
 
@@ -32,20 +36,23 @@
     v-for="(image, index) in album.images"
     :key="image.id"
     type="button"
+    :ref="(el) => registerImage(el, image.id)"
     class="group relative w-full aspect-[448/280] min-w-0 overflow-hidden rounded-xl bg-gray-100 cursor-pointer"
     @click="openLightbox(index)"
   >
     <div
-      v-if="!loadedImages.has(image.id)"
-      class="absolute inset-0 animate-pulse bg-slate-100/80"
-    ></div>
+      v-if="inViewImages.has(image.id) && !loadedImages.has(image.id)"
+      class="absolute inset-0 bg-slate-100/80 overflow-hidden z-10"
+    >
+      <div class="shimmer-sweep"></div>
+    </div>
     <img
       :src="image.path"
       :alt="`${album.title} photo ${index + 1}`"
       class="absolute inset-0 h-full w-full object-cover transition-all duration-300 group-hover:scale-105"
       :class="loadedImages.has(image.id) ? 'opacity-100' : 'opacity-0'"
       loading="lazy"
-      @load="loadedImages.add(image.id)"
+      @load="onImageLoad(image.id)"
     />
   </button>
 </div>
@@ -130,7 +137,25 @@ const slug = computed(() => route.params.slug as string);
 const album = computed(() => galleryStore.currentGallery);
 
 const lightboxIndex = ref<number | null>(null);
-const loadedImages = reactive(new Set<number>());
+const loadedImages = reactive(new Set<number | string>());
+const inViewImages = reactive(new Set<number | string>());
+const registeredIds = new Set<number | string>();
+const elToId = new WeakMap<Element, number | string>();
+
+let imageObserver: IntersectionObserver | null = null;
+
+function registerImage(el: Element | null, id: number | string) {
+  if (el && !registeredIds.has(id)) {
+    registeredIds.add(id);
+    elToId.set(el, id);
+    imageObserver?.observe(el);
+  }
+}
+
+function onImageLoad(id: number | string) {
+  loadedImages.add(id);
+  inViewImages.add(id);
+}
 
 function openLightbox(index: number) {
   lightboxIndex.value = index;
@@ -162,11 +187,27 @@ function onKeydown(e: KeyboardEvent) {
 onMounted(() => {
   galleryStore.getGalleryBySlug(slug.value);
   window.addEventListener("keydown", onKeydown);
+
+  imageObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = elToId.get(entry.target);
+          if (id !== undefined) {
+            inViewImages.add(id);
+            imageObserver?.unobserve(entry.target);
+          }
+        }
+      });
+    },
+    { rootMargin: "100px" }
+  );
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
   document.body.style.overflow = "";
+  imageObserver?.disconnect();
 });
 
 useHead(() => ({
@@ -183,6 +224,27 @@ useHead(() => ({
 </script>
 
 <style scoped>
+.shimmer-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
 .lightbox-backdrop {
   position: fixed;
   inset: 0;

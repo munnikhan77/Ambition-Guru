@@ -12,7 +12,7 @@
     <div class="relative z-20 -mt-8 md:-mt-12">
       <!-- Content -->
       <section class="web-container">
-        <div class="mx-auto grid max-w-[1300px] grid-cols-1 gap-8 pb-24 lg:grid-cols-[1fr_280px] lg:items-stretch">
+        <div class="mx-auto grid max-w-[1300px] grid-cols-1 gap-8 pb-24 lg:grid-cols-[1fr_390px] lg:items-stretch">
 
           <!-- Mobile TOC -->
           <div v-if="toc.length" class="lg:hidden">
@@ -210,10 +210,8 @@
 
           <!-- Desktop TOC (RIGHT side now, sticky) -->
           <aside v-if="toc.length" class="hidden lg:block relative order-1 lg:order-2">
-            <nav class="sticky top-28  p-6  max-h-[calc(100vh-140px)] overflow-y-auto toc-scrollbar">
-              <h3 class="mb-5 text-[12px] font-bold uppercase tracking-widest text-gray-400">
-                On this page
-              </h3>
+            <nav class="sticky top-28  max-h-[calc(100vh-140px)] overflow-y-auto toc-scrollbar">
+
               <ul class="space-y-0.5 relative ml-1">
                 <template v-for="item in toc" :key="item.id">
                   <li>
@@ -231,7 +229,7 @@
                         class="absolute left-0 top-0 bottom-0 w-[2px] rounded-r-full transition-all duration-300"
                         :class="activeId === item.id ? 'bg-primary-500 scale-y-100' : 'bg-transparent scale-y-0 group-hover:scale-y-100 group-hover:bg-gray-300'"
                       ></span>
-                      <span class="truncate block w-full leading-snug text-[#646884] ">{{ item.text }}</span>
+                      <span class="truncate block w-full leading-snug text-[#646884] text-[16px] ">{{ item.text }}</span>
                     </button>
                   </li>
                 </template>

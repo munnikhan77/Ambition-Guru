@@ -10,7 +10,7 @@
         <div
           v-for="n in 6"
           :key="n"
-          class="w-full aspect-[332/591.55] rounded-2xl bg-gray-100 animate-pulse"
+          class="w-full aspect-[9/16] rounded-2xl bg-gray-100 animate-pulse"
         />
       </div>
 
@@ -24,7 +24,7 @@
         <div
           v-for="story in stories"
           :key="story.id"
-          class="group relative aspect-[332/591.55] w-full overflow-hidden rounded-2xl bg-black"
+          class="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-black"
         >
           <!-- Playing: embed for hosted platforms (YouTube/Vimeo), native player for direct files -->
           <template v-if="playingId === story.id && story.videoUrl">
@@ -50,7 +50,7 @@
           <button
             v-else
             type="button"
-            class="absolute inset-0 h-full w-full cursor-pointer"
+            class="absolute inset-0 h-full w-full cursor-pointer text-left"
             :disabled="!story.videoUrl"
             @click="playingId = story.id"
           >
@@ -63,19 +63,20 @@
               playsinline
             />
             <div v-else class="h-full w-full bg-gray-800" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <span
-              v-if="story.date"
-              class="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur-sm"
-            >
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              {{ story.date }}
-            </span>
-            <p class="absolute bottom-4 left-4 right-4 text-[15px] font-bold text-white leading-snug">
-              {{ story.name }}
-            </p>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+            
+            <div class="absolute bottom-5 left-5 right-5 flex flex-col gap-2.5">
+              <div class="flex items-center gap-2 text-gray-200">
+                <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-[14px] font-medium">{{ story.date }}</span>
+              </div>
+              <p class="text-[20px] font-bold text-white leading-snug line-clamp-3">
+                {{ story.name }}
+              </p>
+            </div>
           </button>
         </div>
       </div>

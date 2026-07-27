@@ -1,7 +1,7 @@
 <template>
   <section class="bg-white">
     <div class="web-container">
-      <h2 class="text-center text-[28px] md:text-[36px] font-bold text-gray-900 mb-10 md:mb-12">
+   <h2 class="text-center text-[28px] md:text-[36px] font-[42px]  mb-10 md:mb-12 text-[#292B3A]">
         {{ title }}
       </h2>
 
