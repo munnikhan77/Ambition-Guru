@@ -51,6 +51,10 @@ export default defineNuxtConfig({
 
       meta: [
         {
+          name: "google-site-verification",
+          content: "sY4B8s4dbee4OEPmaSXbWveA89ZuNjf6xFXb20LV6bw",
+        },
+        {
           hid: "og:title",
           property: "og:title",
           content:
@@ -97,6 +101,31 @@ export default defineNuxtConfig({
       ],
 
       script: [
+        // Google Analytics (gtag.js)
+        {
+          src: "https://www.googletagmanager.com/gtag/js?id=G-ENEHRKKGXW",
+          async: true,
+        },
+        {
+          innerHTML: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-ENEHRKKGXW');
+          `,
+          type: "text/javascript",
+        },
+        // Microsoft Clarity
+        {
+          innerHTML: `
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "xvzzp115bs");
+          `,
+          type: "text/javascript",
+        },
         {
           src: "https://www.google.com/recaptcha/api.js",
           async: true,
