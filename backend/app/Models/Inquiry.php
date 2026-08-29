@@ -78,7 +78,7 @@ class  Inquiry extends Model
             'class' => 'col-6',
         ],
         'rules' => [
-            'required' => true,
+            'required' => false,
             'email',
         ],
         ],

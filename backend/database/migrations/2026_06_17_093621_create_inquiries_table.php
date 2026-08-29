@@ -20,7 +20,7 @@ return new class extends Migration
             // Custom fields
 
             $table->string('full_name');
-            $table->string('email');
+            $table->string('email')->nullable();
             $table->string('phone_number');
             $table->foreignIdFor(Course::class)->constrained()->cascadeOnDelete();
             $table->tinyInteger('status')->default(1);

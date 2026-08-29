@@ -24,7 +24,7 @@ class InquirySiteRequest extends FormRequest
     {
         return [
             'full_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
             'phone_number' => ['required', 'string', 'max:20'],
             'course' => ['required', 'string', 'max:255'],
             'message' => ['nullable', 'string'],
