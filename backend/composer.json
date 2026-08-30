@@ -15,7 +15,7 @@
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.28",
         "opcodesio/log-viewer": "^3.24",
-        "plank/laravel-mediable": "^6.2",
+        "plank/laravel-mediable": "^7.0",
         "spatie/laravel-permission": "^7.4",
         "yajtech/crud": "^3.5"
     },

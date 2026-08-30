@@ -43,13 +43,9 @@ return [
     /*
      * What to do if a duplicate file is uploaded.
      *
-     * Options include:
-     *
-     * * `'increment'`: the new file's name is given an incrementing suffix
-     * * `'replace'` : the old file and media model is deleted
-     * * `'error'`: an Exception is thrown
+     * @see Plank\Mediable\Enum\OnDuplicateBehaviour for options
      */
-    'on_duplicate' => Plank\Mediable\MediaUploader::ON_DUPLICATE_INCREMENT,
+    'on_duplicate' => Plank\Mediable\Enum\OnDuplicateBehaviour::Increment->value,
 
     /*
      * Reject files unless both their mime and extension are recognized and both match a single aggregate type
