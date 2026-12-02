@@ -1,0 +1,52 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  SSH_PORT: 41447
+  IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  PROJECT_DIRECTORY: "/home/web/website"
+
+
+build_docker_image:
+  stage: build
+  tags:
+    - cicd
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - docker build -f Dockerfile -t $IMAGE_NAME .
+    - docker push $IMAGE_NAME
+    - docker tag $IMAGE_NAME $CI_REGISTRY_IMAGE:latest
+    - docker push $CI_REGISTRY_IMAGE:latest
+  only:
+    - main
+    - ci-pipeline
+
+deploy_to_ec2:
+  stage: deploy
+  tags:
+    - cicd
+  needs:
+    - job: build_docker_image
+      artifacts: false
+  before_script:
+    - test -n "$EC2_HOST" || (echo "EC2_HOST is not set on the runner" && exit 1)
+    - test -n "$EC2_SSH_USER" || (echo "EC2_SSH_USER is not set on the runner" && exit 1)
+    - test -n "$SSH_PRIVATE_KEY" || (echo "SSH_PRIVATE_KEY is not set on the runner" && exit 1)
+    - mkdir -p ~/.ssh
+    - printf '%s\n' "$SSH_PRIVATE_KEY" | base64 -d | tr -d '\r' > ~/.ssh/id_deploy
+    - chmod 600 ~/.ssh/id_deploy
+    - ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+  script:
+    - |
+      ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new -p "${SSH_PORT}" "${EC2_SSH_USER}@${EC2_HOST}" bash -s <<EOF
+      set -euo pipefail
+      docker login -u "${CI_REGISTRY_USER}" -p "${CI_REGISTRY_PASSWORD}" "${CI_REGISTRY}"
+      docker pull $CI_REGISTRY_IMAGE:latest
+      cd $PROJECT_DIRECTORY
+      docker compose up -d
+      EOF
+  only:
+    - main
+    - ci-pipeline
