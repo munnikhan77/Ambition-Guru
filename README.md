@@ -6,4 +6,4 @@ AG College website project.
 - `backend/` – admin API (Laravel)
 - `admin/` – admin website (Vue)
 
-Full commit history of all three projects is kept, with the original dates.
+Full commit history of every project is kept, with the original dates.
